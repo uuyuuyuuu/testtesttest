@@ -390,6 +390,12 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_CharacterTraits", ref s.characterTraits);
             if (traits != s.characterTraits) Personalities.ApplyCommonality();
             Check(l, "RZ_Set_SubaruExtras", ref s.subaruExtras);
+            Check(l, "RZ_Set_Requests", ref s.requests);
+            if (s.requests) s.requestFrequency = Pct(l, "RZ_Set_RequestFrequency", s.requestFrequency, 0.25f, 4f);
+            Check(l, "RZ_Set_Renown", ref s.renown);
+            bool ledger = s.ledgerButton;
+            Check(l, "RZ_Set_LedgerButton", ref s.ledgerButton);
+            if (ledger != s.ledgerButton) Ledger.ApplyVisibility();
             Check(l, "RZ_Set_FiveObstacles", ref s.fiveObstacles);
             if (s.fiveObstacles)
             {

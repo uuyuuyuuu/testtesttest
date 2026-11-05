@@ -79,6 +79,8 @@ namespace ReZeroAuthorities
             g = null; lift = 0f;
             HediffSet set = p?.health?.hediffSet;
             if (set == null) return false;
+            // Most pawns on screen carry no hediffs at all: only a hovering dragon can still need a body swap then.
+            if (set.hediffs.Count == 0) return Dragons.Form(p, out g, out lift);
             if (RZ_LustDefOf.RZ_DragonForm != null && set.HasHediff(RZ_LustDefOf.RZ_DragonForm)) { g = Dragon; lift = 0.6f; return true; }
             if (Coffins.In(p)) { g = Coffin; lift = 0.35f; return true; }
             if (Beastform.Form(p, out g, out lift)) return true;

@@ -177,6 +177,7 @@ namespace ReZeroAuthorities
                     p.health.AddHediff(RZ_CultDefOf.RZ_CultFervour);
             }
             Meteors.OnRaidSpawned(cult);
+            RequestsWorld.MaybeAid((Map)parms.target);
             Pawn bishop = cult.FirstOrDefault(p => p.kindDef == WitchCultDefs.Archbishop);
             Gene_WitchFactor sin = bishop != null ? WitchFactorUtility.FactorsOf(bishop).FirstOrDefault() : null;
             if (sin?.Sin != null)

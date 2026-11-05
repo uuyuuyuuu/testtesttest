@@ -471,7 +471,7 @@ namespace ReZeroAuthorities
             yield return new FloatMenuOption("Puck: wake up / stop sulking", () => { Hediff_Puck h = Puck.Of(p); if (h != null) { h.sulkUntil = 0; h.Severity = 1f; } });
         }
 
-        private static void GiveCrystal(Pawn p)
+        internal static void GiveCrystal(Pawn p)
         {
             if (Puck.Crystal(p) == null)
             {
@@ -487,7 +487,7 @@ namespace ReZeroAuthorities
             Puck.Update(p);
         }
 
-        private static void MakeEmilia(Pawn p)
+        internal static void MakeEmilia(Pawn p)
         {
             if (p.genes != null && !HalfElf.Is(p)) p.genes.AddGene(RZ_IceDefOf.RZ_HalfElf, true);
             Hediff_Gate g = ManaUtility.GateOf(p);
@@ -1032,5 +1032,39 @@ namespace ReZeroAuthorities
 
         [DebugAction(Cat, "Night Banisher here", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugBanisher() => GenSpawn.Spawn(RZ_LagmiteDefOf.RZ_NightBanisherLight, UI.MouseCell(), Find.CurrentMap);
+
+        [DebugAction(Cat, "Requests: post one...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugRequest()
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (RequestKind k in System.Enum.GetValues(typeof(RequestKind)))
+            {
+                RequestKind kk = k;
+                opts.Add(new FloatMenuOption(k.ToString(), () => RequestsWorld.I?.Offer(kk)));
+            }
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
+        [DebugAction(Cat, "Requests: complete every accepted one", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugRequestDone()
+        {
+            foreach (var (q, r) in RequestsWorld.Open().Where(x => x.q.State == QuestState.Ongoing).ToList())
+            {
+                if (r.kind == RequestKind.Envoy) r.deadline = Find.TickManager.TicksGame;
+                else r.have = r.need;
+                if (r.kind == RequestKind.Delivery) { r.need = 0; RequestsWorld.HandOver(q, r); }
+            }
+        }
+
+        [DebugAction(Cat, "Renown +10", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugRenown() => RequestsWorld.I?.Gain(10, "dev");
+
+        [DebugAction(Cat, "Spawn 10 witchbeast horns", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugHorns()
+        {
+            Thing t = ThingMaker.MakeThing(RZ_TraitDefOf90.RZ_WitchbeastHorn);
+            t.stackCount = 10;
+            GenPlace.TryPlaceThing(t, UI.MouseCell(), Find.CurrentMap, ThingPlaceMode.Near);
+        }
     }
 }

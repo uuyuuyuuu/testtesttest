@@ -528,6 +528,8 @@ namespace ReZeroAuthorities
                     // Every Authority bearer carries a trace of the Witch's scent.
                     if (WitchFactorUtility.FactorsOf(p).Any()) f += 0.3f;
                 }
+            // Burning horns tell the beasts something stronger already holds this ground.
+            if (target is Map m && BeastWard.On(m)) f *= 0.5f;
             return f * RZMod.Settings.witchbeastFrequency;
         }
 

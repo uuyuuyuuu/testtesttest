@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Settings -->
+  <RZ_Set_Requests>Requests from the realm (quests)</RZ_Set_Requests>
+  <RZ_Set_RequestsDesc>Every week or so, a faction friendly to the colony posts a request in the Quests tab: witchbeast bounties, Witch Cult cells to root out, cultists to bring back alive, goods to deliver, envoys to shelter, and once the colony is known, the White Whale. Keeping them pays silver, goodwill, renown and sometimes grimoires.</RZ_Set_RequestsDesc>
+  <RZ_Set_RequestFrequency>Request frequency: {0}</RZ_Set_RequestFrequency>
+  <RZ_Set_RequestFrequencyDesc>How often new requests are posted.</RZ_Set_RequestFrequencyDesc>
+  <RZ_Set_Renown>Renown in the realm</RZ_Set_Renown>
+  <RZ_Set_RenownDesc>Kept requests, slain Archbishops, great witchbeasts and dragons raise the colony's standing. Each tier pays better, and the higher ones send trade caravans, call allied knights to fight the cult with you, and finally bring a royal gift.</RZ_Set_RenownDesc>
+  <RZ_Set_LedgerButton>Registry button on the bottom bar</RZ_Set_LedgerButton>
+  <RZ_Set_LedgerButtonDesc>Show the "registry" tab: the colony's page in the Royal Registry, with its renown, open requests, and who carries which blessing or Authority.</RZ_Set_LedgerButtonDesc>
+
+  <!-- Requests -->
+  <RZ_Req_Name_Bounty>Witchbeast bounty</RZ_Req_Name_Bounty>
+  <RZ_Req_Name_CultCell>Root out a cult cell</RZ_Req_Name_CultCell>
+  <RZ_Req_Name_Capture>One of them, alive</RZ_Req_Name_Capture>
+  <RZ_Req_Name_Delivery>Supplies for the camp</RZ_Req_Name_Delivery>
+  <RZ_Req_Name_Envoy>Shelter an envoy</RZ_Req_Name_Envoy>
+  <RZ_Req_Name_WhiteWhale>Hunt the White Whale</RZ_Req_Name_WhiteWhale>
+
+  <RZ_Req_From>{0} has posted a request, countersigned by {1}.</RZ_Req_From>
+  <RZ_Req_FromNone>A request has come, sealed by {0}.</RZ_Req_FromNone>
+  <RZ_Patron_Crusch>Crusch Karsten's camp</RZ_Patron_Crusch>
+  <RZ_Patron_Anastasia>Anastasia Hoshin's Iron Fangs</RZ_Patron_Anastasia>
+  <RZ_Patron_Priscilla>Priscilla Barielle, who expects it done</RZ_Patron_Priscilla>
+  <RZ_Patron_Felt>Felt's camp, by way of Old Man Rom</RZ_Patron_Felt>
+  <RZ_Patron_Emilia>the Emilia camp (Roswaal L Mathers' seal)</RZ_Patron_Emilia>
+  <RZ_Patron_Kingdom>the Council of Elders of Lugunica</RZ_Patron_Kingdom>
+  <RZ_Patron_Vollachia>a Vollachian Nine Divine General</RZ_Patron_Vollachia>
+  <RZ_Patron_Kararagi>a Kararagi trading house</RZ_Patron_Kararagi>
+  <RZ_Patron_Empire>the Empire's own seal</RZ_Patron_Empire>
+
+  <RZ_Req_Desc_Bounty>Witchbeasts have been sighted moving towards the colony, and the realm wants them thinned. Once you accept, a pack will come within a day or so. Kill {0} witchbeasts within {2} days. Any witchbeast your people kill counts.</RZ_Req_Desc_Bounty>
+  <RZ_Req_Desc_CultCell>A Witch Cult cell has been traced to the colony's region, and it will move on the colony soon after you accept. Kill {0} cultists within {2} days. Its Archbishop, if one comes, is worth renown of their own.</RZ_Req_Desc_CultCell>
+  <RZ_Req_Desc_Capture>The realm wants a cultist alive, to learn where the next cell is hiding. A cult raid will come soon after you accept. Hold at least {0} Witch Cult prisoner within {2} days.</RZ_Req_Desc_Capture>
+  <RZ_Req_Desc_Delivery>The camp is short of {1}. Deliver {0} within {2} days: once you've accepted and have enough in your stockpiles or home area, hand them over from the registry tab (or the alert).</RZ_Req_Desc_Delivery>
+  <RZ_Req_Desc_Envoy>An envoy needs a safe roof for {2} days while they travel through. Keep them alive and free until they leave. Not everyone wants them to arrive anywhere.</RZ_Req_Desc_Envoy>
+  <RZ_Req_Desc_WhiteWhale>For four hundred years the White Whale has roamed the realm, and everyone it kills is forgotten. Someone has finally decided to hunt it, and they want the colony to strike the killing blow. Accept, and it will come. Kill it within {2} days.</RZ_Req_Desc_WhiteWhale>
+  <RZ_Req_Reward>Pays: {0}.</RZ_Req_Reward>
+  <RZ_Req_Goodwill>+{0} goodwill with {1}</RZ_Req_Goodwill>
+  <RZ_Req_Honor>{0} honor for whoever accepts</RZ_Req_Honor>
+  <RZ_Req_Renown>+{0} renown</RZ_Req_Renown>
+
+  <RZ_Req_ProgressKills>Slain so far: {0} of {1}.</RZ_Req_ProgressKills>
+  <RZ_Req_ProgressCapture>Cultists held: {0} of {1}.</RZ_Req_ProgressCapture>
+  <RZ_Req_ProgressDeliver>Needed: {0} {1} (you have {2} on hand).</RZ_Req_ProgressDeliver>
+  <RZ_Req_ProgressEnvoy>{PAWN_nameDef} is under the colony's protection.</RZ_Req_ProgressEnvoy>
+  <RZ_Req_ProgressEnvoyLost>The envoy is lost.</RZ_Req_ProgressEnvoyLost>
+  <RZ_Req_TimeLeft>{0} left.</RZ_Req_TimeLeft>
+
+  <RZ_Req_BeastsCome>The bounty's witchbeasts</RZ_Req_BeastsCome>
+  <RZ_Req_BeastsComeDesc>{0} witchbeasts are coming, the ones the bounty warned of. Every one your people kill counts towards it.</RZ_Req_BeastsComeDesc>
+  <RZ_Req_EnvoyArrives>The envoy arrives</RZ_Req_EnvoyArrives>
+  <RZ_Req_EnvoyArrivesDesc>{PAWN_nameDef} has arrived, and will stay for about {1} days. Keep {PAWN_objective} alive and free until {PAWN_pronoun} leaves.</RZ_Req_EnvoyArrivesDesc>
+  <RZ_Req_EnvoyHunted>Someone has come for {PAWN_nameDef}.</RZ_Req_EnvoyHunted>
+
+  <RZ_Alert_RequestReady>Request can be handed over</RZ_Alert_RequestReady>
+  <RZ_Alert_RequestReadyDesc>You have everything an accepted delivery request asks for. Click to open the registry and hand it over.</RZ_Alert_RequestReadyDesc>
+
+  <!-- Renown -->
+  <RZ_Renown_Gain>+{0} renown: {1}. (Renown {2}.)</RZ_Renown_Gain>
+  <RZ_Renown_TierLabel>Renown: {0}</RZ_Renown_TierLabel>
+  <RZ_Renown_Tier0>Unknown</RZ_Renown_Tier0>
+  <RZ_Renown_Tier1>Known in the Capital</RZ_Renown_Tier1>
+  <RZ_Renown_Tier2>Esteemed</RZ_Renown_Tier2>
+  <RZ_Renown_Tier3>Renowned</RZ_Renown_Tier3>
+  <RZ_Renown_Tier4>Heroes of Lugunica</RZ_Renown_Tier4>
+  <RZ_Renown_TierDesc1>The colony's name has reached the capital. Requests now pay 15% more, every friendly faction thinks a little better of you, and the White Whale hunt can be offered.</RZ_Renown_TierDesc1>
+  <RZ_Renown_TierDesc2>The colony is esteemed: noble houses mention it at dinner. Requests pay 30% more, and every fifteen days a friendly trade caravan comes to see what you have.</RZ_Renown_TierDesc2>
+  <RZ_Renown_TierDesc3>The colony is renowned. Requests pay 45% more, and when the Witch Cult raids, an allied faction may send knights to fight beside you.</RZ_Renown_TierDesc3>
+  <RZ_Renown_TierDesc4>Heroes of Lugunica. The Council of Elders has sent a gift: a grimoire of every element and 3000 silver, by drop pod. Requests pay 60% more.</RZ_Renown_TierDesc4>
+  <RZ_Renown_Perk0>A colony nobody has heard of.</RZ_Renown_Perk0>
+  <RZ_Renown_Perk1>Requests pay 15% more; the White Whale hunt may be offered.</RZ_Renown_Perk1>
+  <RZ_Renown_Perk2>A friendly trade caravan every fifteen days.</RZ_Renown_Perk2>
+  <RZ_Renown_Perk3>Allied knights may ride to your aid against the Witch Cult.</RZ_Renown_Perk3>
+  <RZ_Renown_Perk4>A royal gift, and the realm's lasting gratitude.</RZ_Renown_Perk4>
+  <RZ_Renown_Aid>Knights of {0} have heard the cult is here, and are riding to help.</RZ_Renown_Aid>
+
+  <!-- Registry -->
+  <RZ_Ledger_Title>Royal Registry of Lugunica</RZ_Ledger_Title>
+  <RZ_Ledger_Entry>Entry for {0}</RZ_Ledger_Entry>
+  <RZ_Ledger_RenownNext>renown {0} of {1}</RZ_Ledger_RenownNext>
+  <RZ_Ledger_RenownMax>renown {0}</RZ_Ledger_RenownMax>
+  <RZ_Ledger_Deeds>Deeds on record</RZ_Ledger_Deeds>
+  <RZ_Ledger_Kept>Requests kept</RZ_Ledger_Kept>
+  <RZ_Ledger_Broken>Requests broken</RZ_Ledger_Broken>
+  <RZ_Ledger_Beasts>Witchbeasts slain</RZ_Ledger_Beasts>
+  <RZ_Ledger_Great>Great witchbeasts slain</RZ_Ledger_Great>
+  <RZ_Ledger_Bishops>Sin Archbishops slain</RZ_Ledger_Bishops>
+  <RZ_Ledger_Dragons>Dragons slain</RZ_Ledger_Dragons>
+  <RZ_Ledger_Perks>What standing brings</RZ_Ledger_Perks>
+  <RZ_Ledger_Requests>Open requests</RZ_Ledger_Requests>
+  <RZ_Ledger_NoRequests>No requests are open. Word of the colony travels; they will come.</RZ_Ledger_NoRequests>
+  <RZ_Ledger_RequestsOff>Requests are turned off in the mod settings.</RZ_Ledger_RequestsOff>
+  <RZ_Ledger_Awaiting>Awaiting your answer.</RZ_Ledger_Awaiting>
+  <RZ_Ledger_Pays>Pays {0}.</RZ_Ledger_Pays>
+  <RZ_Ledger_OpenQuest>See quest</RZ_Ledger_OpenQuest>
+  <RZ_Ledger_HandOver>Hand over</RZ_Ledger_HandOver>
+  <RZ_Ledger_NotEnough>not enough on hand yet</RZ_Ledger_NotEnough>
+  <RZ_Ledger_Bearers>Bearers and blessings</RZ_Ledger_Bearers>
+  <RZ_Ledger_NoBearers>Nobody here carries anything the registry needs to write down. Yet.</RZ_Ledger_NoBearers>
+  <RZ_Ledger_Smudged>The clerk tried to write this one down three times. The ink runs every time.</RZ_Ledger_Smudged>
+  <RZ_Ledger_Factor>Witch Factor of {0} ({1})</RZ_Ledger_Factor>
+  <RZ_Ledger_Gate>Gate: {0} (aptitude {1})</RZ_Ledger_Gate>
+  <RZ_Ledger_Spirits>{0} contracted spirits</RZ_Ledger_Spirits>
+  <RZ_Ledger_HalfElf>half-elf</RZ_Ledger_HalfElf>
+  <RZ_Ledger_Insignia>the Dragon's chosen</RZ_Ledger_Insignia>
+
+  <!-- Origins -->
+  <RZ_Origin_Summoned>summoned from another world</RZ_Origin_Summoned>
+  <RZ_Origin_EmiliaCamp>the Emilia camp</RZ_Origin_EmiliaCamp>
+  <RZ_Origin_Archbishop>a Sin Archbishop who walked away</RZ_Origin_Archbishop>
+  <RZ_Origin_Knights>a knightly detachment</RZ_Origin_Knights>
+  <RZ_Origin_Summary>Re:Zero origin: {0}.</RZ_Origin_Summary>
+
+  <RZ_OriginScen_Summoned>Re:Zero: Summoned</RZ_OriginScen_Summoned>
+  <RZ_OriginScenSummary_Summoned>One of you was pulled out of a convenience store in another world, with a tracksuit, a bag of snacks and an Authority they can't talk about.</RZ_OriginScenSummary_Summoned>
+  <RZ_OriginScenDesc_Summoned>One moment there was a convenience store. The next, a market street in a world of dragons and mana, and two strangers who wouldn't stop asking where you're from. Your first colonist carries Return by Death; die, and they wake at the last checkpoint, remembering. They can't tell anyone. They've tried.</RZ_OriginScenDesc_Summoned>
+  <RZ_OriginScen_EmiliaCamp>Re:Zero: The Emilia Camp</RZ_OriginScen_EmiliaCamp>
+  <RZ_OriginScenSummary_EmiliaCamp>A summoned boy who keeps coming back, a silver-haired half-elf candidate with a cat spirit, and an oni maid. Make the world accept them.</RZ_OriginScenSummary_EmiliaCamp>
+  <RZ_OriginScenDesc_EmiliaCamp>The first colonist carries Return by Death. The second is a half-elf, a prodigy of ice with Puck's crystal around their neck and a recognition-blocking robe. The third has oni blood and a gift for magic. Half the world fears silver-haired half-elves; the Witch Cult wants them. Good luck.</RZ_OriginScenDesc_EmiliaCamp>
+  <RZ_OriginScen_Archbishop>Re:Zero: Fallen Archbishop</RZ_OriginScen_Archbishop>
+  <RZ_OriginScenSummary_Archbishop>A Sin Archbishop who walked away from the Witch Cult, alone, with an Authority, a Gate and a robe they should burn.</RZ_OriginScenSummary_Archbishop>
+  <RZ_OriginScenDesc_Archbishop>You carried a Witch Factor for the Cult, until one day you didn't. The Cult does not let its Archbishops leave. Your one colonist bears a random Authority (never Return by Death), a working Gate, and the Cult's robe.</RZ_OriginScenDesc_Archbishop>
+  <RZ_OriginScen_Knights>Re:Zero: Knights of the Realm</RZ_OriginScen_Knights>
+  <RZ_OriginScenSummary_Knights>A detachment of knights sent to hold a frontier. Already known in the capital, already expected to keep its requests.</RZ_OriginScenSummary_Knights>
+  <RZ_OriginScenDesc_Knights>A detachment sent by the Kingdom to hold a frontier. Everyone starts with a longsword and the knightly trait, many can cast, and the colony begins "Known in the Capital" in the Royal Registry: requests come sooner and pay better.</RZ_OriginScenDesc_Knights>
+</LanguageData>

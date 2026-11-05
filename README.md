@@ -8,6 +8,66 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.90: The fun update (requests, renown, registry, scenarios, traits, Ideology)
+
+**Requests, in the vanilla Quests tab:**
+- Every week or so, a friendly faction posts a request, countersigned by one of the story's camps (Crusch, Anastasia, Priscilla, Felt, Emilia, the Council of Elders...). Accept it from the Quests tab like any other quest.
+- **Witchbeast bounty:** a pack comes within a day; kill the number asked.
+- **Root out a cult cell:** a Witch Cult raid comes; kill enough cultists. Its Archbishop is worth renown of their own.
+- **One of them, alive:** hold a Witch Cult prisoner.
+- **Supplies for the camp:** deliver medicine, meals, steel, witchbeast horns, mayonnaise, magic crystals, plus hemogen packs (Biotech) or bioferrite and shards (Anomaly). An alert tells you when you have enough; hand it over from the registry.
+- **Shelter an envoy:** keep a faction's envoy alive and free for a few days. Halfway through, assassins or the cult come for them.
+- **Hunt the White Whale:** rare, needs renown. It comes; you kill it.
+- **Rewards:** silver by drop pod, goodwill, renown, and often a grimoire, magic crystals or a book. Requests from the Empire (Royalty) also give **honor** to whoever accepted them. Broken requests cost goodwill and a little renown.
+
+**Renown in the realm** (shown as a wax seal in the registry):
+- Earned from kept requests, slain Sin Archbishops, great witchbeasts (White Whale, Great Rabbit, Black Serpent) and dragons.
+- **Tiers:** Known in the Capital → Esteemed → Renowned → Heroes of Lugunica. Each tier:
+  - raises request pay by 15%, gives goodwill with every friendly faction, and adds a small permanent mood bonus.
+  - Esteemed: a friendly caravan every 15 days.
+  - Renowned: allied knights may ride in when the cult raids.
+  - Heroes: a royal gift (a grimoire of every element and 3000 silver).
+
+**The Royal Registry** (new "registry" button on the bottom bar):
+- A leather-bound book of iron-gall ink on vellum, not another dark panel.
+- **Left page:** your standing (wax seal, tier, renown pips), deeds on record, and what each tier brings.
+- **Right page:** open requests with wax-stamp buttons ("see quest", "hand over"), and every colonist the registry has to write down: Witch Factors, Gates, contracted spirits, Divine Protections, half-elves, the Dragon's chosen.
+- Return by Death is an ink blot; the clerk's ink runs every time.
+
+**Witchbeast horns:**
+- Every witchbeast drops horns when butchered (bigger ones drop more). Exotic traders deal in them, and deliveries ask for them.
+- Burn 8 in a **horn brazier** (Misc tab) and witchbeasts come half as often.
+
+**Four new scenarios:**
+- **Summoned:** one colonist has Return by Death, a tracksuit and mayonnaise.
+- **The Emilia Camp:** a Return by Death holder; a half-elf ice prodigy with Puck's crystal and the robe; and an oni mage.
+- **Fallen Archbishop:** a lone runaway Archbishop with a random Authority, a Gate and the cult's robe.
+- **Knights of the Realm:** everyone is knightly with a longsword, many can cast, and you start Known in the Capital.
+
+**Seven new traits for anyone:**
+- **Witchbeast hunter:** +30% damage to witchbeasts, mood on each kill.
+- **Witch-fearing:** uneasy around silver-haired half-elves and the Witch's stench.
+- **Od-sensitive:** much better spirit contract odds, likes living among mages.
+- **Knightly:** happy drafted, tougher.
+- **Mayonnaise devotee:** you know.
+- **Kararagi merchant:** better trade prices.
+- **Augria-born:** shrugs off heat, minds the cold.
+
+**Ideology** (only with the DLC). Three new issues you can add to any ideoligion:
+- **Witch Factors:** abhorrent (bearers are a torment; slain Archbishops a joy) or revered.
+- **Half-elves:** feared or cherished.
+- **The Dragon's covenant:** revered (mood while the Dragon's chosen, a dragon or dragonkin is with you; mourning when a dragon dies) or dragonslayers.
+
+**Performance and bugs:**
+- Pawns with no hediffs now skip the body-swap render check entirely. That's most animals, each frame.
+- Spread out two hourly checks that fired on the same tick as other systems.
+
+**Dev mode:**
+- Post any request.
+- Complete accepted requests.
+- Renown +10.
+- Spawn horns.
+
 ## v0.86: Odds and ends from the story's history
 
 **The Dragon Insignia** (from the Loot House):

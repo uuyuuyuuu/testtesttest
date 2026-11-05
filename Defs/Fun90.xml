@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Requests: the realm asks things of the colony ═══════════════ -->
+
+  <QuestScriptDef>
+    <defName>RZ_Request</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>false</autoAccept>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <root Class="QuestNode_Sequence"><nodes /></root>
+  </QuestScriptDef>
+
+  <MainButtonDef>
+    <defName>RZ_Ledger</defName>
+    <label>registry</label>
+    <description>The colony's page in the Royal Registry of Lugunica: its standing in the realm, the requests it has been asked to keep, and the people among it whose blessings and Authorities have been written down.</description>
+    <tabWindowClass>ReZeroAuthorities.MainTabWindow_RZLedger</tabWindowClass>
+    <iconPath>UI/ReZero/Ledger/Icon</iconPath>
+    <order>62</order>
+    <minimized>false</minimized>
+  </MainButtonDef>
+
+  <ThoughtDef>
+    <defName>RZ_ColonyRenown</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_ColonyRenown</workerClass>
+    <stages>
+      <li><label>known in the capital</label><description>People in the capital know our name now. Not bad, for a place like this.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>esteemed in the realm</label><description>Our name gets spoken with respect, even in noble houses. We earned that.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>renowned</label><description>Bards are singing about us. Badly, but they're singing.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>heroes of the realm</label><description>Heroes of Lugunica. Whatever happens now, that's what we'll be remembered as.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ═══════════════ Witchbeast horns, and what they're good for ═══════════════ -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_WitchbeastHorn</defName>
+    <label>witchbeast horn</label>
+    <description>The horn every witchbeast carries. It's how they're commanded, by whoever knows how; even dead, they still smell of the Witch. The Kingdom pays for them, scholars want them, and burned in a brazier they warn other witchbeasts away.</description>
+    <graphicData><texPath>Things/ReZero/Items/WitchbeastHorn</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stackLimit>50</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <statBases><MarketValue>32</MarketValue><Mass>0.3</Mass><MaxHitPoints>80</MaxHitPoints><Flammability>0.4</Flammability></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_BeastWard</defName>
+    <label>horn brazier</label>
+    <description>A brazier of smouldering witchbeast horns. The smoke tells every witchbeast nearby that something worse already holds this ground; they come half as often while one burns in the colony.</description>
+    <graphicData><texPath>Things/ReZero/Items/BeastWard</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>1800</WorkToBuild><Beauty>2</Beauty><Mass>12</Mass><Flammability>0</Flammability></statBases>
+    <costList><RZ_WitchbeastHorn>8</RZ_WitchbeastHorn><Steel>40</Steel></costList>
+    <designationCategory>Misc</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(190,110,170,0)</glowColor></li>
+      <li Class="CompProperties_HeatPusher"><heatPerSecond>3</heatPerSecond><heatPushMaxTemperature>28</heatPushMaxTemperature></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ═══════════════ Traits for anyone ═══════════════ -->
+
+  <TraitDef>
+    <defName>RZ_T_BeastHunter</defName>
+    <commonality>0.5</commonality>
+    <degreeDatas>
+      <li>
+        <label>witchbeast hunter</label>
+        <description>{PAWN_nameDef} has hunted witchbeasts for a living, the way the villagers around the Mathers estate learned to. {PAWN_nameDef} knows where the horn sits and how they move, and hits them 30% harder. Every one {PAWN_pronoun} brings down is one fewer that comes for the children.</description>
+        <skillGains><Shooting>2</Shooting></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_WitchFearing</defName>
+    <commonality>0.5</commonality>
+    <degreeDatas>
+      <li>
+        <label>Witch-fearing</label>
+        <description>{PAWN_nameDef} grew up on the stories: the Witch of Envy swallowed half the world, and she had silver hair. {PAWN_nameDef} can't help it. A silver-haired half-elf, or the Witch's stench clinging to someone, puts {PAWN_objective} on edge.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_OdSensitive</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>Od-sensitive</label>
+        <description>{PAWN_nameDef} can feel the colours of other people's mana, the way the Holy Domain's spirits do. Spirits find {PAWN_objective} easy to talk to (much better contract odds), and {PAWN_pronoun} likes living among mages.</description>
+        <statOffsets><PsychicSensitivity>0.15</PsychicSensitivity></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_Knightly</defName>
+    <commonality>0.5</commonality>
+    <conflictingTraits><li>Wimp</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>knightly</label>
+        <description>{PAWN_nameDef} believes in the knight's vow: to stand in front of the people who can't. {PAWN_nameDef} is happiest drafted with a blade in hand, and takes pain better than most.</description>
+        <statOffsets><PainShockThreshold>0.08</PainShockThreshold></statOffsets>
+        <skillGains><Melee>2</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_MayoDevotee</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>mayonnaise devotee</label>
+        <description>Somebody, somewhere, introduced {PAWN_nameDef} to mayonnaise, and nothing has been the same since. Eating it is bliss; a colony without any in the larder is a sadder place.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_KararagiMerchant</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>Kararagi merchant</label>
+        <description>{PAWN_nameDef} learned to haggle in the Kararagi City-States, where everything has a price and greed is a virtue. {PAWN_nameDef} gets noticeably better deals.</description>
+        <statOffsets><TradePriceImprovement>0.06</TradePriceImprovement><NegotiationAbility>0.1</NegotiationAbility></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_AugriaBorn</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>Augria-born</label>
+        <description>{PAWN_nameDef} was raised on the edge of the Augria Sand Dunes, where the miasma rolls in with the wind. Heat barely bothers {PAWN_objective}; cold is another story.</description>
+        <statOffsets><ComfyTemperatureMax>10</ComfyTemperatureMax><ComfyTemperatureMin>4</ComfyTemperatureMin><ToxicEnvironmentResistance>0.1</ToxicEnvironmentResistance></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_BeastKill</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>4</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <stages><li><label>killed a witchbeast</label><description>One fewer of them in the world.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_MayoBliss</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>mayonnaise</label><description>Mayonnaise. On everything. This is what living is.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_NoMayo</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_NoMayonnaise</workerClass>
+    <requiredTraits><li>RZ_T_MayoDevotee</li></requiredTraits>
+    <stages><li><label>no mayonnaise</label><description>There's no mayonnaise anywhere. How do people live like this?</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_WitchFear</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_WitchFearing</workerClass>
+    <requiredTraits><li>RZ_T_WitchFearing</li></requiredTraits>
+    <stages>
+      <li><label>the Witch's stench</label><description>Someone here smells like the Witch. Nobody else seems to notice. I do.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>a silver-haired half-elf</label><description>Silver hair. Half-elf. Just like the stories. I know it's not her. I know.</description><baseMoodEffect>-6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_AmongMages</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_OdSensitive</workerClass>
+    <requiredTraits><li>RZ_T_OdSensitive</li></requiredTraits>
+    <stages><li><label>colours of mana</label><description>I can feel the mages here, each one its own colour. It's beautiful.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_T_OnDuty</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Knightly</workerClass>
+    <requiredTraits><li>RZ_T_Knightly</li></requiredTraits>
+    <stages><li><label>on duty</label><description>Blade drawn, standing between them and harm. As a knight should.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ═══════════════ Scenario origin ═══════════════ -->
+
+  <ScenPartDef>
+    <defName>RZ_Origin</defName>
+    <label>Re:Zero origin</label>
+    <category>PlayerPawnModifier</category>
+    <scenPartClass>ReZeroAuthorities.ScenPart_RZOrigin</scenPartClass>
+    <selectionWeight>0</selectionWeight>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <summaryPriority>510</summaryPriority>
+    <maxUses>1</maxUses>
+  </ScenPartDef>
+
+</Defs>

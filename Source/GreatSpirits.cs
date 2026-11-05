@@ -65,7 +65,7 @@ namespace ReZeroAuthorities
         {
             int now = Find.TickManager.TicksGame;
             if (now % 250 == 113 && eyesUntil > 0) GreatSpirits.Eyes(this, now);
-            if (now % 2500 != 1311) return;
+            if (now % 2500 != 1411) return;
             foreach (Map m in Find.Maps) GreatSpirits.SanctumHour(m);
             GreatSpirits.FollowAnchor(this);
             if (holyKing != null && (holyKing.Dead || holyKing.Destroyed)) holyKing = null;

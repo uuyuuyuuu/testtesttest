@@ -113,7 +113,7 @@ namespace ReZeroAuthorities
         {
             base.WorldComponentTick();
             int now = Find.TickManager.TicksGame;
-            if (appeared || now % 2500 != 1777 || !RZMod.Settings.sanctuary || now < 20 * GenDate.TicksPerDay) return;
+            if (appeared || now % 2500 != 1877 || !RZMod.Settings.sanctuary || now < 20 * GenDate.TicksPerDay) return;
             TryAppear();
         }
 

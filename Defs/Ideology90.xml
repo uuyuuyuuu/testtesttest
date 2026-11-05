@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Ideology: what a people believes about Witch Factors, half-elves and the Dragon ═══════════════ -->
+
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WitchFactorIssue</defName>
+    <label>Witch Factors</label>
+    <iconPath>UI/ReZero/Issues/WitchFactors</iconPath>
+  </IssueDef>
+
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElfIssue</defName>
+    <label>half-elves</label>
+    <iconPath>UI/ReZero/Issues/HalfElves</iconPath>
+  </IssueDef>
+
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_DragonIssue</defName>
+    <label>the Dragon's covenant</label>
+    <iconPath>UI/ReZero/Issues/Dragon</iconPath>
+  </IssueDef>
+
+  <!-- Witch Factors -->
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WitchFactors_Abhorrent</defName>
+    <issue>RZ_WitchFactorIssue</issue>
+    <label>abhorrent</label>
+    <description>The Witch's Factors are her poison left in the world, and the people who carry them are already lost. Sharing a home with one is a torment; killing a Sin Archbishop is a holy act.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>30</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.4</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Abhorrent_AmongUs</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Abhorrent_Self</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Abhorrent_Social</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WitchFactors_Revered</defName>
+    <issue>RZ_WitchFactorIssue</issue>
+    <label>revered</label>
+    <description>A Witch Factor is a gift: power that chose its bearer. The Gospel was right about that much. Bearers are honoured, and feel it.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.2</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Revered_AmongUs</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Revered_Self</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_WF_Revered_Social</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Abhorrent_AmongUs</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerAmongUs</workerClass>
+    <stages><li><label>a Witch Factor among us</label><description>Someone here carries a piece of the Witch. We let it in.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Abhorrent_Self</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerSelf</workerClass>
+    <stages><li><label>I carry the Witch's poison</label><description>It's inside me. Everything I was taught says what that makes me.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Abhorrent_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerSocial</workerClass>
+    <stages><li><label>carries a Witch Factor</label><baseOpinionOffset>-25</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Revered_AmongUs</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerAmongUs</workerClass>
+    <stages><li><label>a bearer among us</label><description>One of us was chosen. That means something about all of us.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Revered_Self</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerSelf</workerClass>
+    <stages><li><label>chosen</label><description>The Factor chose me. I'll be worthy of it.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_WF_Revered_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_BearerSocial</workerClass>
+    <stages><li><label>chosen by a Witch Factor</label><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_ArchbishopSlainGlad</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>a Sin Archbishop slain</label><description>One of the Witch's dogs is dead. The world is cleaner for it.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- Half-elves -->
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElves_Feared</defName>
+    <issue>RZ_HalfElfIssue</issue>
+    <label>feared</label>
+    <description>The Witch of Envy was a silver-haired half-elf. Every half-elf is a reminder, and some say a warning.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <defaultSelectionWeight>0.4</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_HalfElf_Feared_AmongUs</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_HalfElf_Feared_Social</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElves_Cherished</defName>
+    <issue>RZ_HalfElfIssue</issue>
+    <label>cherished</label>
+    <description>Being born a half-elf is no crime. The people who say otherwise have never met one; we have, and we'll stand by them.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <defaultSelectionWeight>0.3</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_HalfElf_Cherished_AmongUs</thought></li>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_HalfElf_Cherished_Social</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElf_Feared_AmongUs</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_HalfElfAmongUs</workerClass>
+    <stages><li><label>a half-elf among us</label><description>We're sleeping under the same roof as one of them.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElf_Feared_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_HalfElfSocial</workerClass>
+    <stages><li><label>half-elf</label><baseOpinionOffset>-20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElf_Cherished_AmongUs</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_HalfElfAmongUs</workerClass>
+    <stages><li><label>a half-elf among us</label><description>Whatever the rest of the world says, they're safe here. That's worth being proud of.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_HalfElf_Cherished_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_HalfElfSocial</workerClass>
+    <stages><li><label>half-elf (protected)</label><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- The Dragon -->
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_DragonCovenant_Revered</defName>
+    <issue>RZ_DragonIssue</issue>
+    <label>revered</label>
+    <description>The Dragon's covenant has kept the realm safe for four hundred years. Dragons are holy; a dragon's death is a wound to the world. Living alongside one of the Dragon's chosen, or a dragon or dragonkin, is a blessing.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <defaultSelectionWeight>0.4</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>RZ_Dragon_Watches</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_DragonCovenant_Slayers</defName>
+    <issue>RZ_DragonIssue</issue>
+    <label>dragonslayers</label>
+    <description>A covenant with a monster is still a leash. Every dragon brought down is a step towards a world that answers to nobody's scales.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <defaultSelectionWeight>0.2</defaultSelectionWeight>
+  </PreceptDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_Dragon_Watches</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Precept_DragonWatches</workerClass>
+    <stages><li><label>the Dragon watches over us</label><description>One of the Dragon's own is with us. The covenant holds.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_DragonSlain_Mourn</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>a dragon died</label><description>A dragon is dead. Something old and holy just left the world.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>RZ_DragonSlain_Glad</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>a dragon slain</label><description>A dragon brought down. They can die, after all.</description><baseMoodEffect>7</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

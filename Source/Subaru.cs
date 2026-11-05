@@ -406,6 +406,7 @@ namespace ReZeroAuthorities
         protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
             if (Subaru.Holder(pawn) && RZ_SubaruDefOf.RZ_TasteOfHome != null) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(RZ_SubaruDefOf.RZ_TasteOfHome);
+            if (RZTraits.Has(pawn, RZ_TraitDefOf90.RZ_T_MayoDevotee) && RZ_TraitDefOf90.RZ_T_MayoBliss != null) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(RZ_TraitDefOf90.RZ_T_MayoBliss);
         }
     }
 

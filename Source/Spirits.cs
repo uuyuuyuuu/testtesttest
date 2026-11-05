@@ -98,7 +98,8 @@ namespace ReZeroAuthorities
             if (affinity) chance += 0.25f;
             else if (!g.SpiritFriend && g.aptitude < 4) chance *= 0.3f;
             if (g.SpiritFriend) chance += 0.2f;
-            if (RBDComponent.IsHolder(c)) chance += 0.15f;   // an odd, strong pull: spirits like him   // even true spirits are fond of them, if not blinded by it
+            if (RBDComponent.IsHolder(c)) chance += 0.15f;
+            if (RZTraits.Has(c, RZ_TraitDefOf90.RZ_T_OdSensitive)) chance += 0.12f;   // an odd, strong pull: spirits like him   // even true spirits are fond of them, if not blinded by it
             chance *= Mathf.Pow(0.85f, g.fullSpirits.Count(x => x != e));
             if (c.story != null)
             {

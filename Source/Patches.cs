@@ -190,6 +190,7 @@ namespace ReZeroAuthorities
                 if (absorbed) return;
                 MiscGear.PreHit(__instance, ref dinfo);
                 Arsenal.PreHit(__instance, ref dinfo);
+                RZTraits.PreHit(__instance, ref dinfo);
                 TowerInterior.PreHit(__instance, ref dinfo);
                 IFRoutes.CounterHit(__instance, ref dinfo);
                 Dragons.Hide(__instance, ref dinfo, ReinhardArts.CutsTheIntangible(dinfo));
@@ -327,6 +328,8 @@ namespace ReZeroAuthorities
             Run("Stargazers", () => Stargazers.OnKill(p, dinfo));
             Run("Patchwork", () => Patchwork.OnDeath(p, dinfo));
             Run("Personalities", () => Personalities.OnKill(p, dinfo));
+            Run("Requests", () => RequestsWorld.OnKill(p, dinfo));
+            Run("Traits90", () => RZTraits.OnKill(p, dinfo));
         }
 
         private static void Run(string what, System.Action a)
