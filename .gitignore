@@ -1,0 +1,6 @@
+Source/obj/
+Source/bin/
+Compat/DubsBadHygiene/ref/
+*.env
+.env
+__pycache__/

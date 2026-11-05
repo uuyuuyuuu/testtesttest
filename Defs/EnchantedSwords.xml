@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The Enchanted Swords. Each exists once per world: exotic traders and ancient sites may turn one up (Mod settings).
+    Behaviour lives in EnchantedSwords.cs. Every one of them wants blood: see the thought "the blade's hunger".
+  -->
+
+  <ThingDef>
+    <defName>RZ_DragonSwordReid</defName>
+    <label>Dragon Sword Reid</label>
+    <description>The strongest sword in the world, and the most beautiful: forged from the finest steel and given a Divine Protection by the Sword God itself. It cuts what cannot be cut, ignoring every defence. Its sheath, scored by the Divine Dragon's claws, is as indestructible as the blade.\n\nIt chooses when it's drawn. It only leaves its sheath for a Sword Saint, and only against a worthy opponent: a true master of the blade, another Enchanted Sword, a dragon, the Black Serpent or the White Whale, or a foe who has pushed the Sword Saint to the edge. Never for Greed. Power alone means nothing to it. Until then, it strikes as a sheathed club. Once drawn, it has never been sheathed without cutting something.\n\nWhen it comes out, the world holds its breath.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/DragonSwordReid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>120000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>blade</label><capacities><li>Cut</li></capacities><power>34</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.9</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>30</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.9</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Reid</kind><wieldHediff>RZ_Wield_Reid</wieldHediff><commonality>0.5</commonality><drawnTexPath>Things/ReZero/Swords/DragonSwordReid_Drawn</drawnTexPath></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_YangSwordVollachia</defName>
+    <label>Yang Sword Vollachia</label>
+    <description>The crimson sword of Vollachia's imperial family. It cuts and burns only what its wielder wishes, and its flames reach the soul: a graze can be fatal. Its wielder commands fire (no other flame can hurt them) and fights far above their natural strength. It can be thrown and called straight back to the hand.\n\nIt uses the sky as its sheath: put it away into the air and draw it back out anywhere, in an instant. Held, it drains mana, which is why most wielders keep it in the sky.\n\nIt chooses its wielder. Anyone without the qualities for a throne (a noble title, the Sun's protection, Pride, or a commanding presence: Social 10 with Intellectual 8 or Melee 10) is burned when they take it up.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/YangSwordVollachia</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>70000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>crimson edge</label><capacities><li>Cut</li></capacities><power>30</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>26</power><cooldownTime>1.7</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Yang</kind><wieldHediff>RZ_Wield_Yang</wieldHediff><commonality>1</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_FiendSwordMurasame</defName>
+    <label>Fiend Sword Murasame</label>
+    <description>A katana reforged from something older, so sharp that making a sheath for it was a problem. It cuts the point at the heart of anything (a person, an object, a curse, a contract) and passes straight through armour. Swung hard enough, its slashes fly and cut things far away. Even sheathed it gives off cruelty and bloodlust.\n\nIt takes a price for every swing. A master swordsman (Melee 12) pays in exhaustion. Anyone else pays in life.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/FiendSwordMurasame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>60000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>28</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.7</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>24</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.7</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Fiend</kind><wieldHediff>RZ_Wield_Fiend</wieldHediff><commonality>1</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_DreamSwordMasayume</defName>
+    <label>Dream Sword Masayume</label>
+    <description>Its name means a dream come true. It grants its wielder's dreams (they learn and work as if driven) and devours them in return: every few days it eats one of their passions. Only someone whose deepest yearning is the blade itself (a burning passion for Melee) is spared. It cuts through armour, and through instability itself: unravelling Gate damage, rejection, sickness of mana and breakdowns.\n\nIt uses dreams as its sheath. Put it away into a dream and draw it from one: any recent sleep, or a memory surfacing in the pain of a fight.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/DreamSwordMasayume</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>60000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>26</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>22</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Dream</kind><wieldHediff>RZ_Wield_Dream</wieldHediff><commonality>1</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_LifeSwordZeam</defName>
+    <label>Life Sword Zeam</label>
+    <description>A sword that has been fed so much mana it learned to kill the soul. While it holds a charge, every hit marks the soul for a while, and anyone who dies with that mark is gone for good: no Phoenix, no Witch Factor bringing them back, no Sloth finger to flee into. Even the Yang Sword's flames can't reach a soul it has cut. Witchbeasts, made of mana, take extra harm from it.\n\nFeed it mana (a caster's own, or magic stones carried by the wielder) to charge it.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/LifeSwordZeam</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>55000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>24</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>26</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Life</kind><wieldHediff>RZ_Wield_Life</wieldHediff><commonality>0.8</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_CurseSwordsAeon</defName>
+    <label>Curse Swords Aeon</label>
+    <description>A pair of dark twin swords with a channel of cold light down each blade. Fed mana, they become blades of light, sharp in proportion to the mana behind them and able to cut through anything. They drink fast, though, and are no good for a long fight. Every cut pulls the mana out of whoever it strikes, all the more from creatures made of mana.</description>
+    <thingClass>ReZeroAuthorities.EnchantedSword</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_EnchantedSword</li></weaponTags>
+    <graphicData>
+      <texPath>Things/ReZero/Swords/CurseSwordsAeon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>50000</MarketValue>
+      <Beauty>8</Beauty>
+    </statBases>
+    <tools>
+      <li><label>left blade</label><capacities><li>Cut</li></capacities><power>15</power><cooldownTime>0.9</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>right blade</label><capacities><li>Cut</li></capacities><power>15</power><cooldownTime>0.9</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_EnchantedSword"><kind>Aeon</kind><wieldHediff>RZ_Wield_Aeon</wieldHediff><commonality>0.8</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Wielding ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Reid</defName>
+    <label>wielding Reid</label>
+    <description>Holding the Dragon Sword Reid. It decides for itself when it's drawn.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(170, 200, 255)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Yang</defName>
+    <label>wielding the Yang Sword</label>
+    <description>Holding the Yang Sword Vollachia: faster, stronger and far more skilled than they have any right to be, and untouched by fire. It drinks mana while it's out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(240, 110, 80)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility"><abilityDefs><li>RZ_YangThrow</li></abilityDefs></li>
+    </comps>
+    <stages><li><statOffsets><MeleeHitChance>8</MeleeHitChance><MeleeDodgeChance>8</MeleeDodgeChance><MoveSpeed>0.6</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Fiend</defName>
+    <label>wielding Murasame</label>
+    <description>Holding the Fiend Sword Murasame. It wants to be used, and it takes its price for every swing.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(150, 120, 200)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility"><abilityDefs><li>RZ_FiendSever</li><li>RZ_FiendSlash</li></abilityDefs></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Dream</defName>
+    <label>wielding Masayume</label>
+    <description>Holding the Dream Sword Masayume. Their dreams are coming true: they learn and work as if driven. Every few days, it eats one.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(230, 180, 240)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility"><abilityDefs><li>RZ_DreamCut</li></abilityDefs></li>
+    </comps>
+    <stages><li><statOffsets><GlobalLearningFactor>0.75</GlobalLearningFactor><WorkSpeedGlobal>0.2</WorkSpeedGlobal></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Life</defName>
+    <label>wielding Zeam</label>
+    <description>Holding the Life Sword Zeam.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(200, 170, 240)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Wield_Aeon</defName>
+    <label>wielding Aeon</label>
+    <description>Holding the Curse Swords Aeon.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Wielding</hediffClass>
+    <defaultLabelColor>(110, 240, 230)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SkySheath</defName>
+    <label>Yang Sword in the sky</label>
+    <description>The Yang Sword is sheathed in the sky. It can be drawn back out anywhere, in an instant, and costs no mana while it's away.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SwordSheath</hediffClass>
+    <defaultLabelColor>(240, 110, 80)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DreamSheath</defName>
+    <label>Masayume in a dream</label>
+    <description>The Dream Sword is sheathed in a dream. It can be drawn from any dream: a recent sleep, or a memory surfacing in the pain of a fight.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SwordSheath</hediffClass>
+    <defaultLabelColor>(230, 180, 240)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_AeonLight</defName>
+    <label>blades of light</label>
+    <description>The Curse Swords are burning as blades of light, sharp in proportion to the mana behind them. They're draining it fast.</description>
+    <defaultLabelColor>(110, 240, 230)</defaultLabelColor>
+    <stages><li><statOffsets><MeleeHitChance>4</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.5</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_YangFlame</defName>
+    <label>Yang flame</label>
+    <description>Burned by the Yang Sword, down to the soul. Every cut adds to it, and enough of it kills. A soul the Life Sword has cut is out of its reach.</description>
+    <defaultLabelColor>(255, 120, 70)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.4</severityPerDay></li></comps>
+    <stages>
+      <li><label>smouldering</label><painOffset>0.1</painOffset></li>
+      <li><minSeverity>0.4</minSeverity><label>burning</label><painOffset>0.25</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>consuming the soul</label><lifeThreatening>true</lifeThreatening><painOffset>0.4</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.35</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FiendToll</defName>
+    <label>Fiend Sword's toll</label>
+    <description>Murasame takes its price from anyone who isn't a master of the blade, and the price is life. It eases with rest. Push it far enough and it kills.</description>
+    <defaultLabelColor>(150, 120, 200)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.8</severityPerDay></li></comps>
+    <stages>
+      <li><label>drained</label><restFallFactor>1.5</restFallFactor></li>
+      <li><minSeverity>0.4</minSeverity><label>hollowed</label><restFallFactor>2</restFallFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>dying</label><lifeThreatening>true</lifeThreatening><capMods><li><capacity>Consciousness</capacity><offset>-0.35</offset></li><li><capacity>Moving</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SoulSevered</defName>
+    <label>soul marked</label>
+    <description>The Life Sword has cut this soul. Die before the mark fades, and nothing will bring them back: not a Phoenix, not a Witch Factor, not a Sloth finger.</description>
+    <defaultLabelColor>(200, 170, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_SwordHunger</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_SwordHunger</workerClass>
+    <stages>
+      <li><label>blood-fed blade</label><description>My sword drank recently. It's quiet, and it's pleased with me.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>the blade's hunger</label><description>My sword hasn't tasted blood in days. I can feel it wanting.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>the blade's starving</label><description>It needs to cut something. It's all I can think about.</description><baseMoodEffect>-14</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ================= Sword arts ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YangThrow</defName>
+    <label>throw the Yang Sword</label>
+    <description>Throw the Yang Sword at someone. It strikes and burns them to the soul, and it's back in your hand the moment you call it.</description>
+    <iconPath>ReZero/Abilities/YangThrow</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>24</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SwordArt"><art>YangThrow</art><damage>30</damage><range>24</range></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FiendSever</defName>
+    <label>sever the point</label>
+    <description>Cut the point at the heart of something. On someone carrying a curse, a collar, a Gluttony or Demon Manipulation bond, a ring, a bite or a soul link, it severs all of them and leaves the person unharmed. On an enemy with nothing to sever, it cuts the person themselves, straight through any armour. Murasame takes its price.</description>
+    <iconPath>ReZero/Abilities/FiendSever</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SwordArt"><art>Sever</art><damage>50</damage><range>0</range></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FiendSlash</defName>
+    <label>flying slash</label>
+    <description>Swing Murasame hard enough that the cut flies: a 30-cell line that cuts every enemy in it through their armour and slices through walls and trees. Murasame takes its price.</description>
+    <iconPath>ReZero/Abilities/FiendSlash</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>30</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetLocations>true</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SwordArt"><art>FlyingSlash</art><damage>34</damage><range>30</range></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DreamCut</defName>
+    <label>cut the instability</label>
+    <description>Cut through what's unstable in someone: Witch Factor rejection, Od drain, shadow recoil, overdrawing, identity strain, captivation, a dragon's-blood curse, the Fiend's toll, Yang flame, a torn Gate, or a non-violent breakdown.</description>
+    <iconPath>ReZero/Abilities/DreamCut</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SwordArt"><art>CutInstability</art><damage>0</damage><range>0</range></li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

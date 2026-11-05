@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loaded only with Dubs Bad Hygiene (see LoadFolders.xml): the tower well becomes a clean water source that never
+     runs dry, for washing and drinking. -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="RZ_TowerWell"]/thingClass</xpath>
+        <value><thingClass>ReZeroAuthorities.DBH.Building_TowerWellDBH</thingClass></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="RZ_TowerWell"]</xpath>
+        <value>
+          <tickerType>Rare</tickerType>
+          <socialPropernessMatters>false</socialPropernessMatters>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="RZ_TowerWell"]/description</xpath>
+        <value><description>A well in the dining room of Alcyone. How there's water this high up in a desert, no one knows. It never runs dry and it's always clean: anyone can wash or drink here. Drinking from it on purpose clears the head of miasma.</description></value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

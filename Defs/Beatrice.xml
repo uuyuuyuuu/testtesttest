@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MurakLeap</defName>
+    <label>Murak: Spring</label>
+    <description>Murak on yourself, all at once: with gravity letting go, a light jump carries you over walls and heads to anywhere in range. (Yin magic, base rank)</description>
+    <iconPath>ReZero/Spells/MurakLeap</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>121</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.12</mana><xp>8</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellFlight" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YinBarrier</defName>
+    <label>Barrier</label>
+    <description>An invisible wall of magic around you for fifteen seconds. Nothing fired in from outside reaches anyone of your side inside it. (Yin magic, El rank)</description>
+    <iconPath>ReZero/Spells/YinBarrier</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>124</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.45</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBarrier"><radius>3.9</radius><durationTicks>900</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DoorCrossing</defName>
+    <label>Door Crossing</label>
+    <description>Step through a door you're standing beside and out of any other door on the map, taking up to three people beside you with you. (Yin magic, El rank)</description>
+    <iconPath>ReZero/Spells/DoorCrossing</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>125</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>49.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>12</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_DoorArt" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InfiniteCorridor</defName>
+    <label>Infinite Corridor</label>
+    <description>Loop the space beyond a door for a day: an enemy who walks through it comes out where they went in, again and again, until they happen on the right way (about one try in four). (Yin or yang magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/InfiniteCorridor</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>126</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>49.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_DoorArt"><corridor>true</corridor><durationTicks>60000</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><alsoElements><li>Yang</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EMM</defName>
+    <label>E.M.M.</label>
+    <description>Absolute defence: yin magic folds time and space around you and whoever is right beside you. Nothing from outside reaches either of you, not even an Authority; but neither of you can move until you let it go, or your mana runs out (about 0.03 a second). (Yin magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/EMM</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>127</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.4</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Absolute"><drainPerSecond>0.03</drainPerSecond></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EMT</defName>
+    <label>E.M.T.</label>
+    <description>Absolute negation: a great sphere around you (fifteen cells) in which mana stops working for everyone but you and the one beside you. Nobody else in it can cast; magic coming in comes to nothing; barriers and magic holding people up fall away. You can go on casting. It does nothing to anyone who fights without mana, or to an Authority. Lasts until you cast it again or your mana runs out (about 0.03 a second). In another age it might have been called a forbidden art. (Yin magic, Ul rank; prodigies only)</description>
+    <iconPath>ReZero/Spells/EMT</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>128</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Absolute"><negation>true</negation><radius>14.9</radius><drainPerSecond>0.03</drainPerSecond></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PuckIceSeed</defName>
+    <label>Puck: Ice Flower seed</label>
+    <description>Puck plants a seed of ice in someone. It feeds on unhappiness: the worse their mood (a breakdown most of all), the faster it grows, and when it has had enough, ice flowers bloom across the body, drinking blood. Only while Puck is awake.</description>
+    <iconPath>ReZero/Spells/PuckIceSeed</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>129</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_IceSeed" />
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_OffBalance</defName>
+    <label>off balance</label>
+    <description>Gravity let go of them for a moment and their footing went. Their guard is open.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 110, 200)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MeleeDodgeChance>-25</MeleeDodgeChance><MeleeHitChance>-6</MeleeHitChance></statOffsets><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_EMM</defName>
+    <label>E.M.M.</label>
+    <description>Held in a fold of time and space. Nothing from outside reaches them, and they can't move until it's let go or the caster's mana runs out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_EMM</hediffClass>
+    <defaultLabelColor>(190, 170, 255)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_IceSeed</defName>
+    <label>seed of ice</label>
+    <description>A seed of ice planted by a great spirit. It feeds on unhappiness; when it has had enough, ice flowers bloom across the body.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_IceSeed</hediffClass>
+    <defaultLabelColor>(170, 220, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>dormant</label></li>
+      <li><minSeverity>0.5</minSeverity><label>stirring</label><painOffset>0.05</painOffset></li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_BookOfWisdom</defName>
+    <label>Book of Wisdom (replica)</label>
+    <description>One of two imperfect replicas of Echidna's Book of Wisdom, the Witch of Greed's book that knows everything. Ask it, and it shows the way to what you want to know: a great deal of progress on the current research, five times at most. Without warning it may stop showing anything at all, for good, as Beatrice's did. It burns.</description>
+    <graphicData><texPath>ReZero/Mana/BookOfWisdom</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>3500</MarketValue><Mass>1.2</Mass><Beauty>4</Beauty><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Consult the Book of Wisdom</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_BookOfWisdom"><research>2000</research><pages>5</pages><blankChance>0.2</blankChance></li>
+    </comps>
+  </ThingDef>
+
+</Defs>

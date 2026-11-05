@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= TRAITS ================= -->
+
+  <TraitDef>
+    <defName>RZ_ImmortalKing</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Sacrament of the Immortal King</label>
+        <degree>1</degree>
+        <description>{PAWN_nameDef} was born with the extremely rare aptitude for the Sacrament of the Immortal King, a forbidden art, and knows its incomplete form: the dead get up again as corpse soldiers, without their souls. They feel no pain and need nothing, but they're weaker than they were, follow only simple orders (labour and fighting), and wither within a couple of weeks. One can be named the core.</description>
+      </li>
+      <li>
+        <label>perfected Sacrament</label>
+        <degree>2</degree>
+        <description>{PAWN_nameDef} knows the Sacrament of the Immortal King in its perfected form. On top of corpse soldiers (raised in their prime), {PAWN_pronoun} can call a soul into a vessel of earth: a zombie, an exact copy of the dead with their full strength and memories, held together by a corebug. While {PAWN_nameDef} lives, a zombie that crumbles forms again. {PAWN_pronoun} can spread one soul over up to three vessels, and seed parasites that take over a body.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_SphinxArts</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Echidna's replica</label>
+        <description>{PAWN_nameDef} was made as a copy of the Witch of Greed, and over centuries learned what she knew. {PAWN_pronoun} draws magic circles and hides them (a blast on {PAWN_possessive} word, a ring that strengthens {PAWN_possessive} side, a snare that goes off when stepped on or broken); bends the space around {PAWN_objective} so that whoever kills {PAWN_objective} dies in the flash; and catches blows in a grip wrapped in wind that shatters what it holds (1 in 4).</description>
+        <statOffsets><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= UNDEAD ================= -->
+
+  <HediffDef>
+    <defName>RZ_CorpseSoldier</defName>
+    <label>corpse soldier</label>
+    <description>Raised by the incomplete Sacrament of the Immortal King: the body without its soul. No pain, no need for anything, no blood to lose, but weaker than in life and able to follow only simple orders. The flesh withers, slowly, and when it's destroyed it falls to ash. If whoever raised it dies, it's just a corpse again.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Undead</hediffClass>
+    <defaultLabelColor>(150, 165, 135)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li></comps>
+    <stages>
+      <li><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor><statOffsets><MeleeHitChance>-4</MeleeHitChance><MeleeDodgeChance>-4</MeleeDodgeChance><ShootingAccuracyPawn>-4</ShootingAccuracyPawn></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor><WorkSpeedGlobal>0.6</WorkSpeedGlobal><MoveSpeed>0.85</MoveSpeed></statFactors></li>
+      <li><minSeverity>0.6</minSeverity><label>withering</label><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor><statOffsets><MeleeHitChance>-6</MeleeHitChance><MeleeDodgeChance>-6</MeleeDodgeChance><ShootingAccuracyPawn>-6</ShootingAccuracyPawn></statOffsets><statFactors><IncomingDamageFactor>0.95</IncomingDamageFactor><WorkSpeedGlobal>0.45</WorkSpeedGlobal><MoveSpeed>0.7</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CoreSoldier</defName>
+    <label>the core</label>
+    <description>Named the core of the corpse soldiers: it fights nearly as it did in life, and while it stands, every soldier that falls makes the rest stronger.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 90, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MeleeHitChance>5</MeleeHitChance><MeleeDodgeChance>5</MeleeDodgeChance><ShootingAccuracyPawn>5</ShootingAccuracyPawn></statOffsets><statFactors><WorkSpeedGlobal>1.5</WorkSpeedGlobal><MoveSpeed>1.15</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FallenKin</defName>
+    <label>the fallen's share</label>
+    <description>Each corpse soldier that falls while the core stands passes its strength to the rest.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 90, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor></statFactors><statOffsets><MeleeHitChance>2</MeleeHitChance></statOffsets></li>
+      <li><minSeverity>0.3</minSeverity><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor></statFactors><statOffsets><MeleeHitChance>5</MeleeHitChance><ShootingAccuracyPawn>3</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>0.6</minSeverity><statFactors><MeleeDamageFactor>1.45</MeleeDamageFactor><MoveSpeed>1.15</MoveSpeed></statFactors><statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>6</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CorebugZombie</defName>
+    <label>zombie</label>
+    <description>A soul called into a vessel of earth by the perfected Sacrament: an exact copy of who they were, at full strength, with every memory. Pale, cracked, black-eyed with golden irises, bloodless, painless. A corebug somewhere in the body holds it together: hit anywhere else and it barely notices, and the pieces wriggle back together; hit the corebug and it crumbles. While its maker lives, it forms again. Fire and yin magic tear through it; wind and ice do little. Only the Yang Sword's flames, being eaten by Gluttony, or the Fiend Sword cutting it back to its living form end it for good.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Undead</hediffClass>
+    <defaultLabelColor>(225, 190, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Embers</defName>
+    <label>running on embers</label>
+    <description>Cut back to who they were in life while still undead. They won't come back again, and they'll burn out within a day.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Embers</hediffClass>
+    <defaultLabelColor>(255, 170, 110)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ParasiteZombie</defName>
+    <label>parasite host</label>
+    <description>Taken over by Sphinx's parasites: the host is dead, and the parasites use what's left of the brain. Bloodless, painless, tentacles of parasite where wounds should be. The body slowly rots.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Undead</hediffClass>
+    <defaultLabelColor>(170, 160, 130)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.04</severityPerDay></li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools><li><label>parasite tentacle</label><capacities><li>Blunt</li><li>Stab</li></capacities><power>11</power><cooldownTime>1.6</cooldownTime></li></tools>
+      </li>
+    </comps>
+    <stages><li><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor><statFactors><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ParasiteInfection</defName>
+    <label>parasites</label>
+    <description>Parasites drunk in contaminated water, growing toward the brain. In a grown man (or an animal) they will take over the body entirely if they finish growing; in women and children they settle down, dormant. Treat it like a disease: tending and rest let the body fight them off.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ParasiteInfection</hediffClass>
+    <defaultLabelColor>(170, 160, 130)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>12</baseTendDurationHours><severityPerDayTended>-0.12</severityPerDayTended></li>
+      <li Class="HediffCompProperties_Immunizable"><severityPerDayNotImmune>0.2</severityPerDayNotImmune><immunityPerDaySick>0.22</immunityPerDaySick><severityPerDayImmune>-0.4</severityPerDayImmune><immunityPerDayNotSick>-0.06</immunityPerDayNotSick></li>
+    </comps>
+    <stages>
+      <li><label>minor</label></li>
+      <li><minSeverity>0.4</minSeverity><label>spreading</label><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>reaching the brain</label><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li></capMods><painOffset>0.15</painOffset></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ParasiteDormant</defName>
+    <label>dormant parasites</label>
+    <description>Parasites that couldn't take this body, sitting quietly. Harmless, for now.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(170, 160, 130)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>BloodFiltration</capacity><offset>-0.05</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <!-- ================= SPHINX ================= -->
+
+  <HediffDef>
+    <defName>RZ_SpatialDistortion</defName>
+    <label>spatial distortion</label>
+    <description>The space around her is bent. If she's killed while it holds, it bursts outward in white light and takes everyone nearby with her.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(230, 230, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CircleEmpowered</defName>
+    <label>magic circle's power</label>
+    <description>Standing in a magic circle drawn to lend strength to its side.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 90, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statFactors><MeleeDamageFactor>1.35</MeleeDamageFactor><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors><statOffsets><MeleeHitChance>6</MeleeHitChance><ShootingAccuracyPawn>6</ShootingAccuracyPawn></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_MagicCircle</defName>
+    <label>magic circle</label>
+    <description>A magic circle drawn on the ground, an ancient art very few still know. Hidden from anyone but its maker's side until someone who can sense mana comes near. Breaking it nullifies it, unless it was drawn to go off when broken.</description>
+    <thingClass>ReZeroAuthorities.Building_MagicCircle</thingClass>
+    <graphicData><texPath>Things/ReZero/Buildings/MagicCircle</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType><drawSize>(2.2,2.2)</drawSize></graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <statBases><MaxHitPoints>30</MaxHitPoints><Flammability>0</Flammability><Beauty>0</Beauty></statBases>
+    <building><isEdifice>false</isEdifice><deconstructible>true</deconstructible><claimable>false</claimable><ai_chillDestination>false</ai_chillDestination><isTargetable>true</isTargetable></building>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <clearBuildingArea>false</clearBuildingArea>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_SphinxStaff</defName>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <label>Sphinx's staff</label>
+    <description>A black staff with red accents, a little longer than its owner is tall. The jewel set in it shines a bluish white, enough to light a room, and the mana it channels makes every spell cost less (15%).</description>
+    <graphicData><texPath>Things/ReZero/Weapons/SphinxStaff</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases><Mass>1.6</Mass><MaxHitPoints>200</MaxHitPoints><MarketValue>3200</MarketValue></statBases>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <comps><li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(190,215,255,0)</glowColor></li></comps>
+    <tools>
+      <li><label>staff</label><capacities><li>Blunt</li></capacities><power>11</power><cooldownTime>1.8</cooldownTime></li>
+      <li><label>butt</label><capacities><li>Poke</li></capacities><power>8</power><cooldownTime>1.6</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <!-- ================= ABILITIES ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RaiseCorpse</defName>
+    <label>Raise corpse soldier</label>
+    <description>The incomplete Sacrament of the Immortal King: a corpse gets up and fights for you, without its soul. Weaker than in life, painless, needing nothing, simple labour and fighting only. It withers over about two weeks; destroyed, it falls to ash. With the perfected Sacrament, the dead come back in their prime.</description>
+    <iconPath>ReZero/Spells/RaiseCorpse</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>350</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetCorpses>true</canTargetCorpses><canTargetItems>true</canTargetItems><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Sacrament"><art>RaiseCorpse</art><mana>0.4</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_NameCore</defName>
+    <label>Name the core</label>
+    <description>Make one of your corpse soldiers the core: it fights nearly as it did in life, and while it stands, each soldier that falls makes the rest stronger. Destroy the core and that's over.</description>
+    <iconPath>ReZero/Spells/NameCore</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>351</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Sacrament"><art>NameCore</art><mana>0</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Corebug</defName>
+    <label>Call the soul (corebug)</label>
+    <description>The perfected Sacrament: call a dead person's soul into a vessel of earth beside their corpse. A zombie: exactly who they were, at full strength, with every memory, held together by a corebug. While you live, it re-forms after it crumbles (costing you a little mana each time).</description>
+    <iconPath>ReZero/Spells/Corebug</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>352</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetCorpses>true</canTargetCorpses><canTargetItems>true</canTargetItems><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Sacrament"><art>Corebug</art><mana>0.8</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DuplicateVessel</defName>
+    <label>Spread the soul</label>
+    <description>Lamia's insight into the soul: dilute it and fill another vessel. A second copy of one of your zombies, every bit as strong. No more than three of the same soul at once.</description>
+    <iconPath>ReZero/Spells/DuplicateVessel</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>353</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Sacrament"><art>Duplicate</art><mana>1</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SeedParasites</defName>
+    <label>Seed parasites</label>
+    <description>Slip parasites into someone. They grow for days (they can be fought off like a disease, with tending), and in a grown man or an animal they then take over the body: it fights for your side, bloodless, tentacled, slowly rotting. In women and children they just lie dormant.</description>
+    <iconPath>ReZero/Spells/SeedParasites</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>354</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Sacrament"><art>SeedParasites</art><mana>0.3</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DrawCircle</defName>
+    <label>Draw a magic circle</label>
+    <description>Draw a magic circle on the ground, hidden from everyone but your side: a blast (goes off when you activate your circles), a ring of power (your side fights harder standing in it), or a snare (goes off when an enemy steps on it, or when someone breaks it). Up to six at a time.</description>
+    <iconPath>ReZero/Spells/DrawCircle</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>355</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SphinxArt"><art>DrawCircle</art><mana>0.3</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ActivateCircles</defName>
+    <label>Activate magic circles</label>
+    <description>Set off every blast circle your side has drawn on this map, one after another.</description>
+    <iconPath>ReZero/Spells/ActivateCircles</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>356</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SphinxArt"><art>Activate</art><mana>0</mana></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpatialDistortion</defName>
+    <label>Spatial distortion</label>
+    <description>Bend the space around you, or let it go. While it holds, whoever kills you dies in the flash of white light it bursts into (radius 6).</description>
+    <iconPath>ReZero/Spells/SpatialDistortion</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>357</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SphinxArt"><art>Distortion</art><mana>0.4</mana></li></comps>
+  </AbilityDef>
+
+  <!-- ================= INCIDENTS ================= -->
+
+  <IncidentDef>
+    <defName>RZ_CorpseSoldierRaid</defName>
+    <label>corpse soldiers</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_Undead</workerClass>
+    <baseChance>0.35</baseChance>
+    <minThreatPoints>200</minThreatPoints>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_GreatDisaster</defName>
+    <label>the Great Disaster</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_Undead</workerClass>
+    <baseChance>0.08</baseChance>
+    <minThreatPoints>1200</minThreatPoints>
+    <earliestDay>60</earliestDay>
+    <minRefireDays>60</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_ContaminatedWater</defName>
+    <label>contaminated water</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_Parasites</workerClass>
+    <baseChance>0.25</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+</Defs>

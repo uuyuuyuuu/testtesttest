@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Defs, textures and translations are shared (root). Only the compiled DLL differs:
+     1.6 runs on Unity/Mono (net472), 1.7 runs on Waylith/.NET 10.
+     Compat/* folders load only when the mod they bridge to is active. -->
+<loadFolders>
+  <v1.6>
+    <li>/</li>
+    <li>1.6</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Compat/DubsBadHygiene</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Compat/DubsBadHygiene/1.6</li>
+  </v1.6>
+  <v1.7>
+    <li>/</li>
+    <li>1.7</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Compat/DubsBadHygiene</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Compat/DubsBadHygiene/1.7</li>
+  </v1.7>
+</loadFolders>

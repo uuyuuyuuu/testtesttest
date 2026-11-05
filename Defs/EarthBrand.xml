@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= EARTH BRAND ARTS (Aldebaran) ================= -->
+
+  <TraitDef>
+    <defName>RZ_EarthBrandArts</defName>
+    <commonality>0.002</commonality>
+    <degreeDatas>
+      <li>
+        <label>Earth Brand Arts</label>
+        <description>[PAWN_nameDef] knows Earth Brand Arts, Aldebaran's technique of shaped earth magic (the name is a joke on Emilia's Ice Brand Arts). Weapons of stone formed in an instant, and handed to allies; a stone arm where flesh was lost; a mantle of stone plates; wings of thin stone to glide on. A craftsman's hands make finer weapons.\n\nOnly a mage of earth can use it. Whoever holds the Domain and earth magic both works it out for themselves.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <AbilityDef Name="RZ_EarthArtBase" ParentName="RZ_AbilityBase" Abstract="True">
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_EarthArtBase">
+    <defName>RZ_EarthBrand</defName>
+    <label>Earth Brand</label>
+    <description>Shape a weapon of stone into your hands: a blade, a spear or a maul. Whatever you were holding goes into your pack. Stone outlasts ice (thirty blows or so) and you form another on the spot when it breaks. It doesn't melt, but it crumbles in two days out of its maker's hands. Its weight sometimes knocks the wind out of whoever it hits. A better crafter makes a better weapon.</description>
+    <iconPath>ReZero/Spells/EarthBrand</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>120</displayOrder>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Brand</art><mana>0.18</mana><xp>8</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_EarthArtBase">
+    <defName>RZ_EarthGift</defName>
+    <label>Earth Brand: Arm an Ally</label>
+    <description>Shape a stone weapon straight into an ally's hands (you choose which). In hands that didn't make it, it's brittle: about ten blows, and it crumbles within two days.</description>
+    <iconPath>ReZero/Spells/EarthGift</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>121</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Gift</art><mana>0.25</mana><xp>8</xp><count>10</count></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_EarthArtBase">
+    <defName>RZ_StoneArm</defName>
+    <label>Earth Brand: Stone Arm</label>
+    <description>Shape a lost arm or hand back out of stone, the way Aldebaran made his own: yours, or an ally's. It works almost as well as flesh, it's heavy, and nothing short of magic will break it.</description>
+    <iconPath>ReZero/Spells/StoneArm</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>122</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>true</canTargetSelf><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Arm</art><mana>1.0</mana><xp>25</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_EarthArtBase">
+    <defName>RZ_StoneMantle</defName>
+    <label>Earth Brand: Stone Mantle</label>
+    <description>Close a mantle of stone plates over yourself for about an hour and a half: blows land a third softer, and you're a little slower. Earth magic borrowing the strength of the ground underfoot.</description>
+    <iconPath>ReZero/Spells/StoneMantle</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>123</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Mantle</art><mana>0.35</mana><xp>10</xp><hediff>RZ_StoneMantle</hediff></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_EarthArtBase">
+    <defName>RZ_StoneWings</defName>
+    <label>Earth Brand: Gliding Wings</label>
+    <description>Shape wings of thin stone and glide over walls and heads to anywhere in range. Stone doesn't fly; it just falls slowly and far.</description>
+    <iconPath>ReZero/Spells/StoneWings</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>124</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Wings</art><mana>0.3</mana><xp>6</xp></li></comps>
+  </AbilityDef>
+
+  <!-- Earth magic for the land: ordinary spells any earth mage can learn -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FertileEarth</defName>
+    <label>Fertile Earth</label>
+    <description>Earth magic works inside living things, and draws on the ground underfoot. Pour it into the soil: thin earth turns rich, sand and gravel turn to soil, everything growing there shoots up, and allies standing on it feel rested. (Earth magic, El rank)</description>
+    <iconPath>ReZero/Spells/FertileEarth</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>104</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>20</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Fertile</art><radius>4.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BarrenEarth</defName>
+    <label>Barren Earth</label>
+    <description>Draw the life out of the ground instead: what grows there withers, rich soil turns poor and poor soil to gravel, and enemies standing in the field go hungry and weak. (Earth magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/BarrenEarth</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <displayOrder>105</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>25</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_EarthArt"><art>Starve</art><radius>5.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- Hediffs -->
+
+  <HediffDef>
+    <defName>RZ_StoneArm</defName>
+    <label>stone arm</label>
+    <labelNoun>a stone arm</labelNoun>
+    <description>An arm (or hand) of stone, shaped with Earth Brand Arts where flesh was lost. It works almost as well as the original, and nothing short of magic will break it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_StoneArm</hediffClass>
+    <defaultLabelColor>(0.66, 0.55, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <addedPartProps><solid>true</solid><partEfficiency>0.95</partEfficiency></addedPartProps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_StoneMantle</defName>
+    <label>stone mantle</label>
+    <description>A mantle of stone plates, shaped with Earth Brand Arts: blows land softer, and it's a little heavy to move in.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.66, 0.55, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3750</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>-0.4</MoveSpeed></statOffsets><statFactors><IncomingDamageFactor>0.68</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EarthStarved</defName>
+    <label>drained by the earth</label>
+    <description>The ground underfoot drew the strength out of them: weak, slow and hungry for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods><hungerRateFactor>2</hungerRateFactor></li></stages>
+  </HediffDef>
+
+  <!-- Conjured stone weapons -->
+
+  <ThingDef Name="RZ_EarthWeaponBase" ParentName="RZ_IceWeaponBase" Abstract="True">
+    <weaponTags Inherit="False"><li>RZ_EarthWeapon</li></weaponTags>
+    <meleeHitSound>MeleeHit_Metal_Blunt</meleeHitSound>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li><compClass>CompQuality</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_IceWeapon"><uses>30</uses><meltDays>2</meltDays><earth>true</earth></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_EarthWeaponBase">
+    <defName>RZ_StoneBlade</defName>
+    <label>stone blade</label>
+    <description>A broad blade of dark stone, shaped with Earth Brand Arts. Heavier than steel and nearly as sharp. It breaks after thirty blows or so, and crumbles in two days out of its maker's hands.</description>
+    <graphicData><texPath>Things/ReZero/Earth/StoneBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.35</drawSize></graphicData>
+    <statBases><MaxHitPoints>120</MaxHitPoints><Mass>2.4</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>1</Beauty></statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>flat</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_EarthWeaponBase">
+    <defName>RZ_StoneSpear</defName>
+    <label>stone spear</label>
+    <description>A spear with a long head of stone, shaped with Earth Brand Arts. It breaks after thirty blows or so, and crumbles in two days out of its maker's hands.</description>
+    <graphicData><texPath>Things/ReZero/Earth/StoneSpear</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.6</drawSize></graphicData>
+    <statBases><MaxHitPoints>100</MaxHitPoints><Mass>2.2</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>1</Beauty></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>21</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+      <li><label>shaft</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_EarthWeaponBase">
+    <defName>RZ_StoneMaul</defName>
+    <label>stone maul</label>
+    <description>A maul with a head of solid rock, shaped with Earth Brand Arts. Slow, and it hits like a landslide. It breaks after thirty blows or so.</description>
+    <graphicData><texPath>Things/ReZero/Earth/StoneMaul</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.45</drawSize></graphicData>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Mass>4</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>1</Beauty></statBases>
+    <tools>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>30</power><cooldownTime>3</cooldownTime><armorPenetration>0.35</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>18</amount></li></extraMeleeDamages></li>
+      <li><label>haft</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ The Dragon Insignia ═══════════════ -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_DragonInsignia</defName>
+    <label>Dragon Insignia</label>
+    <description>A golden badge in the shape of a dragon's spread wings, set with a great clear jewel: one of the five insignia of Lugunica's Royal Selection. The jewel lights up only in the hand of someone fit to be a Dragon Maiden, the Kingdom's next ruler. In anyone else's, it's just a very expensive piece of gold.\n\nCarried by someone it chooses, it makes them a candidate: people listen to them, and if a Blight Dragon ever comes, they can call on the Divine Dragon's ancient covenant.</description>
+    <graphicData><texPath>Things/ReZero/Items/DragonInsignia</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>3000</MarketValue><Mass>0.2</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_DragonMaiden</defName>
+    <label>Royal Selection candidate</label>
+    <description>The Dragon Insignia's jewel shines in their hand: one of the people fit to be the next ruler of the Dragon Kingdom. They carry themselves differently for it, and people notice. If a Blight Dragon comes, they can call on the covenant.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.88, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.1</NegotiationAbility><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_InsigniaThief</defName>
+    <label>after the Insignia</label>
+    <description>A girl from the slums with a Divine Protection that lets her run faster than anyone can follow, sent for the Insignia. Catch her if you can.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_InsigniaThief</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MoveSpeed>2.2</MoveSpeed><MeleeDodgeChance>25</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <IncidentDef>
+    <defName>RZ_InsigniaThiefIncident</defName>
+    <label>a thief after the Insignia</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_InsigniaThief</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+  <!-- ═══════════════ Valgren, the Blight Dragon ═══════════════ -->
+  <ThingDef ParentName="RZ_TrueDragonBase">
+    <defName>RZ_Valgren</defName>
+    <label>Valgren</label>
+    <description>Valgren, the Blight Dragon: a black three-headed dragon that Stride Vollachia called up from the dark by killing people with Divine Protections, and that the Divine Dragon itself came down to destroy at Picoutatte. Three heads, three breaths of black fire. It doesn't talk, and it doesn't leave. It only comes to burn things.\n\nA Royal Selection candidate carrying the Dragon Insignia can call on the old covenant against it.</description>
+    <statBases><MoveSpeed>4.8</MoveSpeed><ArmorRating_Sharp>0.5</ArmorRating_Sharp><ArmorRating_Blunt>0.4</ArmorRating_Blunt><ArmorRating_Heat>1.2</ArmorRating_Heat></statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>40</power><cooldownTime>2</cooldownTime><armorPenetration>0.8</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>three sets of fangs</label><capacities><li>Bite</li></capacities><power>52</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.9</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>38</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+    </tools>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.DragonExt">
+        <uniqueName>Valgren</uniqueName>
+        <blight>true</blight>
+        <scalePool>900</scalePool><haloPool>900</haloPool><scaleBlock>0.88</scaleBlock><haloBlock>0.9</haloBlock>
+        <age>700</age>
+        <texPath>Things/ReZero/Dragon/Valgren</texPath><drawSize>7.5</drawSize>
+        <breath>(0.45, 0.15, 0.55, 1)</breath><breathDamage>60</breathDamage><breathWidth>1.6</breathWidth><breathRange>30</breathRange>
+        <arts><li>Breath</li><li>Shockwave</li><li>WingBlades</li></arts>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Valgren</defName>
+    <label>Blight Dragon</label>
+    <race>RZ_Valgren</race>
+    <combatPower>3200</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/Valgren</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>7.5</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <IncidentDef>
+    <defName>RZ_BlightDragon</defName>
+    <label>Blight Dragon</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_BlightDragon</workerClass>
+    <baseChance>0.05</baseChance>
+    <earliestDay>60</earliestDay>
+    <minRefireDays>120</minRefireDays>
+    <minThreatPoints>2500</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ═══════════════ Flugel's Tree ═══════════════ -->
+  <JobDef>
+    <defName>RZ_ToppleTree</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_ToppleTree</driverClass>
+    <reportString>bringing down TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- ═══════════════ Otto's fire stones ═══════════════ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_FireStoneMine</defName>
+    <label>buried fire stones</label>
+    <description>A couple of fire magic stones, cracked just enough and buried an inch under the dirt, the way Otto Suwen prepares for trouble he hopes won't come. Step on them, and they go up in a burst of flame. You never know what'll come in handy.</description>
+    <thingClass>Building_TrapExplosive</thingClass>
+    <graphicData><texPath>Things/ReZero/Items/FireStoneMine</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>Standable</passability>
+    <statBases><MaxHitPoints>40</MaxHitPoints><WorkToBuild>1500</WorkToBuild><Beauty>-4</Beauty><TrapSpringChance>1</TrapSpringChance><Flammability>0</Flammability></statBases>
+    <costList><RZ_MagicStone>2</RZ_MagicStone></costList>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <building><isTrap>true</isTrap><isEdifice>false</isEdifice><expandHomeArea>false</expandHomeArea><ai_chillDestination>false</ai_chillDestination></building>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>3.4</explosiveRadius>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <startWickHitPointsPercent>0.2</startWickHitPointsPercent>
+        <wickTicks>15</wickTicks>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_NeverAdjacentTrap</li></placeWorkers>
+  </ThingDef>
+
+</Defs>

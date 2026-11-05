@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>RZ_Progress</defName>
+    <label>progress</label>
+    <description>What this person has learned: mana level, spells, refinements of the Gate, and the arts of their Authority.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Progress</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_ManaTrainingSpot</defName>
+    <label>mana training spot</label>
+    <description>A seven-pointed circle scratched into the ground where mages sit to breathe mana in and out. Training here deepens the Gate (mana level), practises its elements, and lets a Witch Factor's bearer grow into their Authority. Colonists use it for recreation, or give them the Mana Training work.</description>
+    <graphicData><texPath>Things/ReZero/Buildings/ManaTrainingSpot</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.6,1.6)</drawSize></graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <tickerType>Never</tickerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <designationCategory>Misc</designationCategory>
+    <statBases><WorkToBuild>0</WorkToBuild></statBases>
+    <building><isEdifice>false</isEdifice><joyKind>RZ_ManaTrainingJoy</joyKind></building>
+    <socialPropernessMatters>true</socialPropernessMatters>
+  </ThingDef>
+
+  <JoyKindDef>
+    <defName>RZ_ManaTrainingJoy</defName>
+    <label>mana training</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>RZ_TrainManaJoy</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_TrainMana</driverClass>
+    <reportString>breathing mana in and out.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>RZ_ManaTrainingJoy</joyKind>
+  </JobDef>
+
+  <JobDef>
+    <defName>RZ_TrainManaWork</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_TrainMana</driverClass>
+    <reportString>training mana.</reportString>
+    <joyDuration>2500</joyDuration>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>RZ_JoyGiver_ManaTraining</defName>
+    <giverClass>ReZeroAuthorities.JoyGiver_ManaTraining</giverClass>
+    <thingDefs><li>RZ_ManaTrainingSpot</li></thingDefs>
+    <jobDef>RZ_TrainManaJoy</jobDef>
+    <baseChance>3</baseChance>
+    <joyKind>RZ_ManaTrainingJoy</joyKind>
+    <requiredCapacities><li>Moving</li></requiredCapacities>
+  </JoyGiverDef>
+
+  <WorkTypeDef>
+    <defName>RZ_ManaTraining</defName>
+    <labelShort>mana</labelShort>
+    <pawnLabel>Mana trainer</pawnLabel>
+    <gerundLabel>Training mana</gerundLabel>
+    <description>Train mana at a mana training spot: deepen the Gate, practise its elements, grow into an Authority. Only for mages and Witch Factor bearers. It never runs out, so keep it low on the list.</description>
+    <verb>Train</verb>
+    <naturalPriority>15</naturalPriority>
+    <alwaysStartActive>false</alwaysStartActive>
+  </WorkTypeDef>
+
+  <WorkGiverDef>
+    <defName>RZ_WorkGiver_ManaTraining</defName>
+    <label>train mana</label>
+    <giverClass>ReZeroAuthorities.WorkGiver_ManaTraining</giverClass>
+    <workType>RZ_ManaTraining</workType>
+    <verb>train mana at</verb>
+    <gerund>training mana at</gerund>
+    <priorityInType>10</priorityInType>
+    <requiredCapacities><li>Moving</li></requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

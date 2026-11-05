@@ -1,0 +1,705 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>RZ_JewelShining</defName>
+    <label>Dragon Jewel shining</label>
+    <description>The Dragon Jewel this person wears is shining: it marks them as fit to be the Dragon Maiden and Lugunica's next ruler, as it did the Royal Selection's candidates. People listen to them. Volcanica, bound by its covenant with Lugunica, won't turn its breath or its arts on them.</description>
+    <defaultLabelColor>(255, 110, 110)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.2</SocialImpact><NegotiationAbility>0.15</NegotiationAbility><TradePriceImprovement>0.05</TradePriceImprovement></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BattleCrazeFever</defName>
+    <label>battle craze syndrome</label>
+    <description>A disease made on purpose during the Witch Wars to turn soldiers into berserkers who feel no pain and forget to fear death. It was all but wiped out, but it still surfaces now and then. The first stage puts the body right on the edge between life and death. Survive it and it doesn't leave: it settles in, deadens pain and slowly kills.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_BattleCrazeFever</hediffClass>
+    <defaultLabelColor>(200, 70, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <lethalSeverity>1</lethalSeverity>
+    <initialSeverity>0.2</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>12</baseTendDurationHours><severityPerDayTended>-0.1</severityPerDayTended></li>
+      <li Class="HediffCompProperties_Immunizable"><severityPerDayNotImmune>0.3</severityPerDayNotImmune><immunityPerDaySick>0.2</immunityPerDaySick><severityPerDayImmune>-0.4</severityPerDayImmune></li>
+      <li Class="HediffCompProperties_Discoverable"><sendLetterWhenDiscovered>true</sendLetterWhenDiscovered></li>
+    </comps>
+    <stages>
+      <li><label>minor</label><painOffset>0.1</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.45</minSeverity><label>major</label><painOffset>0.2</painOffset><vomitMtbDays>1</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>BloodPumping</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>extreme</label><lifeThreatening>true</lifeThreatening><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li><li><capacity>BloodPumping</capacity><offset>-0.2</offset></li><li><capacity>Breathing</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BattleCraze</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>battle craze (latent)</label>
+    <description>Battle Craze Syndrome, survived and settled in for good. The brain can't feel pain past a certain point, so they fight on long after they should have dropped, and now and then they go berserk. It slowly kills over a few years. Only a remedy brewed from the right herbs clears it.</description>
+    <defaultLabelColor>(200, 90, 70)</defaultLabelColor>
+    <isBad>true</isBad>
+    <chronic>true</chronic>
+    <lethalSeverity>1</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.0012</severityPerDay></li></comps>
+    <stages>
+      <li><painFactor>0.35</painFactor><statOffsets><PainShockThreshold>0.3</PainShockThreshold></statOffsets><mentalStateGivers><li><mentalState>Berserk</mentalState><mtbDays>40</mtbDays></li></mentalStateGivers></li>
+      <li><minSeverity>0.7</minSeverity><label>advanced</label><painFactor>0.25</painFactor><statOffsets><PainShockThreshold>0.3</PainShockThreshold></statOffsets><capMods><li><capacity>BloodPumping</capacity><offset>-0.15</offset></li></capMods><mentalStateGivers><li><mentalState>Berserk</mentalState><mtbDays>20</mtbDays></li></mentalStateGivers></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_GroovyPoison</defName>
+    <label>numbing poison</label>
+    <description>Poison from one of Groovy Gumlet's daggers. It kills, and it numbs: the victim feels no pain, so they may not notice how badly they're doing. Tending it drives it back.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 200, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>8</baseTendDurationHours><severityPerDayTended>-1.5</severityPerDayTended></li>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.3</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><painFactor>0</painFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><label>spreading</label><painFactor>0</painFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>lethal</label><lifeThreatening>true</lifeThreatening><painFactor>0</painFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.4</offset></li><li><capacity>Breathing</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Jiranme</defName>
+    <label>Jiranme</label>
+    <description>Jiranme, a poison said to kill outright, even a shinobi trained to resist poison. Within seconds the body stops. Only a healer mech serum or dragon's blood given at once could save them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(120, 60, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>150</severityPerDay></li></comps>
+    <stages>
+      <li><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li><li><capacity>Moving</capacity><offset>-0.5</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><lifeThreatening>true</lifeThreatening><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li><li><capacity>Breathing</capacity><offset>-0.6</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SonicCrystal</defName>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <defaultLabelColor>(140, 200, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <label>sonic magic crystal</label>
+    <description>A magic crystal set in the throat. With it, a shout becomes sonic pressure that knocks people reeling.</description>
+    <descriptionHyperlinks><ThingDef>RZ_SonicCrystal</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>RZ_SonicCrystal</spawnThingOnRemoved>
+    <comps><li Class="HediffCompProperties_GiveAbility"><abilityDef>RZ_SonicScream</abilityDef></li></comps>
+  </HediffDef>
+
+  <TraitDef>
+    <defName>RZ_Stargazer</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>stargazer</label>
+        <description>{PAWN_nameDef} is a Stargazer, as the Vollachian Empire calls them: now and then the stars, the Observers who fix fate, send {PAWN_objective} vague word of what's coming. What they foretell does come. Very rarely, they grant a Divine Protection.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_DragonJewel</defName>
+    <smeltable>false</smeltable>
+    <label>Dragon Jewel</label>
+    <description>An insignia in the shape of a dragon with a red jewel set in its heart. Volcanica gave five to Lugunica's royal family along with the Dragon History Stone. During the Royal Selection they mark who is fit to be the Dragon Maiden and the next ruler: the jewel shines for them (someone with a gift for people, a title, a Witch Factor or a Divine Protection). While it shines, people listen to its wearer, and Volcanica, bound by its covenant, won't turn its breath on them.</description>
+    <graphicData><texPath>Things/ReZero/Items/DragonJewel</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases><MaxHitPoints>200</MaxHitPoints><Mass>0.2</Mass><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><MarketValue>3500</MarketValue><Beauty>6</Beauty><EquipDelay>1</EquipDelay></statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Waist</li></bodyPartGroups>
+      <layers><li>Belt</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_MagicKnuckles</defName>
+    <smeltable>false</smeltable>
+    <label>magic knuckles</label>
+    <description>Gauntlets with magic stones set in the knuckles, like Groovy Gumlet's: a punch can loose a bolt of plain mana, no element and no Gate needed. Solid protection for the hands as well.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/MagicKnuckles</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><MaxHitPoints>220</MaxHitPoints><Mass>1.2</Mass><Flammability>0</Flammability><MarketValue>1600</MarketValue><ArmorRating_Sharp>0.5</ArmorRating_Sharp><ArmorRating_Blunt>0.3</ArmorRating_Blunt><EquipDelay>1</EquipDelay></statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Hands</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <equippedStatOffsets><MeleeDamageFactor>0.1</MeleeDamageFactor></equippedStatOffsets>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_ManaFist</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_WerewolfCloak</defName>
+    <smeltable>false</smeltable>
+    <label>werewolf cloak</label>
+    <description>A cloak made from werewolf skin. The way it's made carries the Divine Protection of Ambushing into it: whoever wears it can vanish from sight, and their first blow from hiding lands twice as hard. (It isn't drawn on the wearer.)</description>
+    <graphicData><texPath>Things/ReZero/Apparel/WerewolfCloak</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><MaxHitPoints>180</MaxHitPoints><Mass>1.8</Mass><Flammability>0.8</Flammability><MarketValue>1800</MarketValue><Insulation_Cold>14</Insulation_Cold><ArmorRating_Sharp>0.12</ArmorRating_Sharp><EquipDelay>2</EquipDelay></statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <layers><li>Shell</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_DPA_Conceal</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_SonicCrystal</defName>
+    <label>sonic magic crystal</label>
+    <description>A magic crystal cut to sit in the throat. Surgically set there, it turns a shout into sonic pressure that knocks people reeling.</description>
+    <graphicData><texPath>Things/ReZero/Items/SonicCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases><MarketValue>900</MarketValue><Mass>0.1</Mass><MaxHitPoints>50</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><WorkToMake>3000</WorkToMake></statBases>
+    <thingCategories><li>BodyPartsArtificial</li></thingCategories>
+    <isTechHediff>true</isTechHediff>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <costList><RZ_MagicCrystal>1</RZ_MagicCrystal></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>CraftingSpot</li><li>TableMachining</li></recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_BattleCrazeRemedy</defName>
+    <label>battle craze remedy</label>
+    <description>Medicinal herbs of the right kind, boiled down: the only known cure for Battle Craze Syndrome, acute or latent.</description>
+    <graphicData><texPath>Things/ReZero/Items/BattleCrazeRemedy</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>120</MarketValue><Mass>0.2</Mass><MaxHitPoints>40</MaxHitPoints><Flammability>0.6</Flammability><DeteriorationRate>1</DeteriorationRate><WorkToMake>2400</WorkToMake></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <costList><MedicineHerbal>4</MedicineHerbal></costList>
+    <recipeMaker>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <recipeUsers><li>DrugLab</li><li>CraftingSpot</li></recipeUsers>
+      <skillRequirements><Intellectual>4</Intellectual></skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Drink battle craze remedy</useLabel><useDuration>200</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_UseEffectCure"><hediffs><li>RZ_BattleCrazeFever</li><li>RZ_BattleCraze</li></hediffs></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_GuiltyloweHide</defName>
+    <label>guiltylowe hide</label>
+    <description>The tough, striped hide of a guiltylowe. Subaru's whip, the Guiltywhip, was made from one.</description>
+    <graphicData><texPath>Things/ReZero/Items/GuiltyloweHide</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>90</MarketValue><Mass>1.2</Mass><MaxHitPoints>80</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_InstallSonicCrystal</defName>
+    <label>install sonic magic crystal</label>
+    <description>Set a sonic magic crystal in the patient's throat.</description>
+    <workerClass>Recipe_InstallImplant</workerClass>
+    <jobString>Installing a sonic magic crystal.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>16</workSkillLearnFactor>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <anesthetize>true</anesthetize>
+    <targetsBodyPart>true</targetsBodyPart>
+    <surgerySuccessChanceFactor>0.9</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.02</deathOnFailedSurgeryChance>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <recipeUsers><li>Human</li></recipeUsers>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>1</count></li>
+      <li><filter><thingDefs><li>RZ_SonicCrystal</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories><thingDefs><li>RZ_SonicCrystal</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Neck</li></appliedOnFixedBodyParts>
+    <addsHediff>RZ_SonicCrystal</addsHediff>
+  </RecipeDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_DragonHistoryStone</defName>
+    <label>Dragon History Stone</label>
+    <description>A great stone lithograph Volcanica left Lugunica's royal family, which foretells the country's fate. The Royal Selection itself came from it. Every ten days or so its carving shifts and shows exactly what's coming and when, and it does come. It can't be made, only given.</description>
+    <graphicData><texPath>Things/ReZero/Buildings/DragonHistoryStone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,2)</drawSize></graphicData>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.7</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    
+    <statBases><MaxHitPoints>2000</MaxHitPoints><Mass>60</Mass><Beauty>30</Beauty><Flammability>0</Flammability><MarketValue>12000</MarketValue></statBases>
+    
+    <building><isInert>false</isInert></building>
+    <tradeability>None</tradeability>
+    <comps><li Class="ReZeroAuthorities.CompProperties_HistoryStone" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_WarningStone</defName>
+    <label>warning stone</label>
+    <description>A magic stone set to keep watch: anyone hostile who comes within thirteen cells sets it off, and you're warned. It feels the unseen too.</description>
+    <graphicData><texPath>Things/ReZero/Buildings/WarningStone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <designationCategory>Security</designationCategory>
+    <statBases><MaxHitPoints>200</MaxHitPoints><WorkToBuild>1500</WorkToBuild><Mass>8</Mass><Beauty>2</Beauty><Flammability>0</Flammability></statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList><RZ_MagicStone>1</RZ_MagicStone></costList>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WarningStone" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_BirdMailRoost</defName>
+    <label>bird mail roost</label>
+    <description>A roost of trained mail birds, Roswaal J. Mathers' invention and a favourite of Lugunica's upper class. Send letters to friendly factions (a little goodwill) or ask one to send a trade caravan. Raising the birds is expensive, so every letter costs silver, and they need a few days' rest between flights.</description>
+    <graphicData><texPath>Things/ReZero/Buildings/BirdMailRoost</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <designationCategory>Misc</designationCategory>
+    <statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>2400</WorkToBuild><Mass>12</Mass><Beauty>1</Beauty><Flammability>1</Flammability></statBases>
+    <costList><WoodLog>60</WoodLog><Silver>80</Silver></costList>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BirdMail" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_MagicHeater</defName>
+    <label>magicreation heater</label>
+    <description>A Costuul magicreation tool: a heater run on fire lagmite instead of power or wood. It burns through a fire lagmite every few days.</description>
+    <graphicData><texPath>Things/ReZero/Buildings/MagicHeater</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <designationCategory>Temperature</designationCategory>
+    <statBases><MaxHitPoints>150</MaxHitPoints><WorkToBuild>1800</WorkToBuild><Mass>10</Mass><Flammability>0</Flammability></statBases>
+    <costList><Steel>40</Steel><RZ_MagicStone>1</RZ_MagicStone></costList>
+    <comps><li Class="CompProperties_Refuelable"><fuelConsumptionRate>0.3</fuelConsumptionRate><fuelCapacity>4</fuelCapacity><fuelFilter><thingDefs><li>RZ_FireLagmite</li></thingDefs></fuelFilter><showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle></li>
+      <li Class="CompProperties_HeatPusher"><compClass>CompHeatPusherPowered</compClass><heatPerSecond>21</heatPerSecond><heatPushMaxTemperature>28</heatPushMaxTemperature></li>
+      <li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(255, 150, 80, 0)</glowColor></li>
+      <li Class="CompProperties_Flickable" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>RZ_MagicStove</defName>
+    <label>magicreation stove</label>
+    <description>A Costuul magicreation tool: a stove heated by fire lagmite. It cooks everything a fueled stove can, without wood or power, and only uses fuel while someone's cooking.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData><texPath>Things/ReZero/Buildings/MagicStove</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,1)</drawSize><drawRotated>true</drawRotated></graphicData>
+    <size>(3,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>42</pathCost>
+    <useHitPoints>true</useHitPoints>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationCategory>Production</designationCategory>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>2500</WorkToBuild><Flammability>0.5</Flammability><Cleanliness>-5</Cleanliness></statBases>
+    <costList><Steel>80</Steel><RZ_MagicStone>2</RZ_MagicStone></costList>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building><isMealSource>true</isMealSource><spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity><heatPerTickWhileWorking>0.1</heatPerTickWhileWorking></building>
+    <comps>
+      <li Class="CompProperties_Refuelable"><fuelConsumptionRate>2</fuelConsumptionRate><fuelCapacity>6</fuelCapacity><consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed><fuelFilter><thingDefs><li>RZ_FireLagmite</li></thingDefs></fuelFilter><showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle></li>
+      <li Class="CompProperties_AffectedByFacilities"><linkableFacilities><li>ToolCabinet</li></linkableFacilities></li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_HolySwordAstrea</defName>
+    <label>Holy Sword Astrea</label>
+    <description>Wilhelm van Astrea's treasured blade, given to him by Veltol Astrea on his honeymoon with Theresia, just before his first duel with Vollachia's War God Kurgan. It later passed to their son Heinkel. A masterwork sword: perfectly balanced, and it never seems to dull.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/HolySwordAstrea</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>2</Mass><MaxHitPoints>400</MaxHitPoints><MarketValue>6500</MarketValue></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>24</power><cooldownTime>2</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>31</power><cooldownTime>2</cooldownTime><armorPenetration>0.55</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <equippedStatOffsets><MeleeHitChance>4</MeleeHitChance></equippedStatOffsets>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_TwinSwordsTrias</defName>
+    <label>Twin Swords Trias</label>
+    <description>A pair of swords Wilhelm fights with, forged by the smith who made the Holy Sword Astrea. Two blades, fast and hard to get past.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/TwinSwordsTrias</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>2.6</Mass><MaxHitPoints>300</MaxHitPoints><MarketValue>4800</MarketValue></statBases>
+    <tools>
+      <li><label>left blade</label><capacities><li>Cut</li></capacities><power>19</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>right blade</label><capacities><li>Cut</li></capacities><power>19</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>points</label><capacities><li>Stab</li></capacities><power>16</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.4</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <equippedStatOffsets><MeleeDodgeChance>6</MeleeDodgeChance><MeleeHitChance>3</MeleeHitChance></equippedStatOffsets>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_DemonCleaver</defName>
+    <label>demon cleaver</label>
+    <description>One of the four huge swords Kurgan, Vollachia's War God, fought with, one in each of his four arms. In two human hands it's barely liftable, and devastating.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/DemonCleaver</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.5</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>9</Mass><MaxHitPoints>500</MaxHitPoints><MarketValue>4200</MarketValue></statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>36</power><cooldownTime>2.9</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+      <li><label>flat</label><capacities><li>Blunt</li></capacities><power>26</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.3</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <equippedStatOffsets><MoveSpeed>-0.4</MoveSpeed></equippedStatOffsets>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Onibami</defName>
+    <label>Onibami</label>
+    <description>The katana Rowan Segmunt carried. Its name means "oni-eater".</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Onibami</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.4</Mass><MaxHitPoints>300</MaxHitPoints><MarketValue>3800</MarketValue></statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>26</power><cooldownTime>1.7</cooldownTime><armorPenetration>0.42</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>21</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.42</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_BloodHatchet</defName>
+    <label>blood hatchet</label>
+    <description>A Vollachian curse tool, of the kind Groovy Gumlet makes. Its blade shakes so hard that a touch sends the shaking through armour, breaking bones and organs behind it. Its curse is the holder's blood: while they're bleeding it locks on and cuts through armour altogether.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/BloodHatchet</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.6</Mass><MaxHitPoints>220</MaxHitPoints><MarketValue>2800</MarketValue><WorkToMake>14000</WorkToMake></statBases>
+    <tools>
+      <li><label>blade</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>poll</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>1.9</cooldownTime></li></tools>
+    <costList><Steel>70</Steel><RZ_MiasmaStone>1</RZ_MiasmaStone></costList>
+    <recipeMaker><skillRequirements><Crafting>10</Crafting></skillRequirements></recipeMaker>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_HurlHatchet</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Sai</defName>
+    <label>sai</label>
+    <description>A Kararagi parrying weapon: a short spike with two side prongs to catch a blade. Not much of a killer, but hard to get past.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Sai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.8</Mass><WorkToMake>6000</WorkToMake></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>11</power><cooldownTime>1.2</cooldownTime><armorPenetration>0.2</armorPenetration></li>
+      <li><label>prongs</label><capacities><li>Blunt</li></capacities><power>8</power><cooldownTime>1.4</cooldownTime></li></tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <equippedStatOffsets><MeleeDodgeChance>8</MeleeDodgeChance></equippedStatOffsets>
+    <weaponTags><li>MedievalMeleeBasic</li></weaponTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_PoisonDagger</defName>
+    <label>poison dagger</label>
+    <description>A dagger coated in Groovy Gumlet's poison. It kills slowly, and it numbs: the victim feels no pain, so they don't know how much trouble they're in. Tending drives it back.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/PoisonDagger</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.5</Mass><WorkToMake>7000</WorkToMake></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>12</power><cooldownTime>1.2</cooldownTime><armorPenetration>0.2</armorPenetration></li>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>10</power><cooldownTime>1.2</cooldownTime><armorPenetration>0.15</armorPenetration></li></tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList><Neutroamine>2</Neutroamine></costList>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_SelfNumb</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_Guiltywhip</defName>
+    <label>Guiltywhip</label>
+    <description>A whip made from a guiltylowe's hide, like the one Subaru fights with (he learned it from Clind). It doesn't hit hard, but a crack of it leaves people reeling.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Guiltywhip</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.9</Mass><WorkToMake>5000</WorkToMake></statBases>
+    <tools>
+      <li><label>lash</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.1</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>14</amount></li></extraMeleeDamages></li></tools>
+    <costList><RZ_GuiltyloweHide>1</RZ_GuiltyloweHide><WoodLog>5</WoodLog></costList>
+    <recipeMaker><recipeUsers Inherit="False"><li>CraftingSpot</li><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers></recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_GustekoCrossbow</defName>
+    <label>Gusteko crossbow</label>
+    <description>A crossbow of the kind invented in Gusteko: so easy to use that women and children can, and it needs only one hand.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/GustekoCrossbow</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>9000</WorkToMake><Mass>2.4</Mass><MaxHitPoints>120</MaxHitPoints><AccuracyTouch>0.85</AccuracyTouch><AccuracyShort>0.82</AccuracyShort><AccuracyMedium>0.7</AccuracyMedium><AccuracyLong>0.5</AccuracyLong><RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown></statBases>
+    <costList><WoodLog>40</WoodLog><Steel>25</Steel></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_CrossbowBolt</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>27.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Pawn_Melee_BigBash_Miss</soundCast>
+      </li></verbs>
+    <weaponTags><li>NeolithicRangedBasic</li></weaponTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_Kusarigama</defName>
+    <label>kusarigama</label>
+    <description>Groovy Gumlet's weapon: a sickle on a long chain with a weight on the other end, and the weight is packed with explosive sand from the Girall Crimson Dunes. Thrown, it blows up across a wide area; up close, the sickle cuts.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/Kusarigama</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>14000</WorkToMake><Mass>3</Mass><MaxHitPoints>160</MaxHitPoints><AccuracyTouch>0.8</AccuracyTouch><AccuracyShort>0.75</AccuracyShort><AccuracyMedium>0.6</AccuracyMedium><AccuracyLong>0.4</AccuracyLong><RangedWeapon_Cooldown>5</RangedWeapon_Cooldown></statBases>
+    <costList><Steel>60</Steel><RZ_FireLagmite>2</RZ_FireLagmite></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>7</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_KusarigamaWeight</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>11.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Pawn_Melee_BigBash_Miss</soundCast><forcedMissRadius>1.4</forcedMissRadius>
+      </li></verbs><tools>
+      <li><label>sickle</label><capacities><li>Cut</li></capacities><power>16</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>chain</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>1.6</cooldownTime></li></tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_MagicStoneCannon</defName>
+    <label>magic stone cannon</label>
+    <description>A small cannon fired by magic stones. Its shells blast a person clean off their feet: everyone near the hit is thrown back.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/MagicStoneCannon</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>20000</WorkToMake><Mass>12</Mass><MaxHitPoints>200</MaxHitPoints><AccuracyTouch>0.5</AccuracyTouch><AccuracyShort>0.7</AccuracyShort><AccuracyMedium>0.65</AccuracyMedium><AccuracyLong>0.5</AccuracyLong><RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown></statBases>
+    <costList><Steel>90</Steel><RZ_MagicStone>2</RZ_MagicStone><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_CannonShell</defaultProjectile>
+        <warmupTime>2.2</warmupTime>
+        <range>23.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Pawn_Melee_BigBash_Miss</soundCast><forcedMissRadius>1.9</forcedMissRadius>
+      </li></verbs>
+    <equippedStatOffsets><MoveSpeed>-0.3</MoveSpeed></equippedStatOffsets>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_JiranmeDart</defName>
+    <label>Jiranme dart</label>
+    <description>A dart tipped with Jiranme, a poison said to kill outright, even a shinobi trained to resist poison. One throw and it's gone.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/JiranmeDart</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>4000</WorkToMake><Mass>0.1</Mass><MaxHitPoints>40</MaxHitPoints><MarketValue>600</MarketValue><AccuracyTouch>0.9</AccuracyTouch><AccuracyShort>0.85</AccuracyShort><AccuracyMedium>0.6</AccuracyMedium><AccuracyLong>0.3</AccuracyLong><RangedWeapon_Cooldown>1</RangedWeapon_Cooldown></statBases>
+    <costList><Neutroamine>4</Neutroamine><MedicineHerbal>2</MedicineHerbal></costList>
+    <recipeMaker>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>8</Intellectual></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_ShootOneUse</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_JiranmeDart</defaultProjectile>
+        <warmupTime>0.8</warmupTime>
+        <range>17.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Pawn_Melee_BigBash_Miss</soundCast>
+      </li></verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_CrossbowBolt</defName>
+    <label>crossbow bolt</label>
+    <graphicData><texPath>Things/ReZero/Projectile/CrossbowBolt</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <projectile><damageDef>Arrow</damageDef><damageAmountBase>15</damageAmountBase><armorPenetrationBase>0.25</armorPenetrationBase><speed>50</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_KusarigamaWeight</defName>
+    <label>explosive weight</label><thingClass>Projectile_Explosive</thingClass>
+    <graphicData><texPath>Things/ReZero/Projectile/KusarigamaWeight</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>Bomb</damageDef><damageAmountBase>22</damageAmountBase><explosionRadius>2.4</explosionRadius><speed>30</speed><flyOverhead>false</flyOverhead><spinRate>20</spinRate></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_CannonShell</defName>
+    <label>magic stone shell</label><thingClass>ReZeroAuthorities.Projectile_BlastAway</thingClass>
+    <graphicData><texPath>Things/ReZero/Projectile/CannonShell</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>Bomb</damageDef><damageAmountBase>28</damageAmountBase><explosionRadius>1.5</explosionRadius><speed>45</speed></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_JiranmeDart</defName>
+    <label>Jiranme dart</label>
+    <graphicData><texPath>Things/ReZero/Weapons/JiranmeDart</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>3</damageAmountBase><speed>55</speed></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_ManaPulse</defName>
+    <label>mana bolt</label>
+    <graphicData><texPath>Things/ReZero/Projectile/FireOrb</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.7</drawSize><color>(170, 190, 255)</color></graphicData>
+    <projectile><damageDef>Blunt</damageDef><damageAmountBase>14</damageAmountBase><armorPenetrationBase>0.3</armorPenetrationBase><speed>45</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SonicScream</defName>
+    <label>sonic scream</label>
+    <description>Shout through the magic crystal in your throat: sonic pressure hits every enemy in a wide cone in front, eight cells deep. They're bruised and left reeling.</description>
+    <iconPath>ReZero/Spells/SonicScream</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>700</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GearArt"><art>SonicScream</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManaFist</defName>
+    <label>mana knuckle</label>
+    <description>Punch the air and the magic stones in your knuckles loose a bolt of plain mana: no element, no Gate needed.</description>
+    <iconPath>ReZero/Spells/ManaFist</iconPath>
+    <cooldownTicksRange>240</cooldownTicksRange>
+    <displayOrder>701</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GearArt"><art>ManaFist</art><projectile>RZ_Proj_ManaPulse</projectile></li></comps>
+  </AbilityDef>
+
+  <IncidentDef>
+    <defName>RZ_BattleCrazeOutbreak</defName>
+    <label>Battle Craze Syndrome</label>
+    <category>DiseaseHuman</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>IncidentWorker_DiseaseHuman</workerClass>
+    <baseChance>0.3</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>60</minRefireDays>
+    <diseaseIncident>RZ_BattleCrazeFever</diseaseIncident>
+    <diseaseVictimFractionRange>0.1~0.25</diseaseVictimFractionRange>
+    <diseaseMaxVictims>3</diseaseMaxVictims>
+    <letterLabel>Battle Craze Syndrome</letterLabel>
+    <letterText>{0} have come down with Battle Craze Syndrome, a disease made on purpose in the Witch Wars and all but wiped out since.\n\nThe first stage puts them on the edge of death. Anyone who survives it keeps it: they stop feeling much pain, go berserk now and then, and it slowly kills them over a few years. A battle craze remedy, brewed from herbal medicine, cures it at any stage.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+  </IncidentDef>
+
+</Defs>

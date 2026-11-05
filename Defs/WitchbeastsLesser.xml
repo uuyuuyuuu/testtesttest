@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Bodies ================= -->
+
+  <BodyPartDef>
+    <defName>RZ_BeastLeg</defName>
+    <frostbiteVulnerability>0.5</frostbiteVulnerability>
+    <label>leg</label>
+    <hitPoints>30</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags><li>MovingLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_BeastArm</defName>
+    <frostbiteVulnerability>0.5</frostbiteVulnerability>
+    <label>arm</label>
+    <hitPoints>35</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags><li>MovingLimbCore</li><li>ManipulationLimbCore</li></tags>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>RZ_SnowBlightBody</defName>
+    <label>snow blight</label>
+    <corePart>
+      <def>Torso</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li><def>Heart</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>left lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>right lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastStomach</def><coverage>0.03</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastLiver</def><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastKidney</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastArm</def><customLabel>left arm</customLabel><coverage>0.12</coverage><groups><li>LeftHand</li></groups></li>
+        <li><def>RZ_BeastArm</def><customLabel>right arm</customLabel><coverage>0.12</coverage><groups><li>RightHand</li></groups></li>
+        <li><def>RZ_BeastLeg</def><customLabel>left leg</customLabel><coverage>0.08</coverage><height>Bottom</height></li>
+        <li><def>RZ_BeastLeg</def><customLabel>right leg</customLabel><coverage>0.08</coverage><height>Bottom</height></li>
+        <li>
+          <def>Head</def>
+          <coverage>0.12</coverage>
+          <height>Top</height>
+          <groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>RZ_BeastBrain</def><coverage>0.1</coverage><depth>Inside</depth></li>
+            <li><def>Eye</def><customLabel>left eye</customLabel><coverage>0.06</coverage></li>
+            <li><def>Eye</def><customLabel>right eye</customLabel><coverage>0.06</coverage></li>
+            <li><def>RZ_BeastJaw</def><customLabel>jaw</customLabel><coverage>0.15</coverage><groups><li>Teeth</li></groups></li>
+          </parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <BodyDef>
+    <defName>RZ_OrthrusBody</defName>
+    <label>two-headed hound</label>
+    <corePart>
+      <def>Torso</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li><def>Heart</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>left lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>right lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastStomach</def><coverage>0.03</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastLiver</def><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastKidney</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastLeg</def><customLabel>front left leg</customLabel><coverage>0.07</coverage><height>Bottom</height><groups><li>FrontLeftPaw</li></groups></li>
+        <li><def>RZ_BeastLeg</def><customLabel>front right leg</customLabel><coverage>0.07</coverage><height>Bottom</height><groups><li>FrontRightPaw</li></groups></li>
+        <li><def>RZ_BeastLeg</def><customLabel>rear left leg</customLabel><coverage>0.07</coverage><height>Bottom</height></li>
+        <li><def>RZ_BeastLeg</def><customLabel>rear right leg</customLabel><coverage>0.07</coverage><height>Bottom</height></li>
+        <li>
+          <def>Head</def>
+          <customLabel>left head</customLabel>
+          <coverage>0.1</coverage>
+          <height>Top</height>
+          <groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>RZ_BeastBrain</def><customLabel>left brain</customLabel><coverage>0.1</coverage><depth>Inside</depth></li>
+            <li><def>Eye</def><customLabel>left head's eye</customLabel><coverage>0.08</coverage></li>
+            <li><def>RZ_BeastJaw</def><customLabel>left jaws</customLabel><coverage>0.2</coverage><groups><li>Teeth</li></groups></li>
+          </parts>
+        </li>
+        <li>
+          <def>Head</def>
+          <customLabel>right head</customLabel>
+          <coverage>0.1</coverage>
+          <height>Top</height>
+          <groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>RZ_BeastBrain</def><customLabel>right brain</customLabel><coverage>0.1</coverage><depth>Inside</depth></li>
+            <li><def>Eye</def><customLabel>right head's eye</customLabel><coverage>0.08</coverage></li>
+            <li><def>RZ_BeastJaw</def><customLabel>right jaws</customLabel><coverage>0.2</coverage><groups><li>Teeth</li></groups></li>
+          </parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- ================= Wolgarm ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_Wolgarm</defName>
+    <label>wolgarm</label>
+    <description>A witchbeast like a large wolf: black and brown hide, spikes down its back, a single horn on its snout, red eyes. It hunts in packs. Its bite carries a curse that drains the victim's mana into the Wolgarm that bit them: the body weakens, breathing grows heavy, and it feels as if the insides are melting. If every Wolgarm responsible dies, the curse goes dormant but stays in the body. Before it takes hold, someone who can remove curses can draw it out, unless too many bites have layered up. Packs are led by a leader that knows earth magic.</description>
+    <statBases>
+      <MoveSpeed>5.2</MoveSpeed>
+      <MarketValue>150</MarketValue>
+      <ComfyTemperatureMin>-40</ComfyTemperatureMin>
+      <ComfyTemperatureMax>40</ComfyTemperatureMax>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>fangs</label><capacities><li>Bite</li></capacities><power>14</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>8</power><cooldownTime>1.5</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>8</power><cooldownTime>1.5</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>snout horn</label><capacities><li>Stab</li></capacities><power>9</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><chanceFactor>0.4</chanceFactor></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.75</baseBodySize>
+      <baseHealthScale>1</baseHealthScale>
+      <baseHungerRate>0.6</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>1.5</maxPreyBodySize>
+      <herdAnimal>true</herdAnimal>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnDamageChance>0.8</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>wolgarm meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.05</TemperateForest>
+        <BorealForest>0.05</BorealForest>
+        <TemperateSwamp>0.03</TemperateSwamp>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WolgarmLeader" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Wolgarm</defName>
+    <label>wolgarm</label>
+    <race>RZ_Wolgarm</race>
+    <combatPower>70</combatPower>
+    <ecoSystemWeight>0.6</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>3~6</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/Wolgarm</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.2</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_WolgarmLeader</defName>
+    <label>wolgarm leader</label>
+    <race>RZ_Wolgarm</race>
+    <combatPower>180</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <startingHediffs><li><def>RZ_PackLeader</def></li></startingHediffs>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/Wolgarm</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.1</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Black-winged mouse ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_BlackWingedMouse</defName>
+    <label>black-winged mouse</label>
+    <description>A witchbeast like a mouse with black bat wings and red eyes. Weak on its own, quick to dodge, and never on its own.</description>
+    <statBases>
+      <MoveSpeed>5.5</MoveSpeed>
+      <MarketValue>15</MarketValue>
+      <ComfyTemperatureMin>-20</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <MeleeDodgeChance>0.25</MeleeDodgeChance>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>teeth</label><capacities><li>Bite</li></capacities><power>5</power><cooldownTime>1.1</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>horn</label><capacities><li>Stab</li></capacities><power>4</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><chanceFactor>0.5</chanceFactor></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.15</baseBodySize>
+      <baseHealthScale>0.3</baseHealthScale>
+      <baseHungerRate>0.4</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <herdAnimal>true</herdAnimal>
+      <lifeExpectancy>6</lifeExpectancy>
+      <manhunterOnDamageChance>0.5</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>mouse meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.04</TemperateForest>
+        <TropicalRainforest>0.05</TropicalRainforest>
+        <BorealForest>0.03</BorealForest>
+        <TemperateSwamp>0.05</TemperateSwamp>
+        <TropicalSwamp>0.05</TropicalSwamp>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_BlackWingedMouse</defName>
+    <label>black-winged mouse</label>
+    <race>RZ_BlackWingedMouse</race>
+    <combatPower>18</combatPower>
+    <ecoSystemWeight>0.2</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>5~12</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/BlackWingedMouse</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>0.95</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>0.7</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Guiltylowe ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_Guiltylowe</defName>
+    <label>guiltylowe</label>
+    <description>The Jet Black King of the Forest, the Shadow Lion: a witchbeast with a lion's head, a horse's body and a serpent's tail, big enough to block a corridor. It rules the depths of mana-rich forests and doesn't roar like other witchbeasts. It moves lightly for its size, stalks unseen, and kills with one blow to the vitals. It burns badly.</description>
+    <statBases>
+      <MoveSpeed>5</MoveSpeed>
+      <MarketValue>900</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>24</power><cooldownTime>2</cooldownTime><armorPenetration>0.45</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>24</power><cooldownTime>2</cooldownTime><armorPenetration>0.45</armorPenetration><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>jaws</label><capacities><li>Bite</li></capacities><power>30</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.5</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>3.2</baseBodySize>
+      <baseHealthScale>5</baseHealthScale>
+      <baseHungerRate>0.6</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>3</maxPreyBodySize>
+      <lifeExpectancy>120</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>guiltylowe meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.008</TemperateForest>
+        <TropicalRainforest>0.012</TropicalRainforest>
+        <BorealForest>0.006</BorealForest>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Guiltylowe" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+    <butcherProducts><RZ_GuiltyloweHide>2</RZ_GuiltyloweHide></butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Guiltylowe</defName>
+    <label>guiltylowe</label>
+    <race>RZ_Guiltylowe</race>
+    <combatPower>420</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/Guiltylowe</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.8</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.6</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Snow Blight ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_SnowBlight</defName>
+    <label>snow blight</label>
+    <description>A gorilla-like witchbeast of snowy forests, more than three times the size of a person, covered in white fur except for its face, chest and inner arms. One curved horn on its forehead. It lives alone and can take on several armed people with ease. Where there is snow or frost, it rolls huge snowballs in moments and hurls them to crush prey from afar. When it means to kill, its bare skin turns red.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <MarketValue>700</MarketValue>
+      <ComfyTemperatureMin>-90</ComfyTemperatureMin>
+      <ComfyTemperatureMax>20</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left fist</label><capacities><li>Blunt</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup></li>
+      <li><label>right fist</label><capacities><li>Blunt</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>horn</label><capacities><li>Stab</li></capacities><power>18</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.35</armorPenetration><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup><chanceFactor>0.5</chanceFactor></li>
+    </tools>
+    <race>
+      <body>RZ_SnowBlightBody</body>
+      <baseBodySize>3</baseBodySize>
+      <baseHealthScale>4.5</baseHealthScale>
+      <baseHungerRate>0.6</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <lifeExpectancy>80</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>snow blight meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <Tundra>0.02</Tundra>
+        <IceSheet>0.015</IceSheet>
+        <BorealForest>0.01</BorealForest>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SnowBlight" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SnowBlight</defName>
+    <label>snow blight</label>
+    <race>RZ_SnowBlight</race>
+    <combatPower>340</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/SnowBlight</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.3</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Snowball</defName>
+    <label>giant snowball</label>
+    <graphicData>
+      <texPath>Things/ReZero/Projectile/Snowball</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.1</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>26</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================= Orthrus ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_Orthrus</defName>
+    <label>orthrus</label>
+    <description>An enormous two-headed witchbeast, about four meters tall, covered in jet black fur. The horns on its heads are broken off, and there's no sanity in its eyes: it attacks anything that comes near. Its forefeet end in claws that slaughter people with ease. With two heads, losing one doesn't stop it.</description>
+    <statBases>
+      <MoveSpeed>4.6</MoveSpeed>
+      <MarketValue>1100</MarketValue>
+      <ComfyTemperatureMin>-40</ComfyTemperatureMin>
+      <ComfyTemperatureMax>40</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left head's fangs</label><capacities><li>Bite</li></capacities><power>26</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.45</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>right head's fangs</label><capacities><li>Bite</li></capacities><power>26</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.45</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>22</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.4</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>22</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.4</armorPenetration><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>RZ_OrthrusBody</body>
+      <baseBodySize>4.5</baseBodySize>
+      <baseHealthScale>7</baseHealthScale>
+      <baseHungerRate>0.7</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>4</maxPreyBodySize>
+      <lifeExpectancy>100</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>orthrus meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <BorealForest>0.007</BorealForest>
+        <TemperateForest>0.005</TemperateForest>
+        <Tundra>0.005</Tundra>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Orthrus" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Orthrus</defName>
+    <label>orthrus</label>
+    <race>RZ_Orthrus</race>
+    <combatPower>520</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/Orthrus</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>4.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>3</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Afflictions and states ================= -->
+
+  <HediffDef>
+    <defName>RZ_WolgarmCurse</defName>
+    <label>wolgarm curse</label>
+    <description>A Wolgarm's bite left its curse: mana is being drained out of the body and into the Wolgarm responsible. The body weakens, breathing gets heavy, and it feels as if the insides are melting. Each bite is another layer. Once it takes hold, nothing removes it; it goes dormant (harmless, but still there) only when every Wolgarm responsible is dead. Before that, someone who can remove curses (a gifted mage, a spirit contractor, a strong psycaster or a curse arts user) can draw it out, unless five or more layers have piled up. Left alone, it kills.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WolgarmCurse</hediffClass>
+    <defaultLabelColor>(150, 90, 110)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <lethalSeverity>1</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <stages>
+      <li><label>draining</label><capMods><li><capacity>Breathing</capacity><offset>-0.05</offset></li><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.3</minSeverity><label>sluggish</label><vomitMtbDays>1</vomitMtbDays><capMods><li><capacity>Breathing</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.15</offset></li><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>melting inside</label><lifeThreatening>true</lifeThreatening><painOffset>0.3</painOffset><vomitMtbDays>0.4</vomitMtbDays><capMods><li><capacity>Breathing</capacity><offset>-0.3</offset></li><li><capacity>Moving</capacity><offset>-0.3</offset></li><li><capacity>Consciousness</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PackLeader</defName>
+    <label>pack leader</label>
+    <description>The leader of a Wolgarm pack: bigger, tougher, and able to use earth magic.</description>
+    <stages><li><statFactors><IncomingDamageFactor>0.6</IncomingDamageFactor><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_ShadowLion</defName>
+    <label>stalking unseen</label>
+    <description>Moving silently through the shadows. It shows itself when it strikes or is struck.</description>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MurderousIntent</defName>
+    <label>red with murderous intent</label>
+    <description>Its bare skin has turned red. It means to kill.</description>
+    <defaultLabelColor>(200, 60, 50)</defaultLabelColor>
+    <stages><li><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <!-- ================= A Wolgarm pack ================= -->
+
+  <IncidentDef>
+    <defName>RZ_WolgarmPack</defName>
+    <label>wolgarm pack</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.35</baseChance>
+    <minThreatPoints>250</minThreatPoints>
+    <earliestDay>8</earliestDay>
+    <minRefireDays>12</minRefireDays>
+    <letterLabel>Wolgarm pack</letterLabel>
+    <letterText>A pack of Wolgarms is coming, led by one that knows earth magic.\n\nTheir bites curse: the bitten person's mana drains into the Wolgarm that bit them. Draw the curse out early (a gifted mage, spirit contractor, strong psycaster or curse arts user can) or kill every Wolgarm responsible to make it go dormant.</letterText>
+    <letterDef>ThreatSmall</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_Wolgarm</kind><countRange>3~6</countRange><leader>RZ_WolgarmLeader</leader></li></modExtensions>
+  </IncidentDef>
+
+  <!-- ================= Courtesan Bear ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_CourtesanBear</defName>
+    <label>courtesan bear</label>
+    <description>A bear-shaped witchbeast of the flower gardens in the Augria Sand Dunes: two to three metres long, black-furred, with short legs, long arms and hooked claws, and a face like a mummy's. It's covered in flowers, which are parasites drinking it dry; wherever they don't grow, it has withered. A swipe of those claws can leave seeds in the wound, and where one dies, its flowers take root.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <MarketValue>400</MarketValue>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left hook claws</label><capacities><li>Scratch</li></capacities><power>21</power><cooldownTime>2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right hook claws</label><capacities><li>Scratch</li></capacities><power>21</power><cooldownTime>2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>fangs</label><capacities><li>Bite</li></capacities><power>16</power><cooldownTime>2.2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup><chanceFactor>0.6</chanceFactor></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>2.6</baseBodySize>
+      <baseHealthScale>2.4</baseHealthScale>
+      <baseHungerRate>0.8</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>2.5</maxPreyBodySize>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnDamageChance>0.7</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>courtesan bear meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <Desert>0.04</Desert>
+        <AridShrubland>0.03</AridShrubland>
+        <ExtremeDesert>0.02</ExtremeDesert>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_CourtesanBear</defName>
+    <label>courtesan bear</label>
+    <race>RZ_CourtesanBear</race>
+    <combatPower>160</combatPower>
+    <ecoSystemWeight>0.8</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1~2</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/CourtesanBear</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <HediffDef>
+    <defName>RZ_ParasiticBlossom</defName>
+    <label>parasitic blossom</label>
+    <description>A courtesan bear's flower, seeded in a wound and rooting. It drinks moisture and nutrients from its host: always hungry, always tired. It withers away on its own in a few days, faster with care.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(230, 120, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.3</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>24</baseTendDurationHours><severityPerDayTended>-0.35</severityPerDayTended></li>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>rooting</label><hungerRateFactor>1.4</hungerRateFactor><restFallFactor>1.15</restFallFactor></li>
+      <li><minSeverity>0.5</minSeverity><label>blooming</label><hungerRateFactor>1.8</hungerRateFactor><restFallFactor>1.3</restFallFactor><painOffset>0.08</painOffset><capMods><li><capacity>BloodFiltration</capacity><offset>-0.1</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+</Defs>

@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= MULTIFOLD AL MAGIC ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlDuet</defName>
+    <label>Al Duet</label>
+    <description>Two Al spells at once: a great sphere of water closes round the target, and fire brings it to the boil. A steam explosion: the ones inside are scalded through any armour, and everyone nearby is burned. Only for a prodigy of fire and water who has mastered two Al spells.</description>
+    <iconPath>ReZero/Spells/AlDuet</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>200</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_AlMulti"><kind>Duet</kind></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minAlKnown>2</minAlKnown><requires><li>Fire</li><li>Water</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlTrio</defName>
+    <label>Al Trio</label>
+    <description>Three Al spells at once: a storm of fire, ice and wind over a wide area for six seconds, enough to wipe out a town. Everything hostile in it is cut, frozen and burned again and again; buildings are battered and set alight. Only for a prodigy who has mastered three Al spells.</description>
+    <iconPath>ReZero/Spells/AlTrio</iconPath>
+    <cooldownTicksRange>90000</cooldownTicksRange>
+    <displayOrder>201</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_AlMulti"><kind>Storm</kind><radius>6.9</radius><durationTicks>360</durationTicks><power>1</power><elements><li>Fire</li><li>Water</li><li>Wind</li></elements></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minAlKnown>3</minAlKnown><requires><li>Fire</li><li>Water</li><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlQuartet</defName>
+    <label>Al Quartet</label>
+    <description>Four Al spells at once: the four main elements in one torrent of destruction over a great area for eight seconds, enough to wipe out a city. Only for a prodigy who has mastered four Al spells.</description>
+    <iconPath>ReZero/Spells/AlQuartet</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>202</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>34.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_AlMulti"><kind>Storm</kind><radius>8.9</radius><durationTicks>480</durationTicks><power>1.3</power><elements><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li></elements></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minAlKnown>4</minAlKnown><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlQuintet</defName>
+    <label>Al Quintet</label>
+    <description>Five Al spells at once: the four main elements and yang in one ray that wipes out sound and colour along its whole length. It goes through walls, through everything, even an Authority. Strong enough to answer a dragon's breath. Only for a prodigy who has mastered five Al spells.</description>
+    <iconPath>ReZero/Spells/AlQuintet</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>203</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>3.8</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>90~120</amount><armorPenetration>1</armorPenetration><rays>1</rays><spread>0</spread><maxHits>0</maxHits><buildingDamage>300</buildingDamage><width>2.4</width><pierceAuthority>true</pierceAuthority><rainbow>false</rainbow><color>(1,1,1)</color></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minAlKnown>5</minAlKnown><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlSextet</defName>
+    <label>Al Sextet</label>
+    <description>Six Al spells at once, from two prodigies together (a second mage of your side within ten cells with a gifted Gate and three elements; they pay part of the mana). An aurora pillar that rewrites the laws of heaven and earth: it burns its target's own strength as fuel, so the mightier they are (a deep Gate, a Witch Factor, a Divine Protection) the harder it hits. It goes through every defence and every Authority, and tears off every magic holding them up.</description>
+    <iconPath>ReZero/Spells/AlSextet</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <displayOrder>204</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_AlMulti"><kind>Sextet</kind><radius>3.9</radius><partnerMana>2</partnerMana></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minAlKnown>5</minAlKnown><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Multifold</defName>
+    <label>Sixfold Casting</label>
+    <description>For twenty seconds, every ordinary spell you cast goes off once for each element you hold (up to six at once), from your hands, your feet, your mouth and circles in the air. The trump card. Every extra casting wears on the body. Only for a prodigy holding four elements or more.</description>
+    <iconPath>ReZero/Spells/Multifold</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>205</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_Multifold</hediff><humanlikeOnly>false</humanlikeOnly><strain>0</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>true</anyElement><minAptitude>4</minAptitude><minElements>4</minElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+
+  <!-- ================= ROSWAAL'S OWN SPELLS ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FourColors</defName>
+    <label>Four Colors of Mana</label>
+    <description>Four orbs of mana, one of each main element: they burn, freeze, crush and tear whatever they hit. One of Roswaal's own spells, never named. (Compound: fire, water, earth and wind)</description>
+    <iconPath>ReZero/Spells/FourColors</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>206</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.9</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ColorGoa</projectile><count>1</count><alsoProjectiles><li>RZ_Bolt_ColorHuma</li><li>RZ_Bolt_ColorDona</li><li>RZ_Bolt_ColorFura</li></alsoProjectiles></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><minAlKnown>0</minAlKnown><requires><li>Fire</li><li>Water</li><li>Earth</li><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MagicBullets</defName>
+    <label>Magic Bullets</label>
+    <description>A burst of six bullets of light, each one fast and piercing. (Yang magic, El rank)</description>
+    <iconPath>ReZero/Spells/MagicBullets</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>207</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_LightBullet</projectile><count>6</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+
+  <!-- ================= THE YELLOW EYE, FA JIN ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YellowEye</defName>
+    <label>Yellow Eye</label>
+    <description>Concentrate, and the yellow eye takes magic apart: fields, barriers and E.M.T.s in the area come undone, enemies lose the magic holding them up, and allies are freed from magic holding them down. It takes a few seconds of concentration. Not an Authority.</description>
+    <iconPath>ReZero/Spells/YellowEye</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>210</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RoswaalArt"><art>YellowEye</art><radius>3.9</radius><burden>0.15</burden><burdenKind>Mind</burdenKind></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FaJin</defName>
+    <label>Fa Jin</label>
+    <description>One blow whose force goes through the muscle into the organs behind it. Armour doesn't help. A fire mage's palm scorches them too. (A fighter's technique: melee 14)</description>
+    <iconPath>ReZero/Spells/FaJin</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>211</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RoswaalArt"><art>FaJin</art><damage>22</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DistantPalm</defName>
+    <label>Distant Palm</label>
+    <description>A palm strike that sends its shockwave across the room into an enemy's organs, past any armour. Learned from a shinobi of the west. (A fighter's technique: melee 17)</description>
+    <iconPath>ReZero/Spells/DistantPalm</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>212</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RoswaalArt"><art>DistantPalm</art><damage>16</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ColorGoa</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>fire orb</label>
+    <graphicData><texPath>Things/ReZero/Projectile/FireOrb</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.1</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicFire</damageDef><damageAmountBase>16</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>30</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ColorHuma</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>water orb</label>
+    <graphicData><texPath>Things/ReZero/Projectile/IceShard</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.1</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicIce</damageDef><damageAmountBase>16</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>30</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ColorDona</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>earth orb</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.1</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicEarth</damageDef><damageAmountBase>18</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>28</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ColorFura</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>wind orb</label>
+    <graphicData><texPath>Things/ReZero/Projectile/WindBlade</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.1</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicWind</damageDef><damageAmountBase>16</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>34</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_LightBullet</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>magic bullet</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.5</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicLight</damageDef><damageAmountBase>8</damageAmountBase><armorPenetrationBase>0.75</armorPenetrationBase><speed>80</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Multifold</defName>
+    <label>sixfold casting</label>
+    <description>Every ordinary spell goes off once for each element held, all at once. Each extra casting wears on the body.</description>
+    <defaultLabelColor>(220, 220, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Sorcery</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Sorcery</label>
+        <description>{PAWN_nameDef} is compatible with every element of magic there is: fire, water, wind, earth, yin and yang all answer {PAWN_objective}. And {PAWN_possessive} yellow eye can take magic apart.</description>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>4</tier><unique>true</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_YellowEye</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_SoulTranscriber</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Soul Transcription</label>
+        <description>{PAWN_nameDef} has finished the art Echidna couldn't: when {PAWN_pronoun} dies, {PAWN_possessive} soul is written over a blood relative's (a child or grandchild first), and {PAWN_pronoun} goes on in that body: name, mind, skills and magic. The relative's own self is gone. Subjective immortality.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_RoswaalGloves</defName>
+    <smeltable>false</smeltable>
+    <label>black gloves</label>
+    <description>A pair of black gloves said to have been left behind by Roswaal's ancestors. They can stop the edge of a holy sword: now and then (30%) the wearer simply catches a cut or a thrust in the hand, an Enchanted Sword's included.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/RoswaalGloves</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <techLevel>Archotech</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>4000</MarketValue>
+      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Hands</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+</Defs>

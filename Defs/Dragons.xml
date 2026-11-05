@@ -1,0 +1,1076 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef>
+    <defName>RZ_DragonBreath</defName>
+    <label>dragon's breath</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was erased by a dragon's breath.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>60</defaultDamage>
+    <defaultArmorPenetration>1.2</defaultArmorPenetration>
+    <buildingDamageFactor>3</buildingDamageFactor>
+  </DamageDef>
+
+  <DamageDef>
+    <defName>RZ_DragonLightning</defName>
+    <label>dragonkin lightning</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was struck down by lightning.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>14</defaultDamage>
+    <defaultArmorPenetration>0.4</defaultArmorPenetration>
+  </DamageDef>
+
+  <DamageDef>
+    <defName>RZ_SpaceRupture</defName>
+    <label>ruptured space</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was crushed in a tear in space.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>45</defaultDamage>
+    <defaultArmorPenetration>2</defaultArmorPenetration>
+  </DamageDef>
+
+  <HediffDef>
+    <defName>RZ_DragonHide</defName>
+    <label>dragon scales and halo</label>
+    <description>A dragon's two guards. Its scales stop physical blows and its halo stops magic, each soaking up a set amount before it breaks; both grow denser the longer the dragon has lived. Break one and blows of that kind land in full. Break both and the Heart Stone is exposed for a while: every blow lands harder, until the scales and halo knit back over it. Reid's sword (drawn) and the Sword Saint's heavenly blows cut straight through; a dragonkin past their third shackle goes through the scales.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonHide</hediffClass>
+    <defaultLabelColor>(240, 210, 130)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DragonMist</defName>
+    <label>dragon mist</label>
+    <description>Soaked in a dragon's freezing mist: stiff with cold and half blind.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(180, 210, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.35</offset></li><li><capacity>Sight</capacity><offset>-0.4</offset></li><li><capacity>Manipulation</capacity><offset>-0.2</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HeavensWrath</defName>
+    <label>command of the heavens</label>
+    <description>The sky is answering: for a while, lightning seeks out this dragon's enemies.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HeavensWrath</hediffClass>
+    <defaultLabelColor>(200, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ImmortalKnight</defName>
+    <label>immortal knight</label>
+    <description>Drenched in a dragon's blood, and it didn't kill them: the body was remade by it, like Heinkel Astrea's. Wounds barely bite and close fast, pain is distant, bleeding all but stops, the years hardly touch them, and disease and poison simply don't take.</description>
+    <defaultLabelColor>(220, 90, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statFactors><IncomingDamageFactor>0.45</IncomingDamageFactor></statFactors><painFactor>0.5</painFactor><totalBleedFactor>0.2</totalBleedFactor><naturalHealingFactor>3</naturalHealingFactor><regeneration>25</regeneration></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DragonBloodOverload</defName>
+    <label>dragon's blood overload</label>
+    <description>Undiluted dragon's blood, far too strong for this body. It burns through the veins and the organs fail one by one. Care slows it, but it rarely stops.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 50, 40)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.2</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>12</baseTendDurationHours><severityPerDayTended>-0.45</severityPerDayTended></li>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.6</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>burning</label><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><label>failing</label><painOffset>0.5</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li><li><capacity>BloodPumping</capacity><offset>-0.3</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>dying</label><lifeThreatening>true</lifeThreatening><painOffset>0.7</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.5</offset></li><li><capacity>BloodPumping</capacity><offset>-0.5</offset></li><li><capacity>Breathing</capacity><offset>-0.4</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HuskStrain</defName>
+    <label>husk strain</label>
+    <description>Back in their own body after driving a dragon's: everything is too small, too slow and too weak. It passes in a couple of days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Possessing</defName>
+    <label>possessing a dragonhusk</label>
+    <description>This dragonkin has stepped into its dragon's husk and is driving it: the dragon's body, its scales and halo, its breath. Weapons are stowed. It can be held for a couple of hours (see the mod settings); if the husk is beaten down, the possession breaks. Coming back leaves them weak for a while, and it's days before they can do it again.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Possessing</hediffClass>
+    <defaultLabelColor>(200, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver"><tools>
+        <li><label>dragon claws</label><capacities><li>Scratch</li></capacities><power>40</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.8</armorPenetration></li>
+        <li><label>dragon fangs</label><capacities><li>Bite</li></capacities><power>50</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.9</armorPenetration></li>
+      </tools></li>
+    </comps>
+    <stages><li><painFactor>0.2</painFactor><statOffsets><MoveSpeed>2.5</MoveSpeed><ComfyTemperatureMin>-60</ComfyTemperatureMin><ComfyTemperatureMax>60</ComfyTemperatureMax></statOffsets><statFactors><MeleeDamageFactor>2</MeleeDamageFactor><IncomingDamageFactor>0.5</IncomingDamageFactor></statFactors><capMods><li><capacity>Manipulation</capacity><setMax>0.6</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DragonkinBody</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>dragonkin body</label>
+    <description>Horns, claw-like nails, a dragon's senses and a body far tougher and stronger than a human's.</description>
+    <defaultLabelColor>(200, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver"><tools>
+        <li><label>dragonkin claws</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.45</armorPenetration></li>
+      </tools></li>
+    </comps>
+    <stages><li><capMods><li><capacity>Sight</capacity><offset>0.15</offset></li><li><capacity>Hearing</capacity><offset>0.25</offset></li></capMods><painFactor>0.7</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Shackles</defName>
+    <label>shackles</label>
+    <description>Seals this dragonkin set on their own power. With all of them on they pass for human. Loosen the second and the lightning grows strong enough to guard like a dragon; loosen the third and their blows go through even Volcanica's reverse scale, but the third can't be kept off for long.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Shackles</hediffClass>
+    <defaultLabelColor>(200, 215, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li><label>all on</label></li>
+      <li><minSeverity>1.5</minSeverity><label>second loosened</label><hungerRateFactor>1.5</hungerRateFactor><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>0.5</MoveSpeed></statOffsets></li>
+      <li><minSeverity>2.5</minSeverity><label>third loosened</label><hungerRateFactor>2.5</hungerRateFactor><statFactors><MeleeDamageFactor>1.8</MeleeDamageFactor><IncomingDamageFactor>0.5</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>1</MoveSpeed><MeleeHitChance>8</MeleeHitChance></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_LightningMantle</defName>
+    <label>lightning mantle</label>
+    <description>Lightning wrapped round the body like a barrier. Blows and spells break on it until it's spent.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LightningMantle</hediffClass>
+    <defaultLabelColor>(200, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BodyHeat</defName>
+    <label>body heat</label>
+    <description>The body is running hot enough that snow boils off around it. Cold doesn't touch it, and ice and frost do a quarter of the harm.</description>
+    <defaultLabelColor>(255, 210, 170)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><ComfyTemperatureMin>-80</ComfyTemperatureMin></statOffsets><hungerRateFactor>1.3</hungerRateFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FlockBound</defName>
+    <label>called flying dragon</label>
+    <description>A flying dragon called by a dragonkin. It follows them and fights for them, and flies off after a day, or if they die.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_FlockBound</hediffClass>
+    <defaultLabelColor>(200, 230, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThingDef ParentName="AnimalThingBase" Name="RZ_TrueDragonBase" Abstract="True">
+    <statBases>
+      <MoveSpeed>5.5</MoveSpeed>
+      <MarketValue>60000</MarketValue>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin>
+      <ComfyTemperatureMax>120</ComfyTemperatureMax>
+      <PsychicSensitivity>0.3</PsychicSensitivity>
+      <Wildness>1</Wildness>
+      <MeleeHitChance>14</MeleeHitChance>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>9</baseBodySize>
+      <baseHealthScale>9</baseHealthScale>
+      <baseHungerRate>0.1</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <hasGenders>false</hasGenders>
+      <lifeExpectancy>5000</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>1</manhunterOnTameFailChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <herdMigrationAllowed>false</herdMigrationAllowed>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <meatLabel>dragon meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <butcherProducts><RZ_RawDragonBlood>6</RZ_RawDragonBlood></butcherProducts>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Dragon" /></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TrueDragonBase">
+    <defName>RZ_Volcanica</defName>
+    <label>Volcanica</label>
+    <description>The Divine Dragon Volcanica, the oldest dragon known: over a thousand years old, bound to the Kingdom of Lugunica by an ancient covenant, and the dragon who made the dragonkin Clind. A dragonhusk now: barely more than instinct, it speaks a couple of sentences at most and only defends itself.\n\nIts scales are denser than diamond (the Sword Demon couldn't cut them) and its halo shrugged off five Al-class spells at once. Its breath is a lance of mana that erases what it touches; it can also breathe freezing mist, set fire and water against each other in a shockwave, throw blades of wind from its wings, tear space open, and purify flame and close mortal wounds with its mana.</description>
+    <statBases><ArmorRating_Sharp>0.6</ArmorRating_Sharp><ArmorRating_Blunt>0.5</ArmorRating_Blunt><ArmorRating_Heat>0.8</ArmorRating_Heat></statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>45</power><cooldownTime>2</cooldownTime><armorPenetration>0.9</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>fangs</label><capacities><li>Bite</li></capacities><power>60</power><cooldownTime>2.6</cooldownTime><armorPenetration>1</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>45</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+    </tools>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.DragonExt">
+        <uniqueName>Volcanica</uniqueName>
+        <scalePool>1500</scalePool><haloPool>1700</haloPool><scaleBlock>0.97</scaleBlock><haloBlock>0.97</haloBlock>
+        <age>1200</age>
+        <texPath>Things/ReZero/Dragon/Volcanica</texPath><drawSize>7</drawSize>
+        <breath>(0.7, 0.85, 1, 1)</breath><breathDamage>80</breathDamage><breathWidth>1.5</breathWidth><breathRange>34</breathRange>
+        <arts><li>Breath</li><li>MistBreath</li><li>Shockwave</li><li>WingBlades</li><li>Purify</li><li>RuptureSpace</li></arts>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TrueDragonBase">
+    <defName>RZ_Mezoreia</defName>
+    <label>Mezoreia</label>
+    <description>Mezoreia, the Cloud Dragon, who made the dragonkin Madelyn and still watches over her from above the clouds. A dragonhusk: wary of strangers and fiercely protective. Its fur-like scales are tough enough to turn most blows (though a warrior as strong as Garfiel can hurt it), and with its mana it commands the heavens: storms, fog and lightning come when it calls. Its breath is a white lance of mana; its wings throw a gale that sends people flying.</description>
+    <statBases><MoveSpeed>6.5</MoveSpeed><ArmorRating_Sharp>0.4</ArmorRating_Sharp><ArmorRating_Blunt>0.35</ArmorRating_Blunt></statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>36</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.7</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>fangs</label><capacities><li>Bite</li></capacities><power>44</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.8</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>34</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+    </tools>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.DragonExt">
+        <uniqueName>Mezoreia</uniqueName>
+        <scalePool>750</scalePool><haloPool>850</haloPool><scaleBlock>0.85</scaleBlock><haloBlock>0.9</haloBlock>
+        <age>400</age>
+        <texPath>Things/ReZero/Dragon/Mezoreia</texPath><drawSize>7.5</drawSize><hover>true</hover><lift>0.55</lift>
+        <breath>(0.92, 0.97, 1, 1)</breath><breathDamage>55</breathDamage><breathWidth>1.2</breathWidth><breathRange>30</breathRange>
+        <arts><li>Breath</li><li>Heavens</li><li>Gale</li></arts>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Volcanica</defName>
+    <label>Divine Dragon</label>
+    <race>RZ_Volcanica</race>
+    <combatPower>4000</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/Volcanica</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>7</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Mezoreia</defName>
+    <label>Cloud Dragon</label>
+    <race>RZ_Mezoreia</race>
+    <combatPower>2800</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/Mezoreia</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>7.5</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_FlyingDragon</defName>
+    <label>flying dragon</label>
+    <description>One of the three kinds of lesser dragon: a big, fast flier from the mountains and badlands, flown in war in Vollachia. Lesser dragons have no halo and no breath, but they're strong, quick and hard to bring down, and almost impossible to win over; only a dragonkin can reach one easily. Once tamed they make superb, fast mounts and pack animals.</description>
+    <statBases>
+      <MoveSpeed>7</MoveSpeed>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <MarketValue>1800</MarketValue><Wildness>0.98</Wildness><CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
+    </statBases>
+    <tools>
+      <li><label>jaws</label><capacities><li>Bite</li></capacities><power>22</power><cooldownTime>2</cooldownTime><armorPenetration>0.35</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>talons</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <modExtensions><li Class="ReZeroAuthorities.DragonExt"><trueDragon>false</trueDragon><hover>true</hover><lift>0.35</lift><drawSize>3.2</drawSize></li></modExtensions>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>2.8</baseBodySize>
+      <baseHealthScale>2.4</baseHealthScale>
+      <baseHungerRate>0.8</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>2</maxPreyBodySize>
+      <packAnimal>true</packAnimal>
+      <lifeExpectancy>60</lifeExpectancy>
+      <manhunterOnDamageChance>0.6</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0.25</manhunterOnTameFailChance>
+      <trainability>Advanced</trainability>
+      <petness>0.1</petness>
+      <gestationPeriodDays>40</gestationPeriodDays>
+      <meatLabel>dragon meat</meatLabel>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.4</minAge></li>
+        <li><def>AnimalAdult</def><minAge>1</minAge></li>
+      </lifeStageAges>
+      <wildBiomes>
+        <AridShrubland>0.006</AridShrubland>
+        <Desert>0.004</Desert>
+        <TemperateForest>0.003</TemperateForest>
+        <BorealForest>0.003</BorealForest>
+        <Tundra>0.003</Tundra>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tradeTags><li>AnimalExotic</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_FlyingDragon</defName>
+    <label>flying dragon</label>
+    <race>RZ_FlyingDragon</race>
+    <combatPower>150</combatPower>
+    <ecoSystemWeight>0.8</ecoSystemWeight>
+    <wildGroupSize>1~3</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/FlyingDragon</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.2</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/FlyingDragon</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/FlyingDragon</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_FlyingDragonBound</defName>
+    <label>flying dragon</label>
+    <description>A flying dragon answering a dragonkin's call. It follows them and fights for them, and flies off after a day.</description>
+    <statBases>
+      <MoveSpeed>7</MoveSpeed>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <MarketValue>0</MarketValue><Wildness>0</Wildness>
+    </statBases>
+    <tools>
+      <li><label>jaws</label><capacities><li>Bite</li></capacities><power>22</power><cooldownTime>2</cooldownTime><armorPenetration>0.35</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>talons</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <modExtensions><li Class="ReZeroAuthorities.DragonExt"><trueDragon>false</trueDragon><hover>true</hover><lift>0.35</lift><drawSize>3.2</drawSize></li></modExtensions>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <thinkTreeMain>RZ_IceSoldier</thinkTreeMain>
+      <intelligence>Animal</intelligence>
+      <baseBodySize>2.8</baseBodySize>
+      <baseHealthScale>2.4</baseHealthScale>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <hasCorpse>false</hasCorpse>
+      <hasMeat>false</hasMeat>
+      <lifeExpectancy>60</lifeExpectancy>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_FlyingDragonBound</defName>
+    <label>called flying dragon</label>
+    <race>RZ_FlyingDragonBound</race>
+    <combatPower>150</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Dragon/FlyingDragon</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.2</drawSize></bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_DragonsBlood</defName>
+    <label>dragon's blood</label>
+    <description>Blood drawn at a dragon's final heartbeat, like the vials kept in Lugunica's castle. Nothing else is like it: drunk, it heals every wound, cures any ailment and grows back what was lost.</description>
+    <graphicData><texPath>Things/ReZero/Items/DragonsBlood</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases><MarketValue>8000</MarketValue><Mass>0.3</Mass><MaxHitPoints>40</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Drink dragon's blood</useLabel><useDuration>300</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_DragonsBlood</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_RawDragonBlood</defName>
+    <label>raw dragon's blood</label>
+    <description>Dragon's blood straight from the body, undiluted. Drinking it to grow stronger usually kills (three times in four the body fails under it), but now and then it remakes whoever survives into an all but unkillable "immortal knight", as it did Heinkel Astrea.</description>
+    <graphicData><texPath>Things/ReZero/Items/RawDragonBlood</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>900</MarketValue><Mass>0.4</Mass><MaxHitPoints>40</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Drink raw dragon's blood</useLabel><useDuration>300</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_RawDragonBlood</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_FlyingWingedBlade</defName>
+    <label>Flying Winged Blade</label>
+    <description>A huge folded blade shaped like a pair of wings, thrown like a boomerang: it wheels out, cuts, and comes back to the hand. Heavy enough that even Emilia couldn't throw it properly; anyone without a dragonkin's strength fumbles most throws. Up close, it's a great cleaver.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <weaponTags><li>RZ_WingedBlade</li></weaponTags>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <smeltable>true</smeltable>
+    <statBases>
+      <WorkToMake>24000</WorkToMake>
+      <Mass>18</Mass>
+      <MaxHitPoints>300</MaxHitPoints>
+      <MarketValue>2600</MarketValue>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.75</AccuracyMedium>
+      <AccuracyLong>0.6</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList><Steel>160</Steel><Plasteel>30</Plasteel></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>ReZeroAuthorities.Verb_ThrowWingedBlade</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_WingedBlade</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>24.9</range>
+        <burstShotCount>1</burstShotCount>
+        <muzzleFlashScale>0</muzzleFlashScale>
+        <soundCast>Pawn_Melee_BigBash_Miss</soundCast>
+      </li>
+    </verbs>
+    <tools>
+      <li><label>wing edge</label><capacities><li>Cut</li></capacities><power>26</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>spine</label><capacities><li>Blunt</li></capacities><power>20</power><cooldownTime>2.2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_WingedBlade</defName>
+    <label>flying winged blade</label>
+    <thingClass>ReZeroAuthorities.Projectile_WingedBlade</thingClass>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <projectile><damageDef>Cut</damageDef><damageAmountBase>32</damageAmountBase><armorPenetrationBase>0.45</armorPenetrationBase><speed>30</speed><stoppingPower>2</stoppingPower><spinRate>40</spinRate></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_WingedBladeReturn</defName>
+    <label>returning winged blade</label>
+    <thingClass>ReZeroAuthorities.Projectile_WingedReturn</thingClass>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <projectile><damageDef>Cut</damageDef><damageAmountBase>0</damageAmountBase><speed>34</speed><spinRate>40</spinRate></projectile>
+  </ThingDef>
+
+  <!-- Dragon arts: only while a dragonkin is wearing a husk -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Breath</defName>
+    <label>Dragon's Breath</label>
+    <description>Not magic: a torrent of the dragon's mana in a straight line, erasing whatever it touches (buildings included) as far as it reaches. Hits friend and foe alike.</description>
+    <iconPath>ReZero/Spells/DragonBreath</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>600</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.4</warmupTime>
+      <range>33.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>Breath</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_MistBreath</defName>
+    <label>Mist Breath</label>
+    <description>Breathe a freezing, watery mist in a wide cone: enemies in it are frostbitten, slowed and half blinded for a while, and blinding smoke hangs where it rolled.</description>
+    <iconPath>ReZero/Spells/DragonMist</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>601</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>MistBreath</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Shockwave</defName>
+    <label>Fire and Water</label>
+    <description>Set fire and water against each other at a point: a blast that wrecks everything within six cells.</description>
+    <iconPath>ReZero/Spells/DragonShockwave</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>602</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>Shockwave</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_WingBlades</defName>
+    <label>Wing Blades</label>
+    <description>A beat of the wings throws blades of wind out in a wide fan, cutting every enemy within ten cells in front.</description>
+    <iconPath>ReZero/Spells/DragonWingBlades</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>603</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>WingBlades</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Purify</defName>
+    <label>Purifying Mana</label>
+    <description>Mana that purifies flame and closes mortal wounds: every fire within ten cells goes out, and you and your allies there are healed (you most of all). The scales knit back a little.</description>
+    <iconPath>ReZero/Spells/DragonPurify</iconPath>
+    <cooldownTicksRange>4000</cooldownTicksRange>
+    <displayOrder>604</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>Purify</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_RuptureSpace</defName>
+    <label>Rupture Space</label>
+    <description>Tear space open at a point. Everything within three cells is crushed in the seam, ignoring armour.</description>
+    <iconPath>ReZero/Spells/DragonRupture</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>605</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>21.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>RuptureSpace</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Heavens</defName>
+    <label>Command the Heavens</label>
+    <description>Bend the sky. Choose: a thunderstorm whose lightning seeks out your enemies for twenty seconds; fog; rain; or clear skies.</description>
+    <iconPath>ReZero/Spells/DragonHeavens</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <displayOrder>606</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>Heavens</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Gale</defName>
+    <label>Wing Gale</label>
+    <description>A gale off the wings: every enemy in a wide cone in front is thrown back four cells and left reeling.</description>
+    <iconPath>ReZero/Spells/DragonGale</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>607</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>8.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>Gale</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_TakeWing</defName>
+    <label>Take Wing</label>
+    <description>Dragons fly on mana; the wings only steady them. Fly to any spot within forty cells.</description>
+    <iconPath>ReZero/Spells/DragonTakeWing</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>608</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>39.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>TakeWing</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_Release</defName>
+    <label>Leave the husk</label>
+    <description>Step out of the dragon's husk. If it was standing here when you took it, it's left beside you; if it came down from above the clouds, it goes back up.</description>
+    <iconPath>ReZero/Spells/DragonRelease</iconPath>
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <displayOrder>609</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>Release</art></li></comps>
+  </AbilityDef>
+
+  <!-- Dragonkin arts -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_Possess</defName>
+    <label>Possess dragonhusk</label>
+    <description>Step into your dragon's husk and drive it: you become the dragon, with its body, its scales and halo, and its arts. If the husk is here it's taken up (a husk someone else has taken can only be won back while its Heart Stone is exposed); if not, it comes down from above the clouds. It lasts about two hours. If the husk is beaten down, you're thrown out. Your weapon is stowed while you're in it. Coming back leaves you weak for two days, and you can't do it again for ten (both adjustable in the mod settings).</description>
+    <iconPath>ReZero/Spells/DragonPossess</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>620</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>Possess</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_LightningStep</defName>
+    <label>Lightning Step</label>
+    <description>Lightning from the soles of the feet: you're across up to eighteen cells in a crack of thunder, striking every enemy on the way. Stronger with shackles loosened.</description>
+    <iconPath>ReZero/Spells/DKLightningStep</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>621</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>LightningStep</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_ThunderKick</defName>
+    <label>Thunder Kick</label>
+    <description>A kick wrapped in lightning: a heavy blow plus a shock, and the target is stunned and knocked back. Big enough targets (a dragon) are knocked down for longer. Stronger with shackles loosened.</description>
+    <iconPath>ReZero/Spells/DKThunderKick</iconPath>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <displayOrder>622</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>ThunderKick</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_LightningMantle</defName>
+    <label>Lightning Mantle</label>
+    <description>Wrap lightning round your body like a barrier: it takes blows and spells in your place until it's spent (60 damage, more with shackles loosened). Lasts about twenty-five seconds.</description>
+    <iconPath>ReZero/Spells/DKLightningMantle</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>623</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>LightningMantle</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_Shackles</defName>
+    <label>Loosen the shackles</label>
+    <description>Loosen your self-imposed seals one more step (all on, then the second off, then the third off), or put them all back on. The second makes you stronger, faster and harder to hurt and your lightning hits harder; the third more so, and your blows go through dragon scales, but you burn through food and it closes again after about a minute.</description>
+    <iconPath>ReZero/Spells/DKShackles</iconPath>
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <displayOrder>624</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>Shackles</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_SoulPerception</defName>
+    <label>Soul Perception</label>
+    <description>Look at someone's soul: what it carries (Witch Factors, divine protections), and whether it's clean or reeks of the Witch. Anything hiding them is stripped away.</description>
+    <iconPath>ReZero/Spells/DKSoulPerception</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>625</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>SoulPerception</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_WindStrike</defName>
+    <label>Wind Strike</label>
+    <description>Gather wind on your claws and fling it with a swipe: the first enemy in its path is cut, sent flying and stunned, and the ground where it lands cracks.</description>
+    <iconPath>ReZero/Spells/DKWindStrike</iconPath>
+    <cooldownTicksRange>360</cooldownTicksRange>
+    <displayOrder>626</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>WindStrike</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_BodyHeat</defName>
+    <label>Body Heat</label>
+    <description>Run your body hot (toggle): cold doesn't bother you, snow boils away around you, and ice and frost do a quarter of the harm. You get hungrier.</description>
+    <iconPath>ReZero/Spells/DKBodyHeat</iconPath>
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <displayOrder>627</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>BodyHeat</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_DragonCommand</defName>
+    <label>Dragon Command</label>
+    <description>Reach a lesser dragon (an earth dragon or a flying dragon) through the bond dragonkin have with them: it calms at once, and a wild or hostile one comes over to your side and bonds with you.</description>
+    <iconPath>ReZero/Spells/DKDragonCommand</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>628</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>DragonCommand</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DK_CallFlock</defName>
+    <label>Call the Flock</label>
+    <description>Call flying dragons down from the sky: three or four come and fight for you for a day. Give them orders with the buttons that appear.</description>
+    <iconPath>ReZero/Spells/DKCallFlock</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <displayOrder>629</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_KinArt"><art>CallFlock</art></li></comps>
+  </AbilityDef>
+
+  <GeneDef>
+    <defName>RZ_Dragonkin</defName>
+    <label>dragonkin</label>
+    <labelShortAdj>dragonkin</labelShortAdj>
+    <geneClass>ReZeroAuthorities.Gene_Dragonkin</geneClass>
+    <description>The blood of a race a dragon made of itself: human in shape but not human, and not a demi-human either. Dragonkin barely age once grown, have horns and claw-like nails, a dragon's senses, and a body far stronger and tougher than a human's. Every dragonkin is bound to the dragon that made them (its lineage) and can step into that dragon's husk. Their pride drove ten races extinct once, and they were all but hunted out for it.</description>
+    <iconPath>ReZero/Genes/Dragonkin</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>30</displayOrderInCategory>
+    <biostatCpx>4</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><CarryingCapacity>1.6</CarryingCapacity><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors>
+    <statOffsets><MoveSpeed>0.3</MoveSpeed><ComfyTemperatureMin>-10</ComfyTemperatureMin><ComfyTemperatureMax>10</ComfyTemperatureMax></statOffsets>
+    <biologicalAgeTickFactorFromAgeCurve>
+      <points>
+        <li>(20, 1)</li>
+        <li>(22, 0.03)</li>
+      </points>
+    </biologicalAgeTickFactorFromAgeCurve>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Lineage_Divine</defName>
+    <label>Divine lineage</label>
+    <labelShortAdj>divine</labelShortAdj>
+    <geneClass>ReZeroAuthorities.Gene_DragonLineage</geneClass>
+    <description>Made by Volcanica, the Divine Dragon, as Clind was. Lightning comes off the feet and horns: steps that cross a battlefield in a crack, kicks that floor a dragon, a mantle of lightning as a barrier. The power is kept behind self-imposed shackles, layer on layer; loosen them and it comes out. They can see into souls, and step into Volcanica's husk.</description>
+    <iconPath>ReZero/Genes/LineageDivine</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>31</displayOrderInCategory>
+    <prerequisite>RZ_Dragonkin</prerequisite>
+    <exclusionTags><li>RZ_DragonLineage</li></exclusionTags>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <abilities><li>RZ_DK_Possess</li><li>RZ_DK_LightningStep</li><li>RZ_DK_ThunderKick</li><li>RZ_DK_LightningMantle</li><li>RZ_DK_Shackles</li><li>RZ_DK_SoulPerception</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_DK_Possess</AbilityDef><AbilityDef>RZ_DK_LightningStep</AbilityDef><AbilityDef>RZ_DK_ThunderKick</AbilityDef><AbilityDef>RZ_DK_LightningMantle</AbilityDef><AbilityDef>RZ_DK_Shackles</AbilityDef><AbilityDef>RZ_DK_SoulPerception</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DragonLineageExt"><dragon>RZ_Volcanica</dragon></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Lineage_Cloud</defName>
+    <label>Cloud lineage</label>
+    <labelShortAdj>cloud</labelShortAdj>
+    <geneClass>ReZeroAuthorities.Gene_DragonLineage</geneClass>
+    <description>Made by Mezoreia, the Cloud Dragon, as Madelyn was. Wind gathers on the claws and flies off with a swipe; the body runs hot enough to boil snow; the nose picks out anyone hiding nearby. They can calm and win over lesser dragons through their bond, call a flock of flying dragons out of the sky, and step into Mezoreia's husk.</description>
+    <iconPath>ReZero/Genes/LineageCloud</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>32</displayOrderInCategory>
+    <prerequisite>RZ_Dragonkin</prerequisite>
+    <exclusionTags><li>RZ_DragonLineage</li></exclusionTags>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <abilities><li>RZ_DK_Possess</li><li>RZ_DK_WindStrike</li><li>RZ_DK_BodyHeat</li><li>RZ_DK_DragonCommand</li><li>RZ_DK_CallFlock</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_DK_Possess</AbilityDef><AbilityDef>RZ_DK_WindStrike</AbilityDef><AbilityDef>RZ_DK_BodyHeat</AbilityDef><AbilityDef>RZ_DK_DragonCommand</AbilityDef><AbilityDef>RZ_DK_CallFlock</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DragonLineageExt"><dragon>RZ_Mezoreia</dragon></li></modExtensions>
+  </GeneDef>
+
+  <XenotypeDef>
+    <defName>RZ_DragonkinRace</defName>
+    <label>dragonkin</label>
+    <description>A race a dragon made of itself after Reid Astrea changed its mind about what shape the strongest being could take. Human in shape, horned and clawed, long-lived and far stronger than people, each bound to the dragon that made them. Nearly extinct: they're hunted for their pride, and the few left hide among humans.</description>
+    <descriptionShort>Dragon-made people: horned, clawed, ageless and strong, each bound to a dragon whose husk they can drive.</descriptionShort>
+    <iconPath>ReZero/Genes/DragonkinXenotype</iconPath>
+    <inheritable>true</inheritable>
+    <genes>
+      <li>RZ_Dragonkin</li>
+    </genes>
+  </XenotypeDef>
+
+  <IncidentDef>
+    <defName>RZ_DragonDescends</defName>
+    <label>dragon descends</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_DragonDescends</workerClass>
+    <baseChance>0.2</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>40</minRefireDays>
+    <modExtensions><li Class="ReZeroAuthorities.DragonIncident" /></modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_DragonRampage</defName>
+    <label>raging dragonhusk</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_DragonDescends</workerClass>
+    <baseChance>0.06</baseChance>
+    <earliestDay>80</earliestDay>
+    <minRefireDays>90</minRefireDays>
+    <minThreatPoints>3000</minThreatPoints>
+    <modExtensions><li Class="ReZeroAuthorities.DragonIncident"><hostile>true</hostile></li></modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_FlyingDragonFlock</defName>
+    <label>flying dragon flock</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_FlyingDragons</workerClass>
+    <baseChance>0.4</baseChance>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>20</minRefireDays>
+    <minThreatPoints>400</minThreatPoints>
+    <letterLabel>Flying dragons</letterLabel>
+    <letterText>A flock of wild flying dragons has come down on the colony, furious and hunting. Lesser dragons have no halo and no breath, but they're fast, strong and hard to bring down.\n\nA dragonkin can calm one with Dragon Command and win it over.</letterText>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_DragonkinJoins</defName>
+    <label>dragonkin joins</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_DragonkinJoins</workerClass>
+    <baseChance>0.12</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>120</minRefireDays>
+  </IncidentDef>
+
+</Defs>

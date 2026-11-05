@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A dark, ghostly hand thrown from the bearer to the target. Rotation and speed are set in code. -->
+  <FleckDef>
+    <defName>RZ_UnseenHandFleck</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.22</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <graphicData>
+      <texPath>ReZero/Effects/UnseenHand</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <!-- Crushing Weight: an enormous palm pressing down on the area. -->
+  <FleckDef>
+    <defName>RZ_UnseenCrushFleck</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.7</fadeOutTime>
+    <growthRate>-0.4</growthRate>
+    <graphicData>
+      <texPath>ReZero/Effects/UnseenCrush</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+</Defs>

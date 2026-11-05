@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Lion's Heart turned outward, the way Regulus used it. Every one needs Lion's Heart running. Behaviour in Regulus.cs. -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_StoppedWind</defName>
+    <label>stopped wind</label>
+    <description>Stop the time of a breath of air and swing it. Nothing can stop it or turn it: it flies 22 cells, takes the limbs off anyone hostile in its path, through any armour, and cuts through walls and trees. Needs Lion's Heart running.</description>
+    <iconPath>ReZero/Abilities/StoppedWind</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.25</warmupTime>
+      <range>22</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TimeStop"><mode>Wind</mode><range>22</range><damage>30</damage><strain>0.04</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_StoppedEarth</defName>
+    <label>stopped earth</label>
+    <description>Kick the ground and stop the time of every grain of sand and stone that flies up. Each one is a bullet nothing can stop: a spray of them across a 60° cone, 14 cells deep, through any armour, punching holes in walls. Needs Lion's Heart running.</description>
+    <iconPath>ReZero/Abilities/StoppedEarth</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>14</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TimeStop"><mode>Stone</mode><range>14</range><damage>9</damage><pellets>14</pellets><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BreathTrap</defName>
+    <label>breath trap</label>
+    <description>Breathe out and stop the time of that breath, leaving it hanging in the air: an invisible trap. The first enemy to walk into it, or right next to it, loses a leg. Up to three at once; each lasts a day. Your side sees a faint shimmer where they are; the enemy sees nothing. Needs Lion's Heart running.</description>
+    <iconPath>ReZero/Abilities/BreathTrap</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>6.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TimeStop"><mode>Trap</mode><strain>0.03</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SendFlying</defName>
+    <label>send flying</label>
+    <description>Touch someone and stop their time, then shove. Free of every rule of the world, they keep going until it wears off: up to 40 cells, punching person-shaped holes through every wall on the way. If they reach the edge of the world first, they're simply gone. Needs Lion's Heart running.</description>
+    <iconPath>ReZero/Abilities/SendFlying</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>6</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TimeStop"><mode>Banish</mode><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

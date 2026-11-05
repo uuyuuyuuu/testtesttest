@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= PANDORA: VAINGLORY ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_NeverCame</defName>
+    <label>Rewrite: Never Came</label>
+    <description>"...and they never came here at all." Remove someone (not one of your own, not a captive) from the map: they were never here. Every wound they dealt here never happened (along with anything else their victims suffered since their first blow), and they are simply somewhere else, as Regulus found himself back home with his wives.</description>
+    <iconPath>ReZero/Spells/NeverCame</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PandoraArt"><art>NeverCame</art><strain>0.35</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Misperceive</defName>
+    <label>Rewrite: Mistaken</label>
+    <description>"...and they saw her where she wasn't." For about an hour, half of the blows and shots people aim at you land on one of their own instead (or on nothing at all).</description>
+    <iconPath>ReZero/Spells/Misperceive</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>6</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PandoraArt"><art>Misperceive</art><strain>0.15</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Deceive</defName>
+    <label>Rewrite: Deceived</label>
+    <description>"...and every friend he had looked like her." Someone sees their own side as you, and goes for them.</description>
+    <iconPath>ReZero/Spells/Deceive</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <displayOrder>7</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PandoraArt"><art>Deceive</art><strain>0.12</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Narrate</defName>
+    <label>Rewrite: Narration</label>
+    <description>Say how things are, and they are: the fire never started (every fire within 25 cells), the sky was always clear, or the walls were never broken (your buildings within 15 cells, fully repaired).</description>
+    <iconPath>ReZero/Spells/Narrate</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>8</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PandoraArt"><art>Narrate</art><strain>0.1</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CallWitchbeasts</defName>
+    <label>Rewrite: Witchbeasts</label>
+    <description>"...and the witchbeasts came, to wherever she pointed." A pack of Wolgarm arrives from the map edge and heads for the spot, mad for blood. They usually can't bring themselves to bite you.</description>
+    <iconPath>ReZero/Spells/CallWitchbeasts</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>9</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PandoraArt"><art>CallBeasts</art><strain>0.15</strain></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_Misperceived</defName>
+    <label>mistaken</label>
+    <description>Rewritten so that people see her where she isn't: half of the blows meant for her land on someone else of theirs, or on nothing.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(240, 232, 205)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ================= CAPELLA: TRANSMUTATION ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BattleForm</defName>
+    <label>Battle form</label>
+    <description>The form she fights in, which nobody has lived to describe: bigger, harder, heavier, and knitting itself back together as it goes. About an hour.</description>
+    <iconPath>ReZero/Spells/BattleForm</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>20</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>BattleForm</art><strain>0.15</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DemiBeastMake</defName>
+    <label>Make a demi-beast</label>
+    <description>Reshape a corpse into a demi-beast, one of four kinds: a fast crawler, a bloated maw, or a cross of flesh and weapons with blades and spikes growing out of it. It follows you and attacks anything hostile nearby, and it dies with you.</description>
+    <iconPath>ReZero/Spells/DemiBeast</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>21</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetCorpses>true</canTargetCorpses><canTargetItems>true</canTargetItems><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>DemiBeast</art><strain>0.08</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FleshLump</defName>
+    <label>Lump of flesh</label>
+    <description>Touch someone helpless (downed, or your prisoner) and turn them into a lump of flesh with none of the five senses and no sense of self. Alive, and nothing else. Restore Form turns them back.</description>
+    <iconPath>ReZero/Spells/FleshLump</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>22</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>FleshLump</art><strain>0.15</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BelovedFace</defName>
+    <label>Their beloved's face</label>
+    <description>Read who they love most from how they react, then become that person: their face, hair and build (for a day). An enemy seeing it is shaken (worse aim, worse blows) and may go berserk.</description>
+    <iconPath>ReZero/Spells/BelovedFace</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>23</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>BelovedFace</art><strain>0.1</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FleshPocket</defName>
+    <label>Flesh pocket</label>
+    <description>Carry something inside your body: target an item to take it in (one stack), or use it again to take it back out. If you die, it falls out.</description>
+    <iconPath>ReZero/Spells/FleshPocket</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>24</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetItems>true</canTargetItems><canTargetSelf>true</canTargetSelf><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>FleshPocket</art><strain>0</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BelovedChild</defName>
+    <label>Call a beloved child</label>
+    <description>One of the people she took in from around the world, who call her Mother, arrives to serve her.</description>
+    <iconPath>ReZero/Spells/BelovedChild</iconPath>
+    <cooldownTicksRange>420000</cooldownTicksRange>
+    <displayOrder>25</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CapellaArt"><art>BelovedChild</art><strain>0.1</strain></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_BattleForm</defName>
+    <label>battle form</label>
+    <description>The form she fights in: bigger, harder, heavier, and closing its own wounds as it goes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 50, 60)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><regeneration>120</regeneration><showRegenerationStat>true</showRegenerationStat><painFactor>0.5</painFactor><statFactors><MeleeDamageFactor>1.7</MeleeDamageFactor><IncomingDamageFactor>0.7</IncomingDamageFactor><MoveSpeed>1.15</MoveSpeed></statFactors><statOffsets><MeleeHitChance>8</MeleeHitChance></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FleshLump</defName>
+    <label>lump of flesh</label>
+    <description>Transmuted into a lump of flesh: no sight, no hearing, no voice, no movement, no sense of self. Alive. Only the one who did it (or another bearer of that Authority) can turn them back.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(170, 60, 70)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods>
+      <li><capacity>Consciousness</capacity><setMax>0.1</setMax></li>
+      <li><capacity>Sight</capacity><setMax>0</setMax></li>
+      <li><capacity>Hearing</capacity><setMax>0</setMax></li>
+      <li><capacity>Talking</capacity><setMax>0</setMax></li>
+      <li><capacity>Moving</capacity><setMax>0</setMax></li>
+      <li><capacity>Manipulation</capacity><setMax>0</setMax></li>
+    </capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Agitated</defName>
+    <label>agitated</label>
+    <description>Someone they love is standing there, wearing the wrong expression and saying the wrong things. It's eating at them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(230, 120, 130)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><statOffsets><ShootingAccuracyPawn>-8</ShootingAccuracyPawn><MeleeHitChance>-8</MeleeHitChance></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FleshPocket</defName>
+    <label>flesh pocket</label>
+    <description>Something carried inside the body, to be taken out by reshaping the flesh.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_FleshPocket</hediffClass>
+    <defaultLabelColor>(200, 120, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DemiBeastBody</defName>
+    <label>demi-beast</label>
+    <description>A corpse reshaped into flesh and weapons. It follows its maker and dies with them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DemiBeast</hediffClass>
+    <defaultLabelColor>(200, 60, 60)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="AnimalThingBase" Name="RZ_DemiBeastBase" Abstract="True">
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-40</ComfyTemperatureMin>
+      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <PsychicSensitivity>0</PsychicSensitivity>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <thinkTreeMain>RZ_IceSoldier</thinkTreeMain>
+      <intelligence>Animal</intelligence>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <hasCorpse>false</hasCorpse>
+      <hasMeat>false</hasMeat>
+      <lifeExpectancy>1000</lifeExpectancy>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_DemiBeastRace</defName>
+    <label>crawling demi-beast</label>
+    <description>A corpse Capella reshaped into something long and low: black flesh banded in violet, a mouthful of teeth, too many joints. Fast, and it doesn't feel pain.</description>
+    <statBases><MoveSpeed>5.4</MoveSpeed><ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt></statBases>
+    <tools>
+      <li><label>teeth</label><capacities><li>Bite</li></capacities><power>15</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.2</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>10</power><cooldownTime>1.4</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseBodySize>1.0</baseBodySize><baseHealthScale>1.2</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_DemiBeast</defName>
+    <label>crawling demi-beast</label>
+    <race>RZ_DemiBeastRace</race>
+    <combatPower>70</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/DemiBeast/DemiBeastA</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_DemiBeastRaceB</defName>
+    <label>bloated demi-beast</label>
+    <description>A corpse reshaped around a huge round head that is mostly mouth. Slow, heavy and hard to put down.</description>
+    <statBases><MoveSpeed>3.6</MoveSpeed><ArmorRating_Sharp>0.3</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt></statBases>
+    <tools>
+      <li><label>great maw</label><capacities><li>Bite</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>9</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseBodySize>1.4</baseBodySize><baseHealthScale>2.2</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_DemiBeastB</defName>
+    <label>bloated demi-beast</label>
+    <race>RZ_DemiBeastRaceB</race>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/DemiBeast/DemiBeastB</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.8</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_DemiBeastRaceC</defName>
+    <label>bladed demi-beast</label>
+    <description>A corpse reshaped into a cross of flesh and weapons: a great hooked blade growing out of its back, spikes down its spine, a spear-point tail.</description>
+    <statBases><MoveSpeed>4.8</MoveSpeed><ArmorRating_Sharp>0.35</ArmorRating_Sharp><ArmorRating_Blunt>0.15</ArmorRating_Blunt></statBases>
+    <tools>
+      <li><label>back blade</label><capacities><li>Cut</li></capacities><power>22</power><cooldownTime>2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>spear tail</label><capacities><li>Stab</li></capacities><power>16</power><cooldownTime>2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>teeth</label><capacities><li>Bite</li></capacities><power>12</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseBodySize>1.3</baseBodySize><baseHealthScale>1.6</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_DemiBeastC</defName>
+    <label>bladed demi-beast</label>
+    <race>RZ_DemiBeastRaceC</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/DemiBeast/DemiBeastC</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.3</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_DemiBeastRaceD</defName>
+    <label>armoured demi-beast</label>
+    <description>The worst of them: a huge round head, twin hooked blades, spikes, and a spear-point tail. Slow to die and slower to stop.</description>
+    <statBases><MoveSpeed>4.0</MoveSpeed><ArmorRating_Sharp>0.45</ArmorRating_Sharp><ArmorRating_Blunt>0.3</ArmorRating_Blunt></statBases>
+    <tools>
+      <li><label>twin blades</label><capacities><li>Cut</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.45</armorPenetration></li>
+      <li><label>spear tail</label><capacities><li>Stab</li></capacities><power>16</power><cooldownTime>2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>great maw</label><capacities><li>Bite</li></capacities><power>18</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseBodySize>1.7</baseBodySize><baseHealthScale>2.6</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_DemiBeastD</defName>
+    <label>armoured demi-beast</label>
+    <race>RZ_DemiBeastRaceD</race>
+    <combatPower>140</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/DemiBeast/DemiBeastD</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═════════ Re:Patching Together (Gluttony IF) ═════════ -->
+
+  <HediffDef>
+    <defName>RZ_Patchwork</defName>
+    <label>patchwork self</label>
+    <description>Their memories were eaten, and they have been putting themselves back together from the Books of the Dead of the people who knew them. Each book is one piece (half a piece, if the dead barely knew them): who they were, as someone else saw them. The pieces never quite match, and the one assembling them doesn't understand the person they add up to.\n\nThey talk to the dead whose books they read, out loud, as if they were standing right there. Nobody else sees anyone. Reading those lives is hard on a head: they beat theirs against the walls afterwards, and after enough of it the left eye clouds over.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Patchwork</hediffClass>
+    <defaultLabelColor>(0.78, 0.68, 0.96)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>99</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <label>a few pieces</label>
+        <statOffsets><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>patched together</label>
+        <statOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>0.05</MentalBreakThreshold></statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>who they remembered</label>
+        <statOffsets><SocialImpact>0.2</SocialImpact><GlobalLearningFactor>0.1</GlobalLearningFactor><MentalBreakThreshold>0.06</MentalBreakThreshold></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>RZ_AskName</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_AskName</driverClass>
+    <reportString>asking TargetA a question.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>RZ_AskedMyName</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>asked if I knew their name</label>
+        <description>They looked at me and asked, "Hey, do you know my name?" Like the answer mattered more than anything. Like it decided something.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+        <baseOpinionOffset>-12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TheyKnewMe</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>they knew my name</label>
+        <description>They knew me. Someone out there has a piece of who I was.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_NoOneKnows</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>they didn't know me</label>
+        <description>Another one who's never heard of me. Nothing of me to find there.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PhantomCompany</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>good company</label>
+        <description>Everyone was here. We talked about nothing in particular. It was nice.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_LastToDie</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>"you'll be the last"</label>
+        <description>Master said I'll be the very last one. After everybody else. That's practically a confession!</description>
+        <baseMoodEffect>15</baseMoodEffect>
+        <baseOpinionOffset>40</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TalkingToNoOne</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>talking to no one</label>
+        <description>They were laughing and chatting with someone. There was nobody there. They used names, too.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+        <baseOpinionOffset>-5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_OnlyAnswer</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>the only answer</label>
+        <description>There was a problem. Now there isn't. It wasn't a habit; it was the only answer.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <TraitDef>
+    <defName>RZ_MurderHabit</defName>
+    <commonality>0</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>murder became a habit</label>
+        <description>"Murder becomes a habit": once someone has solved a problem by killing, the next time a problem comes up, that's where their mind goes first. {PAWN_nameDef} would say it isn't a habit. It's just that, every time, there's no other answer.\n\nKilling a person lifts {PAWN_possessive} mood instead of weighing on it, and {PAWN_pronoun} feels nothing about executions or killing a friend. Steadier, and a little more precise.</description>
+        <statOffsets>
+          <MentalBreakThreshold>-0.03</MentalBreakThreshold>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+          <MeleeHitChance>2</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_CloudedEye</defName>
+    <label>clouded eye</label>
+    <labelNoun>a clouded eye</labelNoun>
+    <description>Gone hazy and pale from being slammed against stone walls, over and over, after reading other people's lives. It still sees a little, and sometimes, it seems to them, it sees things that aren't there.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.88)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><partEfficiencyOffset>-0.6</partEfficiencyOffset></li></stages>
+  </HediffDef>
+
+  <!-- ═════════ Re:Accreting (Greed IF) ═════════ -->
+
+  <HediffDef>
+    <defName>RZ_GreedContract</defName>
+    <label>contract with Greed</label>
+    <description>A contract with the Witch of Greed. Every morning, tea in her castle of dreams, and her advice on everything; and, once every few days, the power to choose where Return by Death will send them back to.\n\nThe cost is the smile. Each loop, and each moved save point, it gets more practised in the mirror, and a little less theirs. People find it very convincing.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_GreedContract</hediffClass>
+    <defaultLabelColor>(0.88, 0.88, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li><label>newly signed</label></li>
+      <li>
+        <minSeverity>0.25</minSeverity>
+        <label>a practised smile</label>
+        <statOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>-0.03</MentalBreakThreshold></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>the smile in the mirror</label>
+        <statOffsets><SocialImpact>0.2</SocialImpact><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>past counting</label>
+        <statOffsets><SocialImpact>0.3</SocialImpact><MentalBreakThreshold>-0.1</MentalBreakThreshold></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_PractisedSmile</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_GreedContract</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>she's always there</label><description>Whatever happens, there's someone to ask. She always has an answer.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>practised smile</label><description>I practised it in the mirror this morning. It looked fine.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>the smile in the mirror</label><description>Everyone believes it. I'm not sure there's anything behind it any more.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>past counting</label><description>I've lost count of how many times. Why does it always fade?</description><baseMoodEffect>-10</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RZ_EchidnaAdvice</defName>
+    <label>Echidna's advice</label>
+    <description>Over tea in the castle of dreams, the Witch of Greed went through the day ahead with them. She has an answer for everything, and they remember most of it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.88, 0.88, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets><GlobalLearningFactor>0.25</GlobalLearningFactor><ResearchSpeed>0.2</ResearchSpeed><NegotiationAbility>0.15</NegotiationAbility></statOffsets>
+      </li>
+    </stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ═════════ Re:Erring (Pride IF) ═════════ -->
+
+  <HediffDef>
+    <defName>RZ_CounterForEverything</defName>
+    <label>a counter for everything</label>
+    <description>Over and over, they died to the same people, and they remember how every one of those deaths went. Against any kind of enemy that has killed them before, their blows land harder and the enemy's land softer: 8% per death to that kind and 4% per death to that faction, up to half. The counters are carried back through every death.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CounterForEverything</hediffClass>
+    <defaultLabelColor>(0.9, 0.75, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>9999</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li /></stages>
+  </HediffDef>
+
+  <!-- ═════════ Re:Drowning (Wrath IF) ═════════ -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_PandemoniumThrone</defName>
+    <label>Pandemonium throne</label>
+    <description>A tall black throne of the kind the Purge King sat on at Pandemonium, its back worked with the seven-pointed star of the Pleiades. Something in it is older than the chair: once a day, the first blow aimed at whoever sits on it comes to nothing. It took the Sword Saint's first strike once.</description>
+    <thingClass>ReZeroAuthorities.Building_PandemoniumThrone</thingClass>
+    <graphicData>
+      <texPath>Things/ReZero/Buildings/PandemoniumThrone</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.7, 1.7)</drawSize>
+      <shadowData><volume>(0.6, 0.6, 0.5)</volume></shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stuffCategories><li>Metallic</li><li>Woody</li><li>Stony</li></stuffCategories>
+    <costStuffCount>120</costStuffCount>
+    <costList><Gold>25</Gold></costList>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>15</Beauty>
+      <Comfort>0.75</Comfort>
+    </statBases>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2950</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <!-- ═════════ Re:Natsuki Rem (Sloth IF) ═════════ -->
+
+  <ThoughtDef>
+    <defName>RZ_NatsukiFamily</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_NatsukiFamily</workerClass>
+    <stages>
+      <li><label>a quiet life</label><description>Just the two of us, far from everything. Nobody needs saving today.</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>the Natsuki household</label><description>The kids, the noise, burnt breakfast. This is what we ran away for.</description><baseMoodEffect>9</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

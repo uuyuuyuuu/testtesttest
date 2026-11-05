@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ The Sanctuary of Kremaldy ═══════════════ -->
+
+  <WorldObjectDef>
+    <defName>RZ_Sanctuary</defName>
+    <label>Sanctuary of Kremaldy</label>
+    <description>A poor village deep in a forest on the Mathers estate, where half-bloods were once given shelter. A short wooden fence, an old stone gate, and a barrier that half-bloods cannot walk through. At its northern edge stands the tomb of the Witch of Greed, Echidna.</description>
+    <worldObjectClass>ReZeroAuthorities.WorldObject_Sanctuary</worldObjectClass>
+    <texture>World/ReZero/Sanctuary</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/ReZero/SanctuaryExpanding</expandingIconTexture>
+    <expandingIconPriority>75</expandingIconPriority>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <canHaveFaction>false</canHaveFaction>
+    <IncidentTargetTags><li>Map_Misc</li></IncidentTargetTags>
+  </WorldObjectDef>
+
+  <GenStepDef>
+    <defName>RZ_SanctuaryGen</defName>
+    <order>10</order>
+    <genStep Class="ReZeroAuthorities.GenStep_Sanctuary" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>RZ_SanctuaryMap</defName>
+    <genSteps><li>RZ_SanctuaryGen</li></genSteps>
+  </MapGeneratorDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TrialCircle</defName>
+    <label>trial circle</label>
+    <description>A circle cut into the floor of Echidna's tomb. At night, those with the right to take the trials stand in it and are shown things: their past, a present that might have been, a future that might yet be. Only half-bloods and those carrying a Witch Factor are let in. Anyone else gets the tomb's backlash.</description>
+    <thingClass>ReZeroAuthorities.Building_TrialCircle</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <size>(3,3)</size>
+    <graphicData><texPath>Things/ReZero/Sanctuary/TrialCircle</texPath><drawSize>(3.4,3.4)</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_EchidnaCoffin</defName>
+    <label>Echidna's coffin</label>
+    <description>In the room at the back of the tomb: a stone coffin, and inside it a woman with white hair and a black dress who looks only asleep. The Witch of Greed, four hundred years dead. The spells holding the Sanctuary's barrier up are written all over her.</description>
+    <thingClass>ReZeroAuthorities.Building_EchidnaCoffin</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <size>(1,2)</size>
+    <graphicData><texPath>Things/ReZero/Sanctuary/Coffin</texPath><drawSize>(1.3,2.3)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_RyuzuCrystal</defName>
+    <label>Ryuzu's crystal</label>
+    <description>A great pink-white crystal in the middle of Echidna's laboratory. Inside it, eyes closed, a girl who looks exactly like the Ryuzus of the village: Ryuzu Meyer, the original, who gave herself to the barrier's core four hundred years ago.</description>
+    <thingClass>ReZeroAuthorities.Building_RyuzuCrystal</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <size>(2,2)</size>
+    <graphicData><texPath>Things/ReZero/Sanctuary/RyuzuCrystal</texPath><drawSize>(2.4,3.4)</drawSize><drawOffset>(0,0,0.5)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>6</glowRadius><glowColor>(255,190,220,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_TrialPassed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>passed a trial</label><description>The tomb showed me something I didn't want to see, and I looked at it anyway.</description><baseMoodEffect>6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TrialFailed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>failed a trial</label><description>I couldn't look at it. I woke up on the tomb floor, crying.</description><baseMoodEffect>-10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

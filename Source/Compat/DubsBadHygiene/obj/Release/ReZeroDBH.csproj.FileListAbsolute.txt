@@ -1,0 +1,8 @@
+/home/user/ReZeroAuthorities/Compat/DubsBadHygiene/1.6/Assemblies/ReZeroDBH.dll
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/ReZeroDBH.csproj.AssemblyReference.cache
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/ReZeroDBH.GeneratedMSBuildEditorConfig.editorconfig
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/ReZeroDBH.csproj.CoreCompileInputs.cache
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/ReZeroDBH.dll
+/home/user/ReZeroAuthorities/Compat/DubsBadHygiene/1.7/Assemblies/ReZeroDBH.dll
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/refint/ReZeroDBH.dll
+/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/obj/Release/ref/ReZeroDBH.dll

@@ -1,0 +1,935 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneDef>
+    <defName>RZ_Elf</defName>
+    <label>elf blood</label>
+    <labelShortAdj>elven</labelShortAdj>
+    <description>Elf blood. Elves are the longest-lived race there is: they stop ageing once grown and only die if something kills them. Magic was once the province of demi-humans and spirits, and elves most of all: nearly every elf has a working Gate, twice as deep as a human's. Since the Great Calamity they've been hunted nearly to extinction, and the few left hide (the Witch Cult once sheltered them; Gusteko's church would burn them).</description>
+    <iconPath>ReZero/Genes/Elf</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>41</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <statOffsets><PsychicSensitivity>0.25</PsychicSensitivity></statOffsets>
+    <biologicalAgeTickFactorFromAgeCurve><points><li>(20, 1)</li><li>(22, 0)</li></points></biologicalAgeTickFactorFromAgeCurve>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><manaFactor>2</manaFactor></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Giant</defName>
+    <label>giant blood</label>
+    <labelShortAdj>giant</labelShortAdj>
+    <description>Giant blood. Giants once stood four or five metres tall, before the Witch of Sloth killed most of them; their blood has mixed since, and today's giants are only a little over two metres. Still hugely strong and tough, and they live to around a hundred and fifty.</description>
+    <iconPath>ReZero/Genes/Giant</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>42</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><CarryingCapacity>2</CarryingCapacity><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors>
+    <statOffsets><MoveSpeed>-0.3</MoveSpeed></statOffsets>
+    <biologicalAgeTickFactorFromAgeCurve><points><li>(25, 1)</li><li>(26, 0.55)</li></points></biologicalAgeTickFactorFromAgeCurve>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><toughBody>true</toughBody></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Dwarf</defName>
+    <label>dwarf blood</label>
+    <labelShortAdj>dwarven</labelShortAdj><geneClass>ReZeroAuthorities.Gene_Dwarf</geneClass>
+    <description>Dwarf blood. Dwarves are small (many look like children all their lives), physically weak, with small Gates and thin Od. But far more often than anyone else they're born with a Divine Protection: half of them have one.</description>
+    <iconPath>ReZero/Genes/Dwarf</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>43</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>1</biostatMet>
+    <statFactors><MeleeDamageFactor>0.75</MeleeDamageFactor><CarryingCapacity>0.7</CarryingCapacity></statFactors>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><manaFactor>0.6</manaFactor></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_EvilEye</defName>
+    <label>evil eye</label>
+    <labelShortAdj>evil-eyed</labelShortAdj><geneClass>ReZeroAuthorities.Gene_EvilEye</geneClass>
+    <description>The Evil Eye Tribe: an extra eye somewhere on the body, or a strange pair in place of ordinary ones, with a power people mistake for a Divine Protection. Each eye does its own thing, fixed at birth: some bind whoever they look at, some see everything hidden, some wither. Vollachia's nobles hunted the tribe nearly out for refusing to serve.</description>
+    <iconPath>ReZero/Genes/EvilEye</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>44</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Cyclops</defName>
+    <label>cyclops eye</label>
+    <labelShortAdj>cyclops</labelShortAdj>
+    <description>The Cyclops Tribe: giant-like, with one great eye in the middle of the head. It sees further than any other race's, catches the smallest movement, sees heat and gathered mana (nobody hides from it nearby), and even sees feelings as colour.</description>
+    <iconPath>ReZero/Genes/Cyclops</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>45</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <capMods><li><capacity>Sight</capacity><offset>0.35</offset></li></capMods>
+    <statOffsets><ShootingAccuracyPawn>3</ShootingAccuracyPawn><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.15</NegotiationAbility></statOffsets>
+    <statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor></statFactors>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><smellRadius>12.9</smellRadius></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Weaponkin</defName>
+    <label>weaponkin metal</label>
+    <labelShortAdj>weaponkin</labelShortAdj>
+    <description>Weaponkin are born with parts of their bodies metal, and as they grow they shape them into whatever weapon they like: an arm into a blade, sometimes a metal tail. Maybe an offshoot of the steelfolk.</description>
+    <iconPath>ReZero/Genes/Weaponkin</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>46</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp></statOffsets>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_WeaponkinBody</bearerHediff></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Steelfolk</defName>
+    <label>steelfolk body</label>
+    <labelShortAdj>steelfolk</labelShortAdj>
+    <description>Steelfolk are made entirely of stone and metal: far stronger and tougher than anyone else, hardly bleeding, slow. They mostly travel underground and think so differently from people that they're harder to talk to than spirits.</description>
+    <iconPath>ReZero/Genes/Steelfolk</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>47</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <statOffsets><ArmorRating_Sharp>0.45</ArmorRating_Sharp><ArmorRating_Blunt>0.3</ArmorRating_Blunt><ArmorRating_Heat>0.25</ArmorRating_Heat><ToxicResistance>0.5</ToxicResistance><MoveSpeed>-0.4</MoveSpeed><SocialImpact>-0.3</SocialImpact></statOffsets>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_SteelfolkBody</bearerHediff><toughBody>true</toughBody></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_GlowPeople</defName>
+    <label>glintstone brow</label>
+    <labelShortAdj>glow</labelShortAdj>
+    <description>Glow people have a glintstone set in their foreheads, said to take in the soul of everyone they kill: with each it shines brighter, and so do they.</description>
+    <iconPath>ReZero/Genes/GlowPeople</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>48</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <statOffsets><PsychicSensitivity>0.1</PsychicSensitivity></statOffsets>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beastfolk</defName>
+    <label>beast blood</label>
+    <labelShortAdj>beastfolk</labelShortAdj>
+    <description>Beast blood: the dog, cat, wolf, tiger, pig, snake and other beast people. Keener senses (smell above all: they sniff out whoever is hiding nearby), more strength, tougher bodies than humans. Tough enough that a Divine Protection's bodily backlash barely touches them, as Garfiel found.</description>
+    <iconPath>ReZero/Genes/Beastfolk</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>49</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors>
+    <statOffsets><MoveSpeed>0.2</MoveSpeed></statOffsets>
+    <abilities><li>RZ_RoaringWave</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_RoaringWave</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_BeastSenses</bearerHediff><toughBody>true</toughBody><smellRadius>8.9</smellRadius></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Tiger</defName>
+    <label>tiger halfbeast</label>
+    <labelShortAdj>tiger</labelShortAdj>
+    <description>Half- or quarter-blood tiger, like Garfiel: they can beastify into a towering golden tiger four metres long, with strength and toughness beyond anything else they have, slower for its size and liable to lose its reason in a fight. Partial beastification turns just the arms.</description>
+    <iconPath>ReZero/Genes/BeastTiger</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>50</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
+    <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Leopard</defName>
+    <label>leopard halfbeast</label>
+    <labelShortAdj>leopard</labelShortAdj>
+    <description>Half- or quarter-blood leopard, like Frederica: they can beastify into a quadrupedal leopard, much faster and still strong, and never lose their reason. Partial beastification turns just the arms.</description>
+    <iconPath>ReZero/Genes/BeastLeopard</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>51</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
+    <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Wolf</defName>
+    <label>werewolf</label>
+    <labelShortAdj>werewolf</labelShortAdj>
+    <description>Half human, half wolf human: a werewolf. They pass for human, can beastify into a great wolf, and every one is born with the Divine Protection of Ambushing. Vollachia hunted wolf humans for three centuries; they still hide.</description>
+    <iconPath>ReZero/Genes/BeastWolf</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>52</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
+    <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Snake</defName>
+    <label>snake blood</label>
+    <labelShortAdj>snake</labelShortAdj>
+    <description>Snake humans: wounds regenerate, and a venomous bite.</description>
+    <iconPath>ReZero/Genes/BeastSnake</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>53</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_SnakeBody</bearerHediff></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Lizard</defName>
+    <label>lizard blood</label>
+    <labelShortAdj>lizard</labelShortAdj>
+    <description>Lizard humans can take on the colour of what's behind them and simply vanish.</description>
+    <iconPath>ReZero/Genes/BeastLizard</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>54</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
+    <abilities><li>RZ_DPA_Conceal</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_DPA_Conceal</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Mole</defName>
+    <label>mole blood</label>
+    <labelShortAdj>mole</labelShortAdj>
+    <description>Mole humans see in the dark and dig like nothing else (they dug the Everlasting Darkness beneath the border).</description>
+    <iconPath>ReZero/Genes/BeastMole</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>55</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
+    <ignoreDarkness>true</ignoreDarkness>
+    <statFactors><MiningSpeed>1.6</MiningSpeed></statFactors>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Bat</defName>
+    <label>bat blood</label>
+    <labelShortAdj>bat</labelShortAdj>
+    <description>Bat humans see in the dark and hear everything.</description>
+    <iconPath>ReZero/Genes/BeastBat</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>56</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
+    <ignoreDarkness>true</ignoreDarkness>
+    <capMods><li><capacity>Hearing</capacity><offset>0.3</offset></li></capMods>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_Beast_Centaur</defName>
+    <label>centaur blood</label>
+    <labelShortAdj>centaur</labelShortAdj>
+    <description>Centaur people: human above, horse below. Fast, able to carry a great deal, and their javelins, thrown with a horse's momentum, hit as hard as a magic stone cannon. (They're drawn as humans.)</description>
+    <iconPath>ReZero/Genes/BeastCentaur</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>57</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
+    <statOffsets><MoveSpeed>1.2</MoveSpeed></statOffsets>
+    <statFactors><CarryingCapacity>1.8</CarryingCapacity></statFactors>
+    <abilities><li>RZ_CentaurJavelin</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_CentaurJavelin</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_MultiArm</defName>
+    <label>many arms</label>
+    <labelShortAdj>multi-armed</labelShortAdj>
+    <description>The Multi-Arm Tribe: four or five arms (Kurgan, their hero, had eight), often over two metres, blue-skinned, enormously strong, and nearly without magic. Every arm strikes. They work faster too, with hands to spare. (The extra arms aren't drawn.)</description>
+    <iconPath>ReZero/Genes/MultiArm</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>58</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <statFactors><MeleeDamageFactor>1.35</MeleeDamageFactor><GeneralLaborSpeed>1.2</GeneralLaborSpeed><CarryingCapacity>1.4</CarryingCapacity></statFactors>
+    <abilities><li>RZ_ArmFlurry</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_ArmFlurry</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_ExtraArms</bearerHediff><manaFactor>0.3</manaFactor><toughBody>true</toughBody></li></modExtensions>
+  </GeneDef>
+
+  <HediffDef>
+    <defName>RZ_BeastSenses</defName>
+    <label>beast senses</label>
+    <description>A beast person's nose, ears and eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Hearing</capacity><offset>0.25</offset></li><li><capacity>Sight</capacity><offset>0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WeaponkinBody</defName>
+    <label>weaponkin limbs</label>
+    <description>Metal parts of the body, shaped into weapons.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>metal arm-blade</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.45</armorPenetration></li><li><label>metal tail</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.25</armorPenetration></li></tools></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SteelfolkBody</defName>
+    <label>steelfolk body</label>
+    <description>A body of stone and metal: it hardly bleeds, and pain is dull.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><totalBleedFactor>0.2</totalBleedFactor><painFactor>0.6</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SnakeBody</defName>
+    <label>snake body</label>
+    <description>A snake person's body: wounds close on their own, and the bite carries venom.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><regeneration>15</regeneration></li></stages>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>venomous fangs</label><capacities><li>ToxicBite</li></capacities><power>12</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.2</armorPenetration></li></tools></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ExtraArms</defName>
+    <label>extra arms</label>
+    <description>Four or more arms: every one of them strikes, and there are hands to spare for any work.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Manipulation</capacity><offset>0.2</offset></li></capMods></li></stages>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>extra fists</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.15</armorPenetration></li><li><label>extra fists</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.15</armorPenetration></li></tools></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Radiance</defName>
+    <label>glintstone radiance</label>
+    <description>The glintstone in this glow person's brow has taken in the souls of those they've killed, and shines with them. The brighter it is, the stronger they are.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(210, 240, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <stages>
+      <li><label>faint</label><statOffsets><MeleeHitChance>1</MeleeHitChance><ShootingAccuracyPawn>1</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>0.25</minSeverity><label>glowing</label><statOffsets><MeleeHitChance>3</MeleeHitChance><ShootingAccuracyPawn>3</ShootingAccuracyPawn><PsychicSensitivity>0.1</PsychicSensitivity></statOffsets></li>
+      <li><minSeverity>0.5</minSeverity><label>shining</label><statOffsets><MeleeHitChance>5</MeleeHitChance><ShootingAccuracyPawn>5</ShootingAccuracyPawn><PsychicSensitivity>0.2</PsychicSensitivity></statOffsets><statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.8</minSeverity><label>blazing</label><statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>8</ShootingAccuracyPawn><PsychicSensitivity>0.3</PsychicSensitivity></statOffsets><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Beastform_Tiger</defName>
+    <label>golden tiger form</label>
+    <description>Beastified into a towering golden tiger: strength and toughness beyond anything, slower for the size, and the reason slips. In a fight, they may go berserk. Use the ability again to turn back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Beastform</hediffClass>
+    <defaultLabelColor>(255, 210, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>tiger claws</label><capacities><li>Scratch</li></capacities><power>30</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.6</armorPenetration></li><li><label>tiger fangs</label><capacities><li>Bite</li></capacities><power>36</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.7</armorPenetration></li></tools></li></comps>
+    <stages><li><painFactor>0.4</painFactor><hungerRateFactor>2</hungerRateFactor><statFactors><MeleeDamageFactor>2.2</MeleeDamageFactor><IncomingDamageFactor>0.5</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>-0.3</MoveSpeed></statOffsets><capMods><li><capacity>Manipulation</capacity><setMax>0.5</setMax></li></capMods></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.BeastformExt"><kinds><li>Cougar</li></kinds><scale>1.9</scale><color>(1, 0.82, 0.42, 1)</color><berserkChance>0.015</berserkChance></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Beastform_Leopard</defName>
+    <label>leopard form</label>
+    <description>Beastified into a leopard on all fours: much faster, strong, nimble, and the reason holds. Use the ability again to turn back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Beastform</hediffClass>
+    <defaultLabelColor>(255, 210, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>leopard claws</label><capacities><li>Scratch</li></capacities><power>20</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.4</armorPenetration></li><li><label>leopard fangs</label><capacities><li>Bite</li></capacities><power>22</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.45</armorPenetration></li></tools></li></comps>
+    <stages><li><hungerRateFactor>1.5</hungerRateFactor><statFactors><MeleeDamageFactor>1.5</MeleeDamageFactor><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>2.2</MoveSpeed><MeleeDodgeChance>15</MeleeDodgeChance></statOffsets><capMods><li><capacity>Manipulation</capacity><setMax>0.5</setMax></li></capMods></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.BeastformExt"><kinds><li>Cougar</li><li>Lynx</li></kinds><scale>1.35</scale><color>(1, 0.9, 0.62, 1)</color><berserkChance>0</berserkChance></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Beastform_Wolf</defName>
+    <label>wolf form</label>
+    <description>Beastified into a great wolf: fast, strong, and the reason holds. Use the ability again to turn back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Beastform</hediffClass>
+    <defaultLabelColor>(255, 210, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>wolf fangs</label><capacities><li>Bite</li></capacities><power>26</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.5</armorPenetration></li><li><label>wolf claws</label><capacities><li>Scratch</li></capacities><power>18</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.35</armorPenetration></li></tools></li></comps>
+    <stages><li><hungerRateFactor>1.6</hungerRateFactor><statFactors><MeleeDamageFactor>1.7</MeleeDamageFactor><IncomingDamageFactor>0.7</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>1.6</MoveSpeed></statOffsets><capMods><li><capacity>Manipulation</capacity><setMax>0.5</setMax></li></capMods></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.BeastformExt"><kinds><li>Wolf_Timber</li><li>Warg</li></kinds><scale>1.45</scale><color>(1, 1, 1, 1)</color><berserkChance>0</berserkChance></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BeastArms</defName>
+    <label>beastified arms</label>
+    <description>Just the arms beastified: claws and much heavier blows, without giving up the rest.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 210, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver"><tools><li><label>beast claws</label><capacities><li>Scratch</li></capacities><power>24</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.45</armorPenetration></li></tools></li>
+    </comps>
+    <stages><li><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EarthShield</defName>
+    <label>earth shield</label>
+    <description>A wall of earth thrown up by the Earth Spirit: blows and spells break on it until it crumbles.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_EarthShield</hediffClass>
+    <defaultLabelColor>(200, 170, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EyeWithered</defName>
+    <label>withered by an evil eye</label>
+    <description>An evil eye's look has withered them: sluggish, aching and dull.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(180, 120, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.2</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.25</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Commandment</defName>
+    <label>commandment</label>
+    <description>A commandment from the stars, the Observers who fix fate. Until it's fulfilled this Stargazer is a puppet that lives for it: steadier and colder than they were. Fulfilled, they're glad, and the Observers may reward them (or let them go); failed or defied, the Observers don't forgive it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Commandment</hediffClass>
+    <defaultLabelColor>(200, 210, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MentalBreakThreshold>-0.06</MentalBreakThreshold><SocialImpact>-0.15</SocialImpact></statOffsets></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_CommandmentFulfilled</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>fulfilled the commandment</label><description>The stars asked, and I did it. It's done.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_DefiedTheStars</defName>
+    <durationDays>12</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>failed the stars</label><description>The commandment went unfulfilled. The Observers don't forgive a gazer who strays.</description><baseMoodEffect>-15</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Beastify</defName>
+    <label>Beastify</label>
+    <description>Tap the beast blood and transform fully: a golden tiger, a leopard or a great wolf, depending on the blood. Use it again to turn back. Being downed turns you back too. A tiger may lose its reason in a fight.</description>
+    <iconPath>ReZero/Spells/Beastify</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>720</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>Beastify</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BeastArms</defName>
+    <label>Partial beastification</label>
+    <description>Beastify just the arms for half a minute: claws, and much heavier blows.</description>
+    <iconPath>ReZero/Spells/BeastArms</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>721</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>BeastArms</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Binding</defName>
+    <label>Binding Eye</label>
+    <description>Fix someone with your evil eye: they're held where they stand for four seconds. The less psychically sensitive shake it off more easily.</description>
+    <iconPath>ReZero/Spells/EvilEyeBinding</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>722</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>15.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>EyeBinding</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Insight</defName>
+    <label>All-Seeing Eye</label>
+    <description>Open your evil eye wide: anyone hidden or invisible within twenty-five cells is revealed.</description>
+    <iconPath>ReZero/Spells/EvilEyeInsight</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>723</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>EyeInsight</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Withering</defName>
+    <label>Withering Eye</label>
+    <description>Look at someone with your evil eye and they wither: sluggish, aching and dulled for half a minute.</description>
+    <iconPath>ReZero/Spells/EvilEyeWithering</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>724</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>15.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>EyeWithering</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CentaurJavelin</defName>
+    <label>Centaur Javelin</label>
+    <description>Hurl a javelin with a horse's momentum behind it: it hits as hard as a magic stone cannon.</description>
+    <iconPath>ReZero/Spells/CentaurJavelin</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>725</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>25.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>Javelin</art><projectile>RZ_Proj_CentaurJavelin</projectile></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ArmFlurry</defName>
+    <label>Many-Arm Flurry</label>
+    <description>Every arm strikes at once: four heavy blows, and the target reels. With a demon cleaver in hand, like Kurgan, they're four great cuts, and the swings throw up a gale that knocks back everyone else in front.</description>
+    <iconPath>ReZero/Spells/ArmFlurry</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>726</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemiArt"><art>ArmFlurry</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_EarthShield</defName>
+    <label>Earth Shield</label>
+    <description>The Earth Spirit throws up a wall of earth around you: it takes blows and spells in your place (90 damage) for twenty seconds.</description>
+    <iconPath>ReZero/Spells/EarthShield</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>727</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_EarthShield</compClass><burden>0.08</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_EarthBurst</defName>
+    <label>Earth Burst</label>
+    <description>The ground in front of you bursts: debris tears into every enemy in a cone eight cells deep and throws them back.</description>
+    <iconPath>ReZero/Spells/EarthBurst</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>728</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_EarthBurst</compClass><burden>0.1</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_TwinShields</defName>
+    <label>twin shields</label>
+    <description>A pair of small, heavy shields worn on the forearms, Garfiel's way of fighting: for punching as much as for blocking. They stop a quarter of the blows and shots aimed at the wielder, and hit like hammers.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/TwinShields</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>5</Mass><WorkToMake>12000</WorkToMake></statBases>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>90</costStuffCount>
+    <equippedStatOffsets><MeleeDodgeChance>5</MeleeDodgeChance></equippedStatOffsets>
+    <tools>
+      <li><label>left shield</label><capacities><li>Blunt</li></capacities><power>17</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+      <li><label>right shield</label><capacities><li>Blunt</li></capacities><power>17</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_CentaurJavelin</defName>
+    <label>javelin</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Javelin</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>34</damageAmountBase><armorPenetrationBase>0.7</armorPenetrationBase><speed>50</speed><stoppingPower>2</stoppingPower></projectile>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_StarsChoose</defName>
+    <label>the stars choose</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_StarsChoose</workerClass>
+    <baseChance>0.08</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>90</minRefireDays>
+  </IncidentDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Elf</defName>
+    <label>elf</label>
+    <description>Elves: ageless, beautiful, and the deepest Gates of any race. Hunted almost out since the Great Calamity.</description>
+    <descriptionShort>Ageless, pointed-eared people with deep Gates.</descriptionShort>
+    <iconPath>ReZero/Genes/Elf</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Elf</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Ears_Pointed</li></lookGenes><factionChance>0.0015</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Giant</defName>
+    <label>giant</label>
+    <description>Giants: over two metres today, once four or five. Enormously strong and long-lived.</description>
+    <descriptionShort>Huge, strong, long-lived people.</descriptionShort>
+    <iconPath>ReZero/Genes/Giant</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Giant</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Body_Hulk</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Dwarf</defName>
+    <label>dwarf</label>
+    <description>Dwarves: small and weak, but half of them are born with a Divine Protection.</description>
+    <descriptionShort>Small, weak people often born with Divine Protections.</descriptionShort>
+    <iconPath>ReZero/Genes/Dwarf</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Dwarf</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Body_Thin</li></lookGenes><factionChance>0.005</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_EvilEye</defName>
+    <label>Evil Eye Tribe</label>
+    <description>The Evil Eye Tribe: each carries an eye with its own power.</description>
+    <descriptionShort>People whose eyes hold strange powers.</descriptionShort>
+    <iconPath>ReZero/Genes/EvilEye</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_EvilEye</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Cyclops</defName>
+    <label>cyclops</label>
+    <description>The Cyclops Tribe: giant-like, one great eye that sees far, sees heat and mana, and reads feelings.</description>
+    <descriptionShort>One-eyed giants who see everything.</descriptionShort>
+    <iconPath>ReZero/Genes/Cyclops</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Cyclops</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Body_Hulk</li></lookGenes><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Weaponkin</defName>
+    <label>weaponkin</label>
+    <description>Weaponkin: born with metal limbs they shape into weapons.</description>
+    <descriptionShort>People with metal limbs shaped into weapons.</descriptionShort>
+    <iconPath>ReZero/Genes/Weaponkin</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Weaponkin</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Tail_Smooth</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Steelfolk</defName>
+    <label>steelfolk</label>
+    <description>Steelfolk: made of stone and metal. Rarely seen above ground.</description>
+    <descriptionShort>People of stone and metal.</descriptionShort>
+    <iconPath>ReZero/Genes/Steelfolk</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Steelfolk</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Skin_SlateGray</li><li>Body_Hulk</li></lookGenes><factionChance>0.0015</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_GlowPeople</defName>
+    <label>glow people</label>
+    <description>Glow people: a glintstone in the brow that drinks in the souls of those they kill.</description>
+    <descriptionShort>People whose brow-stone feeds on the souls they take.</descriptionShort>
+    <iconPath>ReZero/Genes/GlowPeople</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_GlowPeople</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_CatFolk</defName>
+    <label>cat people</label>
+    <description>Cat people: beast people with cat ears and tails.</description>
+    <descriptionShort>Beast people with cat traits.</descriptionShort>
+    <iconPath>ReZero/Genes/Beastfolk</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Ears_Cat</li><li>Tail_Furry</li></lookGenes><factionChance>0.006</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_DogFolk</defName>
+    <label>dog people</label>
+    <description>Dog people: beast people with dog ears and tails.</description>
+    <descriptionShort>Beast people with dog traits.</descriptionShort>
+    <iconPath>ReZero/Genes/Beastfolk</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Ears_Floppy</li><li>Tail_Furry</li></lookGenes><factionChance>0.006</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_PigFolk</defName>
+    <label>pig people</label>
+    <description>Pig and boar people: beast people with pig features.</description>
+    <descriptionShort>Beast people with pig traits.</descriptionShort>
+    <iconPath>ReZero/Genes/Beastfolk</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Ears_Pig</li><li>Nose_Pig</li></lookGenes><factionChance>0.004</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_WolfFolk</defName>
+    <label>wolf people</label>
+    <description>Wolf humans, the wolfin tribe: furred, wolf-headed beast people, hunted by Vollachia for three centuries.</description>
+    <descriptionShort>Furred wolf people, long hunted.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastWolf</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Wolf</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Furskin</li><li>Tail_Furry</li></lookGenes><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Werewolf</defName>
+    <label>werewolf</label>
+    <description>Werewolves: half human, half wolf human. They pass for human, can beastify into a great wolf, and are all born with the Divine Protection of Ambushing.</description>
+    <descriptionShort>Half wolf people who pass for human.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastWolf</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Wolf</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_TigerHalfbeast</defName>
+    <label>tiger halfbeast</label>
+    <description>Tiger halfbeasts, like Garfiel: they pass for human, and can beastify into a golden tiger.</description>
+    <descriptionShort>Half tiger people, like Garfiel.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastTiger</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Tiger</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_LeopardHalfbeast</defName>
+    <label>leopard halfbeast</label>
+    <description>Leopard halfbeasts, like Frederica: they pass for human, and can beastify into a leopard.</description>
+    <descriptionShort>Half leopard people, like Frederica.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastLeopard</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Leopard</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_SnakeFolk</defName>
+    <label>snake people</label>
+    <description>Snake people: regeneration and a venomous bite.</description>
+    <descriptionShort>Beast people with a snake's venom and regeneration.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastSnake</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Snake</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Skin_Green</li><li>Tail_Smooth</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_LizardFolk</defName>
+    <label>lizard people</label>
+    <description>Lizard people: they can fade into what's behind them.</description>
+    <descriptionShort>Beast people who can camouflage.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastLizard</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Lizard</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Tail_Smooth</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_MoleFolk</defName>
+    <label>mole people</label>
+    <description>Mole people: they see in the dark and dig like nothing else.</description>
+    <descriptionShort>Beast people who see in the dark and dig.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastMole</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Mole</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Furskin</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_BatFolk</defName>
+    <label>bat people</label>
+    <description>Bat people: night eyes and sharp ears. They're drawn to rare blood.</description>
+    <descriptionShort>Beast people with night eyes and sharp ears.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastBat</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Bat</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Ears_Pointed</li></lookGenes><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_Centaur</defName>
+    <label>centaur people</label>
+    <description>Centaur people: fast, strong carriers, with javelins that hit like cannon. (Drawn as humans.)</description>
+    <descriptionShort>Fast centaur people with cannon-strong javelins.</descriptionShort>
+    <iconPath>ReZero/Genes/BeastCentaur</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_Beastfolk</li><li>RZ_Beast_Centaur</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.002</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>RZ_X_MultiArm</defName>
+    <label>Multi-Arm Tribe</label>
+    <description>The Multi-Arm Tribe, Kurgan's people: four or five arms, huge, blue-skinned, enormously strong and nearly without magic. (The extra arms aren't drawn.)</description>
+    <descriptionShort>Many-armed blue warriors, Kurgan's people.</descriptionShort>
+    <iconPath>ReZero/Genes/MultiArm</iconPath>
+    <inheritable>true</inheritable>
+    <genes><li>RZ_MultiArm</li></genes>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Body_Hulk</li><li>Skin_Blue</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+  </XenotypeDef>
+
+</Defs>

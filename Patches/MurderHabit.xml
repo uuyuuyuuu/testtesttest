@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- "Murder became a habit": no guilt over executions, innocent deaths or a friend killed. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="KilledMyFriend"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="KilledMyFriend"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KilledMyFriend"]/nullifyingTraits</xpath><value><li>RZ_MurderHabit</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KilledMyFriend"]</xpath><value><nullifyingTraits><li>RZ_MurderHabit</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="KnowGuestExecuted"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="KnowGuestExecuted"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowGuestExecuted"]/nullifyingTraits</xpath><value><li>RZ_MurderHabit</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowGuestExecuted"]</xpath><value><nullifyingTraits><li>RZ_MurderHabit</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="KnowColonistExecuted"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="KnowColonistExecuted"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowColonistExecuted"]/nullifyingTraits</xpath><value><li>RZ_MurderHabit</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowColonistExecuted"]</xpath><value><nullifyingTraits><li>RZ_MurderHabit</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="KnowPrisonerDiedInnocent"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="KnowPrisonerDiedInnocent"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowPrisonerDiedInnocent"]/nullifyingTraits</xpath><value><li>RZ_MurderHabit</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="KnowPrisonerDiedInnocent"]</xpath><value><nullifyingTraits><li>RZ_MurderHabit</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+</Patch>

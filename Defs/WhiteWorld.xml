@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═════════ The white world, past the Corridor of Memories ═════════ -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_WhiteRoomExit</defName>
+    <label>a way out of the white</label>
+    <description>The only thing in the white world that isn't white: a faint outline of a door. Step through it and you wake up in the Taygeta library.</description>
+    <thingClass>ReZeroAuthorities.Building_CorridorWake</thingClass>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/CorridorWake</texPath><drawSize>(1.8,2.8)</drawSize><drawOffset>(0,0,0.8)</drawOffset><color>(0.85,0.85,0.9,0.6)</color></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LouisPresence</defName>
+    <label>Louis</label>
+    <description>A girl in a white dress so thin it's almost not there, her golden hair so long it spills across the white floor like a sea. Blue eyes, a smile with fangs in it. She was born here, in the white world of Od Lagna, and has never once been able to leave; she lives other people's lives instead, the ones her brothers eat for her. She wants to talk to you. She wants very much to know who you are.</description>
+    <thingClass>ReZeroAuthorities.Building_LouisPresence</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Louis</texPath><drawSize>(2.4,2.4)</drawSize><drawOffset>(0,0,0.45)</drawOffset></graphicData>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_LouisClone</defName>
+    <label>Louis, attached</label>
+    <description>A piece of Louis Arneb, made from her Witch Factor and pushed into them. It took some of what they knew (their three best skills, three levels each), and now and then it takes over and walks their body around, delighted with how warm it is.\n\nIt lets go if they win their argument with her in the white world, or meet themselves at the end of their own Books of the Dead.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LouisClone</hediffClass>
+    <defaultLabelColor>(0.96, 0.86, 0.52)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_IdentityBleed</defName>
+    <label>identity bleed</label>
+    <description>Living someone else's whole life from the inside, the edges of their own get blurry: which memories are theirs, which voice in their head. The more books read close together, the worse it gets. It fades with time.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_IdentityBleed</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.9)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.15</severityPerDay></li></comps>
+    <stages>
+      <li><label>blurred edges</label><capMods><li><capacity>Consciousness</capacity><offset>-0.03</offset></li></capMods></li>
+      <li><minSeverity>0.4</minSeverity><label>whose life</label><capMods><li><capacity>Consciousness</capacity><offset>-0.08</offset></li></capMods><statOffsets><MentalBreakThreshold>0.05</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>0.75</minSeverity><label>lost in someone else</label><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods><statOffsets><MentalBreakThreshold>0.1</MentalBreakThreshold></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_LouisMind</defName>
+    <label>infant mind</label>
+    <description>What was left of Louis Arneb after the two of her fought in the white world: a mind like a baby's in a girl's body. She says "Uau" and very little else, she clings to whoever's kind to her, and everything is new, so she learns very fast. Hold her hand and point, and she can take you there in an instant.</description>
+    <defaultLabelColor>(0.96, 0.86, 0.52)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods><li><capacity>Talking</capacity><setMax>0.3</setMax></li></capMods>
+        <statOffsets><GlobalLearningFactor>1</GlobalLearningFactor></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_TeleportNausea</defName>
+    <label>teleport sickness</label>
+    <description>Jumped through space holding Louis's hand. The stomach hasn't caught up yet.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods><vomitMtbDays>0.05</vomitMtbDays></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LouisTeleport</defName>
+    <label>"Uau!"</label>
+    <description>Point somewhere she can see, and Louis is there in an instant, along with whoever is standing right beside her holding her hand (they'll feel sick for a while).</description>
+    <iconPath>ReZero/Abilities/LouisTeleport</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_LouisTeleport"/></comps>
+  </AbilityDef>
+
+  <ThoughtDef>
+    <defName>RZ_PastSelfMet</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>caught up with myself</label><description>I met the one who lived through all of it, at the end of my own books. They weren't someone else. They were me, a little way ahead.</description><baseMoodEffect>12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_RelivedDeath</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>5</stackLimit>
+    <stages><li><label>relived my own death</label><description>One of my own Books of the Dead. I watched myself die, and then I was the one dying.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ═════════ Loveless loops, the shadow, the Witch ═════════ -->
+
+  <ThoughtDef>
+    <defName>RZ_NotReturnByDeath</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>this isn't Return by Death</label><description>The same voices. The same red. Again and again, and nobody whispering anything. Compared to this, Return by Death was a kindness.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_EveryoneHereThought</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>if everyone were here</label><description>I asked myself what everyone else would do. They answered. I'm not alone in here.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RZ_EveryoneHere</defName>
+    <label>everyone's here</label>
+    <description>"If everyone else were here, what would they do?" Every one of them, answering in their head. Past the ten seconds of despair, to the eleventh, and beyond.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.92, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <capMods><li><capacity>Consciousness</capacity><offset>0.1</offset></li><li><capacity>Moving</capacity><offset>0.1</offset></li></capMods>
+        <statOffsets><ShootingAccuracyPawn>5</ShootingAccuracyPawn><MeleeHitChance>5</MeleeHitChance><MeleeDodgeChance>8</MeleeDodgeChance><MentalBreakThreshold>-0.2</MentalBreakThreshold></statOffsets>
+      </li>
+    </stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WitchShadow</defName>
+    <label>the Witch, half inside</label>
+    <description>The Witch of Envy lost sight of them, and now that she's found them again she won't let go. Shadows pour out of their body with whatever they feel: at anyone threatening them, and, when they're in despair, at anyone at all. It eases after a couple of days.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WitchShadow</hediffClass>
+    <defaultLabelColor>(0.55, 0.4, 0.9)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><statOffsets><PsychicSensitivity>0.5</PsychicSensitivity></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <IncidentDef>
+    <defName>RZ_Displaced</defName>
+    <label>displaced</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_Displaced</workerClass>
+    <baseChance>0.03</baseChance>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>90</minRefireDays>
+  </IncidentDef>
+
+  <HediffDef>
+    <defName>RZ_VesselCracks</defName>
+    <label>a vessel cracking</label>
+    <description>Reid Astrea, in Roy Alphard's body. A soul like his can only really live in its own: cracks are spreading across this one, over the arms, legs, neck and face, and when they meet, it breaks.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.5, 0.4)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>1.4</severityPerDay></li></comps>
+    <stages>
+      <li><label>hairline cracks</label></li>
+      <li><minSeverity>0.4</minSeverity><label>cracks spreading</label><capMods><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>coming apart</label><capMods><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Manipulation</capacity><offset>-0.2</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+</Defs>

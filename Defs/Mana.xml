@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Mana ================= -->
+
+  <NeedDef>
+    <defName>RZ_Mana</defName>
+    <needClass>ReZeroAuthorities.Need_Mana</needClass>
+    <label>mana</label>
+    <description>Mana drawn in through this person's Gate. Spells spend it, and it refills on its own. Casting without enough pulls Od from the body instead: mana sickness, and the Gate starts to tear.</description>
+    <hediffRequiredAny><li>RZ_Gate</li></hediffRequiredAny>
+    <showOnNeedList>true</showOnNeedList>
+    <major>false</major>
+    <listPriority>45</listPriority>
+    <baseLevel>1</baseLevel>
+  </NeedDef>
+
+  <HediffDef>
+    <defName>RZ_Gate</defName>
+    <label>Gate</label>
+    <description>The Gate: the organ that lets mana in from the world and out again as magic. This one is strong enough to cast with. Its aptitude limits how far its owner can climb (base, El, then Ul spells; Al spells only from grimoires), and its elements decide which spells they can learn. Practice raises them through the ranks.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Gate</hediffClass>
+    <defaultLabelColor>(150, 190, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_GateDormant</defName>
+    <label>dormant Gate</label>
+    <description>A Gate too small to cast with.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_GateDormant</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_OdDrain</defName>
+    <label>Od drain</label>
+    <description>Magic paid for with Od, the body's own life, instead of mana: like mana sickness. It fades with time. Taken too far it kills.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 120, 210)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <initialSeverity>0.001</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>0.6</recoveryPerDay></li>
+    </comps>
+    <stages>
+      <li><label>light</label><painOffset>0.05</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.3</minSeverity><label>sick</label><painOffset>0.15</painOffset><vomitMtbDays>1</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>severe</label><lifeThreatening>true</lifeThreatening><painOffset>0.3</painOffset><vomitMtbDays>0.3</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.35</offset></li><li><capacity>Moving</capacity><offset>-0.25</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= Spell effects ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Shamak</defName>
+    <label>Shamak</label>
+    <description>Wrapped in darkness: no sight, no sound, no sense of where anything is.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(120, 80, 170)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Sight</capacity><setMax>0.1</setMax></li><li><capacity>Hearing</capacity><setMax>0</setMax></li><li><capacity>Moving</capacity><offset>-0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DarknessSleep</defName>
+    <label>swallowed by darkness</label>
+    <description>Swallowed by a forbidden darkness. Unconscious until it lets go.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(120, 80, 170)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Murak</defName>
+    <label>Murak</label>
+    <description>Their weight has been lightened. They move faster and carry more.</description>
+    <defaultLabelColor>(150, 110, 200)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1.2</MoveSpeed></statOffsets><statFactors><CarryingCapacity>1.5</CarryingCapacity></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_YangBlessing</defName>
+    <label>Yang blessing</label>
+    <description>Strengthened by Yang magic, which is notoriously unreliable: how much it gives depends on the caster's state of mind and the mana, and sometimes the strengthened body feels like someone else's. A good mood helps.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_YangBlessing</hediffClass>
+    <defaultLabelColor>(240, 220, 140)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><label>someone else's body</label><statFactors><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.25</minSeverity><label>uneven</label><statOffsets><MoveSpeed>0.25</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.6</minSeverity><label>strong</label><statOffsets><MoveSpeed>0.5</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.9</minSeverity><label>true blessing</label><statOffsets><MoveSpeed>0.8</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.35</MeleeDamageFactor><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Chilled</defName>
+    <label>chilled</label>
+    <description>Chilled to the bone by ice magic. Moving is slow and stiff until it thaws.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 200, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>20</recoveryPerDay></li></comps>
+    <stages>
+      <li><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.4</minSeverity><capMods><li><capacity>Moving</capacity><offset>-0.35</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+  <DamageDef>
+    <defName>RZ_MagicFire</defName>
+    <label>fire magic</label>
+    <workerClass>DamageWorker_Flame</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was burned to death by magic.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>0.2</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Fire</element></li></modExtensions>
+  </DamageDef>
+  <DamageDef>
+    <defName>RZ_MagicIce</defName>
+    <label>ice magic</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was impaled by ice.</deathMessage>
+    <hediff>Stab</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>0.2</defaultArmorPenetration>
+    <additionalHediffs><li><hediff>RZ_Chilled</hediff><severityPerDamageDealt>0.04</severityPerDamageDealt></li></additionalHediffs>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Water</element></li></modExtensions>
+  </DamageDef>
+  <DamageDef>
+    <defName>RZ_MagicWind</defName>
+    <label>wind magic</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was cut apart by the wind.</deathMessage>
+    <hediff>Cut</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>0.2</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Wind</element></li></modExtensions>
+  </DamageDef>
+  <DamageDef>
+    <defName>RZ_MagicEarth</defName>
+    <label>earth magic</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was impaled on stone.</deathMessage>
+    <hediff>Stab</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>0.2</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Earth</element></li></modExtensions>
+  </DamageDef>
+  <DamageDef>
+    <defName>RZ_MagicCrystal</defName>
+    <label>crystal magic</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was crystallized.</deathMessage>
+    <hediff>Stab</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>0.2</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Yin</element></li></modExtensions>
+  </DamageDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Goa</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>Goa</label>
+    <graphicData><texPath>Things/ReZero/Projectile/FireOrb</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.9</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicFire</damageDef><damageAmountBase>11</damageAmountBase><armorPenetrationBase>0.15</armorPenetrationBase><speed>38</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ElGoa</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>El Goa</label>
+    <graphicData><texPath>Things/ReZero/Projectile/FireOrb</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.4</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicFire</damageDef><damageAmountBase>20</damageAmountBase><armorPenetrationBase>0.25</armorPenetrationBase><speed>34</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Huma</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>Huma</label>
+    <graphicData><texPath>Things/ReZero/Projectile/IceShard</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.9</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicIce</damageDef><damageAmountBase>10</damageAmountBase><armorPenetrationBase>0.25</armorPenetrationBase><speed>45</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ElHuma</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>El Huma</label>
+    <graphicData><texPath>Things/ReZero/Projectile/IceShard</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.4</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicIce</damageDef><damageAmountBase>11</damageAmountBase><armorPenetrationBase>0.35</armorPenetrationBase><speed>45</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Fura</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>Fura</label>
+    <graphicData><texPath>Things/ReZero/Projectile/WindBlade</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.0</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicWind</damageDef><damageAmountBase>10</damageAmountBase><armorPenetrationBase>0.3</armorPenetrationBase><speed>60</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ElFura</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>El Fura</label>
+    <graphicData><texPath>Things/ReZero/Projectile/WindBlade</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.3</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicWind</damageDef><damageAmountBase>13</damageAmountBase><armorPenetrationBase>0.4</armorPenetrationBase><speed>60</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Minya</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Minya</thingClass>
+    <label>Minya</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.3</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicCrystal</damageDef><damageAmountBase>18</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>48</speed><stoppingPower>1.5</stoppingPower></projectile>
+    <modExtensions><li Class="ReZeroAuthorities.MinyaShards"><count>4</count><shard>RZ_Bolt_MinyaShard</shard></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ElMinya</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Minya</thingClass>
+    <label>El Minya</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.1</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicCrystal</damageDef><damageAmountBase>11</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>50</speed><stoppingPower>1</stoppingPower></projectile>
+    <modExtensions><li Class="ReZeroAuthorities.MinyaShards"><count>2</count><shard>RZ_Bolt_MinyaShard</shard></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_MinyaShard</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>Minya shard</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>RZ_MagicCrystal</damageDef><damageAmountBase>6</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>55</speed><stoppingPower>0.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_DonaWall</defName>
+    <label>Dona wall</label>
+    <description>A wall of stone raised by earth magic. It crumbles back into the ground after about a day.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData><texPath>Things/ReZero/DonaWall</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <tickerType>Normal</tickerType>
+    <statBases><MaxHitPoints>350</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <building><isInert>true</isInert><deconstructible>false</deconstructible><claimable>false</claimable></building>
+    <comps><li Class="CompProperties_Lifespan"><lifespanTicks>60000</lifespanTicks></li></comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Fire</defName>
+    <label>grimoire of fire</label>
+    <description>A heavy old book of fire magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the fire element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Fire</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlGoa</spell></li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Water</defName>
+    <label>grimoire of water</label>
+    <description>A heavy old book of water magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the water element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Water</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlHuma</spell></li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Wind</defName>
+    <label>grimoire of wind</label>
+    <description>A heavy old book of wind magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the wind element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Wind</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlFura</spell></li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Earth</defName>
+    <label>grimoire of earth</label>
+    <description>A heavy old book of earth magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the earth element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Earth</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlDona</spell></li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Yin</defName>
+    <label>grimoire of yin</label>
+    <description>A heavy old book of yin magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the yin element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Yin</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlShamak</spell></li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_Grimoire_Yang</defName>
+    <label>grimoire of yang</label>
+    <description>A heavy old book of yang magic. A gifted caster (aptitude Gifted or Prodigy) whose Gate has the yang element can learn its Al-rank spell from it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_Yang</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>2800</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>600</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlYang</spell></li>
+    </comps>
+  </ThingDef>
+</Defs>

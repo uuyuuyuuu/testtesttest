@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneDef>
+    <defName>RZ_Oni</defName>
+    <label>oni blood</label>
+    <labelShortAdj>oni</labelShortAdj>
+    <description>The blood of the Oni Tribe. A body far stronger than a human's, a horn that comes out in battle (far stronger again, claws for nails, wounds closing as they're made, a sense for the intent hidden in mana, and a ferocity that can take over), and a nose for the Witch's miasma: anyone who carries it (a Witch Factor, a cultist, someone she keeps sending back) reeks of it to an oni. The tribe's secret art, Clairvoyance, lets them see through other eyes.
+
+A horn can be cut off. Then the power is locked away behind "shackles", the urge to kill goes, and the stump needs filling with mana by a skilled mage every week or so.</description>
+    <iconPath>ReZero/Genes/Oni</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>20</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor><CarryingCapacity>1.4</CarryingCapacity></statFactors>
+    <statOffsets><PainShockThreshold>0.1</PainShockThreshold></statOffsets>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+
+  <ThoughtDef>
+    <defName>RZ_WitchScent</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_WitchScent</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>reeks of the Witch</label><baseOpinionOffset>-20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TwinPain</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>felt my sister's pain</label><description>Through Synesthesia I felt it: my twin is hurt, badly.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_OniHorn</defName>
+    <label>oni horn</label>
+    <description>The horn is out: far stronger, claws for nails, wounds closing as they're made, intent hidden in mana easier to read. The ferocity comes with it. When it goes back in, the body pays.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OniHorn</hediffClass>
+    <defaultLabelColor>(250, 235, 220)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2400</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver"><tools><li><label>oni claws</label><capacities><li>Scratch</li></capacities><power>17</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.35</armorPenetration></li></tools></li>
+    </comps>
+    <stages><li><statFactors><MeleeDamageFactor>1.6</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>1</MoveSpeed><MeleeHitChance>6</MeleeHitChance><MeleeDodgeChance>10</MeleeDodgeChance></statOffsets><painFactor>0.4</painFactor><regeneration>60</regeneration></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HornSevered</defName>
+    <label>severed horn</label>
+    <description>The horn was cut off. The oni's power is locked behind "shackles" that can only be loosened at a price, and the urge to kill is gone with it. The stump must be filled with mana (Mana Transfer) every week or so, ideally by a master (a prodigy, or a spirit user with four spirits); anyone less leaves the oni drained. Left too long, the mana storms out of it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HornSevered</hediffClass>
+    <defaultLabelColor>(200, 150, 150)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li><label>infused</label></li>
+      <li><minSeverity>0.5</minSeverity><label>pressure building</label><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>storming</label><painOffset>0.15</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.12</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_OniForm</defName>
+    <label>oni form</label>
+    <description>Shackles on a hornless oni's power, loosened a tenth at a time. Each one makes her far stronger, and each one costs blood. When it ends, she collapses.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OniForm</hediffClass>
+    <defaultLabelColor>(255, 140, 140)</defaultLabelColor>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>0.5</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver"><tools><li><label>oni claws</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.35</armorPenetration></li></tools></li>
+    </comps>
+    <stages>
+      <li><label>one shackle</label><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>0.5</MoveSpeed></statOffsets><regeneration>20</regeneration></li>
+      <li><minSeverity>0.15</minSeverity><label>two shackles</label><statFactors><MeleeDamageFactor>1.6</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>0.9</MoveSpeed><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets><regeneration>35</regeneration></li>
+      <li><minSeverity>0.25</minSeverity><label>three shackles</label><statFactors><MeleeDamageFactor>1.9</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>1.3</MoveSpeed><MeleeDodgeChance>14</MeleeDodgeChance><MeleeHitChance>6</MeleeHitChance></statOffsets><regeneration>50</regeneration><painFactor>0.6</painFactor></li>
+      <li><minSeverity>0.35</minSeverity><label>four shackles</label><statFactors><MeleeDamageFactor>2.3</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>1.7</MoveSpeed><MeleeDodgeChance>20</MeleeDodgeChance><MeleeHitChance>9</MeleeHitChance></statOffsets><regeneration>65</regeneration><painFactor>0.45</painFactor></li>
+      <li><minSeverity>0.45</minSeverity><label>half her power</label><statFactors><MeleeDamageFactor>2.8</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>2.2</MoveSpeed><MeleeDodgeChance>26</MeleeDodgeChance><MeleeHitChance>12</MeleeHitChance></statOffsets><regeneration>80</regeneration><painFactor>0.3</painFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_OniRecoil</defName>
+    <label>oni recoil</label>
+    <description>The body paying for an oni's power. At its worst, she can't stand at all.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 140, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>0.8</recoveryPerDay></li></comps>
+    <stages>
+      <li><label>worn</label><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><label>spent</label><capMods><li><capacity>Moving</capacity><offset>-0.45</offset></li><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>collapsed</label><capMods><li><capacity>Moving</capacity><setMax>0.1</setMax></li><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BorrowedHorn</defName>
+    <label>borrowed horn</label>
+    <description>Her twin is acting as her horn through Synesthesia: she can loosen up to five shackles, and each costs far less blood.</description>
+    <defaultLabelColor>(250, 235, 220)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ManaCirculation</defName>
+    <label>disturbed mana circulation</label>
+    <description>Lending her horn to her twin threw her own mana out of balance. Her legs barely answer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.4</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_WindClad</defName>
+    <label>clad in wind</label>
+    <description>Wind magic wrapped around the body: faster, every strike also cuts with wind, and arrows or bullets fired through it fly a third harder.</description>
+    <defaultLabelColor>(150, 240, 170)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>0.6</MoveSpeed><MeleeHitChance>4</MeleeHitChance></statOffsets><statFactors><MeleeCooldownFactor>0.85</MeleeCooldownFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FlowerIllusion</defName>
+    <label>flower illusion</label>
+    <description>A hallucinatory scent on the wind: they see things that aren't there, and can't aim at what is. Somewhere in the illusion is a flower; burn it (any fire on them) and it ends.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(240, 180, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><ShootingAccuracyPawn>0.4</ShootingAccuracyPawn></statFactors><statOffsets><MeleeHitChance>-14</MeleeHitChance></statOffsets><capMods><li><capacity>Sight</capacity><offset>-0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Clairvoyance</defName>
+    <label>clairvoyance strain</label>
+    <description>The cost of seeing through someone else's eyes: veins standing out, blood tears from one eye, legs that won't stop shaking.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManifestHorn</defName>
+    <label>Manifest horn</label>
+    <description>Let the horn out for forty seconds: far stronger, much faster, claws for nails, wounds closing as they're made, a chance to sense an unseen attack coming, and three times the mana drawn from the air. When it goes back in the body pays for it, and an oni in a black mood may lose themselves to the ferocity.</description>
+    <iconPath>ReZero/Spells/OniHorn</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>230</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>Horn</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Shackles</defName>
+    <label>Loosen a shackle</label>
+    <description>Loosen one shackle on a hornless oni's power: a tenth more of it, for thirty seconds (casting again adds another and starts the count again). Every shackle costs blood from where the horn was. Alone, three is all the body takes; with a twin's horn lent, or her contractor's Cor Leonis beside her, five (half her power). When it ends, she collapses.</description>
+    <iconPath>ReZero/Spells/Shackles</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>231</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>Shackles</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LendHorn</defName>
+    <label>Lend horn</label>
+    <description>Through Synesthesia, act as your hornless twin's horn for a day: she can loosen up to five shackles, and each costs far less blood. It throws your own mana out of balance: your legs barely answer for two days.</description>
+    <iconPath>ReZero/Spells/LendHorn</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>232</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>LendHorn</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Clairvoyance_Art</defName>
+    <label>Clairvoyance</label>
+    <description>The Oni Tribe's secret art: see through someone else's eyes, wherever they are on the map, revealing everything around them. Someone of high standing (a prodigy, a Witch Factor) who doesn't trust you can close their heart to it; nobody can be seen through with their eyes shut. You can't defend yourself while you look; blood tears and shaking legs follow.</description>
+    <iconPath>ReZero/Spells/Clairvoyance</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>233</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>49.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>Clairvoyance</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WindClad</defName>
+    <label>Wind Cladding</label>
+    <description>Wrap yourself in wind for a minute: faster, every blow also cuts with wind, and arrows or bullets you fire fly a third harder. (Wind magic, El rank)</description>
+    <iconPath>ReZero/Spells/WindClad</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>148</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>12</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>WindClad</art></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HiddenBlades</defName>
+    <label>Hidden Wind Blades</label>
+    <description>Fix blades of wind in the air over an area for four hours. Nobody can see them; any enemy moving through is cut. (Wind magic, El rank)</description>
+    <iconPath>ReZero/Spells/HiddenBlades</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>149</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.4</mana><xp>12</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>HiddenBlades</art><radius>2.4</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FlowerIllusion</defName>
+    <label>Flower Illusion</label>
+    <description>Carry a hallucinatory flower scent on the wind: enemies in the area see things that aren't there for half a minute, can barely aim and swing wild. Any fire on them burns the flower at the heart of it, and it ends. (Wind magic, El rank)</description>
+    <iconPath>ReZero/Spells/FlowerIllusion</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>150</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.35</mana><xp>12</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>FlowerIllusion</art><radius>3.4</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BloodSpikes</defName>
+    <label>Blood Spikes</label>
+    <description>Freeze the blood pouring out of a bleeding enemy into spikes that impale them and everyone around them. (Water magic, El rank)</description>
+    <iconPath>ReZero/Spells/BloodSpikes</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>108</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>12</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OniArt"><art>BloodSpikes</art><radius>2.4</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_Morningstar</defName>
+    <label>morningstar</label>
+    <description>A huge spiked iron ball on a long chain, the kind Rem swings around with ease. Only someone with an oni's strength handles it lightly: anyone else is slowed by its weight. The chain helps turn aside blows.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Morningstar</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <costList><Steel>120</Steel></costList>
+    <statBases><WorkToMake>16000</WorkToMake><Mass>12</Mass><MaxHitPoints>260</MaxHitPoints></statBases>
+    <equippedStatOffsets><MoveSpeed>-0.4</MoveSpeed><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
+    <recipeMaker><skillRequirements><Crafting>6</Crafting></skillRequirements></recipeMaker>
+    <tools>
+      <li><label>spiked ball</label><capacities><li>Blunt</li></capacities><power>32</power><cooldownTime>3.1</cooldownTime><armorPenetration>0.45</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>16</amount></li></extraMeleeDamages></li>
+      <li><label>chain</label><capacities><li>Blunt</li></capacities><power>11</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_RamWand</defName>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <label>horn wand</label>
+    <description>A slender wand that a great mage fashioned from an oni's severed horn. It channels mana smoothly: the one holding it pays a fifth less for every spell. A light club in a pinch.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/RamWand</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases><Mass>0.3</Mass><MaxHitPoints>120</MaxHitPoints><MarketValue>2400</MarketValue></statBases>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <tools>
+      <li><label>wand</label><capacities><li>Blunt</li></capacities><power>8</power><cooldownTime>1.6</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+</Defs>

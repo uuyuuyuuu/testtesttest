@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- "Numb to death": the sight of death and the dead doesn't reach them any more. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="WitnessedDeathAlly"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="WitnessedDeathAlly"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="WitnessedDeathAlly"]/nullifyingTraits</xpath><value><li>RZ_P_NumbToDeath</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="WitnessedDeathAlly"]</xpath><value><nullifyingTraits><li>RZ_P_NumbToDeath</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="WitnessedDeathNonAlly"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="WitnessedDeathNonAlly"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="WitnessedDeathNonAlly"]/nullifyingTraits</xpath><value><li>RZ_P_NumbToDeath</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="WitnessedDeathNonAlly"]</xpath><value><nullifyingTraits><li>RZ_P_NumbToDeath</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]/nullifyingTraits</xpath><value><li>RZ_P_NumbToDeath</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="ObservedLayingCorpse"]</xpath><value><nullifyingTraits><li>RZ_P_NumbToDeath</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath>
+      <match Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]/nullifyingTraits</xpath><value><li>RZ_P_NumbToDeath</li></value></match>
+      <nomatch Class="PatchOperationAdd"><xpath>Defs/ThoughtDef[defName="ObservedLayingRottingCorpse"]</xpath><value><nullifyingTraits><li>RZ_P_NumbToDeath</li></nullifyingTraits></value></nomatch>
+    </match>
+  </Operation>
+</Patch>

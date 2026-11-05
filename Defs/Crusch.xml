@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= ONE BLOW, ONE HUNDRED FELLED ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HundredFelled</defName>
+    <label>One Blow, One Hundred Felled</label>
+    <description>Wind Reading and wind magic together: one stroke (of a sword, or just a hand) sends an invisible blade of wind at anything you can see, and cuts it. It loses strength with distance and is terrible up close, and stronger still indoors, where there's no room to dodge. Even a creature the size of the White Whale is knocked over. It cuts through armour and through walls too. (Wind magic, El rank; only for the holder of Wind Reading)</description>
+    <iconPath>ReZero/Spells/HundredFelled</iconPath>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <displayOrder>140</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.45</mana><xp>20</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_HundredFelled"><damage>32</damage></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requiresDP>RZ_DP_WindReading</requiresDP></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HundredFelledGale</defName>
+    <label>One Hundred Felled: Gale</label>
+    <description>One Blow, One Hundred Felled let loose in every direction at once: every enemy around you is lifted off their feet, hurled away and slammed into whatever is behind them, senseless for a few seconds. (Wind magic, El rank; only for the holder of Wind Reading)</description>
+    <iconPath>ReZero/Spells/HundredFelledGale</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>141</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.7</mana><xp>20</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_HundredFelled"><gale>true</gale><damage>32</damage><radius>5.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requiresDP>RZ_DP_WindReading</requiresDP></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Updraft</defName>
+    <label>Updraft</label>
+    <description>A gentle, controlled updraft. Cast on an ally (a fallen one, or one in the wrong place), it carries them to your side. Cast on an enemy, it lifts them off their feet and drops them a few cells away, dazed. (Wind magic, El rank)</description>
+    <iconPath>ReZero/Spells/Updraft</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>142</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.25</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Updraft" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= WIND READING ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ReadWind</defName>
+    <label>Read the wind</label>
+    <description>Look at the wind someone gives off: how they really feel, how they feel about you, whether they're in the grip of something. A Witch Factor shows as a black wind. A prisoner read like this has nowhere to hide, and their resistance drops (once a day).</description>
+    <iconPath>ReZero/Spells/ReadWind</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CruschArt"><art>ReadWind</art><burden>0.03</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_WindRead</defName>
+    <label>wind read</label>
+    <description>Someone with Wind Reading has seen straight through them recently.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ================= THE DRAGON EYE ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DragonEye</defName>
+    <label>dragon eye</label>
+    <description>Where the Dragon's Blood curse ate into it, the eye came back golden with a slitted pupil, like a dragon's. Opened, it sees the smallest movements and the formulas of magic as they form: illusions and hidden enemies show, a spell can be cut apart before it's a spell, and a technique can be struck at its "dead spot" and erased. It can't see what has no form at all. Using it is exhausting; overdone, it knocks the user out.</description>
+    <defaultLabelColor>(255, 205, 80)</defaultLabelColor>
+    <stages><li><statOffsets><PsychicSensitivity>0.1</PsychicSensitivity></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DragonEyeOpen</defName>
+    <label>dragon eye open</label>
+    <description>Every small movement seen in time to answer it, and every spell's formula visible as it forms. Not faster: just never surprised. A blade in hand can cut spells apart (60% of the time). Hidden enemies nearby show. Closing it is exhausting.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonEyeOpen</hediffClass>
+    <defaultLabelColor>(255, 205, 80)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MeleeDodgeChance>25</MeleeDodgeChance><MeleeHitChance>10</MeleeHitChance><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OpenDragonEye</defName>
+    <label>Open the Dragon Eye</label>
+    <description>Open the dragon eye for thirty seconds: far harder to hit, far surer to land a blow, hidden enemies within fifteen cells show themselves, and with a blade in hand you cut spells apart before they land. It doesn't make you faster. It's exhausting: overdo it and you pass out.</description>
+    <iconPath>ReZero/Spells/DragonEye</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CruschArt"><art>OpenEye</art><burden>0.1</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DeadSpot</defName>
+    <label>Dead Spot</label>
+    <description>With the dragon eye open, see where the power in a technique flows, and strike its dead spot. Fire goes out; a barrier or a field of magic ice comes apart; on an enemy, a spell still forming falls apart and the magic protecting them is cut away; on an ally, magic holding them (ice, Ol Shamak, magic sleep) is cut free. It does nothing to an Authority, or to an explosion made by other means.</description>
+    <iconPath>ReZero/Spells/DeadSpot</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings><canTargetLocations>true</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CruschArt"><art>DeadSpot</art><burden>0.08</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <!-- ================= THE DRAGON'S BLOOD CURSE ================= -->
+
+  <HediffDef>
+    <defName>RZ_CurseAftermath</defName>
+    <label>curse aftermath</label>
+    <description>The Dragon's Blood curse is gone, and the body it starved remembers. Wasted and ravenous, desperate for water and food.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 120, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>300000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li>
+        <hungerRateFactor>2.5</hungerRateFactor>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.2</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CurseThrob</defName>
+    <label>throbbing black veins</label>
+    <description>Cursed dragon's blood drawn out of someone else, throbbing through the veins. It hurts badly, then fades.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(120, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><painOffset>0.15</painOffset></li>
+      <li><minSeverity>0.5</minSeverity><painOffset>0.35</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_TakeTheCurse</defName>
+    <label>Take the curse</label>
+    <description>Someone who carries the same cursed dragon's blood can draw it out of another by touch. It costs about ten times what it takes: drawing out a little of their curse puts a lot of it into you (or, if the blood has bonded with you, a day of throbbing pain).</description>
+    <iconPath>ReZero/Spells/TakeTheCurse</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CruschArt"><art>TakeCurse</art></li></comps>
+  </AbilityDef>
+
+</Defs>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= MINERVA: MENDING FIST ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MercyBarrage</defName>
+    <label>Barrage of mercy</label>
+    <description>Faster than anyone can follow: from one wounded ally to the next within fifteen cells, a punch for each (up to six), every one of them mended. You end up beside the last.</description>
+    <iconPath>ReZero/Spells/MercyBarrage</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>20</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathArt"><art>MercyBarrage</art><strain>0.15</strain><debt>0.6</debt></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MendingThrow</defName>
+    <label>Mending throw</label>
+    <description>Throw a stone at someone far away: so long as it's your attack, it heals. It mends whoever it hits (wounds, a scar or a lost part).</description>
+    <iconPath>ReZero/Spells/MendingThrow</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>21</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathArt"><art>MendingThrow</art><strain>0.06</strain><projectile>RZ_Bolt_MendingStone</projectile></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WrathSprint</defName>
+    <label>Run</label>
+    <description>Run. Once she starts, no nation's soldiers could keep up: for about ten seconds you move more than twice as fast, and the ground shakes under every step.</description>
+    <iconPath>ReZero/Spells/WrathSprint</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>22</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathArt"><art>Sprint</art><strain>0.03</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DigPitfall</defName>
+    <label>Dig a pitfall</label>
+    <description>The only way you can kill: something that isn't an attack. Dig a hidden pit; the first enemy to step on it falls in (30 damage, stunned). Up to five at a time. Your own side can see them, faintly.</description>
+    <iconPath>ReZero/Spells/DigPitfall</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>23</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>5</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathArt"><art>Pitfall</art><strain>0</strain></li></comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_MendingStone</defName>
+    <thingClass>ReZeroAuthorities.Projectile_MendingStone</thingClass>
+    <label>mending stone</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.6</drawSize><color>(255,170,90)</color></graphicData>
+    <projectile><damageDef>Blunt</damageDef><damageAmountBase>1</damageAmountBase><speed>45</speed></projectile>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_WrathSprint</defName>
+    <label>running</label>
+    <description>Running the way the Witch of Wrath runs: nobody keeps up, and the ground shakes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 170, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statFactors><MoveSpeed>2.4</MoveSpeed></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ================= CARMILLA: FACELESS BRIDE ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BridesGaze</defName>
+    <label>Bride's gaze</label>
+    <description>Hold one person's eyes. They start out already deep in captivation (they stop feeling pain and forget to breathe almost at once), and unless they look away, their heart stops. A tough heart (one of your guards) resists entirely; an iron will only goes halfway.</description>
+    <iconPath>ReZero/Spells/BridesGaze</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>30</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BrideArt"><art>Gaze</art><strain>0.12</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FacelessVeil</defName>
+    <label>Faceless veil</label>
+    <description>For about eight hours, everyone who looks at you sees whoever they love most. Half the blows and shots people aim at you, they can't bring themselves to make, and people near you lose themselves staring far more often.</description>
+    <iconPath>ReZero/Spells/FacelessVeil</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>31</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BrideArt"><art>Veil</art><strain>0.15</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ToughHeart</defName>
+    <label>Choose a guard</label>
+    <description>Make one of your people a guard with a tough heart: they can't be captivated (by you or by anyone else) and fight harder at your side. Up to four.</description>
+    <iconPath>ReZero/Spells/ToughHeart</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>32</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BrideArt"><art>ToughHeart</art><strain>0.05</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Heartstop</defName>
+    <label>Last heartbeat</label>
+    <description>One last beat, and every heart you hold stops with it: anyone captivated by you who is already deep in (forgetting to breathe) dies on the spot; the rest sink much deeper.</description>
+    <iconPath>ReZero/Spells/Heartstop</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>33</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BrideArt"><art>Heartstop</art><strain>0.3</strain></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_FacelessVeil</defName>
+    <label>faceless veil</label>
+    <description>Everyone who looks at her sees whoever they love most. Half the time, they can't bring themselves to strike.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 170, 200)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ToughHeart</defName>
+    <label>tough heart</label>
+    <description>One of the Faceless Bride's guards: a heart tough enough not to be lost to her, or to anyone. Fiercer at her side.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ToughHeart</hediffClass>
+    <defaultLabelColor>(240, 215, 180)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeHitChance>5</MeleeHitChance><MeleeDodgeChance>5</MeleeDodgeChance><MentalBreakThreshold>-0.08</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+</Defs>

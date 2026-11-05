@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Re:Zero ⇄ Dubs Bad Hygiene. Built like the main assembly (-p:RWVersion=1.6|1.7) after it, against the copy of
+    Dubs' BadHygiene.dll, copied into ref/<version> from that mod's own <version>/Assemblies folder (compile-time only;
+    it isn't shipped with this mod). Output goes to
+    Compat/DubsBadHygiene/<version>/Assemblies, which LoadFolders.xml loads only when Dubs Bad Hygiene is active.
+  -->
+  <PropertyGroup>
+    <RWVersion Condition="'$(RWVersion)' == ''">1.7</RWVersion>
+    <TargetFramework Condition="'$(RWVersion)' == '1.7'">net10.0</TargetFramework>
+    <TargetFramework Condition="'$(RWVersion)' != '1.7'">net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ReZeroDBH</AssemblyName>
+    <RootNamespace>ReZeroAuthorities.DBH</RootNamespace>
+    <OutputPath>../../../Compat/DubsBadHygiene/$(RWVersion)/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <NoWarn>CS0649;CS0169;CS0414;NU1603;NU1701</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BadHygiene"><HintPath>ref/$(RWVersion)/BadHygiene.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ReZeroAuthorities"><HintPath>../../../$(RWVersion)/Assemblies/ReZeroAuthorities.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RWVersion)' != '1.7'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.*" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RWVersion)' == '1.7'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

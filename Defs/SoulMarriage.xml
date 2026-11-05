@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>RZ_SoulMarriageArt</defName>
+    <commonality>0.004</commonality>
+    <degreeDatas>
+      <li>
+        <label>Soul Marriage technique</label>
+        <description>[PAWN_nameDef] knows the Soul Marriage technique, a secret art of the old world that most have forgotten. It takes compassion to master. [PAWN_pronoun] can divide [PAWN_possessive] own Od and give it to someone [PAWN_pronoun] loves who loves [PAWN_objective] back, making them terribly strong and nearly impossible to kill. Beloved articles take killing blows in [PAWN_possessive] place, and anything under the technique can be bent to [PAWN_possessive] will or made to explode. [PAWN_possessive] own strength rises and falls with [PAWN_possessive] self-love and conviction.</description>
+      </li>
+    </degreeDatas>
+    <conflictingTraits><li>Psychopath</li></conflictingTraits>
+  </TraitDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SoulBond</defName>
+    <label>Soul Marriage</label>
+    <description>A share of someone's Od, given in love and returned in love. Terribly strong, healing in moments, and once a day a killing blow simply fails to kill. A painless flame burns in the eyes. It only lasts while the love does, both ways.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SoulBond</hediffClass>
+    <defaultLabelColor>(255, 150, 110)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>faint</label><statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor></statFactors><painFactor>0.8</painFactor></li>
+      <li><minSeverity>0.4</minSeverity><label>strong</label><statOffsets><MoveSpeed>0.4</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.5</MeleeDamageFactor><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors><painFactor>0.6</painFactor></li>
+      <li><minSeverity>0.75</minSeverity><label>burning</label><statOffsets><MoveSpeed>0.8</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.9</MeleeDamageFactor><IncomingDamageFactor>0.7</IncomingDamageFactor></statFactors><painFactor>0.4</painFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SoulSelf</defName>
+    <label>Soul Marriage (self)</label>
+    <description>The technique's power over its own user. It rests on self-love and the conviction that what they do is right: in a good mood it makes them formidable; in doubt, their strength collapses.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SoulSelf</hediffClass>
+    <defaultLabelColor>(255, 150, 110)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>doubting</label><statFactors><MeleeDamageFactor>0.8</MeleeDamageFactor><IncomingDamageFactor>1.15</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.3</minSeverity><label>steady</label><statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.65</minSeverity><label>convinced</label><statOffsets><MoveSpeed>0.5</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.6</MeleeDamageFactor><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SoulMarriage</defName>
+    <label>Soul Marriage</label>
+    <description>Divide your Od and give a share of it to someone you love, who loves you back (lovers, spouses, the betrothed and bonded animals always qualify; otherwise both must hold the other in high regard, 40+). They become terribly strong, heal in moments, and once a day survive a killing blow. How strong depends on how deep the love runs and on your own conviction. It ends if the love does. Up to six at once. Use it on someone already bound to release them.</description>
+    <iconPath>ReZero/Spells/SoulMarriage</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SoulArt"><art>Marry</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BelovedArticle</defName>
+    <label>Beloved article</label>
+    <description>Pour the technique into something you carry or wear and love: jewellery, a gift, a weapon you've kept for years. When a blow would kill you, a beloved article takes it instead and breaks. Up to five.</description>
+    <iconPath>ReZero/Spells/BelovedArticle</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>6</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SoulArt"><art>Article</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SoulDetonation</defName>
+    <label>Soul Marriage: detonate</label>
+    <description>Anything under the technique can be made to explode, and doesn't survive it: one of your own buildings or one of your beloved articles. The bigger it is, the bigger the blast. Yorna blew up a castle, and then a city.</description>
+    <iconPath>ReZero/Spells/SoulDetonation</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetItems>true</canTargetItems><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SoulArt"><art>Detonate</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SoulReshape</defName>
+    <label>Soul Marriage: bend the world</label>
+    <description>Bend one of your own buildings to your will: it tears itself apart and hurls itself at up to four enemies within 15 cells, battering and staggering them. (Yorna threw whole buildings at the Witch's shadow.)</description>
+    <iconPath>ReZero/Spells/SoulReshape</iconPath>
+    <cooldownTicksRange>7500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetItems>false</canTargetItems><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SoulArt"><art>Reshape</art></li></comps>
+  </AbilityDef>
+
+</Defs>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giddy-Up 2 (and its continuation): which Re:Zero creatures can be ridden.
+     Ground dragons pull carriages and carry riders all over Lugunica, so they're mounts. Divine dragons, witchbeasts,
+     golems, demi-beasts and summoned things never are. Only applied when Giddy-Up is loaded. -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Giddy-Up 2</li>
+      <li>Giddy-Up 2 (Continued)</li>
+      <li>Giddy-up 2</li>
+      <li>Giddy-Up 2 Continued</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAddModExtension">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[defName="RZ_EarthDragonDiana" or defName="RZ_EarthDragonGyrus" or defName="RZ_FlyingDragonBound"]</xpath>
+          <value><li Class="GiddyUp.Mountable" /></value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[defName="RZ_Volcanica" or defName="RZ_Mezoreia" or defName="RZ_WhiteWhale" or defName="RZ_BlackSerpent" or defName="RZ_HungryHorseKing" or defName="RZ_Elgina" or defName="RZ_Guiltylowe" or defName="RZ_SnowBlight" or defName="RZ_Orthrus" or defName="RZ_CourtesanBear" or defName="RZ_CrimsonScorpion" or defName="RZ_GolemRace" or defName="RZ_DemiBeastRace" or defName="RZ_DemiBeastRaceB" or defName="RZ_DemiBeastRaceC" or defName="RZ_DemiBeastRaceD" or defName="RZ_FlyingDragon" or defName="RZ_ShadowFigureRace" or defName="RZ_IceSoldierRace" or defName="RZ_IceBustRace" or defName="RZ_RockPig" or defName="RZ_PuckCatRace" or defName="RZ_BeastOfTheEndRace"]</xpath>
+          <value><li Class="GiddyUp.NotMountable" /></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

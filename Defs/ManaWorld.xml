@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Mana in the body ================= -->
+
+  <HediffDef>
+    <defName>RZ_ManaFlow</defName>
+    <label>mana flowing</label>
+    <description>Mana is moving freely through this person's Gate. Where mana circulates, health follows: wounds close a little faster and illness is fought off better.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <ImmunityGainSpeed>1.1</ImmunityGainSpeed>
+          <InjuryHealingFactor>1.15</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ManaPoisoning</defName>
+    <label>mana poisoning</label>
+    <description>Mana sickness of the worst kind. A broken Gate still drinks mana in from the world, but nothing lets it out again, and it builds up in the Od until the Od breaks down. A quasi-spirit contract can carry the excess away; it can be vented into a stone, slowly; an anti-mana crystal stops it building; a Pseudo-Gate ends it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 120, 210)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <everCurableByItem>false</everCurableByItem>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li><label>building up</label></li>
+      <li><minSeverity>0.3</minSeverity><label>feverish</label><painOffset>0.1</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>Od straining</label><lifeThreatening>true</lifeThreatening><painOffset>0.25</painOffset><vomitMtbDays>1</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li><li><capacity>BloodPumping</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.85</minSeverity><label>Od breaking</label><lifeThreatening>true</lifeThreatening><painOffset>0.4</painOffset><vomitMtbDays>0.3</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.4</offset></li><li><capacity>BloodPumping</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_VentMana</defName>
+    <label>vent mana into a stone</label>
+    <description>Force the mana trapped behind a broken Gate out, slowly and painfully, into a stone. It eases mana poisoning a little, and what comes out is a magic stone.</description>
+    <iconPath>ReZero/Abilities/VentMana</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_VentMana"><relief>0.2</relief></li>
+    </comps>
+  </AbilityDef>
+
+  <RecipeDef>
+    <defName>RZ_InstallPseudoGate</defName>
+    <label>install Pseudo-Gate</label>
+    <description>Build a Gate out of magic crystals and a glintstone, for someone whose own is dormant or broken: Roswaal J. Mathers' research, finished by her grandson. It's weak, it never grows past the simplest spells, and the patient has no say in which elements it takes. But it works, and it ends mana poisoning.</description>
+    <workerClass>ReZeroAuthorities.Recipe_PseudoGate</workerClass>
+    <jobString>Installing a Pseudo-Gate.</jobString>
+    <workAmount>4500</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>16</workSkillLearnFactor>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <anesthetize>true</anesthetize>
+    <targetsBodyPart>false</targetsBodyPart>
+    <surgerySuccessChanceFactor>0.85</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.08</deathOnFailedSurgeryChance>
+    <skillRequirements><Medicine>8</Medicine></skillRequirements>
+    <recipeUsers><li>Human</li></recipeUsers>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>RZ_MagicCrystal</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>RZ_Glintstone</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>RZ_MagicCrystal</li><li>RZ_Glintstone</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- ================= Miasma ================= -->
+
+  <HediffDef>
+    <defName>RZ_MiasmaSickness</defName>
+    <label>miasma</label>
+    <description>Contaminated mana in the body. It works on the mind first: unease, then nightmares, then madness, and at its worst a despair that turns people on themselves. It drains away once the source is gone. Witch Factor bearers and cultists are hardened to it; someone the Witch keeps sending back feels nothing at all.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_MiasmaSickness</hediffClass>
+    <defaultLabelColor>(110, 80, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.4</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>uneasy</label><painOffset>0.03</painOffset></li>
+      <li><minSeverity>0.25</minSeverity><label>nightmares</label><restFallFactor>1.25</restFallFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li>
+        <minSeverity>0.5</minSeverity><label>maddening</label><painOffset>0.1</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods>
+        <mentalStateGivers>
+          <li><mentalState>Wander_Psychotic</mentalState><mtbDays>1.5</mtbDays></li>
+          <li><mentalState>Berserk</mentalState><mtbDays>4</mtbDays></li>
+        </mentalStateGivers>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity><label>despair</label><painOffset>0.2</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li></capMods>
+        <mentalStateGivers>
+          <li><mentalState>Wander_Psychotic</mentalState><mtbDays>0.5</mtbDays></li>
+          <li><mentalState>Berserk</mentalState><mtbDays>1</mtbDays></li>
+        </mentalStateGivers>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_MiasmaStone</defName>
+    <label>magical miasma stone</label>
+    <description>A dark black stone that leaks miasma. Anyone who stays near one starts to lose their mind; plants near it wither; carrying it is worse. Cultists carry them without a second thought. Swallowing one is thought to be lethal, and there's a theory that an animal which takes one in becomes a witchbeast. You can find out.</description>
+    <graphicData><texPath>ReZero/Mana/MiasmaStone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <tickerType>Rare</tickerType>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <statBases><MarketValue>4</MarketValue><Mass>0.6</Mass><Beauty>-8</Beauty><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MiasmaEmitter"><radius>3.9</radius><dose>0.006</dose></li>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Force it down an animal's throat</useLabel></li>
+      <li Class="CompProperties_Targetable"><compClass>ReZeroAuthorities.CompTargetable_MiasmaFeed</compClass></li>
+      <li><compClass>ReZeroAuthorities.CompTargetEffect_MiasmaFeed</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Lagmite and crystals ================= -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_Glintstone</defName>
+    <label>glintstone</label>
+    <description>A small, colourless kind of lagmite, rarer than ordinary magic stones. Spiritual arts users house their spirits in them.\n\nCarried by a caster: two more quasi-spirit slots. And when a caster runs out of mana mid-spell, a carried glintstone pays for it instead of their Od, and shatters.</description>
+    <graphicData><texPath>ReZero/Mana/Glintstone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <statBases><MarketValue>140</MarketValue><Mass>0.05</Mass><Beauty>6</Beauty><MaxHitPoints>80</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_MagicCrystal</defName>
+    <label>magic crystal</label>
+    <description>The purest form of magic stone: a great deal of colourless mana, condensed. A caster can draw three mana from one at once. Magic Crystal Cannons are fed with them, Pseudo-Gates are built from them, and anti-mana crystals need them. Gathered in large numbers they're a bomb that only a core keeps from going off.</description>
+    <graphicData><texPath>ReZero/Mana/MagicCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.85</drawSize></graphicData>
+    <stackLimit>20</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <statBases><MarketValue>320</MarketValue><Mass>0.4</Mass><Beauty>10</Beauty><MaxHitPoints>120</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Draw mana from the crystal</useLabel></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_MagicCrystal</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_CondenseMagicCrystal</defName>
+    <label>condense magic crystal</label>
+    <description>Draw the mana out of eight magic stones until it runs colourless, and condense it into one magic crystal.</description>
+    <jobString>Condensing a magic crystal.</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <recipeUsers><li>CraftingSpot</li><li>TableMachining</li><li>FabricationBench</li></recipeUsers>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <ingredients><li><filter><thingDefs><li>RZ_MagicStone</li></thingDefs></filter><count>8</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_MagicStone</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_MagicCrystal>1</RZ_MagicCrystal></products>
+  </RecipeDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_FireLagmite</defName>
+    <label>fire lagmite</label>
+    <description>A magic stone charged with fire mana: what heats kitchens and baths. They're volatile. Shake one enough and it heats up and goes off, which is why merchants like Otto Suwen bury them as mines and Olbart Dunkelkenn packs them into little bombs.\n\nCarried, it can be thrown (it bursts into fire and blast). Burned or shot, a stack of them explodes.</description>
+    <graphicData><texPath>ReZero/Mana/FireLagmite</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.75</drawSize></graphicData>
+    <stackLimit>25</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <tickerType>Normal</tickerType>
+    <statBases><MarketValue>24</MarketValue><Mass>0.2</Mass><MaxHitPoints>50</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>0.5</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>1.1</explosiveRadius>
+        <explosiveExpandPerStackcount>0.06</explosiveExpandPerStackcount>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+      </li>
+    </comps>
+    <modExtensions><li Class="ReZeroAuthorities.ItemAbility"><ability>RZ_ThrowFireLagmite</ability></li></modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_MakeFireLagmite</defName>
+    <label>charge fire lagmite</label>
+    <description>Soak a magic stone in fuel and heat until it takes the fire into itself. Makes two.</description>
+    <jobString>Charging fire lagmite.</jobString>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <recipeUsers><li>CraftingSpot</li><li>TableMachining</li></recipeUsers>
+    <skillRequirements><Crafting>3</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RZ_MagicStone</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_MagicStone</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_FireLagmite>2</RZ_FireLagmite></products>
+  </RecipeDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_FireLagmite</defName>
+    <label>fire lagmite</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData><texPath>ReZero/Mana/FireLagmite</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.5</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <explosionChanceToStartFire>0.5</explosionChanceToStartFire>
+      <speed>30</speed>
+      <flyOverhead>true</flyOverhead>
+      <ai_IsIncendiary>true</ai_IsIncendiary>
+    </projectile>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThrowFireLagmite</defName>
+    <label>throw fire lagmite</label>
+    <description>Throw a carried fire lagmite. It bursts in fire and blast where it lands.</description>
+    <iconPath>ReZero/Mana/FireLagmite</iconPath>
+    <cooldownTicksRange>150</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ThrowItem"><item>RZ_FireLagmite</item><projectile>RZ_Proj_FireLagmite</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_LagmiteMine</defName>
+    <label>lagmite mine</label>
+    <description>Two fire lagmites buried just under the surface, ready to be shaken: a merchant's trick. Anyone hostile who steps on it sets it off.</description>
+    <thingClass>Building_TrapExplosive</thingClass>
+    <graphicData><texPath>ReZero/Mana/LagmiteMine</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>Standable</passability>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <statBases><MaxHitPoints>40</MaxHitPoints><WorkToBuild>1200</WorkToBuild><Flammability>1</Flammability><Beauty>-4</Beauty><TrapSpringChance>1</TrapSpringChance></statBases>
+    <costList><RZ_FireLagmite>2</RZ_FireLagmite></costList>
+    <designationCategory>Security</designationCategory>
+    <building><isTrap>true</isTrap><expandHomeArea>false</expandHomeArea><ai_chillDestination>false</ai_chillDestination></building>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <placeWorkers><li>PlaceWorker_NeverAdjacentTrap</li></placeWorkers>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>2.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <startWickHitPointsPercent>0.2</startWickHitPointsPercent>
+        <wickTicks>15</wickTicks>
+        <chanceToStartFire>0.6</chanceToStartFire>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_NightBanisher</defName>
+    <label>Night Banisher</label>
+    <description>Military ammunition built around a lagmite ore: fired into the night sky, it bursts into a second sun that lights a wide area like daytime for hours. Its light comes with illusions: enemies under it see things that aren't there. A gifted caster, or anyone on Hexcel, can bend those illusions, and some of the enemy lose themselves in them entirely.\n\nCarried, it can be fired at a spot.</description>
+    <graphicData><texPath>ReZero/Mana/NightBanisher</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>5</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <statBases><MarketValue>90</MarketValue><Mass>1</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>0.5</Flammability><DeteriorationRate>0.5</DeteriorationRate></statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <modExtensions><li Class="ReZeroAuthorities.ItemAbility"><ability>RZ_LaunchNightBanisher</ability></li></modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_MakeNightBanisher</defName>
+    <label>make Night Banisher</label>
+    <description>Pack a lagmite ore into a shell that bursts high in the air.</description>
+    <jobString>Making a Night Banisher.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers><li>TableMachining</li></recipeUsers>
+    <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RZ_MagicStone</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_MagicStone</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_NightBanisher>1</RZ_NightBanisher></products>
+  </RecipeDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_NightBanisher</defName>
+    <label>Night Banisher</label>
+    <thingClass>ReZeroAuthorities.Projectile_NightBanisher</thingClass>
+    <graphicData><texPath>ReZero/Mana/NightBanisher</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.5</drawSize></graphicData>
+    <projectile>
+      <damageDef>Stun</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <speed>24</speed>
+      <flyOverhead>true</flyOverhead>
+    </projectile>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LaunchNightBanisher</defName>
+    <label>fire Night Banisher</label>
+    <description>Fire a carried Night Banisher. It bursts overhead into a second sun for about four hours, and everyone hostile under it sees illusions.</description>
+    <iconPath>ReZero/Mana/NightBanisher</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ThrowItem"><item>RZ_NightBanisher</item><projectile>RZ_Proj_NightBanisher</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_NightBanisherLight</defName>
+    <label>Night Banisher light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <selectable>false</selectable>
+    <useHitPoints>false</useHitPoints>
+    <graphicData><texPath>ReZero/Effects/Fx/Glow</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>4</drawSize><color>(255, 245, 210)</color></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>28</glowRadius><overlightRadius>14</overlightRadius><glowColor>(255, 248, 225, 0)</glowColor></li>
+      <li Class="CompProperties_Lifespan"><lifespanTicks>10000</lifespanTicks></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_BanisherIllusion</defName>
+    <label>Night Banisher illusions</label>
+    <description>The Night Banisher's light brought illusions with it: shapes that aren't there, distances that are wrong.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500~5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Sight</capacity><offset>-0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <!-- ================= Lamps, crystals, stones ================= -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_CrystalLamp</defName>
+    <label>crystal lamp</label>
+    <description>A lamp built around a crystal that drinks in mana and light during the day and gives it back after dark. It needs no power, and it only shines at night.</description>
+    <graphicData><texPath>ReZero/Mana/CrystalLamp</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <designationCategory>Furniture</designationCategory>
+    <statBases><MaxHitPoints>60</MaxHitPoints><WorkToBuild>800</WorkToBuild><Mass>3</Mass><Beauty>5</Beauty><Flammability>0</Flammability></statBases>
+    <costList><RZ_MagicStone>1</RZ_MagicStone><Steel>15</Steel></costList>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <compClass>ReZeroAuthorities.CompGlower_CrystalLamp</compClass>
+        <glowRadius>10</glowRadius>
+        <glowColor>(215, 235, 255, 0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_TimeCrystal</defName>
+    <label>time crystal</label>
+    <description>A crystal that glows and changes colour through the day (blue in the small hours, gold at dawn, white by day, red at dusk, violet in the evening), so anyone can roughly tell the time by it. Nobles keep them in their halls; towns keep them in Time Towers.</description>
+    <graphicData><texPath>ReZero/Mana/TimeCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsArt</li></thingCategories>
+    <designationCategory>Furniture</designationCategory>
+    <statBases><MaxHitPoints>80</MaxHitPoints><WorkToBuild>2000</WorkToBuild><Mass>4</Mass><Beauty>14</Beauty><Flammability>0</Flammability></statBases>
+    <costList><RZ_MagicStone>2</RZ_MagicStone><Silver>40</Silver></costList>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(255, 240, 200, 0)</glowColor></li>
+      <li><compClass>ReZeroAuthorities.CompTimeCrystal</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_AntiManaCrystal</defName>
+    <label>anti-mana crystal</label>
+    <description>A crystal that turns mana back to its colourless, dormant state. Around it, Gates draw no mana from the air, every spell costs twice as much, and magic that hits someone in the field does half as much. It also stops a broken Gate's mana poisoning from building. A counter to hostile casters, and a misery for your own.</description>
+    <graphicData><texPath>ReZero/Mana/AntiManaCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases><MaxHitPoints>200</MaxHitPoints><WorkToBuild>5000</WorkToBuild><Mass>15</Mass><Beauty>2</Beauty><Flammability>0</Flammability></statBases>
+    <costList><RZ_MagicCrystal>2</RZ_MagicCrystal><Steel>60</Steel></costList>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ManaField"><kind>AntiMana</kind><radius>9.9</radius></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_SealingStone</defName>
+    <label>Evil Sealing Stone</label>
+    <description>A stone that looks like any other to anyone without the eye for it. Within a few steps of it, no Authority answers its bearer: their Witch Factor's abilities, Lion's Heart, the hands that catch bullets, all of it falls silent. The only way to keep a Sin Archbishop.</description>
+    <graphicData><texPath>ReZero/Mana/SealingStone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>false</rotatable>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <statBases><MaxHitPoints>400</MaxHitPoints><WorkToBuild>8000</WorkToBuild><Beauty>0</Beauty><Flammability>0</Flammability></statBases>
+    <costList><RZ_Glintstone>1</RZ_Glintstone></costList>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ManaField"><kind>Sealing</kind><radius>4.9</radius></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Magic Crystal Cannon ================= -->
+
+  <ThingDef>
+    <defName>RZ_CrystalCannonGun</defName>
+    <label>magic crystal cannon</label>
+    <description>The cannon itself.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <useHitPoints>false</useHitPoints>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>ReZero/Mana/CrystalCannonTop</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><Mass>40</Mass><AccuracyTouch>0.95</AccuracyTouch><AccuracyShort>0.95</AccuracyShort><AccuracyMedium>0.95</AccuracyMedium><AccuracyLong>0.95</AccuracyLong><RangedWeapon_Cooldown>14</RangedWeapon_Cooldown></statBases>
+    <verbs>
+      <li>
+        <verbClass>ReZeroAuthorities.Verb_CrystalCannon</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>44.9</range>
+        <minRange>4.9</minRange>
+        <warmupTime>3</warmupTime>
+        <burstShotCount>1</burstShotCount>
+        <requireLineOfSight>true</requireLineOfSight>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <targetParams><canTargetLocations>true</canTargetLocations></targetParams>
+      </li>
+    </verbs>
+    <comps><li><compClass>CompEquippable</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_CrystalCannon</defName>
+    <label>Magic Crystal Cannon</label>
+    <description>A small copy of the cannon in Vollachia's Crystal Palace: a crystal's whole charge, amplified and loosed as one beam that goes through everything in its path. One magic crystal a shot.\n\nA store of crystals is a bomb that only the core keeps quiet. If the cannon is destroyed while loaded, it goes up, and the more crystals in it, the bigger the blast.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <graphicData><texPath>ReZero/Mana/CrystalCannonBase</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,2)</drawSize></graphicData>
+    <uiIconPath>ReZero/Mana/CrystalCannonTop</uiIconPath>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.45</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <statBases><MaxHitPoints>420</MaxHitPoints><WorkToBuild>22000</WorkToBuild><Mass>80</Mass><Beauty>-6</Beauty><Flammability>0</Flammability><ShootingAccuracyTurret>0.97</ShootingAccuracyTurret></statBases>
+    <costList><Steel>250</Steel><Plasteel>40</Plasteel><ComponentIndustrial>6</ComponentIndustrial><RZ_MagicCrystal>3</RZ_MagicCrystal></costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <turretGunDef>RZ_CrystalCannonGun</turretGunDef>
+      <turretBurstCooldownTime>14</turretBurstCooldownTime>
+      <turretTopDrawSize>2.6</turretTopDrawSize>
+      <ai_combatDangerous>true</ai_combatDangerous>
+    </building>
+    <placeWorkers><li>PlaceWorker_TurretTop</li></placeWorkers>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Magic crystals</fuelLabel>
+        <fuelGizmoLabel>Crystals</fuelGizmoLabel>
+        <fuelFilter><thingDefs><li>RZ_MagicCrystal</li></thingDefs></fuelFilter>
+        <fuelCapacity>5</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <factorByDifficulty>false</factorByDifficulty>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_CrystalOverload"><baseRadius>2.9</baseRadius><radiusPerCrystal>1.4</radiusPerCrystal></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Bokko fruit and Hexcel ================= -->
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>RZ_BokkoFruit</defName>
+    <label>Bokko fruit</label>
+    <description>A fruit that stimulates the Gate when eaten: a caster who eats one gets a little mana back. It's also the main ingredient in Hexcel, which is why growing it in quantity draws the wrong kind of attention.</description>
+    <graphicData><texPath>ReZero/Mana/BokkoFruit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><MarketValue>3</MarketValue><Mass>0.03</Mass><Nutrition>0.05</Nutrition><DeteriorationRate>6</DeteriorationRate></statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+      <preferability>RawTasty</preferability>
+      <outcomeDoers><li Class="ReZeroAuthorities.IngestionOutcomeDoer_Mana"><mana>0.1</mana></li></outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>RZ_Plant_Bokko</defName>
+    <label>Bokko bush</label>
+    <description>A low bush that bears Bokko fruit, which stimulates the Gate.</description>
+    <graphicData><texPath>ReZero/Mana/BokkoBush</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><MaxHitPoints>85</MaxHitPoints><Nutrition>0.15</Nutrition></statBases>
+    <plant>
+      <immatureGraphicPath>ReZero/Mana/BokkoBushImmature</immatureGraphicPath>
+      <harvestedThingDef>RZ_BokkoFruit</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <harvestTag>Standard</harvestTag>
+      <harvestWork>300</harvestWork>
+      <growDays>8</growDays>
+      <sowWork>200</sowWork>
+      <sowMinSkill>5</sowMinSkill>
+      <sowTags><li>Ground</li><li>Hydroponic</li></sowTags>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <topWindExposure>0.1</topWindExposure>
+      <visualSizeRange>0.4~0.95</visualSizeRange>
+      <purpose>Food</purpose>
+      <humanFoodPlant>true</humanFoodPlant>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="DrugBase">
+    <defName>RZ_HexcelDrug</defName>
+    <label>Hexcel</label>
+    <description>An illegal drug made from Bokko fruit that makes a caster's Gate overflow: half again as much mana, four times the refill, and cheaper spells, for about half a day. The body pays for it. Vessels rupture and bleed, organs tear, and a Gate already worked to its limit tears too. Underground organizations make it anyway.</description>
+    <graphicData><texPath>ReZero/Mana/Hexcel</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <rotatable>false</rotatable>
+    <statBases><WorkToMake>900</WorkToMake><MarketValue>60</MarketValue><Mass>0.01</Mass></statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Hard</drugCategory>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>120</baseIngestTicks>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestHoldOffsetStanding><northDefault><offset>(0.18,0,0)</offset></northDefault></ingestHoldOffsetStanding>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff"><hediffDef>RZ_Hexcel</hediffDef><severity>1</severity></li>
+        <li Class="ReZeroAuthorities.IngestionOutcomeDoer_Mana"><mana>1</mana></li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug"><listOrder>1010</listOrder><overdoseSeverityOffset>0.2~0.4</overdoseSeverityOffset></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_Hexcel</defName>
+    <label>Hexcel</label>
+    <description>Hexcel in the blood: the Gate overflows. Half again as much mana, four times the refill, cheaper spells. Every so often a vessel or an organ gives way.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Hexcel</hediffClass>
+    <defaultLabelColor>(220, 120, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-2</severityPerDay></li></comps>
+    <stages><li><label>overflowing</label><painOffset>0.08</painOffset><capMods><li><capacity>Consciousness</capacity><offset>0.05</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HexcelRupture</defName>
+    <label>Hexcel rupture</label>
+    <labelNoun>a Hexcel rupture</labelNoun>
+    <description>A vessel or organ that tore under the pressure of overflowing mana. It bleeds.</description>
+    <hediffClass>Hediff_Injury</hediffClass>
+    <tendable>true</tendable>
+    <displayWound>true</displayWound>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <labelTendedWell>bandaged</labelTendedWell>
+        <labelTendedWellInner>sutured</labelTendedWellInner>
+        <labelSolidTendedWell>set</labelSolidTendedWell>
+      </li>
+    </comps>
+    <injuryProps>
+      <painPerSeverity>0.0125</painPerSeverity>
+      <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+      <bleedRate>0.08</bleedRate>
+      <canMerge>false</canMerge>
+      <destroyedLabel>Ruptured</destroyedLabel>
+      <destroyedOutLabel>Ruptured</destroyedOutLabel>
+    </injuryProps>
+  </HediffDef>
+
+  <RecipeDef>
+    <defName>RZ_MakeHexcel</defName>
+    <label>make Hexcel</label>
+    <description>Render Bokko fruit down into Hexcel. Illegal almost everywhere.</description>
+    <jobString>Making Hexcel.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <recipeUsers><li>DrugLab</li></recipeUsers>
+    <skillRequirements><Intellectual>5</Intellectual></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RZ_BokkoFruit</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_BokkoFruit</li><li>Neutroamine</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_HexcelDrug>2</RZ_HexcelDrug></products>
+  </RecipeDef>
+
+</Defs>

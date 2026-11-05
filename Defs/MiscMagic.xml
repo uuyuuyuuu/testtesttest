@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= TRAITS ================= -->
+
+  <TraitDef>
+    <defName>RZ_ExplosionFormulas</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>explosion technique</label>
+        <description>{PAWN_nameDef} can hang magic formulas in the air ahead of time: invisible traps that blow up whoever walks into them, or any flame that touches them, each one setting off the next. It takes precise calculation and a calm hand with mana. Anyone who can sense a disturbance in the air's mana sees them coming and gets clear of most of the blast.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_ManaPoisoner</defName>
+    <commonality>0.03</commonality>
+    <degreeDatas>
+      <li>
+        <label>mana poisoner</label>
+        <description>{PAWN_nameDef} was born fouling the mana in the air around {PAWN_objective}. Within fifteen cells, spells cost half again as much and hit 40% softer, whoever casts them. Oni, who live by the mana in their horns, all but choke near {PAWN_objective}.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DreamArts</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>dream arts</label>
+        <description>{PAWN_nameDef} practises dream arts, a forbidden art all but lost to the world, learned by feeling for the Od of sleeping test subjects until they die. {PAWN_pronoun} can stop the mana flowing into someone's Od so they sleep, put a whole crowd to sleep, plant a thought in someone's head, and look through their memories. The less psychically sensitive the target, the likelier they resist.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_OtherworldMagic</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>otherworldly magic</label>
+        <description>{PAWN_nameDef} uses magic that belongs to no element of this world: Musa and El Musa, grey spheres that break any barrier they touch.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= HEDIFFS ================= -->
+
+  <HediffDef>
+    <defName>RZ_ManaPoisoned</defName>
+    <label>poisoned mana</label>
+    <description>The mana in the air here is fouled. An oni breathes it in through the horn and chokes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 170, 120)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods><statFactors><MeleeDamageFactor>0.7</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Hypnotized</defName>
+    <label>hypnotized</label>
+    <description>The mana flowing into their Od has been stopped, and their mind with it. Deeply asleep.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 170, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>7500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ImplantedThought</defName>
+    <label>implanted thought</label>
+    <description>Someone planted a thought in their head with dream arts: for now, they believe they're on that side. It wears off.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ImplantedThought</hediffClass>
+    <defaultLabelColor>(205, 170, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>10000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_MemoriesScoured</defName>
+    <label>memories scoured</label>
+    <description>Someone has been through their memories. A dull headache, and a sense of something taken.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 170, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods><painOffset>0.05</painOffset></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ================= EXPLOSION TECHNIQUE ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SetFormula</defName>
+    <label>Set explosion formula</label>
+    <description>Hang an invisible explosion formula in the air. When an enemy steps next to it, or a flame touches it, it goes off (26 damage, radius 2.4) and sets off any other formulas within six cells. Up to eight at a time; setting a ninth replaces the oldest. You can see your own, faintly.</description>
+    <iconPath>ReZero/Spells/SetFormula</iconPath>
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <displayOrder>340</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>SetFormula</art><mana>0.15</mana><xp>6</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DetonateFormulas</defName>
+    <label>Detonate formulas</label>
+    <description>Set off every explosion formula you've hung on this map, one after another.</description>
+    <iconPath>ReZero/Spells/DetonateFormulas</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>341</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>Detonate</art><mana>0</mana></li></comps>
+  </AbilityDef>
+
+  <!-- ================= DREAM ARTS ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Hypnosis</defName>
+    <label>Hypnosis</label>
+    <description>Stop the mana flowing into someone's Od, and their consciousness goes with it: they sleep for about three hours. The less psychically sensitive they are, the likelier they resist.</description>
+    <iconPath>ReZero/Spells/Hypnosis</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>342</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>Hypnosis</art><mana>0.3</mana><xp>10</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MassSleep</defName>
+    <label>Dream of a town</label>
+    <description>Put everyone in a wide area to sleep at once (not your own side), for about six hours. Each can resist as with hypnosis, a little less easily.</description>
+    <iconPath>ReZero/Spells/MassSleep</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <displayOrder>343</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>MassSleep</art><mana>1.2</mana><xp>25</xp><radius>9.9</radius></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ImplantThought</defName>
+    <label>Implant a thought</label>
+    <description>Plant a thought in someone's head: that you're one of them. For about four hours they join your side and turn on whoever was chasing you. Then it wears off and they go back to their own. Harder to make stick than hypnosis.</description>
+    <iconPath>ReZero/Spells/ImplantThought</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>344</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>Implant</art><mana>0.6</mana><xp>15</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ScourMemories</defName>
+    <label>Scour memories</label>
+    <description>Look through someone's memories for what you want. You learn from their best skill, and a prisoner left with less to hold on to resists recruitment less. Someone awake and on their feet can push you out; someone asleep, downed or held prisoner can't.</description>
+    <iconPath>ReZero/Spells/ScourMemories</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>345</displayOrder>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>Scour</art><mana>0.4</mana><xp>12</xp></li></comps>
+  </AbilityDef>
+
+  <!-- ================= MUSA ================= -->
+
+  <DamageDef>
+    <defName>RZ_MagicMusa</defName>
+    <label>grey magic</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was struck down by grey magic.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>12</defaultDamage>
+    <defaultArmorPenetration>0.3</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Yin</element></li></modExtensions>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Musa</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Musa</thingClass>
+    <label>Musa</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Snowball</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.8</drawSize><color>(180,180,188)</color></graphicData>
+    <projectile><damageDef>RZ_MagicMusa</damageDef><damageAmountBase>12</damageAmountBase><armorPenetrationBase>0.3</armorPenetrationBase><speed>40</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ElMusa</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Musa</thingClass>
+    <label>El Musa</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Snowball</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>2</drawSize><color>(160,160,168)</color></graphicData>
+    <projectile><damageDef>RZ_MagicMusa</damageDef><damageAmountBase>30</damageAmountBase><armorPenetrationBase>0.4</armorPenetrationBase><speed>24</speed><stoppingPower>3</stoppingPower></projectile>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Musa</defName>
+    <label>Musa</label>
+    <description>A grey sphere of magic from no element of this world. It breaks any barrier it touches (Huma veils, magic barriers and domes, yin barriers, EMM) and fields of ice.</description>
+    <iconPath>ReZero/Spells/Musa</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>346</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>Musa</art><mana>0.2</mana><xp>6</xp><projectile>RZ_Bolt_Musa</projectile></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElMusa</defName>
+    <label>El Musa</label>
+    <description>A giant grey sphere, thrown from both hands. It bursts where it lands (radius 2.9), breaking every barrier there and battering everyone near.</description>
+    <iconPath>ReZero/Spells/ElMusa</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>347</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.6</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MiscArt"><art>ElMusa</art><mana>0.6</mana><xp>14</xp><projectile>RZ_Bolt_ElMusa</projectile><radius>2.9</radius></li></comps>
+  </AbilityDef>
+
+</Defs>

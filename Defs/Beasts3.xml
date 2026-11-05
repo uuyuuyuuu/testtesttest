@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Hungry Horse King ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_HungryHorseKing</defName>
+    <label>hungry horse king</label>
+    <description>One of the strongest things living under the Augria Sand Dunes, six or seven metres long (Subaru called them centaurs): a horse's body with a human torso where the head should be, a curved horn growing out of it, and a mouth that splits the torso vertically from chest to belly. No eyes; it hunts by echolocation, and its cry sounds like a human baby's. The fur on its back is always burning, even pulled out, and it throws the fire. It grows back anything it loses, and hardens against whatever hurt it. Only fire stops that: a cauterised wound won't grow back, even when its own flames did it.</description>
+    <statBases>
+      <MoveSpeed>5</MoveSpeed>
+      <MarketValue>2500</MarketValue>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>70</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>horn</label><capacities><li>Stab</li></capacities><power>34</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.5</armorPenetration><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup></li>
+      <li><label>split maw</label><capacities><li>Bite</li></capacities><power>30</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.4</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>front left hoof</label><capacities><li>Blunt</li></capacities><power>20</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup></li>
+      <li><label>front right hoof</label><capacities><li>Blunt</li></capacities><power>20</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithHooves</body>
+      <baseBodySize>6</baseBodySize>
+      <baseHealthScale>6</baseHealthScale>
+      <baseHungerRate>1.2</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>4</maxPreyBodySize>
+      <lifeExpectancy>80</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>horse king meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <ExtremeDesert>0.006</ExtremeDesert>
+        <Desert>0.003</Desert>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_HorseKing" />
+      <li Class="ReZeroAuthorities.CompProperties_ScorpionStinger"><projectile>RZ_Bolt_ElGoa</projectile><interval>240</interval><shots>2</shots><range>22</range></li>
+    </comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_HungryHorseKing</defName>
+    <label>hungry horse king</label>
+    <race>RZ_HungryHorseKing</race>
+    <combatPower>650</combatPower>
+    <ecoSystemWeight>2</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/HorseKing</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>6.5</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <HediffDef>
+    <defName>RZ_Hardened</defName>
+    <label>hardened</label>
+    <description>A Hungry Horse King grows harder against whatever has hurt it, adding to itself as the fight goes on.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 90, 70)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><statFactors><IncomingDamageFactor>0.95</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.3</minSeverity><label>thickened</label><statFactors><IncomingDamageFactor>0.82</IncomingDamageFactor><MeleeDamageFactor>1.15</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.7</minSeverity><label>armoured over</label><statFactors><IncomingDamageFactor>0.65</IncomingDamageFactor><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li>
+    </stages>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.5</severityPerDay></li></comps>
+  </HediffDef>
+
+  <!-- ================= Centipede Coffin ================= -->
+
+  <HediffDef>
+    <defName>RZ_InCoffin</defName>
+    <label>in the Centipede Coffin</label>
+    <description>Riding inside Daphne's Centipede Coffin: an iron maiden on crab legs that goes only where its rider wills it. Moving costs the rider nothing, so she barely gets hungry; the iron keeps most harm out; and there's no mind in it for the Authority of Pride to judge. Bound in its chains, she can't do much with her hands.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(170, 110, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li>
+      <hungerRateFactor>0.2</hungerRateFactor>
+      <statFactors><MoveSpeed>1.8</MoveSpeed><IncomingDamageFactor>0.55</IncomingDamageFactor></statFactors>
+      <capMods><li><capacity>Manipulation</capacity><setMax>0.3</setMax></li></capMods>
+    </li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CentipedeCoffin</defName>
+    <label>Centipede Coffin</label>
+    <description>Climb into the Centipede Coffin, or out of it. Inside, crab legs carry you almost twice as fast; moving costs you nothing, so you barely get hungry; the iron keeps most harm out; and there's no mind in it for Pride to judge. Your hands are bound in its chains.</description>
+    <iconPath>ReZero/Spells/CentipedeCoffin</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>30</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CentipedeCoffin" /></comps>
+  </AbilityDef>
+
+  <!-- ================= Earth dragon: Diana species ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_EarthDragonDiana</defName>
+    <label>earth dragon (Diana)</label>
+    <description>An earth dragon of the Diana species, the first of them, from which every other species was bred: a lesser dragon Volcanica made in Flanders, built to run instead of fly. Like every earth dragon it's born with the Divine Protection of Wind Evasion, so the wind doesn't slow it at all. Dianas are proud, rare and feisty (most won't let anyone ride them) and handle any ground there is. Patrasche is one. Loyal, once won over.</description>
+    <statBases>
+      <MoveSpeed>6.6</MoveSpeed>
+      <MarketValue>1400</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <Wildness>0.85</Wildness>
+      <CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
+      <FilthRate>2</FilthRate>
+    </statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>14</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.15</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>beak</label><capacities><li>Bite</li></capacities><power>15</power><cooldownTime>1.8</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>kick</label><capacities><li>Blunt</li></capacities><power>16</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>1.8</baseHealthScale>
+      <baseHungerRate>0.7</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <packAnimal>true</packAnimal>
+      <herdAnimal>false</herdAnimal>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnTameFailChance>0.25</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.3</manhunterOnDamageChance>
+      <trainability>Advanced</trainability>
+      <petness>0.3</petness>
+      <nuzzleMtbHours>60</nuzzleMtbHours>
+      <gestationPeriodDays>30</gestationPeriodDays>
+      <meatLabel>earth dragon meat</meatLabel>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.3</minAge></li>
+        <li><def>AnimalAdult</def><minAge>0.8</minAge></li>
+      </lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.015</TemperateForest>
+        <AridShrubland>0.015</AridShrubland>
+        <Desert>0.008</Desert>
+        <BorealForest>0.008</BorealForest>
+        <Tundra>0.006</Tundra>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tradeTags><li>AnimalUncommon</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_EarthDragonDiana</defName>
+    <label>earth dragon (Diana)</label>
+    <race>RZ_EarthDragonDiana</race>
+    <combatPower>130</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <wildGroupSize>1~2</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

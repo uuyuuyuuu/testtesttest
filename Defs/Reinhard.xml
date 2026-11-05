@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= REINHARD: EXCESS MANA CIRCULATION CONSTITUTION ================= -->
+
+  <TraitDef>
+    <defName>RZ_ExcessMana</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>excess mana circulation</label>
+        <description>{PAWN_nameDef}'s Gate only lets mana in, never out. {PAWN_pronoun} can't cast a single spell, but the mana of the air pours into {PAWN_objective} all the time: magic barely scratches {PAWN_objective} (15% damage), {PAWN_possessive} body is far stronger than it should be, and if {PAWN_pronoun} wants, nobody near {PAWN_objective} can cast at all. A touch can drain someone into sleep.</description>
+        <statOffsets>
+          <MeleeHitChance>4</MeleeHitChance>
+          <MeleeDodgeChance>6</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+          <MoveSpeed>1.1</MoveSpeed>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_DrawingMana</defName>
+    <label>drawing in mana</label>
+    <description>Pulling every bit of mana out of the air nearby. Nobody within ten cells can cast while this lasts, and spirits can't draw on the air either.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 225, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DrainedSleep</defName>
+    <label>drained</label>
+    <description>Every drop of mana and energy gently drawn out. Asleep, and won't wake for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 225, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- ================= REID: THE HEAVENLY SWORD ================= -->
+
+  <TraitDef>
+    <defName>RZ_HeavenlySword</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>heavenly sword</label>
+        <description>{PAWN_nameDef} has gone past swordsmanship: anything {PAWN_pronoun} holds is a sword, and {PAWN_possessive} hands are too. {PAWN_pronoun} cuts the intangible: Authorities and barriers don't stop {PAWN_possessive} blows, and most spells aimed at {PAWN_objective} are cut in half before they land. Blunt force runs through {PAWN_objective} and out into the ground.</description>
+        <statOffsets>
+          <MeleeHitChance>10</MeleeHitChance>
+          <MeleeDodgeChance>15</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.8</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.7</MeleeCooldownFactor>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= ABILITIES ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RequestDP</defName>
+    <label>Request a Divine Protection</label>
+    <description>Ask the world for the protection this moment needs, and it's granted. Usually. Now and then the request comes back garbled: a different, lesser protection, or nothing. A protection only one person can hold, and someone already does, can't be asked for.</description>
+    <iconPath>ReZero/Spells/RequestDP</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <displayOrder>320</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>RequestDP</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DiscardDP</defName>
+    <label>Discard a Divine Protection</label>
+    <description>Let go of a protection you'd rather not have. It's gone for good, unless you ask for it back. The Sword Saint's own can't be let go of.</description>
+    <iconPath>ReZero/Spells/DiscardDP</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>321</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>DiscardDP</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MaxSlash</defName>
+    <label>Maximum power slash</label>
+    <description>The Sword Saint's whole strength in one swing. The mana is pulled out of the air (every caster nearby is left near-empty), the air freezes, and everything in a wide wedge in front of him is torn apart, buildings too. No ordinary sword survives it. Reid, drawn, does, and the swing goes twice as far, cutting through Authorities.</description>
+    <iconPath>ReZero/Spells/MaxSlash</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>322</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>MaxSlash</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SaintLeap</defName>
+    <label>Sword Saint's leap</label>
+    <description>Jump. Very far, over walls and anyone in the way.</description>
+    <iconPath>ReZero/Spells/SaintLeap</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>323</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>39.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>Leap</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DrawInMana</defName>
+    <label>Draw in mana</label>
+    <description>Pull in all the mana of the air around you, or stop. While it's on, nobody within ten cells can cast a spell.</description>
+    <iconPath>ReZero/Spells/DrawInMana</iconPath>
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <displayOrder>324</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>DrawInMana</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DrainSleep</defName>
+    <label>Drain to sleep</label>
+    <description>A touch, and their mana and strength flow into you. They sleep for about two hours, Gate empty. A spirit drained like this is simply gone.</description>
+    <iconPath>ReZero/Spells/DrainSleep</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>325</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>DrainSleep</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HeavenlySlash</defName>
+    <label>Heavenly slash</label>
+    <description>A swing (sword, chopstick or empty hand, it doesn't matter) that leaves a line of light eighteen cells long. It cuts straight through barriers and Authorities.</description>
+    <iconPath>ReZero/Spells/HeavenlySlash</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>326</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SaintArt"><art>HeavenlySlash</art></li></comps>
+  </AbilityDef>
+
+</Defs>

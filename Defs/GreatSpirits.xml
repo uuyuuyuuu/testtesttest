@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ The Four Great Spirits ═══════════════ -->
+
+  <ThinkTreeDef>
+    <defName>RZ_StoneIdle</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes><li Class="JobGiver_IdleForever" /></subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>RZ_Arbitrator</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
+        <li Class="ReZeroAuthorities.JobGiver_Arbitrator" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- The Stone, Muspel -->
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_MuspelRace</defName>
+    <label>the Stone, Muspel</label>
+    <description>One of the Four Great Spirits: the Stone, Muspel, which governs earth. It looks like a heap of black rock that someone has piled up and walked away from. It has no will, no words and no philosophy that anyone has ever found. Wherever it rests, the land is a Sanctum: things grow, and people mend. It roots itself into the ground it rests on; tear it out, and the land is poorer for it.</description>
+    <statBases>
+      <MoveSpeed>0.5</MoveSpeed>
+      <ComfyTemperatureMin>-273</ComfyTemperatureMin>
+      <ComfyTemperatureMax>500</ComfyTemperatureMax>
+      <ArmorRating_Sharp>1.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.1</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.5</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tools><li><label>stone</label><capacities><li>Blunt</li></capacities><power>20</power><cooldownTime>4</cooldownTime></li></tools>
+    <race>
+      <thinkTreeMain>RZ_StoneIdle</thinkTreeMain>
+      <baseBodySize>6</baseBodySize>
+      <baseHealthScale>40</baseHealthScale>
+      <bloodDef IsNull="True" />
+    </race>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Muspel</defName>
+    <label>the Stone, Muspel</label>
+    <race>RZ_MuspelRace</race>
+    <combatPower>2000</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages><li><bodyGraphicData><texPath>Things/ReZero/GreatSpirits/Muspel</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>4.6</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+
+  <!-- The Sacred Beast, Odglass -->
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_OdglassRace</defName>
+    <label>the Sacred Beast, Odglass</label>
+    <description>One of the Four Great Spirits: the Sacred Beast, Odglass, the Benevolent Mother of the Holy Kingdom of Gusteko. A great white bear, taller standing than a house. Snow falls wherever she is, and she knows everything that happens under it. She chooses the Holy Kings of Gusteko herself, from anyone at all. She doesn't really listen. A benevolent monster: never strike her.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <ComfyTemperatureMin>-273</ComfyTemperatureMin>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.3</ArmorRating_Heat>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>42</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.7</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>jaws</label><capacities><li>Bite</li></capacities><power>48</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.8</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <thinkTreeMain>Animal</thinkTreeMain>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>8</baseBodySize>
+      <baseHealthScale>20</baseHealthScale>
+    </race>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Odglass</defName>
+    <label>the Sacred Beast, Odglass</label>
+    <race>RZ_OdglassRace</race>
+    <combatPower>2500</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages><li><bodyGraphicData><texPath>Things/ReZero/GreatSpirits/Odglass</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>6.5</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+
+  <!-- The Arbitrator, Melakuera -->
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_MelakueraRace</defName>
+    <label>the Arbitrator, Melakuera</label>
+    <description>One of the Four Great Spirits: the Arbitrator, Melakuera, born from a campfire's spark and named for the old man whose fire it was. A winged horse of crimson flame. He keeps peace and order as he understands them: the Witch's spawn must not live, whatever it costs anyone else. He can split himself into seven bodies, each as strong as Puck, and all of them are him.</description>
+    <statBases>
+      <MoveSpeed>5.6</MoveSpeed>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>1000</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>2</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tools>
+      <li><label>burning hooves</label><capacities><li>Blunt</li></capacities><power>17</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.3</armorPenetration><extraMeleeDamages><li><def>Flame</def><amount>6</amount></li></extraMeleeDamages></li>
+      <li><label>burning teeth</label><capacities><li>Bite</li></capacities><power>14</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup><extraMeleeDamages><li><def>Flame</def><amount>5</amount></li></extraMeleeDamages></li>
+    </tools>
+    <race>
+      <thinkTreeMain>RZ_Arbitrator</thinkTreeMain>
+      <body>QuadrupedAnimalWithHooves</body>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>4</baseHealthScale>
+      <bloodDef IsNull="True" />
+    </race>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Melakuera</defName>
+    <label>the Arbitrator, Melakuera</label>
+    <race>RZ_MelakueraRace</race>
+    <combatPower>400</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages><li><bodyGraphicData><texPath>Things/ReZero/GreatSpirits/Melakuera</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.6</drawSize><shaderType>Cutout</shaderType></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+
+  <!-- The Slasher, Zarestia -->
+  <PawnKindDef>
+    <defName>RZ_Zarestia</defName>
+    <label>the Slasher, Zarestia</label>
+    <race>Human</race>
+    <combatPower>1000</combatPower>
+    <isFighter>true</isFighter>
+    <defaultFactionDef>AncientsHostile</defaultFactionDef>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <apparelRequired><li>RZ_Apparel_ZarestiaKimono</li></apparelRequired>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsMoney>0~0</techHediffsMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <skills><li><skill>Melee</skill><range>18~20</range></li></skills>
+    <canBeSapper>false</canBeSapper>
+  </PawnKindDef>
+
+  <!-- ── Bodies ── -->
+  <HediffDef Name="RZ_GreatSpiritBodyBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+  <HediffDef ParentName="RZ_GreatSpiritBodyBase">
+    <defName>RZ_StoneBody</defName>
+    <label>great spirit (the Stone)</label>
+    <description>A Great Spirit at rest. It doesn't move. It doesn't need to.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_StoneBody</hediffClass>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+  <HediffDef ParentName="RZ_GreatSpiritBodyBase">
+    <defName>RZ_MotherBody</defName>
+    <label>great spirit (the Sacred Beast)</label>
+    <description>The Benevolent Mother, passing through. Snow falls around her.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_MotherBody</hediffClass>
+    <stages><li><painFactor>0.3</painFactor></li></stages>
+  </HediffDef>
+  <HediffDef ParentName="RZ_GreatSpiritBodyBase">
+    <defName>RZ_ArbitratorBody</defName>
+    <label>great spirit (the Arbitrator)</label>
+    <description>One of the Arbitrator's seven bodies. All of them are him. Ice bites him harder than anything.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ArbitratorBody</hediffClass>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+  <HediffDef ParentName="RZ_GreatSpiritBodyBase">
+    <defName>RZ_SlasherBody</defName>
+    <label>great spirit (the Slasher)</label>
+    <description>Zarestia, the Most Beautiful Reaper, in a rage. Faster than anyone, tearing the town apart, and holding everyone not fighting her up in the wind. She can't really be beaten, only scattered for a while. Sit down and take it, and she might listen. Alcohol puts her into shock.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SlasherBody</hediffClass>
+    <stages><li>
+      <painFactor>0.2</painFactor>
+      <statOffsets><MoveSpeed>2</MoveSpeed><MeleeHitChance>12</MeleeHitChance><MeleeDodgeChance>25</MeleeDodgeChance></statOffsets>
+      <statFactors><IncomingDamageFactor>0.35</IncomingDamageFactor></statFactors>
+    </li></stages>
+  </HediffDef>
+
+  <!-- ── What they do to people ── -->
+  <HediffDef>
+    <defName>RZ_StoneAnchor</defName>
+    <label>the Stone's anchor</label>
+    <description>Contracted to the Great Spirit Muspel, the way Vollachia did it with its convicts. The Stone has no mind to meet theirs: only an enormous nothing, pouring in all the time. There's nobody left behind the eyes. The Stone stays wherever they are.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.55, 0.45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_StoneWithin</defName>
+    <label>the Stone within</label>
+    <description>They swallowed the Great Spirit Muspel, and didn't burst. The Sanctum goes where they go now: crops grow and people mend around them. Their body is heavier and harder to hurt. Now and then the Stone, which never wanted anything before, wants to survive, and they lash out at everything.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_StoneWithin</hediffClass>
+    <defaultLabelColor>(0.6, 0.55, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><ArmorRating_Blunt>0.25</ArmorRating_Blunt><ArmorRating_Sharp>0.2</ArmorRating_Sharp></statOffsets><statFactors><MoveSpeed>0.9</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_Sanctum</defName>
+    <label>Sanctum</label>
+    <description>On land a Great Spirit rests on: wounds close and sickness passes faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.8, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3000~3000</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li></comps>
+    <stages><li><naturalHealingFactor>1.6</naturalHealingFactor><statOffsets><ImmunityGainSpeed>0.2</ImmunityGainSpeed></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_HolyKing</defName>
+    <label>Holy King</label>
+    <description>Chosen by the Sacred Beast Odglass, as the Holy Kings of Gusteko are. While snow falls on them, they know everything the Benevolent Mother knows: nothing on the map is hidden from them, and their enemies are seen. Every so often, she sends her snow. Strike her, and it's over.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HolyKing</hediffClass>
+    <defaultLabelColor>(0.85, 0.92, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_MotherSees</defName>
+    <label>seen under the snow</label>
+    <description>The snow is falling, and the Benevolent Mother sees everything under it. There's nowhere to hide.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.92, 1)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600~600</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MeleeDodgeChance>-10</MeleeDodgeChance><AimingDelayFactor>0.25</AimingDelayFactor></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_HeldAloft</defName>
+    <label>held aloft</label>
+    <description>Lifted high above the ground in Zarestia's wind, a hostage, and kept carefully out of harm's way until she's done.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 1, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_Enduring</defName>
+    <label>sitting and taking it</label>
+    <description>Sat down in front of the Slasher, not fighting back, and taking whatever she throws. It's what Ricardo did. She won't kill someone who does that, and eventually she may be ready to talk. But if anyone else hits her meanwhile, she stops listening.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 1, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_AlcoholShock</defName>
+    <label>in shock (alcohol)</label>
+    <description>Doused in alcohol, the way the people who once burned her alive did. She can barely move, and everything hurts her more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800~1800</disappearsAfterTicks></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><setMax>0.3</setMax></li><li><capacity>Manipulation</capacity><setMax>0.3</setMax></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RZ_SlasherFavour</defName>
+    <label>Zarestia's favour</label>
+    <description>The Slasher got her Light Sphere back from them, and she's grateful, in her way. The wind is on their side for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 1, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800000~1800000</disappearsAfterTicks></li></comps>
+    <stages><li><statOffsets><MoveSpeed>0.5</MoveSpeed><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <GameConditionDef>
+    <defName>RZ_OdglassSnow</defName>
+    <conditionClass>ReZeroAuthorities.GameCondition_OdglassSnow</conditionClass>
+    <label>the Mother's snow</label>
+    <description>Odglass's snow. Heavy, cold, and the Benevolent Mother knows everything that happens under it.</description>
+    <canBePermanent>false</canBePermanent>
+  </GameConditionDef>
+  <GameConditionDef>
+    <defName>RZ_Uprooted</defName>
+    <conditionClass>ReZeroAuthorities.GameCondition_Uprooted</conditionClass>
+    <label>uprooted earth</label>
+    <description>A Great Spirit's roots have been torn out of this ground. Nothing grows half as well until it recovers.</description>
+    <canBePermanent>false</canBePermanent>
+  </GameConditionDef>
+
+  <ThoughtDef>
+    <defName>RZ_MadeAnAnchor</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingTraits><li>Psychopath</li></nullifyingTraits>
+    <stages><li><label>made someone the Stone's anchor</label><description>We bound a prisoner to the Stone, the way the Empire does. They're still breathing. That's all.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RZ_ArbitratorGrave</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a grave for the Arbitrator</label><description>He came to kill me because of how I look. He's gone now. I'd still like to make him a grave, even with nothing to bury.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <IncidentDef>
+    <defName>RZ_StoneArrives</defName>
+    <label>the Stone stops here</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatSpirit</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+  <IncidentDef>
+    <defName>RZ_MotherVisits</defName>
+    <label>the Benevolent Mother</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatSpirit</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+  <IncidentDef>
+    <defName>RZ_ArbitratorEyes</defName>
+    <label>the Arbitrator's eyes</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatSpirit</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <letterDef>ThreatSmall</letterDef>
+  </IncidentDef>
+  <IncidentDef>
+    <defName>RZ_ShinigamiDisaster</defName>
+    <label>the Shinigami Disaster</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatSpirit</workerClass>
+    <baseChance>1.2</baseChance>
+    <minRefireDays>20</minRefireDays>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+</Defs>

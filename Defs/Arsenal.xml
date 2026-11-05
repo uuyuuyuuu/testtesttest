@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>RZ_Domain</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Domain</label>
+        <description>{PAWN_nameDef} holds an Authority with no Witch Factor behind it, appropriated or inherited, like Al's: the Domain. {PAWN_pronoun} sets a Matrix and expands it around {PAWN_objective}; while {PAWN_pronoun} stays inside, dying only resets time for {PAWN_objective}. {PAWN_pronoun} comes back whole at the Matrix, remembering every way it went wrong. Each loop grinds at the mind, and leaving the Domain ends it. Turned around, it traps someone else in the loops until they break.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_KeenNose</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>keen nose</label>
+        <description>{PAWN_nameDef} was born with an unnaturally sharp sense of smell, like Elsa, Groovy or Todd: {PAWN_pronoun} can smell anyone hiding nearby, and smell fear or a lie on them.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_DomainExpanded</defName>
+    <label>Domain expanded</label>
+    <description>The Matrix is set and the Domain spreads twenty-five cells around it. Die inside it and time resets for this one alone. Leave it and it's gone.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Domain</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DomainRecoil</defName>
+    <label>Domain recoil</label>
+    <description>Every loop shreds something in the mind: exhaustion, pain, a sense of loss. Too much and the Domain won't hold at all. It eases over a few days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.12</initialSeverity>
+    <stages>
+      <li><label>strained</label><painOffset>0.05</painOffset></li>
+      <li><minSeverity>0.4</minSeverity><label>shredded</label><painOffset>0.15</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>breaking</label><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.25</severityPerDay></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Foreknowledge</defName>
+    <label>foreknowledge</label>
+    <description>Every loop in the Domain taught something: where the blow comes from, where the opening is. It's gone when the Domain is.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.15</initialSeverity>
+    <stages>
+      <li><statOffsets><MeleeDodgeChance>6</MeleeDodgeChance><MeleeHitChance>4</MeleeHitChance><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>0.45</minSeverity><label>many loops</label><statOffsets><MeleeDodgeChance>14</MeleeDodgeChance><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>8</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>0.8</minSeverity><label>seen it all</label><statOffsets><MeleeDodgeChance>24</MeleeDodgeChance><MeleeHitChance>12</MeleeHitChance><ShootingAccuracyPawn>12</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DomainTrapped</defName>
+    <label>trapped in a Domain</label>
+    <description>Caught on the Aggressor side of someone's Domain: from the inside it was loop after loop, every escape failing, until the heart gave out. They're barely conscious now.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>7500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BloodMarked</defName>
+    <label>blood-marked</label>
+    <description>Someone's blood is on them, someone with a blood hatchet. Thrown, it'll find them and won't miss.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_BloodMark</hediffClass>
+    <defaultLabelColor>(200, 60, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HealedBy</defName>
+    <label>healed by</label>
+    <description>A healer has touched this person's mana. A healer with the Divine Protection of Water can now reach into their body from outside.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HealedBy</hediffClass>
+    <defaultLabelColor>(140, 200, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PerpetualHealing</defName>
+    <label>perpetual healing</label>
+    <description>Ferris's perpetual healing: the body has been set to keep mending itself, fast, long after the healer has gone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><regeneration>120</regeneration><naturalHealingFactor>3</naturalHealingFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PainNulled</defName>
+    <label>pain shut off</label>
+    <description>A healer has reached into the body and shut the pain off. Careful: they won't feel how badly they're hurt.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_GolemBody</defName>
+    <label>golem</label>
+    <description>A golem raised from a crystal core. It follows whoever raised it, and crumbles when its day is up.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_GolemBody</hediffClass>
+    <defaultLabelColor>(190, 150, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Scoped</defName>
+    <label>scope</label>
+    <description>Yang light gathered in front of the eye: distant enemies come close enough to pick off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><ShootingAccuracyPawn>12</ShootingAccuracyPawn></statOffsets><capMods><li><capacity>Sight</capacity><offset>0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WindShroud</defName>
+    <label>wind shroud</label>
+    <description>Wrapped in wind: faster, and blows land softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1</MoveSpeed></statOffsets><statFactors><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SelfNumbed</defName>
+    <label>self-numbed</label>
+    <description>Groovy's poison taken on purpose: no pain at all, for a while. When it wears off, the poison's due.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SelfNumbed</hediffClass>
+    <defaultLabelColor>(150, 200, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>7500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_TrappedInLoops</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>trapped in the loops</label><description>Over and over and over. Nothing worked. Nothing ever works.</description><baseMoodEffect>-20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Domain_Expand</defName>
+    <label>Expand Domain</label>
+    <description>Set the Matrix where you stand and expand your Domain twenty-five cells around it. While you stay inside, dying resets time for you alone: you're back at the Matrix, whole, and every loop teaches you more (dodge and aim improve). Each loop grinds at your mind; when the recoil is too great the Domain won't hold. Leaving it, or releasing it, ends it.</description>
+    <iconPath>ReZero/Spells/DomainExpand</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>800</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>DomainExpand</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Domain_Aggressor</defName>
+    <label>Domain: Aggressor</label>
+    <description>Turn the Domain around on someone inside it: they're the one looping now, over and over, and from your side it's over in a moment. They come out barely conscious and haunted for weeks. Useless on someone who has lost their sanity. Costs a great deal of recoil.</description>
+    <iconPath>ReZero/Spells/DomainAggressor</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>801</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>DomainAggressor</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Domain_Release</defName>
+    <label>Release Domain</label>
+    <description>Let the Domain go.</description>
+    <iconPath>ReZero/Spells/DomainRelease</iconPath>
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <displayOrder>802</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>DomainRelease</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ScopeSight</defName>
+    <label>Scope</label>
+    <description>Gather yang light in front of your eye: much sharper aim and sight for half a minute.</description>
+    <iconPath>ReZero/Spells/ScopeSight</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>803</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_Scoped</hediff><strain>0</strain></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WindShroudArt</defName>
+    <label>Wind Shroud</label>
+    <description>Wrap yourself in wind: faster, and blows land softer, for half a minute.</description>
+    <iconPath>ReZero/Spells/WindShroud</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>804</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_WindShroud</hediff><strain>0</strain></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpearCamouflage</defName>
+    <label>Camouflage</label>
+    <description>Bend light around yourself and scatter your presence on the wind: invisible until you move.</description>
+    <iconPath>ReZero/Spells/OpticalCamouflage</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>805</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_Camouflage</hediff><strain>0</strain></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HurlHatchet</defName>
+    <label>Hurl blood hatchet</label>
+    <description>Throw the blood hatchet. At anyone with your blood on them (anyone who hurt you up close) it can't miss, and it blows up; anyone else might dodge. Its shaking goes through to the bone either way.</description>
+    <iconPath>ReZero/Spells/HurlHatchet</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>806</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>HurlHatchet</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SelfNumb</defName>
+    <label>Numb yourself</label>
+    <description>Take your own poison: no pain at all for about three hours, to fight on through anything. When it wears off, the poison's in you.</description>
+    <iconPath>ReZero/Spells/SelfNumb</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>807</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_SelfNumbed</hediff><strain>0</strain></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Grapple</defName>
+    <label>Grappling hooks</label>
+    <description>Fire the hooks from your cuffs: the target is dragged to you, the shoulder takes the force, and they reel.</description>
+    <iconPath>ReZero/Spells/Grapple</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>808</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>Grapple</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadIaido</defName>
+    <label>Steel Thread Iaido</label>
+    <description>Yae's art: press every thread together and swing them like a drawn blade. Everyone in a line eleven cells long is cut.</description>
+    <iconPath>ReZero/Spells/ThreadIaido</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>809</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>10.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>ThreadIaido</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadStep</defName>
+    <label>Thread step</label>
+    <description>Stand on steel threads strung through the air and cross up to sixteen cells in a bound.</description>
+    <iconPath>ReZero/Spells/ThreadStep</iconPath>
+    <cooldownTicksRange>400</cooldownTicksRange>
+    <displayOrder>810</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>15.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>ThreadStep</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_PerpetualHealing</defName>
+    <label>Perpetual Healing</label>
+    <description>Set someone's body to keep healing itself, fast, for a whole day after you've gone. It also lets you reach into their body later.</description>
+    <iconPath>ReZero/Spells/PerpetualHealing</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>811</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>PerpetualHealing</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Paralyze</defName>
+    <label>Seize the body</label>
+    <description>Reach into the body of someone you've healed (their mana is known to you) and take it out of their control: they can't move for six seconds.</description>
+    <iconPath>ReZero/Spells/Paralyze</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>812</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>Paralyze</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_NullPain</defName>
+    <label>Shut off pain</label>
+    <description>Reach into the body of someone you've healed and shut their pain off for a couple of hours. They won't feel how hurt they are.</description>
+    <iconPath>ReZero/Spells/NullPain</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>813</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>NullPain</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RoaringWave</defName>
+    <label>Roaring Wave</label>
+    <description>Ricardo's technique: a blast of violent mana from the mouth that hits everyone in a line and throws them back. Alone, it tears the corners of the mouth; with a sibling beside you sharing the load (as the Pearlbaton triplets do), it costs nothing.</description>
+    <iconPath>ReZero/Spells/RoaringWave</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>814</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ArsenalArt"><art>RoaringWave</art></li></comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Kukri</defName>
+    <label>kukri</label>
+    <description>A short, forward-curved Gusteko blade, ornate and black: the Bowel Hunter's weapon of choice, made for opening a belly.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Kukri</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.7</Mass><WorkToMake>7000</WorkToMake></statBases>
+    <tools>
+      <li><label>curved edge</label><capacities><li>Cut</li></capacities><power>15</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>12</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.2</armorPenetration></li></tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>45</costStuffCount>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_WhiteBlade</defName>
+    <label>white blade</label>
+    <description>One of Elsa's two secret blades, only drawn on someone she meant to kill: a thick, heavy kukri made for crushing bone, whose edge can unfurl into a string of blades like a snake sword.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/WhiteBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>2.2</Mass><MaxHitPoints>300</MaxHitPoints><MarketValue>3600</MarketValue></statBases>
+    <tools>
+      <li><label>heavy edge</label><capacities><li>Cut</li></capacities><power>22</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+      <li><label>spine</label><capacities><li>Blunt</li></capacities><power>20</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>unfurled blades</label><capacities><li>Cut</li></capacities><power>16</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.25</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_BlackBlade</defName>
+    <label>black blade</label>
+    <description>Elsa's other secret blade: like her ordinary kukri, but serrated like a row of teeth, made for goring rather than ripping. Every cut tears wide and bleeds badly.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/BlackBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.9</Mass><MaxHitPoints>260</MaxHitPoints><MarketValue>3400</MarketValue></statBases>
+    <tools>
+      <li><label>serrated edge</label><capacities><li>Cut</li></capacities><power>18</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.3</armorPenetration><extraMeleeDamages><li><def>Cut</def><amount>7</amount></li></extraMeleeDamages></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>14</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.3</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Urumi</defName>
+    <label>urumi</label>
+    <description>A snakewhip sword like the one Groovy wears as a belt: a flexible blade that bends like a serpent, made from snake humans' fangs. Hard to see coming.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Urumi</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.1</Mass><MaxHitPoints>200</MaxHitPoints><MarketValue>2600</MarketValue></statBases>
+    <tools>
+      <li><label>coil</label><capacities><li>Cut</li></capacities><power>17</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>lash</label><capacities><li>Cut</li></capacities><power>17</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.3</armorPenetration></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <equippedStatOffsets><MeleeHitChance>4</MeleeHitChance></equippedStatOffsets>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_BattleAxe</defName>
+    <label>battle axe</label>
+    <description>A short battle axe of the kind Imperial soldiers carry, and Todd's weapon: quick, and heavier than it looks.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/BattleAxe</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.8</Mass><WorkToMake>9000</WorkToMake></statBases>
+    <tools>
+      <li><label>blade</label><capacities><li>Cut</li></capacities><power>21</power><cooldownTime>1.9</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+      <li><label>haft</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>1.6</cooldownTime></li></tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_ThrowingNeedles</defName>
+    <label>throwing needles</label>
+    <description>A roll of long throwing needles like Elsa's: three thrown at once, small wounds in the right places.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/ThrowingNeedles</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>5000</WorkToMake><Mass>0.4</Mass><MaxHitPoints>60</MaxHitPoints><AccuracyTouch>0.9</AccuracyTouch><AccuracyShort>0.85</AccuracyShort><AccuracyMedium>0.6</AccuracyMedium><AccuracyLong>0.3</AccuracyLong><RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown></statBases>
+    <costList><Steel>30</Steel></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_Needle</defaultProjectile>
+        <warmupTime>0.6</warmupTime>
+        <range>19.9</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <soundCast>Pawn_Melee_SmallScratch_Miss</soundCast>
+      </li></verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_ThrowingKnives</defName>
+    <label>throwing knives</label>
+    <description>A bandolier of balanced throwing knives, the kind Todd throws quickly and accurately even under pressure.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/ThrowingKnives</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><WorkToMake>6000</WorkToMake><Mass>0.8</Mass><MaxHitPoints>80</MaxHitPoints><AccuracyTouch>0.9</AccuracyTouch><AccuracyShort>0.82</AccuracyShort><AccuracyMedium>0.55</AccuracyMedium><AccuracyLong>0.25</AccuracyLong><RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown></statBases>
+    <costList><Steel>40</Steel></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+    </recipeMaker>
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_ThrowingKnife</defaultProjectile>
+        <warmupTime>0.7</warmupTime>
+        <range>16.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <soundCast>Pawn_Melee_SmallScratch_Miss</soundCast>
+      </li></verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_SharpshooterSpear</defName>
+    <label>sharpshooter's spear</label>
+    <description>The long spear Balleroy Temeglyph, the Magic Bullet Sharpshooter, aimed his magic bullets along: colourless bursts of yang light, weightless, fast, without recoil, that burn straight through and leave no trace. It fires them for whoever holds it, from very far off. It also carries his spear arts: a scope of yang light, a shroud of wind, and camouflage.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData><texPath>Things/ReZero/Weapons/SharpshooterSpear</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <statBases><Mass>3</Mass><MaxHitPoints>300</MaxHitPoints><MarketValue>7000</MarketValue><AccuracyTouch>0.7</AccuracyTouch><AccuracyShort>0.9</AccuracyShort><AccuracyMedium>0.95</AccuracyMedium><AccuracyLong>0.95</AccuracyLong><RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown></statBases>
+    
+    <verbs><li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RZ_Proj_YangBullet</defaultProjectile>
+        <warmupTime>1.6</warmupTime>
+        <range>44.9</range>
+        <burstShotCount>1</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <soundCast>Pawn_Melee_SmallScratch_Miss</soundCast>
+      </li></verbs><tools>
+      <li><label>spearhead</label><capacities><li>Stab</li></capacities><power>22</power><cooldownTime>2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+      <li><label>shaft</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>1.8</cooldownTime></li></tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_ScopeSight</li><li>RZ_WindShroudArt</li><li>RZ_SpearCamouflage</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_Needle</defName>
+    <label>needle</label>
+    <graphicData><texPath>Things/ReZero/Projectile/HellNeedle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.5</drawSize><color>(200, 205, 215)</color></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>6</damageAmountBase><armorPenetrationBase>0.2</armorPenetrationBase><speed>60</speed></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_ThrowingKnife</defName>
+    <label>throwing knife</label>
+    <graphicData><texPath>Things/ReZero/Weapons/Kunai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>10</damageAmountBase><armorPenetrationBase>0.25</armorPenetrationBase><speed>50</speed></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_YangBullet</defName>
+    <label>magic bullet</label>
+    <graphicData><texPath>Things/ReZero/Projectile/FireOrb</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.6</drawSize><color>(255, 250, 225)</color></graphicData>
+    <projectile><damageDef>RZ_MagicLight</damageDef><damageAmountBase>24</damageAmountBase><armorPenetrationBase>0.8</armorPenetrationBase><speed>130</speed><stoppingPower>1.5</stoppingPower></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_WardedCloak</defName>
+    <smeltable>false</smeltable>
+    <label>yang-warded cloak</label>
+    <description>A feathered cloak Roswaal had enchanted with a yang ward for Elsa, to cover her weakness to magic: the first spell meant to hurt its wearer dissolves against it, and the cloak goes with it. Indirect magic (darkness, sleep) passes through. (It isn't drawn on the wearer.)</description>
+    <graphicData><texPath>Things/ReZero/Apparel/WardedCloak</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><MaxHitPoints>120</MaxHitPoints><Mass>1</Mass><Flammability>0.6</Flammability><MarketValue>1500</MarketValue><Insulation_Cold>8</Insulation_Cold><EquipDelay>1.5</EquipDelay></statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <layers><li>Shell</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_GrapplingCuffs</defName>
+    <smeltable>false</smeltable>
+    <label>grappling cuffs</label>
+    <description>Cuffs worn at the ankles, like the ones on Groovy's trousers, that fire grappling hooks: they drag a target in, hard enough to break a shoulder. (They aren't drawn on the wearer.)</description>
+    <graphicData><texPath>Things/ReZero/Apparel/GrapplingCuffs</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><MaxHitPoints>160</MaxHitPoints><Mass>1.4</Mass><Flammability>0</Flammability><WorkToMake>9000</WorkToMake><EquipDelay>1</EquipDelay></statBases>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <costList><Steel>50</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <skillRequirements><Crafting>7</Crafting></skillRequirements>
+    </recipeMaker>
+    <apparel>
+      <bodyPartGroups><li>Feet</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ApparelAbilities"><abilities><li>RZ_Grapple</li></abilities></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_GolemCore</defName>
+    <label>crystal golem core</label>
+    <description>A green magic core of the kind at the heart of Vollachia's Crystal Palace, where one gained a spirit and became Moguro Hagane. Used, it shapes three bronze golems out of the ground that follow and fight for whoever woke them, for a day; then it needs five days to gather itself again.</description>
+    <graphicData><texPath>Things/ReZero/Items/GolemCore</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>5000</MarketValue><Mass>2</Mass><MaxHitPoints>300</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Wake the golems</useLabel><useDuration>180</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_GolemCore" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_GolemRace</defName>
+    <label>bronze golem</label>
+    <description>A golem of bronze and stone shaped by a crystal core, with green crystals at its joints. Slow, enormously strong and hard to break.</description>
+    <statBases><MoveSpeed>3.4</MoveSpeed><ArmorRating_Sharp>0.8</ArmorRating_Sharp><ArmorRating_Blunt>0.5</ArmorRating_Blunt><ArmorRating_Heat>0.6</ArmorRating_Heat></statBases>
+    <tools>
+      <li><label>left drill-fist</label><capacities><li>Blunt</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+      <li><label>right drill-fist</label><capacities><li>Blunt</li></capacities><power>24</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+    </tools>
+    <race><baseBodySize>2</baseBodySize><baseHealthScale>3</baseHealthScale><bloodDef IsNull="True" /></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Golem</defName>
+    <label>bronze golem</label>
+    <race>RZ_GolemRace</race>
+    <combatPower>150</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages><li><bodyGraphicData><texPath>Things/ReZero/Golem/Golem</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.2</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+
+</Defs>

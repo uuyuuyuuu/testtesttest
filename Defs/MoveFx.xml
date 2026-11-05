@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Out of sight for a moment, while the body is a swarm of rats or under the ground. Purely visual. -->
+  <HediffDef>
+    <defName>RZ_FxHidden</defName>
+    <label>in transit</label>
+    <description>Coming back together.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li></comps>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+</Defs>

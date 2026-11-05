@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>RZ_HeartFragmentThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_HeartFragment</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>someone else's heart</label>
+        <description>There's a second heartbeat in my chest and it isn't mine.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_SharedBurden</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>shared a burden</label>
+        <description>I took some of the hits meant for someone I care about. It hurt, but I'd do it again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_FavouriteMeal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li><label>an exquisite meal</label><description>Rare talents, burning passions. Now that was a person worth tasting.</description><baseMoodEffect>6</baseMoodEffect></li>
+      <li><label>something deliciously strange</label><description>Nobody else would eat that. Their loss.</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>a meal full of people</label><description>So many friends, so many bonds, all of it in one bite. I feel full.</description><baseMoodEffect>6</baseMoodEffect></li>
+      <li><label>something filling, at last</label><description>Big enough to touch the hunger, if only for a moment.</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>someone who loved me</label><description>They looked at me like I was everything. They tasted like it too.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_SharedTable</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared a table</label>
+        <description>We all sat down and ate together. It felt like family.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_SharedTableSocial</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>shared a table</label>
+        <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_OvereatingOpinion</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_OvereatingOpinion</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>someone who needs me</label><baseOpinionOffset>10</baseOpinionOffset></li>
+      <li><label>always on my mind</label><baseOpinionOffset>30</baseOpinionOffset></li>
+      <li><label>in every memory</label><baseOpinionOffset>60</baseOpinionOffset></li>
+      <li><label>everything</label><baseOpinionOffset>100</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_OvereatingMood</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_OvereatingBite</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>someone kind</label><description>There's someone I can't stop thinking about.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a familiar face</label><description>That face keeps turning up when I think about people.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>a face in every memory</label><description>Almost everyone I remember looks like them now.</description><baseMoodEffect>6</baseMoodEffect></li>
+      <li><label>the only one</label><description>They're my friend, my teacher, my love. They're everyone. I'd die for them.</description><baseMoodEffect>10</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_OvereatingLost</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the face in every memory is gone</label>
+        <description>Every person I remember has the same face, and that person is dead. Now I can't picture anyone at all.</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <DamageDef>
+    <defName>RZ_UnseenHand</defName>
+    <label>unseen hand</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>false</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was crushed by something nobody could see.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>8</defaultDamage>
+    <defaultArmorPenetration>1</defaultArmorPenetration>
+    <buildingDamageFactor>0.5</buildingDamageFactor>
+  </DamageDef>
+
+  <DamageDef>
+    <defName>RZ_UltimatePalm</defName>
+    <label>ultimate palm</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>false</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0}'s insides gave way to a single palm strike.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>20</defaultDamage>
+    <defaultArmorPenetration>0.85</defaultArmorPenetration>
+  </DamageDef>
+
+  <ThoughtDef>
+    <defName>RZ_ResonanceJoy</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared joy</label>
+        <description>Someone's happiness poured into me and I can't stop smiling. Is it mine? It doesn't matter.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ResonanceSorrow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone else's grief</label>
+        <description>I'm drowning in a sadness that isn't mine.</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <DamageDef>
+    <defName>RZ_SharedPain</defName>
+    <label>shared pain</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>false</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} died someone else's death.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>1</defaultArmorPenetration>
+  </DamageDef>
+
+  <HistoryEventDef>
+    <defName>RZ_WorldManaDrain</defName>
+    <label>world mana drained</label>
+  </HistoryEventDef>
+
+  <ThoughtDef>
+    <defName>RZ_SawBeloved</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw someone I love</label>
+        <description>They were right there, smiling at me. I know it couldn't have been them, but I don't care.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BelovedSocial</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li><label>looked like someone I love</label><baseOpinionOffset>20</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_Understood</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>8</durationDays>
+    <stackLimit>20</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li><label>understood each other</label><baseOpinionOffset>10</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <DamageDef>
+    <defName>RZ_BlackFlame</defName>
+    <label>black flame</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>false</isRanged>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was consumed by black flames.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>20</defaultDamage>
+    <defaultArmorPenetration>0.5</defaultArmorPenetration>
+  </DamageDef>
+
+  <ThoughtDef>
+    <defName>RZ_RememberedDeath</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>I remember dying</label>
+        <description>I died. I remember all of it. Then I woke up here, and I'm the only one who knows.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TheyDontRemember</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>they don't remember</label>
+        <description>Everything we went through together never happened, for them.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_LoopTraumaMood</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_LoopTrauma</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>haunted by the loops</label><description>I keep thinking about how I died.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>fraying</label><description>How many more times?</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>breaking</label><description>I can't do this again. I'll have to do this again.</description><baseMoodEffect>-9</baseMoodEffect></li>
+      <li><label>lost in the loops</label><description>Which time is this? Did this already happen?</description><baseMoodEffect>-14</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_MiasmaScent</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_MiasmaScent</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>smells strange</label><baseOpinionOffset>-5</baseOpinionOffset></li>
+      <li><label>smells of the Witch</label><baseOpinionOffset>-10</baseOpinionOffset></li>
+      <li><label>reeks of the Witch</label><baseOpinionOffset>-20</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <DamageDef>
+    <defName>RZ_WitchsHand</defName>
+    <label>the Witch's hand</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>false</externalViolence>
+    <isRanged>false</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0}'s heart was crushed by a hand nobody saw.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>99</defaultDamage>
+    <defaultArmorPenetration>999</defaultArmorPenetration>
+  </DamageDef>
+
+</Defs>

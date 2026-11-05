@@ -1,0 +1,1540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ The Pleiades Watchtower, in the Augria Sand Dunes ═══════════════ -->
+
+  <WorldObjectDef>
+    <defName>RZ_PleiadesWatchtower</defName>
+    <label>Pleiades Watchtower</label>
+    <description>A tower of white stone at the heart of the Augria Sand Dunes, at the eastern edge of the world. Built by the Sage, Flugel, four hundred years ago, to watch over the Witch's seal. Its keeper, Shaula, is said to shoot anyone who comes near. Seen from far off, it shimmers like a mirage: it won't stay long.</description>
+    <worldObjectClass>ReZeroAuthorities.WorldObject_Watchtower</worldObjectClass>
+    <texture>World/ReZero/Watchtower</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/ReZero/WatchtowerExpanding</expandingIconTexture>
+    <expandingIconPriority>80</expandingIconPriority>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <canHaveFaction>false</canHaveFaction>
+    <IncidentTargetTags><li>Map_Misc</li></IncidentTargetTags>
+  </WorldObjectDef>
+
+  <GenStepDef>
+    <defName>RZ_AugriaDunesGen</defName>
+    <order>10</order>
+    <genStep Class="ReZeroAuthorities.GenStep_AugriaDunes" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>RZ_AugriaDunes</defName>
+    <genSteps><li>RZ_AugriaDunesGen</li></genSteps>
+  </MapGeneratorDef>
+
+
+
+  <SoundDef>
+    <defName>RZ_Sfx_TowerStep</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/SandRush</clipPath></li></grains><volumeRange>35~35</volumeRange><distRange>15~60</distRange></li></subSounds>
+  </SoundDef>
+
+  <!-- ═══════════════ Floors ═══════════════ -->
+
+  <TerrainDef Name="RZ_TowerTerrainBase" Abstract="True">
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>380</renderPrecedence>
+    <pathCost>0</pathCost>
+    <fertility>0</fertility>
+    <statBases><Beauty>2</Beauty><Cleanliness>0.5</Cleanliness></statBases>
+    <affordances><li>Light</li><li>Medium</li><li>Heavy</li></affordances>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_TowerFloor</defName>
+    <label>tower flagstone</label>
+    <description>Pale sandstone flags, laid by the Sage four hundred years ago and not worn a hair since.</description>
+    <texturePath>Terrain/ReZero/TowerFloor</texturePath>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_ExamWhite</defName>
+    <label>examination floor</label>
+    <description>A floor of seamless white, without a single join. The exam rooms of the tower are all like this; the walls are too.</description>
+    <texturePath>Terrain/ReZero/ExamWhite</texturePath>
+    <renderPrecedence>381</renderPrecedence>
+    <statBases><Beauty>3</Beauty><Cleanliness>1</Cleanliness></statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_StarFloor</defName>
+    <label>night floor</label>
+    <description>The floor of Taygeta: black as the sky after midnight, flecked with dust that catches the light like distant stars.</description>
+    <texturePath>Terrain/ReZero/StarFloor</texturePath>
+    <renderPrecedence>383</renderPrecedence>
+    <statBases><Beauty>4</Beauty><Cleanliness>1</Cleanliness></statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_PalaceSand</defName>
+    <label>tower sand</label>
+    <description>Fine white sand, drifted ankle-deep over a stone floor. It gets in everywhere.</description>
+    <texturePath>Terrain/ReZero/PalaceSand</texturePath>
+    <renderPrecedence>379</renderPrecedence>
+    <pathCost>2</pathCost>
+    <takeFootprints>true</takeFootprints>
+    <statBases><Beauty>0</Beauty><Cleanliness>0</Cleanliness></statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_GreenMoss</defName>
+    <label>green room floor</label>
+    <description>Old flagstones in the Green Room, cracked and lifted by roots, with soft moss in every crack. It's faintly warm. Rest here and wounds close: up to four people at once.</description>
+    <texturePath>Terrain/ReZero/GreenMoss</texturePath>
+    <renderPrecedence>382</renderPrecedence>
+    <statBases><Beauty>4</Beauty><Cleanliness>0</Cleanliness></statBases>
+  </TerrainDef>
+
+  <TerrainDef>
+    <defName>RZ_TowerVoid</defName>
+    <label>folded space</label>
+    <description>Where the tower doesn't go on. Sand hangs in the air, unmoving; space here was bent shut.</description>
+    <texturePath>Terrain/ReZero/TowerVoid</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>378</renderPrecedence>
+    <passability>Impassable</passability>
+    <fertility>0</fertility>
+    <statBases><Beauty>0</Beauty></statBases>
+  </TerrainDef>
+
+  <!-- ═══════════════ The tower's fixtures ═══════════════ -->
+
+  <ThingDef Name="RZ_TowerBuildingBase" Abstract="True">
+    <category>Building</category>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <tickerType>Never</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <statBases><Flammability>0</Flammability><Beauty>2</Beauty></statBases>
+    <building><claimable>false</claimable><deconstructible>false</deconstructible><isInert>true</isInert></building>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><shaderType>Cutout</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PleiadesTowerBase</defName>
+    <label>Pleiades Watchtower</label>
+    <description>The Pleiades Watchtower: white stone, terraced in seven tiers, so tall the top is lost in the haze. Its gate stands on the south side.</description>
+    <size>(23,23)</size>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <graphicData><texPath>Things/ReZero/Tower/TowerBase</texPath><drawSize>(44.28,77.22)</drawSize><drawOffset>(0,0,26.57)</drawOffset></graphicData>
+  </ThingDef>
+
+  <!-- Under the feet of the great arches: you can't walk through stone just because it's drawn on top. -->
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerFoot</defName>
+    <label>arch foot</label>
+    <description>Where one of the tower's great arches meets the sand.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerGate</defName>
+    <label>tower gate</label>
+    <description>The gate of the Pleiades Watchtower. Inside, the tower is a great deal bigger than outside. Drafted colonists and the colony's animals standing near whoever goes through come along.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerGate</thingClass>
+    <passability>PassThroughOnly</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <graphicData><texPath>Things/ReZero/Tower/GateMarker</texPath><drawSize>(2.4,2.4)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerExit</defName>
+    <label>tower door</label>
+    <description>The great door of the Pleiades Watchtower, ten metres tall, its one way in and out, in the north wall of the sand-filled hall of Celaeno. It opens at a touch. Leaving in the middle of an exam breaks the tower's rules, and the tower's keeper will see to it.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerExit</thingClass>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/Exit</texPath><drawSize>(4.6,4.6)</drawSize><drawOffset>(0,0,1.5)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerWall</defName>
+    <label>tower wall</label>
+    <description>The tower's walls. Nothing marks them.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/Wall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+    <building><isInert>true</isInert><claimable>false</claimable><deconstructible>false</deconstructible></building>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerColumn</defName>
+    <label>summit column</label>
+    <description>One of six columns ringing the summit of Maia.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <graphicData><texPath>Things/ReZero/Tower/Column</texPath><drawSize>(1.6,3.2)</drawSize><drawOffset>(0,0,0.8)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerLamp</defName>
+    <label>Od sconce</label>
+    <description>A sconce burning without fuel: the tower drinks Od from the land and gives some back as light.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Lamp</texPath><drawSize>(1.2,1.2)</drawSize></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>10</glowRadius><glowColor>(255,214,150,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerStairsUp</defName>
+    <label>stairs up</label>
+    <description>Stairs to the floor above.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerStairs</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/StairsUp</texPath><drawSize>(1.8,1.8)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerStairsDown</defName>
+    <label>stairs down</label>
+    <description>Stairs to the floor below.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerStairs</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/StairsDown</texPath><drawSize>(1.8,1.8)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerRules</defName>
+    <label>tablet of rules</label>
+    <description>A stone tablet in the hall of Celaeno. Four rules are cut into it.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerRules</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Tablet</texPath><drawSize>(1.6,2)</drawSize><drawOffset>(0,0,0.4)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerCache</defName>
+    <label>sand-buried chest</label>
+    <description>An old chest half under the sand. Someone kept things here, a long time ago.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerCache</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Chest</texPath><drawSize>(1.3,1.3)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerChest</defName>
+    <label>old chest</label>
+    <description>An old chest, bound in brass. Someone kept things here, a long time ago.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerCache</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/ChestPlain</texPath><drawSize>(1.2,1.2)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TowerWell</defName>
+    <label>tower well</label>
+    <description>A well in the dining room of Alcyone. How there's water this high up in a desert, no one knows. It's clean, and clears the head of miasma.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerWell</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Well</texPath><drawSize>(1.6,1.6)</drawSize></graphicData>
+  </ThingDef>
+
+  <!-- Taygeta -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TaygetaMonolith</defName>
+    <label>monolith of Taygeta</label>
+    <description>A black monolith in a white room. Words appear on it when you look.</description>
+    <thingClass>ReZeroAuthorities.Building_TaygetaMonolith</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Monolith</texPath><drawSize>(1.6,3.2)</drawSize><drawOffset>(0,0,0.9)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef Name="RZ_ExamStarBase" ParentName="RZ_TowerBuildingBase" Abstract="True">
+    <thingClass>ReZeroAuthorities.Building_ExamStar</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <description>A point of light set into the white floor. They make a picture, if you step back.</description>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamStarBase">
+    <defName>RZ_ExamStarBright</defName>
+    <label>star</label>
+    <graphicData><texPath>Things/ReZero/Tower/StarBlue</texPath><drawSize>(1.9,1.9)</drawSize><shaderType>TransparentPostLight</shaderType></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>2.5</glowRadius><glowColor>(160,200,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamStarBase">
+    <defName>RZ_ExamStarRed</defName>
+    <label>star</label>
+    <graphicData><texPath>Things/ReZero/Tower/StarRed</texPath><drawSize>(1.7,1.7)</drawSize><shaderType>TransparentPostLight</shaderType></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>2.3</glowRadius><glowColor>(255,140,110,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamStarBase">
+    <defName>RZ_ExamStar</defName>
+    <label>star</label>
+    <graphicData><texPath>Things/ReZero/Tower/StarWhite</texPath><drawSize>(1.25,1.25)</drawSize><shaderType>TransparentPostLight</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamStarBase">
+    <defName>RZ_ExamStarDim</defName>
+    <label>star</label>
+    <graphicData><texPath>Things/ReZero/Tower/StarWhite</texPath><drawSize>(0.8,0.8)</drawSize><shaderType>TransparentPostLight</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DeadShelf</defName>
+    <label>shelf of the dead</label>
+    <description>A shelf in the library of Taygeta, holding Books of the Dead.</description>
+    <thingClass>Building_Storage</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <graphicData><texPath>Things/ReZero/Tower/Shelf</texPath><drawSize>(1,1)</drawSize></graphicData>
+    <inspectorTabs><li>ITab_Storage</li></inspectorTabs>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></fixedStorageSettings>
+      <defaultStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_BookOfTheDead</defName>
+    <label>Book of the Dead</label>
+    <description>A book from the library of Taygeta. There is one for everyone who has died, and in it is their whole life. You can only read the books of people you knew; to everyone else the pages are blank. Reading one, you live it: their skills become yours. Read carelessly, and you may come away not quite sure who you are.</description>
+    <graphicData><texPath>Things/ReZero/Tower/BookOfTheDead</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.75</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>80</MarketValue><Mass>0.6</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><compClass>ReZeroAuthorities.CompUsable_BookOfDead</compClass><useJob>UseItem</useJob><useLabel>Read the Book of the Dead</useLabel><useDuration>480</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompBookOfDead</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <!-- Electra -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_ElectraSword</defName>
+    <label>sword in the floor</label>
+    <description>The dragon sword Reid, standing point-down in a block of stone in the middle of Electra's meadow, white mist curling round it. Draw it, and the examiner comes: the first Sword Saint, Reid Astrea. You set the condition of your own exam.</description>
+    <thingClass>ReZeroAuthorities.Building_ElectraSword</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/FloorSword</texPath><drawSize>(1.7,2.9)</drawSize><drawOffset>(0,0,0.85)</drawOffset></graphicData>
+  </ThingDef>
+
+  <!-- Maia -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MaiaPillar</defName>
+    <label>pillar of Maia</label>
+    <description>The pillar at the summit of the Pleiades Watchtower. On top is the monolith: touch it, and you become the tower's administrator. The examiner, the Divine Dragon, will not make the climb easy.</description>
+    <thingClass>ReZeroAuthorities.Building_MaiaPillar</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Pillar</texPath><drawSize>(2.6,6.4)</drawSize><drawOffset>(0,0,2.4)</drawOffset></graphicData>
+  </ThingDef>
+
+  <!-- The Sand Palace -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceDoor</defName>
+    <label>palace door</label>
+    <description>One of the seven doors of the Sand Palace, one after another down the right path. To most eyes it is only a plain iron wall; to someone who holds Witch Factors, it is a door. The doors open to keys, and the keys are Witch Factors and the Authorities they carry: the more the party holds between them, the further in they may go. Whatever the palace keeps is behind the seventh.</description>
+    <thingClass>ReZeroAuthorities.Building_PalaceDoor</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <graphicData><texPath>Things/ReZero/Tower/IronWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceDoorOpen</defName>
+    <label>open palace door</label>
+    <description>A door of the Sand Palace, standing open. Whatever was behind it is out.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/PalaceDoorOpen</texPath><drawSize>(2,3)</drawSize><drawOffset>(0,0,0.8)</drawOffset></graphicData>
+  </ThingDef>
+
+
+  <!-- The wiki's tower: the open summit, the hidden stair, the balcony, the storeroom, Asterope's moss, the Sand Palace's door and sinkhole -->
+
+  <TerrainDef>
+    <defName>RZ_SkyEdge</defName>
+    <label>sky</label>
+    <description>The edge of the summit. There are no walls up here, no railing, nothing: past this is only sky, and a very long way down.</description>
+    <texturePath>Terrain/ReZero/SkyEdge</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>377</renderPrecedence>
+    <passability>Impassable</passability>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <TerrainDef>
+    <defName>RZ_DuneView</defName>
+    <label>the drop</label>
+    <description>Past the balustrade: the Augria Dunes, far, far below.</description>
+    <texturePath>Terrain/ReZero/DuneView</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>376</renderPrecedence>
+    <passability>Impassable</passability>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_BalconyStone</defName>
+    <label>balcony flags</label>
+    <description>Worn grey flagstones on one of Alcyone's balconies.</description>
+    <texturePath>Terrain/ReZero/BalconyStone</texturePath>
+    <renderPrecedence>389</renderPrecedence>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_SkyStairs</defName>
+    <label>spiral stair from the sky</label>
+    <description>A great spiral stair that came down out of the sky over Electra's meadow when Reid was overcome. It leads up to Maia, the summit, but only for those who overcame him themselves.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerStairs</thingClass>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/SkyStairs</texPath><drawSize>(4,6.5)</drawSize><drawOffset>(0,0,2.2)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>7</glowRadius><glowColor>(255,250,225,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_HiddenStairs</defName>
+    <label>something odd</label>
+    <description>Something about this spot in the hall is strange, though no one can say what. Whatever it is, the eye slides off it.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/HiddenStairs</texPath><drawSize>(1.8,1.8)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_FakeWall</defName>
+    <label>sloping wall</label>
+    <description>A stretch of the hallway wall that slopes oddly at its foot. Look closely and it isn't quite there: warped space, or an illusion. There's room to crawl through, and out to one of Alcyone's balconies.</description>
+    <thingClass>ReZeroAuthorities.Building_CrawlThrough</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <blockLight>true</blockLight>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/FakeWallOverlay</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWallOverlay</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_BalconyHole</defName>
+    <label>gap in the wall</label>
+    <description>The gap at the foot of the tower's wall you crawled out through. It goes back inside, to the hallway of Alcyone.</description>
+    <thingClass>ReZeroAuthorities.Building_CrawlThrough</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/FakeWallOverlay</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWallOverlay</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_Balustrade</defName>
+    <label>balustrade</label>
+    <description>A stone balustrade round the balcony, and past it, the dunes.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/Balustrade/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_Doves</defName>
+    <label>white birds</label>
+    <description>White birds, dozens of them, all over the balcony. They don't startle. They seem to be watching.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/Doves</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1.4,1.4)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_Crates</defName>
+    <label>crates</label>
+    <description>Wooden crates, stacked against the wall of the storeroom.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Crates</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1.5,1.6)</drawSize><drawOffset>(0,0,0.25)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_WindowNiche</defName>
+    <label>narrow window</label>
+    <description>A narrow pointed window high in the wall, letting in a thin light.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/WindowOverlay</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWallOverlay</graphicClass></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(225,235,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GlowMoss</defName>
+    <label>luminous moss</label>
+    <description>Moss on the old stones of Asterope that glows a faint blue-green.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/GlowMoss</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1.6,1.6)</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>3.5</glowRadius><glowColor>(120,255,205,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MiasmaDoor</defName>
+    <label>door without a wall</label>
+    <description>A door standing on its own in the middle of the Sand Palace, with no wall round it and nothing behind it. The miasma comes off it like cold off ice.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/MiasmaDoor</texPath><drawSize>(2.2,3.2)</drawSize><drawOffset>(0,0,1)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(120,60,160,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DuneSinkhole</defName>
+    <label>sinkhole</label>
+    <description>A pit in the dunes where the sand pours away into the dark: the way down into the Sand Palace, the warren under the sand that connects to the tower.</description>
+    <thingClass>ReZeroAuthorities.Building_DuneSinkhole</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/DuneSinkhole</texPath><drawSize>(3.6,3.6)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_SinkholeRope</defName>
+    <label>rope up the sand</label>
+    <description>A rope hanging down a slope of sand, with a little daylight at the top: back up to the dunes.</description>
+    <thingClass>ReZeroAuthorities.Building_SinkholeRope</thingClass>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/SinkholeRope</texPath><drawSize>(1.4,2.4)</drawSize><drawOffset>(0,0,0.5)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>3</glowRadius><glowColor>(255,235,190,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_BalconyView</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the view from the balcony</label><description>The dunes from Shaula's balcony, all the way to the edge of the world. The birds were strange, though.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- Outside: the dunes, Sand Time, the flower field -->
+
+  <TerrainDef>
+    <defName>RZ_SandTimeFold</defName>
+    <label>Sand Time</label>
+    <description>Folded space across the dunes: walk into it and you are walking out of it again, the tower no closer. There is a gap only during a sandstorm, and the birds know where.</description>
+    <texturePath>Terrain/ReZero/SandTimeFold</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>375</renderPrecedence>
+    <passability>Impassable</passability>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_SandTimeRift</defName>
+    <label>gap in Sand Time</label>
+    <description>Where the folded space comes apart during a sandstorm. It opens somewhere different each time. Follow the birds.</description>
+    <thingClass>ReZeroAuthorities.Building_SandTimeRift</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/SandTimeRift</texPath><drawSize>(3.6,4.4)</drawSize><drawOffset>(0,0,1.4)</drawOffset><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_SandTimeReturn</defName>
+    <label>the way back through Sand Time</label>
+    <description>The fold, from the inside. Going out is always possible; it's getting in that isn't.</description>
+    <thingClass>ReZeroAuthorities.Building_SandTimeReturn</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/SandTimeRift</texPath><drawSize>(3,3.6)</drawSize><drawOffset>(0,0,1)</drawOffset><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_BurningPile</defName>
+    <label>burning pile</label>
+    <description>A heap of Courtesan Bear carcasses, burning. The smell carries all the way up the left path.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/BurningPile</texPath><drawSize>(3,2.4)</drawSize></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>9</glowRadius><glowColor>(255,150,70,0)</glowColor></li>
+      <li Class="CompProperties_FireOverlay"><fireSize>1.3</fireSize><offset>(0,0,0.4)</offset></li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_Unburdened</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>unburdened</label><description>I told someone. All of it, every death. Nothing came for me. In that place, nothing could.</description><baseMoodEffect>12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- The empty room off Shaula's hallway, and the Corridor of Memories -->
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_TealTile</defName>
+    <label>dark tiles</label>
+    <description>Big square tiles of dark grey-green stone, in a small room off Alcyone's hallway.</description>
+    <texturePath>Terrain/ReZero/TealTile</texturePath>
+    <renderPrecedence>390</renderPrecedence>
+    <statBases><Beauty>1</Beauty><Cleanliness>0.5</Cleanliness></statBases>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_EmptyRoomDesk</defName>
+    <label>desk</label>
+    <description>A heavy stone-green desk, alone in an otherwise empty room. The hollow under it is deep, and just big enough to hide something in. Someone did, once, in another life.</description>
+    <size>(2,1)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/EmptyRoomDesk</texPath><drawSize>(2.6,1.9)</drawSize><drawOffset>(0,0,0.3)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_KeyholeNiche</defName>
+    <label>keyhole niche</label>
+    <description>A narrow keyhole-shaped slot in the dark panelling, with a dim light far back in it.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/KeyholeNiche</texPath><drawSize>(1,1.3)</drawSize></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>3.5</glowRadius><glowColor>(130,190,170,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_MemoryFloor</defName>
+    <label>membrane of memory</label>
+    <description>The floor of the Corridor of Memories: something like glass and something like water, pale lilac, holding the light.</description>
+    <texturePath>Terrain/ReZero/MemoryFloor</texturePath>
+    <renderPrecedence>391</renderPrecedence>
+    <statBases><Beauty>6</Beauty><Cleanliness>2</Cleanliness></statBases>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryWall</defName>
+    <label>wall of memory</label>
+    <description>The walls of the Corridor of Memories, pale and faintly translucent, ribbed with arches.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/MemoryWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryArch</defName>
+    <label>arch</label>
+    <description>One of the endless interlocking arches of the Corridor of Memories.</description>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/MemoryArch</texPath><drawSize>(2.8,11)</drawSize><shaderType>MoteGlow</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryEngraving</defName>
+    <label>engraved memory</label>
+    <description>Shapes pressed into the corridor's wall: a cloud, lines like writing. Someone's memory, worn smooth.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/MemoryEngraving</texPath><drawSize>(1.3,1.3)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryShards</defName>
+    <label>shards of memory</label>
+    <description>Bright shards embedded in the corridor's wall, like broken glass that remembers being a window.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/MemoryShards</texPath><drawSize>(1.3,1.3)</drawSize></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>3</glowRadius><glowColor>(230,200,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryDecal</defName>
+    <label>memory</label>
+    <description>A swirl, or a scatter of glittering fragments, in the floor of the corridor.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/MemoryDecal</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1.8,1.8)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_MemoryLight</defName>
+    <label>memory light</label>
+    <description>The corridor's light.</description>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>10</glowRadius><glowColor>(215,195,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_CorridorLight</defName>
+    <label>the light at the end</label>
+    <description>The far end of the corridor, where it opens into a brightness you can't look at for long.</description>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/CorridorLight</texPath><drawSize>(12,12)</drawSize><shaderType>MoteGlow</shaderType></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>14</glowRadius><glowColor>(255,240,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_CorridorWake</defName>
+    <label>door of waking</label>
+    <description>An arched doorway of pale light at the near end of the corridor. Step through and you wake, back in the library, beside the book.</description>
+    <thingClass>ReZeroAuthorities.Building_CorridorWake</thingClass>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/CorridorWake</texPath><drawSize>(1.8,2.8)</drawSize><drawOffset>(0,0,0.8)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(255,235,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_CorridorGirl</defName>
+    <label>a girl in the light</label>
+    <description>A small figure at the far end of the corridor, standing in the light as if she had always been there. Perhaps she has.</description>
+    <thingClass>ReZeroAuthorities.Building_CorridorGirl</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/CorridorGirl</texPath><drawSize>(1.3,1.9)</drawSize><drawOffset>(0,0,0.4)</drawOffset></graphicData>
+  </ThingDef>
+
+  <!-- Electra: the meadow, and Reid's sword -->
+
+  <TerrainDef>
+    <defName>RZ_Meadow</defName>
+    <label>Electra meadow</label>
+    <description>Thick green grass under an open sky, though by rights this is the second floor of a tower.</description>
+    <texturePath>Terrain/ReZero/Meadow</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>340</renderPrecedence>
+    <pathCost>1</pathCost>
+    <fertility>1</fertility>
+    <takeFootprints>false</takeFootprints>
+    <statBases><Beauty>2</Beauty><Cleanliness>0</Cleanliness></statBases>
+    <affordances><li>Light</li><li>Medium</li><li>GrowSoil</li></affordances>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_TreeLine</defName>
+    <label>distant trees</label>
+    <description>A line of trees round the meadow. Walk toward them and they come no closer.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/TreeLine/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_FieldStairs</defName>
+    <label>stair down</label>
+    <description>A stone-lined stairwell sunk in the grass, going down to Taygeta.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerStairs</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/FieldStairs</texPath><drawSize>(2.4,3.2)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_FieldStone</defName>
+    <label>stone</label>
+    <description>A pale stone in the grass.</description>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <selectable>false</selectable>
+    <graphicData><texPath>Things/ReZero/Tower/FieldStone</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1.2,1.2)</drawSize></graphicData>
+  </ThingDef>
+
+  <!-- The dining room on Shaula's floor -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DiningCupboard</defName>
+    <label>cupboard</label>
+    <description>A tall wooden cupboard of plates, cups and jugs, in the dining room of Alcyone.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Cupboard</texPath><drawSize>(1.8,2.6)</drawSize><drawOffset>(0,0,0.6)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DiningBarrel</defName>
+    <label>barrel</label>
+    <description>An old wooden barrel.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Barrel</texPath><drawSize>(1.15,1.15)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DiningSack</defName>
+    <label>sack</label>
+    <description>A sack of grain, slumped against the wall.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/Sack</texPath><drawSize>(1.15,1.15)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_CrystalNiche</defName>
+    <label>crystal niche</label>
+    <description>A pointed niche in the wall with a blue crystal in it, giving off a cool light.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/CrystalNiche</texPath><drawSize>(1,1.2)</drawSize></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>6</glowRadius><glowColor>(150,200,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_DiningDoor</defName>
+    <label>great wooden door</label>
+    <description>A heavy arched door of dark planks bound in iron, at the back of the dining room. It doesn't open.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/DiningDoor</texPath><drawSize>(2.4,3)</drawSize><drawOffset>(0,0,0.8)</drawOffset></graphicData>
+  </ThingDef>
+
+  <!-- Taygeta: the white room and its monoliths, and the library -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_WhiteWall</defName>
+    <label>white</label>
+    <description>Where the room ends, if it ends. The white has no seams, no shadow, no edge you can quite find.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/WhiteWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_WhiteLight</defName>
+    <label>white light</label>
+    <description>The white room's light, from nowhere in particular.</description>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>14</glowRadius><glowColor>(255,255,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef Name="RZ_ExamMonolithBase" ParentName="RZ_TowerBuildingBase" Abstract="True">
+    <thingClass>ReZeroAuthorities.Building_ExamStar</thingClass>
+    <description>A black monolith standing in the white, one of the many the first one split into. They stand like stars in a sky.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamMonolithBase">
+    <defName>RZ_ExamMonolithGreat</defName>
+    <label>monolith</label>
+    <graphicData><texPath>Things/ReZero/Tower/ExamMonolithGreat</texPath><drawSize>(1.6,3)</drawSize><drawOffset>(0,0,0.9)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamMonolithBase">
+    <defName>RZ_ExamMonolith</defName>
+    <label>monolith</label>
+    <graphicData><texPath>Things/ReZero/Tower/ExamMonolith</texPath><drawSize>(1.25,2.3)</drawSize><drawOffset>(0,0,0.65)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_ExamMonolithBase">
+    <defName>RZ_ExamMonolithSmall</defName>
+    <label>monolith</label>
+    <graphicData><texPath>Things/ReZero/Tower/ExamMonolithSmall</texPath><drawSize>(0.95,1.65)</drawSize><drawOffset>(0,0,0.4)</drawOffset></graphicData>
+  </ThingDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_LibraryFloor</defName>
+    <label>library floor</label>
+    <description>The floor of the library of Taygeta: warm stone, cut in a lattice of diamonds.</description>
+    <texturePath>Terrain/ReZero/LibraryFloor</texturePath>
+    <renderPrecedence>387</renderPrecedence>
+    <statBases><Beauty>4</Beauty><Cleanliness>1</Cleanliness></statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_LibraryTier</defName>
+    <label>library gallery</label>
+    <description>Dark polished boards round the edge of the library, where the shelves rise tier upon tier toward a ceiling you can't see.</description>
+    <texturePath>Terrain/ReZero/LibraryTier</texturePath>
+    <renderPrecedence>388</renderPrecedence>
+    <statBases><Beauty>4</Beauty><Cleanliness>1</Cleanliness></statBases>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryWall</defName>
+    <label>tiers of shelves</label>
+    <description>Shelf on shelf of books, rising in ring after ring up the walls of the library, each tier with its railing, higher than anyone can see.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/LibraryWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryShelf</defName>
+    <label>bookcase</label>
+    <description>Shelves of the library of Taygeta, full of Books of the Dead.</description>
+    <thingClass>Building_Storage</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+    <selectable>true</selectable>
+    <inspectorTabs><li>ITab_Storage</li></inspectorTabs>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></fixedStorageSettings>
+      <defaultStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryWallShelf</defName>
+    <label>low bookcase</label>
+    <description>A low bookcase standing against the library's wall of shelves, with room for more Books of the Dead.</description>
+    <thingClass>Building_Storage</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <graphicData><texPath>Things/ReZero/Tower/LowBookcase</texPath><drawSize>(1.1,1.1)</drawSize></graphicData>
+    <selectable>true</selectable>
+    <inspectorTabs><li>ITab_Storage</li></inspectorTabs>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></fixedStorageSettings>
+      <defaultStorageSettings><filter><thingDefs><li>RZ_BookOfTheDead</li></thingDefs></filter></defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryCases</defName>
+    <label>bookcases</label>
+    <description>A pair of tall bookcases, packed spine to spine.</description>
+    <thingClass>ReZeroAuthorities.Building_TurnedArt</thingClass>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>RealtimeOnly</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/LibraryCases</texPath><drawSize>(2.9,4.3)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryDais</defName>
+    <label>white dais</label>
+    <description>A round white dais in the middle of the library, ringed with circles. It's where the white room was.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/LibraryDais</texPath><drawSize>(8,8)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LibraryDesk</defName>
+    <label>reading desk</label>
+    <description>One of four curved desks round the dais. Every name ever borne by someone now dead is somewhere on these shelves, and there's no catalogue: sit here and search, for hours, for the one you want.</description>
+    <thingClass>ReZeroAuthorities.Building_LibraryDesk</thingClass>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/LibraryDesk/LibraryDesk</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(5.2,2.6)</drawSize></graphicData>
+  </ThingDef>
+
+  <!-- The halls: the foot of the great stair, the entrance hall, Shaula's floor -->
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_SpiralStair</defName>
+    <label>great stair</label>
+    <description>The great stair of the Pleiades Watchtower: one long flight spiralling up the wall of the stairwell, with nothing at its open edge but the drop. You can only step onto it at its foot.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/SpiralStair</texPath><drawSize>(33,33)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <!-- The great stair's open edge: nothing stops you seeing (or shooting) over it, but you can't walk off it. -->
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_StairDrop</defName>
+    <label>edge of the great stair</label>
+    <description>The open edge of the great stair, with a drop to the floor below.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0</fillPercent>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_ShaftHole</defName>
+    <label>stairwell</label>
+    <description>The open stairwell in the middle of Shaula's floor, ringed by a low stone lip. Far below, the great stair winds down to a floor of sand.</description>
+    <size>(7,7)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/ShaftHole</texPath><drawSize>(8,8)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenTree</defName>
+    <label>great tree of the Green Room</label>
+    <description>A tree with roots like twisted rope, growing out of the stone at the back of the Green Room. Light comes from somewhere, and fireflies drift round it.</description>
+    <thingClass>ReZeroAuthorities.Building_GreenTree</thingClass>
+    <tickerType>Normal</tickerType>
+    <size>(3,2)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/GreenTree</texPath><drawSize>(9,9)</drawSize><drawOffset>(0,0,2.2)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>11</glowRadius><glowColor>(205,255,170,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenBush</defName>
+    <label>Green Room growth</label>
+    <description>Ferns and leaves, growing thick in the Green Room though no sun reaches it.</description>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <selectable>false</selectable>
+    <graphicData><texPath>Things/ReZero/Tower/GreenBush</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2.2,2.2)</drawSize></graphicData>
+  </ThingDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_GreenPlaza</defName>
+    <label>green room paving</label>
+    <description>The round paved clearing in the middle of the Green Room: pale, cracked flags with moss pushing up between them. Rest here and wounds close.</description>
+    <texturePath>Terrain/ReZero/GreenPlaza</texturePath>
+    <renderPrecedence>386</renderPrecedence>
+    <statBases><Beauty>4</Beauty><Cleanliness>0</Cleanliness></statBases>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenWall</defName>
+    <label>colonnade</label>
+    <description>The walls of the Green Room: blue-grey stone, opened into arches, with darkness beyond.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/GreenWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_StoneSlab</defName>
+    <label>stone slab</label>
+    <description>A long slab of pale stone on a mossy plinth, one of four round the Green Room's clearing. It's a bed, of a sort: lie on it, on the moss, and wounds close.</description>
+    <thingClass>Building_Bed</thingClass>
+    <size>(1,2)</size>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <statBases>
+      <Comfort>0.35</Comfort>
+      <BedRestEffectiveness>0.9</BedRestEffectiveness>
+      <ImmunityGainSpeedFactor>1.05</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.8</SurgerySuccessChanceFactor>
+      <MedicalTendQualityOffset>0</MedicalTendQualityOffset>
+      <Beauty>3</Beauty>
+    </statBases>
+    <building>
+      <bed_showSleeperBody>true</bed_showSleeperBody>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_AssignableToPawn"><drawAssignmentOverlay>false</drawAssignmentOverlay><compClass>CompAssignableToPawn_Bed</compClass></li>
+    </comps>
+    <graphicData><texPath>Things/ReZero/Tower/StoneSlab</texPath><drawSize>(1.5,2.5)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenSpring</defName>
+    <label>spring in the rocks</label>
+    <description>A heap of pale boulders beside the great tree, with clear water running down them into two small pools.</description>
+    <size>(3,2)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.7</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/GreenSpring</texPath><drawSize>(6,5.4)</drawSize><drawOffset>(0,0,1.1)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenStairs</defName>
+    <label>stone stair</label>
+    <description>A wide stone stair between two pillars, overgrown with moss. It leads back up to Shaula's floor.</description>
+    <thingClass>ReZeroAuthorities.Building_TowerStairs</thingClass>
+    <size>(3,1)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <graphicData><texPath>Things/ReZero/Tower/GreenStairs</texPath><drawSize>(3.6,3.2)</drawSize><drawOffset>(0,0,0.9)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenRoots</defName>
+    <label>roots</label>
+    <description>Great twisting roots, lying over the flagstones like ropes.</description>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/GreenRoots</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3.4,3.4)</drawSize></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenTreeSmall</defName>
+    <label>young tree</label>
+    <description>A slender tree growing in the Green Room.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.35</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/GreenTreeSmall</texPath><drawSize>(3.6,3.6)</drawSize><drawOffset>(0,0,1)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LightShafts</defName>
+    <label>light</label>
+    <description>Light falling through the Green Room from somewhere above.</description>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/LightShafts</texPath><drawSize>(18,18)</drawSize><shaderType>MoteGlow</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_GreenLight</defName>
+    <label>green light</label>
+    <description>The Green Room's light.</description>
+    <passability>Standable</passability>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>ReZero/Effects/Fx/Empty</texPath></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>13</glowRadius><glowColor>(190,255,160,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_VineCurtain</defName>
+    <label>curtain of vines</label>
+    <description>Vines hanging thick over the Green Room's door. They draw aside for anyone who comes close, and fall back when they've gone. Go through them, and you're in the Green Room.</description>
+    <thingClass>ReZeroAuthorities.Building_VineCurtain</thingClass>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/VineCurtain</texPath><drawSize>(1.4,1.8)</drawSize><drawOffset>(0,0,0.3)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_NicheLamp</defName>
+    <label>niche light</label>
+    <description>A small arched niche in the wall with a cold, bluish flame burning in it.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.2</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/NicheLamp</texPath><drawSize>(1,1)</drawSize></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>6</glowRadius><glowColor>(170,205,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_HornLamp</defName>
+    <label>horn lamp</label>
+    <description>A tall standing lamp of dull metal, flaring at the top like a horn, at the foot of the great stair.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.3</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/HornLamp</texPath><drawSize>(1.6,3.2)</drawSize><drawOffset>(0,0,1)</drawOffset></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>8</glowRadius><glowColor>(255,205,145,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <!-- The Sand Palace's warren under the tower, and the pit -->
+
+  <TerrainDef>
+    <defName>RZ_PitSlope</defName>
+    <label>steep sand</label>
+    <description>The side of the pit: sand so steep and loose it pours away under hands and feet. Climbing it is very hard.</description>
+    <texturePath>Terrain/ReZero/PitSlope</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>384</renderPrecedence>
+    <passability>Impassable</passability>
+    <fertility>0</fertility>
+    <statBases><Beauty>0</Beauty></statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_PalaceStone</defName>
+    <label>palace flagstone</label>
+    <description>Old dark flagstones, under a skin of sand.</description>
+    <texturePath>Terrain/ReZero/PalaceStone</texturePath>
+    <renderPrecedence>385</renderPrecedence>
+    <statBases><Beauty>0</Beauty><Cleanliness>0</Cleanliness></statBases>
+  </TerrainDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceWall</defName>
+    <label>palace wall</label>
+    <description>The walls of the Sand Palace: old dark stone, ribbed and worn, half buried in sand.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <blockWind>true</blockWind>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1</staticSunShadowHeight>
+    <selectable>false</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/PalaceWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceIronWall</defName>
+    <label>iron wall</label>
+    <description>A plain iron wall closing off the corridor. No handle, no hinge, no keyhole. It's cold to the touch.</description>
+    <thingClass>ReZeroAuthorities.Building_PalaceIronWall</thingClass>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+    <holdsRoof>true</holdsRoof>
+    <castEdgeShadows>true</castEdgeShadows>
+    <graphicData><texPath>Things/ReZero/Tower/IronWall/Wall</texPath><graphicClass>ReZeroAuthorities.Graphic_TowerWall</graphicClass></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_LightCrack</defName>
+    <label>crack of light</label>
+    <description>A thin crack in the wall at the end of the corridor, with light coming through it. The sand underfoot here is very soft.</description>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Tower/LightCrack</texPath></graphicData>
+    <comps><li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(255,236,190,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceTorch</defName>
+    <label>old torch</label>
+    <description>A torch in an iron bracket. Who keeps them lit, down here, no one knows.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <graphicData><texPath>Things/ReZero/Tower/PalaceTorch</texPath><drawSize>(1,1)</drawSize></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>7</glowRadius><glowColor>(255,160,80,0)</glowColor></li>
+      <li Class="CompProperties_FireOverlay"><fireSize>0.45</fireSize><offset>(0,0,0.22)</offset></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PalaceColumn</defName>
+    <label>gallery pillar</label>
+    <description>One of the pillars of the gallery that rings the pit, far out of reach above the sand.</description>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <graphicData><texPath>Things/ReZero/Tower/PalaceColumn</texPath><drawSize>(1.4,2.8)</drawSize><drawOffset>(0,0,0.7)</drawOffset></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_TowerBuildingBase">
+    <defName>RZ_PitClimb</defName>
+    <label>foot of the sand slope</label>
+    <description>Where the pit's floor meets its sand wall, scrabbled with handholds that never held. You can try to climb out. It's very hard, and most who try just slide back down.</description>
+    <thingClass>ReZeroAuthorities.Building_PitClimb</thingClass>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <building><isEdifice>false</isEdifice><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <graphicData><texPath>Things/ReZero/Tower/PitClimb</texPath><drawSize>(1.6,1.6)</drawSize><shaderType>Transparent</shaderType></graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>RZ_Filth_Bones</defName>
+    <label>old bones</label>
+    <description>Bones, picked clean and bleached, half in the sand.</description>
+    <graphicData><texPath>Things/ReZero/Filth/Bones</texPath><graphicClass>Graphic_Random</graphicClass></graphicData>
+    <filth>
+      <disappearsInDays>999~1000</disappearsInDays>
+      <rainWashes>false</rainWashes>
+      <cleaningWorkToReduceThickness>120</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
+  <!-- ═══════════════ Hediffs, thoughts, jobs, the covenant ═══════════════ -->
+
+  <HediffDef>
+    <defName>RZ_FlowerMimicry</defName>
+    <label>flower mimicry</label>
+    <description>Lying still in the flower field, looking for all the world like a clump of flowers. It wakes when someone comes close.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><capMods><li><capacity>Moving</capacity><setMax>0.2</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SandBlinded</defName>
+    <label>sand in the eyes</label>
+    <description>Caught out in the sandstorm of the Augria Dunes. Hard to see anything.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Sight</capacity><offset>-0.4</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_MaiaExaminer</defName>
+    <label>examiner of Maia</label>
+    <description>Bound by the old covenant to examine whoever climbs to the summit. It holds back its worst: no breath, no shockwave, no tearing of space, and half its strength.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CovenantSummon</defName>
+    <label>answering the covenant</label>
+    <description>Called by the tower's administrator. It fights at their side for a few hours, then returns above the clouds.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CovenantSummon</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ReidSpecter</defName>
+    <label>first Sword Saint</label>
+    <description>Reid Astrea, as the tower remembers him: drunk, laughing, and impossible to hit. His blows land as bruises. He isn't trying to kill you.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <totalBleedFactor>0</totalBleedFactor>
+        <statOffsets><MeleeDodgeChance>40</MeleeDodgeChance><MeleeHitChance>30</MeleeHitChance><MoveSpeed>1.5</MoveSpeed></statOffsets>
+        <statFactors><IncomingDamageFactor>0.06</IncomingDamageFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DeadPresence</defName>
+    <label>presence of the dead</label>
+    <description>Having read the Book of the Dead of someone they were close to, the dead stay with them: they see them, hear them, talk with them as if they were really there. It gives a strange steadiness, and it makes it hard to tell which thoughts are their own. It should fade in a few days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods>
+        <mentalStateGivers><li><mentalState>Wander_Sad</mentalState><mtbDays>1.5</mtbDays></li></mentalStateGivers>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_TowerAdministrator</defName>
+    <label>administrator of the tower</label>
+    <description>Touched the monolith at the summit of the Pleiades Watchtower. The tower answers to them now, and the Divine Dragon Volcanica comes when they call.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><SocialImpact>0.15</SocialImpact><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SoulTorn</defName>
+    <label>torn out of a book</label>
+    <description>Pulled back out of someone else's life. It doesn't hurt in the head or the body but in the soul, as if something had been torn away along with them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li>
+        <painOffset>0.25</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.08</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef Name="RZ_PhantomBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_PhantomBase">
+    <defName>RZ_PhantomBurns</defName>
+    <label>phantom burns</label>
+    <description>Having lived someone's death by fire from a Book of the Dead, the body still burns with it. There isn't a mark on them.</description>
+    <stages><li><painOffset>0.55</painOffset></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_PhantomBase">
+    <defName>RZ_PhantomWounds</defName>
+    <label>phantom wounds</label>
+    <description>Having lived someone's violent death from a Book of the Dead, the body still feels every wound. There isn't a mark on them.</description>
+    <stages><li><painOffset>0.4</painOffset></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_PhantomBase">
+    <defName>RZ_PhantomFading</defName>
+    <label>phantom fading</label>
+    <description>Having lived someone's slow end from a Book of the Dead (sickness, hunger, old age), they feel heavy and faint, as if they were the one fading.</description>
+    <stages><li><painOffset>0.12</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_FeltTheirDeath</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>felt how they died</label><description>I read their book to the end. I know exactly how they died. I was there. I was them.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BookTrauma</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>traumatized by another's death</label><description>I died in that book. I keep dying, whenever I close my eyes.</description><baseMoodEffect>-18</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ReadTheDead</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>lived another's life</label><description>I read a Book of the Dead. I was them, for a while. I know things now I never learned.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ReidLesson</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>Reid's lesson</label><description>The first Sword Saint laughed the whole time. I've never been so outclassed, and I've never learned so much.</description><baseMoodEffect>6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <JobDef>
+    <defName>RZ_TowerUse</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_TowerUse</driverClass>
+    <reportString>using TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CallVolcanica</defName>
+    <label>call Volcanica</label>
+    <description>As administrator of the Pleiades Watchtower, call on the old covenant. The Divine Dragon Volcanica comes down from above the clouds and fights at your side for about six hours. It won't come if it's busy, or dead.</description>
+    <iconPath>ReZero/Abilities/CallVolcanica</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <displayOrder>900</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>30</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CallVolcanica" /></comps>
+  </AbilityDef>
+
+</Defs>

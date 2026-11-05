@@ -1,0 +1,892 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Witch Factors are endogenes with archite complexity: the gene extractor skips archite genes,
+    and they never appear in random genepacks or xenotypes. Exclusivity (one holder per sin, three for
+    Gluttony) is enforced in code by Gene_WitchFactor.
+
+    Which variant a pawn gets is scored from WitchFactorExtension:
+      score = baseAffinity + sum(trait weights the pawn matches) + passion weights
+    Highest score wins. Unmatched traits add nothing; negative weights push a variant away.
+    Each variant grants its Authorities through <abilities>.
+  -->
+
+  <GeneDef Name="RZ_WitchFactorBase" Abstract="True">
+    <geneClass>ReZeroAuthorities.Gene_WitchFactor</geneClass>
+    <displayCategory>RZ_WitchFactors</displayCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <biostatArc>1</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <randomChosen>false</randomChosen>
+    <passOnDirectly>false</passOnDirectly>
+    <removeOnRedress>false</removeOnRedress>
+  </GeneDef>
+
+  <!-- ================= GREED ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Greed_LionsHeart</defName>
+    <label>Witch Factor of Greed: Lion's Heart</label>
+    <labelShortAdj>greedy</labelShortAdj>
+    <description>A Witch Factor that blossomed in someone who wants nothing taken from them, ever. Its Authority stops time for the bearer's own body. Nothing can touch them, but their heart stops too. Alone, the bearer can hold it for only a few painful heartbeats. With hearts lent by captives it can last much longer.</description>
+    <iconPath>ReZero/Genes/Greed_LionsHeart</iconPath>
+    <displayOrderInCategory>10</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Greed</li></exclusionTags>
+    <abilities>
+      <li>RZ_LionsHeart</li>
+      <li>RZ_LittleKing</li>
+      <li>RZ_StoppedWind</li>
+      <li>RZ_StoppedEarth</li>
+      <li>RZ_BreathTrap</li>
+      <li>RZ_SendFlying</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_LionsHeart</AbilityDef>
+      <AbilityDef>RZ_LittleKing</AbilityDef>
+      <AbilityDef>RZ_StoppedWind</AbilityDef>
+      <AbilityDef>RZ_StoppedEarth</AbilityDef>
+      <AbilityDef>RZ_BreathTrap</AbilityDef>
+      <AbilityDef>RZ_SendFlying</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Greed</sin>
+        <authorityLabel>Lion's Heart · Little King</authorityLabel>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Greedy</trait><weight>4</weight></li>
+          <li><trait>Psychopath</trait><weight>3</weight></li>
+          <li><trait>Jealous</trait><weight>2</weight></li>
+          <li><trait>Abrasive</trait><weight>2</weight></li>
+          <li><trait>Kind</trait><weight>-5</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Greed_CorLeonis</defName>
+    <label>Witch Factor of Greed: Cor Leonis</label>
+    <labelShortAdj>greedy</labelShortAdj>
+    <description>The same Witch Factor, grown in someone who is greedy for the safety of others instead of themselves. Cor Leonis lets willing companions share the weight the bearer carries, and lets the bearer take on some of theirs.</description>
+    <iconPath>ReZero/Genes/Greed_CorLeonis</iconPath>
+    <displayOrderInCategory>11</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Greed</li></exclusionTags>
+    <abilities>
+      <li>RZ_SecondShift</li>
+      <li>RZ_ShoulderBurden</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_SecondShift</AbilityDef>
+      <AbilityDef>RZ_ShoulderBurden</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Greed</sin>
+        <authorityLabel>Cor Leonis · Second Shift</authorityLabel>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Kind</trait><weight>4</weight></li>
+          <li><trait>Nerves</trait><degree>1</degree><weight>1</weight></li>
+          <li><trait>Nerves</trait><degree>2</degree><weight>2</weight></li>
+          <li><trait>Psychopath</trait><weight>-5</weight></li>
+          <li><trait>Greedy</trait><weight>-2</weight></li>
+          <li><trait>Abrasive</trait><weight>-1</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Greed_Wisdom</defName>
+    <label>Witch Factor of Greed: Book of Wisdom</label>
+    <labelShortAdj>greedy</labelShortAdj>
+    <description>Greed for knowledge, not for things: the Witch of Greed's own Authority, the Memories of the World, a white Book of Wisdom that sends any knowledge (past, present or future) straight into the bearer's mind, skipping the learning they would rather enjoy. It records what the bearer learns, points to what they still don't know, and shows a little of what's about to happen, so they dodge blows and sidestep some shots. It comes with the Witch's own learning: every element at the height of the art, and every spell there ever was, Ol Shamak and Al Shario included. She teleports, pulls people into the Castle of Dreams for tea, lets out a miasma that kills, makes Ryuzu copies, forges meteors, creates artificial spirits and hands out copied pages. When she dies, her soul goes on in one of her Ryuzu copies. Her body, though, is hopeless at anything physical.</description>
+    <iconPath>ReZero/Genes/Greed_Wisdom</iconPath>
+    <displayOrderInCategory>12</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Greed</li></exclusionTags>
+    <abilities>
+      <li>RZ_ConsultBook</li>
+      <li>RZ_ReadPerson</li>
+      <li>RZ_GrantTome</li>
+      <li>RZ_WorldMemory</li>
+      <li>RZ_EchidnaTeleport</li>
+      <li>RZ_CastleOfDreams</li>
+      <li>RZ_EchidnaMiasma</li>
+      <li>RZ_MakeRyuzu</li>
+      <li>RZ_ForgeMeteor</li>
+      <li>RZ_ArtificialSpirit</li>
+      <li>RZ_EchidnaCharm</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_ConsultBook</AbilityDef>
+      <AbilityDef>RZ_ReadPerson</AbilityDef>
+      <AbilityDef>RZ_GrantTome</AbilityDef>
+      <AbilityDef>RZ_WorldMemory</AbilityDef>
+      <AbilityDef>RZ_EchidnaTeleport</AbilityDef>
+      <AbilityDef>RZ_CastleOfDreams</AbilityDef>
+      <AbilityDef>RZ_EchidnaMiasma</AbilityDef>
+      <AbilityDef>RZ_MakeRyuzu</AbilityDef>
+      <AbilityDef>RZ_ForgeMeteor</AbilityDef>
+      <AbilityDef>RZ_ArtificialSpirit</AbilityDef>
+      <AbilityDef>RZ_EchidnaCharm</AbilityDef>
+    </descriptionHyperlinks>
+    <statOffsets>
+      <GlobalLearningFactor>0.4</GlobalLearningFactor>
+      <ResearchSpeed>0.4</ResearchSpeed>
+            <SocialImpact>0.2</SocialImpact>
+      <NegotiationAbility>0.15</NegotiationAbility>
+      <TradePriceImprovement>0.04</TradePriceImprovement>
+    </statOffsets>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Greed</sin>
+        <authorityLabel>Book of Wisdom · Memories of the World</authorityLabel>
+        <bearerHediff>RZ_WitchOfGreed</bearerHediff>
+        <foresightChance>0.2</foresightChance>
+        <baseAffinity>0.5</baseAffinity>
+        <traitAffinities>
+          <li><trait>TooSmart</trait><weight>4</weight></li>
+          <li><trait>GreatMemory</trait><weight>2</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Intellectual</skill><minor>2</minor><major>4</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= SLOTH ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Sloth_UnseenHands</defName>
+    <label>Witch Factor of Sloth: Unseen Hands</label>
+    <labelShortAdj>slothful</labelShortAdj>
+    <description>A Witch Factor that blossomed in a zealot. It grows invisible hands that pass through walls and armor alike. Only those with sharp psychic senses can see them coming. Fragments of it can be planted in chosen "fingers", who can carry the Authority on after the bearer dies.</description>
+    <iconPath>ReZero/Genes/Sloth_UnseenHands</iconPath>
+    <displayOrderInCategory>20</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Sloth</li></exclusionTags>
+    <abilities>
+      <li>RZ_UnseenHands</li>
+      <li>RZ_UnseenSeize</li>
+      <li>RZ_PressWound</li>
+      <li>RZ_ChooseFinger</li>
+      <li>RZ_UnseenLeap</li>
+      <li>RZ_UnseenFist</li>
+      <li>RZ_UnseenChop</li>
+      <li>RZ_UnseenSlam</li>
+      <li>RZ_UnseenBarrage</li>
+      <li>RZ_JoinedHands</li>
+      <li>RZ_HandCocoon</li>
+      <li>RZ_ManifestHands</li>
+      <li>RZ_MentalContamination</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_UnseenHands</AbilityDef>
+      <AbilityDef>RZ_UnseenSeize</AbilityDef>
+      <AbilityDef>RZ_PressWound</AbilityDef>
+      <AbilityDef>RZ_ChooseFinger</AbilityDef>
+      <AbilityDef>RZ_UnseenLeap</AbilityDef>
+      <AbilityDef>RZ_UnseenFist</AbilityDef>
+      <AbilityDef>RZ_UnseenChop</AbilityDef>
+      <AbilityDef>RZ_UnseenSlam</AbilityDef>
+      <AbilityDef>RZ_UnseenBarrage</AbilityDef>
+      <AbilityDef>RZ_JoinedHands</AbilityDef>
+      <AbilityDef>RZ_HandCocoon</AbilityDef>
+      <AbilityDef>RZ_ManifestHands</AbilityDef>
+      <AbilityDef>RZ_MentalContamination</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Sloth</sin>
+        <authorityLabel>Unseen Hands · Fingers</authorityLabel>
+        <heirs>true</heirs>
+        <catchRangedChance>0.15</catchRangedChance>
+        <parryMeleeChance>0.10</parryMeleeChance>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Bloodlust</trait><weight>3</weight></li>
+          <li><trait>Psychopath</trait><weight>2</weight></li>
+          <li><trait>Masochist</trait><weight>2</weight></li>
+          <li><trait>Industriousness</trait><degree>2</degree><weight>2</weight></li>
+          <li><trait>Kind</trait><weight>-3</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Sloth_InvisibleProvidence</defName>
+    <label>Witch Factor of Sloth: Invisible Providence</label>
+    <labelShortAdj>slothful</labelShortAdj>
+    <description>The same unseen hand, held by someone who would rather catch than strike. Only one hand and less reach, but a gentle one: it stops bleeding, carries the fallen to safety through walls, calms frenzied animals and coaxes wild ones into trusting it. Animals take to the bearer more easily. Every use hits back at the bearer.</description>
+    <iconPath>ReZero/Genes/Sloth_InvisibleProvidence</iconPath>
+    <displayOrderInCategory>21</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Sloth</li></exclusionTags>
+    <statOffsets>
+      <TameAnimalChance>0.15</TameAnimalChance>
+      <TrainAnimalChance>0.15</TrainAnimalChance>
+    </statOffsets>
+    <abilities>
+      <li>RZ_InvisibleProvidence</li>
+      <li>RZ_UnseenSeize</li>
+      <li>RZ_PressWoundProvidence</li>
+      <li>RZ_UnseenFist</li>
+      <li>RZ_UnseenChop</li>
+      <li>RZ_UnseenSlam</li>
+      <li>RZ_HandCocoon</li>
+      <li>RZ_ManifestHands</li>
+      <li>RZ_SootheBeast</li>
+      <li>RZ_GentleTaming</li>
+      <li>RZ_ProvidenceFetch</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_InvisibleProvidence</AbilityDef>
+      <AbilityDef>RZ_UnseenSeize</AbilityDef>
+      <AbilityDef>RZ_PressWoundProvidence</AbilityDef>
+      <AbilityDef>RZ_UnseenFist</AbilityDef>
+      <AbilityDef>RZ_UnseenChop</AbilityDef>
+      <AbilityDef>RZ_UnseenSlam</AbilityDef>
+      <AbilityDef>RZ_HandCocoon</AbilityDef>
+      <AbilityDef>RZ_ManifestHands</AbilityDef>
+      <AbilityDef>RZ_SootheBeast</AbilityDef>
+      <AbilityDef>RZ_GentleTaming</AbilityDef>
+      <AbilityDef>RZ_ProvidenceFetch</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Sloth</sin>
+        <authorityLabel>Invisible Providence</authorityLabel>
+        <catchRangedChance>0.08</catchRangedChance>
+        <parryMeleeChance>0.05</parryMeleeChance>
+        <baseAffinity>1</baseAffinity>
+        <strainGainFactor>1.25</strainGainFactor>
+        <traitAffinities>
+          <li><trait>Kind</trait><weight>3</weight></li>
+          <li><trait>Nerves</trait><degree>1</degree><weight>1</weight></li>
+          <li><trait>Psychopath</trait><weight>-4</weight></li>
+          <li><trait>Bloodlust</trait><weight>-2</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Medicine</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Sloth_CrushingWeight</defName>
+    <label>Witch Factor of Sloth: Crushing Weight</label>
+    <labelShortAdj>slothful</labelShortAdj>
+    <description>Sloth in its purest form: someone who can't be bothered to stand up. They don't need to. Their unseen hands are vast and heavy enough to flatten everything in an area from far away, and they catch bullets more often than not. The body pays for it: it is frail and sluggish, and every use of the Authority leaves the bearer exhausted.</description>
+    <iconPath>ReZero/Genes/Sloth_CrushingWeight</iconPath>
+    <displayOrderInCategory>22</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Sloth</li></exclusionTags>
+    <statFactors>
+      <MoveSpeed>0.75</MoveSpeed>
+      <WorkSpeedGlobal>0.8</WorkSpeedGlobal>
+      <IncomingDamageFactor>1.15</IncomingDamageFactor>
+    </statFactors>
+    <abilities>
+      <li>RZ_WitchsHands</li>
+      <li>RZ_CrushingWeight</li>
+      <li>RZ_PressDown</li>
+      <li>RZ_UnseenSlam</li>
+      <li>RZ_JoinedHands</li>
+      <li>RZ_HandCocoon</li>
+      <li>RZ_ManifestHands</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_WitchsHands</AbilityDef>
+      <AbilityDef>RZ_CrushingWeight</AbilityDef>
+      <AbilityDef>RZ_PressDown</AbilityDef>
+      <AbilityDef>RZ_UnseenSlam</AbilityDef>
+      <AbilityDef>RZ_JoinedHands</AbilityDef>
+      <AbilityDef>RZ_HandCocoon</AbilityDef>
+      <AbilityDef>RZ_ManifestHands</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Sloth</sin>
+        <authorityLabel>Crushing Weight</authorityLabel>
+        <catchRangedChance>0.25</catchRangedChance>
+        <parryMeleeChance>0.15</parryMeleeChance>
+        <baseAffinity>0.3</baseAffinity>
+        <traitAffinities>
+          <li><trait>Industriousness</trait><degree>-2</degree><weight>5</weight></li>
+          <li><trait>Industriousness</trait><degree>-1</degree><weight>3</weight></li>
+          <li><trait>Industriousness</trait><degree>1</degree><weight>-2</weight></li>
+          <li><trait>Industriousness</trait><degree>2</degree><weight>-3</weight></li>
+          <li><trait>Nerves</trait><degree>2</degree><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-1</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= GLUTTONY (three aspects, one bearer each) ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Gluttony_Gourmet</defName>
+    <label>Witch Factor of Gluttony: Gourmet</label>
+    <labelShortAdj>gluttonous</labelShortAdj>
+    <description>A picky hunger. It feasts on remarkable people (rare talents, burning passions, unusual minds) and gets almost nothing from dull ones. It eats names and memories, but it has to be the true name. Lye's: Leaper is its own, and its Lunar Eclipse draws more out of a borrowed technique than the others' do (80% instead of 60%).</description>
+    <iconPath>ReZero/Genes/Gluttony_Gourmet</iconPath>
+    <displayOrderInCategory>30</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
+    <abilities>
+      <li>RZ_EatName</li>
+      <li>RZ_EatMemories</li>
+      <li>RZ_LunarEclipse</li>
+      <li>RZ_SolarEclipse</li>
+      <li>RZ_Appraise</li>
+      <li>RZ_CommandWitchbeast</li>
+      <li>RZ_Feat_Warp</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_EatName</AbilityDef>
+      <AbilityDef>RZ_EatMemories</AbilityDef>
+      <AbilityDef>RZ_LunarEclipse</AbilityDef>
+      <AbilityDef>RZ_SolarEclipse</AbilityDef>
+      <AbilityDef>RZ_Appraise</AbilityDef>
+      <AbilityDef>RZ_CommandWitchbeast</AbilityDef>
+      <AbilityDef>RZ_Feat_Warp</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Gluttony</sin>
+        <favouritePrey>Remarkable</favouritePrey>
+        <authorityLabel>Gourmet</authorityLabel>
+        <uniqueVariant>true</uniqueVariant>
+        <memoryLibrary>true</memoryLibrary>
+        <potencyFromDistinction>true</potencyFromDistinction>
+        <extraLunarSlots>1</extraLunarSlots>
+        <solarStrainFactor>1.5</solarStrainFactor>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Gourmand</trait><weight>4</weight></li>
+          <li><trait>Jealous</trait><weight>1</weight></li>
+          <li><trait>Greedy</trait><weight>1</weight></li>
+          <li><trait>Ascetic</trait><weight>-4</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Cooking</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Gluttony_Bizarre</defName>
+    <label>Witch Factor of Gluttony: Bizarre Eating</label>
+    <labelShortAdj>gluttonous</labelShortAdj>
+    <description>A hunger with no taste at all. It will eat anything, including corpses and beasts, and borrows a little of whatever it eats for a while. Roy's: Eclipsing Binary throws blended memories of agony, making everyone hit relive their own worst pain.</description>
+    <iconPath>ReZero/Genes/Gluttony_Bizarre</iconPath>
+    <displayOrderInCategory>31</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
+    <abilities>
+      <li>RZ_EatName</li>
+      <li>RZ_EatMemories</li>
+      <li>RZ_LunarEclipse</li>
+      <li>RZ_SolarEclipse</li>
+      <li>RZ_BizarreFeast</li>
+      <li>RZ_CommandWitchbeast</li>
+      <li>RZ_EclipsingBinary</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_EatName</AbilityDef>
+      <AbilityDef>RZ_EatMemories</AbilityDef>
+      <AbilityDef>RZ_LunarEclipse</AbilityDef>
+      <AbilityDef>RZ_SolarEclipse</AbilityDef>
+      <AbilityDef>RZ_BizarreFeast</AbilityDef>
+      <AbilityDef>RZ_CommandWitchbeast</AbilityDef>
+      <AbilityDef>RZ_EclipsingBinary</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Gluttony</sin>
+        <favouritePrey>Strange</favouritePrey>
+        <authorityLabel>Bizarre Eating</authorityLabel>
+        <uniqueVariant>true</uniqueVariant>
+        <memoryLibrary>true</memoryLibrary>
+        <memoryPotency>0.8</memoryPotency>
+        <eatsCorpsesAndBeasts>true</eatsCorpsesAndBeasts>
+        <solarStrainFactor>1.5</solarStrainFactor>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Cannibal</trait><weight>4</weight></li>
+          <li><trait>Bloodlust</trait><weight>2</weight></li>
+          <li><trait>Gourmand</trait><weight>1</weight></li>
+          <li><trait>Ascetic</trait><weight>-1</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Melee</skill><minor>1</minor><major>1.5</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Gluttony_Satiation</defName>
+    <label>Witch Factor of Gluttony: Satiation</label>
+    <labelShortAdj>gluttonous</labelShortAdj>
+    <description>A hunger to be full, and to be with others. Meals shared with this bearer bond people together. They can wear another person's name and face with far less damage to their own sense of self. Rui's: she splits herself, attaches a split to someone (or simply takes over another Gluttony bearer), and while wearing someone's face can fire a blast that strips flesh. As Spica, she found Astral Eclipse, which eats the thread that brings the undead back, and she can peel the ground up and throw it.</description>
+    <iconPath>ReZero/Genes/Gluttony_Satiation</iconPath>
+    <displayOrderInCategory>32</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
+    <abilities>
+      <li>RZ_EatName</li>
+      <li>RZ_EatMemories</li>
+      <li>RZ_LunarEclipse</li>
+      <li>RZ_SolarEclipse</li>
+      <li>RZ_SharedTable</li>
+      <li>RZ_CommandWitchbeast</li>
+      <li>RZ_RuiSplit</li>
+      <li>RZ_RuiAttach</li>
+      <li>RZ_ErasingBlast</li>
+      <li>RZ_AstralEclipse</li>
+    <li>RZ_EarthThrow</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_EatName</AbilityDef>
+      <AbilityDef>RZ_EatMemories</AbilityDef>
+      <AbilityDef>RZ_LunarEclipse</AbilityDef>
+      <AbilityDef>RZ_SolarEclipse</AbilityDef>
+      <AbilityDef>RZ_SharedTable</AbilityDef>
+      <AbilityDef>RZ_CommandWitchbeast</AbilityDef>
+      <AbilityDef>RZ_RuiSplit</AbilityDef>
+      <AbilityDef>RZ_RuiAttach</AbilityDef>
+      <AbilityDef>RZ_ErasingBlast</AbilityDef>
+      <AbilityDef>RZ_AstralEclipse</AbilityDef>
+    <AbilityDef>RZ_EarthThrow</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Gluttony</sin>
+        <favouritePrey>Social</favouritePrey>
+        <authorityLabel>Satiation</authorityLabel>
+        <uniqueVariant>true</uniqueVariant>
+        <memoryLibrary>true</memoryLibrary>
+        <freeSolar>true</freeSolar>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Kind</trait><weight>3</weight></li>
+          <li><trait>Beauty</trait><degree>1</degree><weight>1</weight></li>
+          <li><trait>Beauty</trait><degree>2</degree><weight>1.5</weight></li>
+          <li><trait>Psychopath</trait><weight>-3</weight></li>
+          <li><trait>Abrasive</trait><weight>-2</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1.5</minor><major>3</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Gluttony_Devourer</defName>
+    <label>Witch Factor of Gluttony: Devourer</label>
+    <labelShortAdj>gluttonous</labelShortAdj>
+    <description>Gluttony the way the Witch herself held it. It can eat a whole beast in a single bite, and even things that shouldn't be edible at all. Two magic eyes come with it: Famine, which drives anyone it looks at mad with hunger, and Apastia, which is far worse. It eats names and memories like any Gluttony, but it can't wear what it eats: there are no Eclipses. The hunger never stops, either, so she rides in the Centipede Coffin rather than waste energy walking.</description>
+    <iconPath>ReZero/Genes/Gluttony_Devourer</iconPath>
+    <displayOrderInCategory>33</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
+    <abilities>
+      <li>RZ_EatName</li>
+      <li>RZ_EatMemories</li>
+      <li>RZ_Devour</li>
+      <li>RZ_EyeFamine</li>
+      <li>RZ_EyeApastia</li>
+      <li>RZ_CommandWitchbeast</li>
+      <li>RZ_CentipedeCoffin</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_EatName</AbilityDef>
+      <AbilityDef>RZ_EatMemories</AbilityDef>
+      <AbilityDef>RZ_Devour</AbilityDef>
+      <AbilityDef>RZ_EyeFamine</AbilityDef>
+      <AbilityDef>RZ_EyeApastia</AbilityDef>
+      <AbilityDef>RZ_CommandWitchbeast</AbilityDef>
+      <AbilityDef>RZ_CentipedeCoffin</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Gluttony</sin>
+        <favouritePrey>Large</favouritePrey>
+        <authorityLabel>Devourer · Famine · Apastia</authorityLabel>
+        <bearerHediff>RZ_Insatiable</bearerHediff>
+        <uniqueVariant>true</uniqueVariant>
+        <memoryLibrary>true</memoryLibrary>
+        <baseAffinity>0.5</baseAffinity>
+        <traitAffinities>
+          <li><trait>Gourmand</trait><weight>3</weight></li>
+          <li><trait>Cannibal</trait><weight>2</weight></li>
+          <li><trait>Psychopath</trait><weight>1.5</weight></li>
+          <li><trait>Industriousness</trait><degree>-1</degree><weight>0.5</weight></li>
+          <li><trait>Ascetic</trait><weight>-4</weight></li>
+          <li><trait>Kind</trait><weight>-1</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Gluttony_Overeating</defName>
+    <label>Witch Factor of Gluttony: Overeating</label>
+    <labelShortAdj>gluttonous</labelShortAdj>
+    <description>A Gluttony that eats slowly and from the inside. Anyone who pities the bearer is bitten, and the bite spreads over days until the bearer's face has replaced every person in the victim's memory: friends, teachers, lovers, all of them. The bitten follow the bearer anywhere, shield the bearer with their own bodies, and eventually come over to the bearer's side. It still eats names and memories, but has no Eclipses.</description>
+    <iconPath>ReZero/Genes/Gluttony_Overeating</iconPath>
+    <displayOrderInCategory>34</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
+    <statOffsets>
+      <SocialImpact>0.3</SocialImpact>
+      <NegotiationAbility>0.2</NegotiationAbility>
+    </statOffsets>
+    <abilities>
+      <li>RZ_EatName</li>
+      <li>RZ_EatMemories</li>
+      <li>RZ_Plead</li>
+      <li>RZ_FaithfulShield</li>
+      <li>RZ_CommandWitchbeast</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_EatName</AbilityDef>
+      <AbilityDef>RZ_EatMemories</AbilityDef>
+      <AbilityDef>RZ_Plead</AbilityDef>
+      <AbilityDef>RZ_FaithfulShield</AbilityDef>
+      <AbilityDef>RZ_CommandWitchbeast</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Gluttony</sin>
+        <favouritePrey>Devoted</favouritePrey>
+        <authorityLabel>Overeating</authorityLabel>
+        <overeating>true</overeating>
+        <uniqueVariant>true</uniqueVariant>
+        <memoryLibrary>true</memoryLibrary>
+        <baseAffinity>0.6</baseAffinity>
+        <traitAffinities>
+          <li><trait>Wimp</trait><weight>2</weight></li>
+          <li><trait>NaturalMood</trait><degree>-1</degree><weight>1.5</weight></li>
+          <li><trait>NaturalMood</trait><degree>-2</degree><weight>2.5</weight></li>
+          <li><trait>Nerves</trait><degree>-1</degree><weight>1</weight></li>
+          <li><trait>Psychopath</trait><weight>1</weight></li>
+          <li><trait>Abrasive</trait><weight>-2</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1.5</minor><major>3</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= WRATH ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Wrath_MendingFist</defName>
+    <label>Witch Factor of Wrath: Mending Fist</label>
+    <labelShortAdj>wrathful</labelShortAdj>
+    <description>A Witch Factor that blossomed from rage at a world where people get hurt. Its Authority pulls mana straight from the world itself to rewrite cause and effect: one punch heals any wound (lost limbs and scars too, even the Death God's wounds and Typhon's judgment) and makes broken things whole, no medicine or skill needed. It can't touch disease, curses, age or the mind. The bearer can't hurt a fly: every blow they land, fist, knife, arrow or bullet, heals instead, so the only way they can kill is something that isn't an attack, like a pit. Their punches shake the ground and nobody can keep up with them running. The mana has to come from somewhere, though. Every use adds world debt, and enough debt turns into a disaster: on your own map, or far away, where people die and the faction there blames you.</description>
+    <iconPath>ReZero/Genes/Wrath_MendingFist</iconPath>
+    <displayOrderInCategory>40</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Wrath</li></exclusionTags>
+    <statOffsets>
+      <MoveSpeed>0.8</MoveSpeed>
+      <CarryingCapacity>40</CarryingCapacity>
+    </statOffsets>
+    <abilities>
+      <li>RZ_MendingBlow</li>
+      <li>RZ_MendingQuake</li>
+      <li>RZ_MercyBarrage</li>
+      <li>RZ_MendingThrow</li>
+      <li>RZ_WrathSprint</li>
+      <li>RZ_DigPitfall</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_MendingBlow</AbilityDef>
+      <AbilityDef>RZ_MendingQuake</AbilityDef>
+      <AbilityDef>RZ_MercyBarrage</AbilityDef>
+      <AbilityDef>RZ_MendingThrow</AbilityDef>
+      <AbilityDef>RZ_WrathSprint</AbilityDef>
+      <AbilityDef>RZ_DigPitfall</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Wrath</sin>
+        <authorityLabel>Mending Fist</authorityLabel>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Kind</trait><weight>3</weight></li>
+          <li><trait>Nerves</trait><degree>-1</degree><weight>1</weight></li>
+          <li><trait>Nerves</trait><degree>-2</degree><weight>2</weight></li>
+          <li><trait>Abrasive</trait><weight>1</weight></li>
+          <li><trait>Psychopath</trait><weight>-4</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Medicine</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Wrath_Soulwashing</defName>
+    <label>Witch Factor of Wrath: Soulwashing</label>
+    <labelShortAdj>wrathful</labelShortAdj>
+    <description>Wrath that wants to be shared. The bearer can push one polarized emotion into everyone around them: joy that pulls allies out of breakdowns, fury that drives enemies berserk, sorrow that drowns them. It can bind enemies together so that their pain, and their deaths, spread through the link. The bearer can even tie their own soul in, so everyone they've linked dies with them.</description>
+    <iconPath>ReZero/Genes/Wrath_Soulwashing</iconPath>
+    <displayOrderInCategory>41</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Wrath</li></exclusionTags>
+    <abilities>
+      <li>RZ_ResonanceJoy</li>
+      <li>RZ_ResonanceWrath</li>
+      <li>RZ_ResonanceSorrow</li>
+      <li>RZ_SharedSenses</li>
+      <li>RZ_HeartOfWrath</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_ResonanceJoy</AbilityDef>
+      <AbilityDef>RZ_ResonanceWrath</AbilityDef>
+      <AbilityDef>RZ_ResonanceSorrow</AbilityDef>
+      <AbilityDef>RZ_SharedSenses</AbilityDef>
+      <AbilityDef>RZ_HeartOfWrath</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Wrath</sin>
+        <authorityLabel>Soulwashing</authorityLabel>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Psychopath</trait><weight>2</weight></li>
+          <li><trait>Nerves</trait><degree>-2</degree><weight>2</weight></li>
+          <li><trait>Jealous</trait><weight>1</weight></li>
+          <li><trait>Bloodlust</trait><weight>1</weight></li>
+          <li><trait>Pyromaniac</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-1</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= LUST ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Lust_FacelessBride</defName>
+    <label>Witch Factor of Lust: Faceless Bride</label>
+    <labelShortAdj>lustful</labelShortAdj>
+    <description>A Witch Factor that blossomed in someone who only wanted to be loved. People see and hear the bearer as whoever they most want to see. Anyone who keeps looking can be captivated so completely that they forget to breathe, and their heart stops without them ever noticing. It can also make people truly understand one another's feelings. A held gaze stops one heart; a veil of whoever they love most stops people striking; a last heartbeat stops every heart already deep in. Only guards with tough hearts resist her. The bearer doesn't have to try: just existing near them is dangerous.</description>
+    <iconPath>ReZero/Genes/Lust_FacelessBride</iconPath>
+    <displayOrderInCategory>50</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Lust</li></exclusionTags>
+    <statOffsets>
+      <PawnBeauty>2</PawnBeauty>
+      <SocialImpact>0.2</SocialImpact>
+    </statOffsets>
+    <abilities>
+      <li>RZ_LethalCaptivation</li>
+      <li>RZ_BelovedIllusion</li>
+      <li>RZ_EmpathicUnderstanding</li>
+      <li>RZ_BridesGaze</li>
+      <li>RZ_FacelessVeil</li>
+      <li>RZ_ToughHeart</li>
+      <li>RZ_Heartstop</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_LethalCaptivation</AbilityDef>
+      <AbilityDef>RZ_BelovedIllusion</AbilityDef>
+      <AbilityDef>RZ_EmpathicUnderstanding</AbilityDef>
+      <AbilityDef>RZ_BridesGaze</AbilityDef>
+      <AbilityDef>RZ_FacelessVeil</AbilityDef>
+      <AbilityDef>RZ_ToughHeart</AbilityDef>
+      <AbilityDef>RZ_Heartstop</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Lust</sin>
+        <authorityLabel>Faceless Bride</authorityLabel>
+        <bearerHediff>RZ_Allure</bearerHediff>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Beauty</trait><degree>1</degree><weight>2</weight></li>
+          <li><trait>Beauty</trait><degree>2</degree><weight>3</weight></li>
+          <li><trait>Nerves</trait><degree>-1</degree><weight>1</weight></li>
+          <li><trait>Wimp</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>1</weight></li>
+          <li><trait>Ascetic</trait><weight>-1</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Lust_Transmutation</defName>
+    <label>Witch Factor of Lust: Transmutation</label>
+    <labelShortAdj>lustful</labelShortAdj>
+    <description>Lust for being anything at all. The bearer can reshape their own body and other living bodies down to the core: beast limbs, a black dragon, someone else's face, a swarm of rats. Damaged flesh simply turns back into healthy flesh. Their blood carries a dragon's curse they can pass on. They fight in a battle form nobody has described, make demi-beasts out of corpses and weapons, turn the helpless into senseless lumps of flesh, wear the face of whoever their enemy loves most, carry things inside their own flesh, and have beloved children who call them Mother. Holding them captive is nearly impossible, and killing them rarely sticks: the body grows back, even from just the head.</description>
+    <iconPath>ReZero/Genes/Lust_Transmutation</iconPath>
+    <displayOrderInCategory>51</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Lust</li></exclusionTags>
+    <abilities>
+      <li>RZ_BeastLimbs</li>
+      <li>RZ_DragonForm</li>
+      <li>RZ_BlackFlames</li>
+      <li>RZ_Regenerate</li>
+      <li>RZ_Transfigure</li>
+      <li>RZ_RestoreForm</li>
+      <li>RZ_Mimic</li>
+      <li>RZ_RatScatter</li>
+      <li>RZ_DragonBlood</li>
+      <li>RZ_BattleForm</li>
+      <li>RZ_DemiBeastMake</li>
+      <li>RZ_FleshLump</li>
+      <li>RZ_BelovedFace</li>
+      <li>RZ_FleshPocket</li>
+      <li>RZ_BelovedChild</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_BeastLimbs</AbilityDef>
+      <AbilityDef>RZ_DragonForm</AbilityDef>
+      <AbilityDef>RZ_BlackFlames</AbilityDef>
+      <AbilityDef>RZ_Regenerate</AbilityDef>
+      <AbilityDef>RZ_Transfigure</AbilityDef>
+      <AbilityDef>RZ_RestoreForm</AbilityDef>
+      <AbilityDef>RZ_Mimic</AbilityDef>
+      <AbilityDef>RZ_RatScatter</AbilityDef>
+      <AbilityDef>RZ_DragonBlood</AbilityDef>
+      <AbilityDef>RZ_BattleForm</AbilityDef>
+      <AbilityDef>RZ_DemiBeastMake</AbilityDef>
+      <AbilityDef>RZ_FleshLump</AbilityDef>
+      <AbilityDef>RZ_BelovedFace</AbilityDef>
+      <AbilityDef>RZ_FleshPocket</AbilityDef>
+      <AbilityDef>RZ_BelovedChild</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Lust</sin>
+        <authorityLabel>Transmutation · Transfiguration</authorityLabel>
+        <bearerHediff>RZ_FleshShaper</bearerHediff>
+        <ratEscape>true</ratEscape>
+        <reviveDelayTicks>300</reviveDelayTicks>
+        <reviveCooldownDays>3</reviveCooldownDays>
+        <reviveMaxStrain>0.8</reviveMaxStrain>
+        <reviveStrain>0.3</reviveStrain>
+        <reviveText>RZ_RevivedCapella</reviveText>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Psychopath</trait><weight>3</weight></li>
+          <li><trait>Bloodlust</trait><weight>2</weight></li>
+          <li><trait>TooSmart</trait><weight>2</weight></li>
+          <li><trait>Jealous</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-4</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= PRIDE ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Pride_Judgment</defName>
+    <label>Witch Factor of Pride: Judgment</label>
+    <labelShortAdj>proud</labelShortAdj>
+    <description>A Witch Factor that blossomed in someone sure they know right from wrong. The bearer weighs every soul by their own standards: killers, the cruel, anyone carrying guilt, anyone who stands against them. The guilty crumble to dust a piece at a time, and the worst lose their hearts. A guilty hand that strikes the bearer crumbles on the spot, though the blow still lands. The innocent are untouched, and creatures with no capacity for guilt can't be judged at all.</description>
+    <iconPath>ReZero/Genes/Pride_Judgment</iconPath>
+    <displayOrderInCategory>60</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Pride</li></exclusionTags>
+    <abilities>
+      <li>RZ_Judgment</li>
+      <li>RZ_MassJudgment</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_Judgment</AbilityDef>
+      <AbilityDef>RZ_MassJudgment</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Pride</sin>
+        <authorityLabel>Judgment</authorityLabel>
+        <retribution>true</retribution>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Abrasive</trait><weight>2</weight></li>
+          <li><trait>Psychopath</trait><weight>1.5</weight></li>
+          <li><trait>Nerves</trait><degree>2</degree><weight>1</weight></li>
+          <li><trait>Ascetic</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-1</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Pride_TenCommandments</defName>
+    <label>Witch Factor of Pride: Hubristic Ten Commandments</label>
+    <labelShortAdj>proud</labelShortAdj>
+    <description>Pride that wants to own people. The Authority shows up as ten rings, two of each of five colours. Any one of them turns its wearer into a puppet that obeys the bearer: Jade, Amber and Azure do nothing else, Scarlet slowly rots the wearer's limbs to death, and Amethyst strangles them whenever they're close to someone they love. As a last resort the rings can draw out a puppet's full potential, but that tears the body apart if it isn't stopped in time.</description>
+    <iconPath>ReZero/Genes/Pride_TenCommandments</iconPath>
+    <displayOrderInCategory>61</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Pride</li></exclusionTags>
+    <abilities>
+      <li>RZ_TenCommandments</li>
+      <li>RZ_DrawOutLimit</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_TenCommandments</AbilityDef>
+      <AbilityDef>RZ_DrawOutLimit</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Pride</sin>
+        <authorityLabel>Hubristic Ten Commandments</authorityLabel>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Psychopath</trait><weight>2</weight></li>
+          <li><trait>Greedy</trait><weight>1</weight></li>
+          <li><trait>Jealous</trait><weight>1</weight></li>
+          <li><trait>TooSmart</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-3</weight></li>
+        </traitAffinities>
+        <passionAffinities>
+          <li><skill>Social</skill><minor>1</minor><major>2</major></li>
+        </passionAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= RETURN BY DEATH ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_ReturnByDeath</defName>
+    <label>Return by Death</label>
+    <labelShortAdj>returning</labelShortAdj>
+    <description>When this person dies, they wake up earlier: at a moment the Witch chose, and never told them about. Nobody else remembers what happened. They keep some of what they learned, the pain of how they died, and a little more of the Witch's scent each time. The world repeats itself until they change it. They can never tell anyone. Whenever they try, a hand closes around a heart. Sin bearers who die near them may leave their Witch Factors behind in them.</description>
+    <iconPath>ReZero/Genes/ReturnByDeath</iconPath>
+    <displayOrderInCategory>70</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_RBD</li></exclusionTags>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_WitchsFavor</sin>
+        <authorityLabel>Return by Death</authorityLabel>
+        <returnByDeath>true</returnByDeath>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Kind</trait><weight>1</weight></li>
+          <li><trait>Nerves</trait><degree>-1</degree><weight>0.5</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+</Defs>

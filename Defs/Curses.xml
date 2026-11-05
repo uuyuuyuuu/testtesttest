@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Curse arts (Gusteko) ================= -->
+
+  <TraitDef>
+    <defName>RZ_CurseArtist</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>curse arts user</label>
+        <description>{PAWN_nameDef} learned the curse arts of Gusteko. Every curse needs contact: a touch, or a carved mark. {PAWN_pronoun} can carve curse marks to wake from any distance, bind someone to a curse orb, swear someone to an oath that burns their soul if broken (once in a lifetime), make a curse doll, lay the Curse of Thorns, drag a dead soul into a living vessel, weave a killing curse into {PAWN_possessive} own claws, draw curses out of others, and remove curses that haven't yet taken hold.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_CurseArtistMarker</defName>
+    <label>curse arts</label>
+    <description>Knows the curse arts.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CurseArtist</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CurseMark</defName>
+    <label>curse mark</label>
+    <description>A curse mark carved into the skin. Whoever carved it can wake it from any distance: with crippling pain, or with death. While it lies dormant, someone who can remove curses can take it out. A marked slave's will to rebel fades more slowly.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CurseMark</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statFactors><SlaveSuppressionFallRate>0.5</SlaveSuppressionFallRate></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CursePain</defName>
+    <label>curse mark's pain</label>
+    <description>A curse mark woke and is burning.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.6</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_OrbBound</defName>
+    <label>bound to a curse orb</label>
+    <description>A distance-surpassing killing curse ties this person to a curse orb. Stray more than 60 cells from it, or leave the map, and the curse kills. Destroying the orb dispels it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OrbBound</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_OathMark</defName>
+    <label>oath-bound curse mark</label>
+    <description>An oath carved into the soul. Break it, and a purifying flame burns the body and stains the soul so it never returns to Od Lagna: no revival of any kind. It can't be removed; only its maker can change its terms, at a cost to their own Od.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OathMark</hediffClass>
+    <defaultLabelColor>(230, 140, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_OathSworn</defName>
+    <label>has carved an oath</label>
+    <description>This person has used the oath-bound curse mark, the one trump card a lifetime allows.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(230, 140, 60)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SoulTainted</defName>
+    <label>tainted soul</label>
+    <description>Burned by a broken oath. This soul will never return to Od Lagna.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(120, 40, 40)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CurseDoll</defName>
+    <label>curse doll</label>
+    <description>A curse doll: until its target dies, it can't die. It regenerates and comes back from death. Most dolls have lost themselves (a fractured heart, unstable moods) and perish the moment their target does. A rare few keep their self: they regenerate less and can die, but live on after the target.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CurseDoll</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <stages>
+      <li><label>lost self</label><regeneration>60</regeneration><showRegenerationStat>true</showRegenerationStat><painFactor>0.6</painFactor><mentalBreakMtbDays>12</mentalBreakMtbDays></li>
+      <li><minSeverity>0.9</minSeverity><label>kept self</label><regeneration>15</regeneration><showRegenerationStat>true</showRegenerationStat></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CurseOfThorns</defName>
+    <label>Curse of Thorns</label>
+    <description>Thorns with no form pierce the hearts of everyone near the carrier who they love and who doesn't scorn them, worse the closer they stand. Poison dulls them; a strong Od resists them. The carrier struggles for breath, until over about a season the body grows used to it and becomes unthinkably strong. It can't be removed, only drawn out into someone else.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CurseOfThorns</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>suffocating</label><capMods><li><capacity>Breathing</capacity><offset>-0.25</offset></li></capMods></li>
+      <li><minSeverity>0.999</minSeverity><label>accustomed</label><statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>0.4</MoveSpeed></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SoulMarried</defName>
+    <label>Soul Transcription</label>
+    <description>A soul dragged back into another body by the Soul Transcription curse, kept from Od Lagna by other lives. If a month passes without anyone dying near them, the curse subsides and they go.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SoulMarried</hediffClass>
+    <defaultLabelColor>(170, 120, 160)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_KillingWeave</defName>
+    <label>killing curse woven</label>
+    <description>A killing curse is woven into their claws and blades: the next few people they strike in melee are cursed to die.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_KillingWeave</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_KillingCurse</defName>
+    <label>killing curse</label>
+    <description>A killing curse: certain death within two days. It can be removed only in its first six hours, before it takes hold.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_KillingCurse</hediffClass>
+    <defaultLabelColor>(140, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <lethalSeverity>1</lethalSeverity>
+    <initialSeverity>0.01</initialSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.5</severityPerDay></li></comps>
+    <stages>
+      <li><label>taking hold</label></li>
+      <li><minSeverity>0.25</minSeverity><label>spreading</label><painOffset>0.2</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.7</minSeverity><label>killing</label><lifeThreatening>true</lifeThreatening><painOffset>0.4</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.4</offset></li><li><capacity>BloodPumping</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_FracturedHeart</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_CurseDoll</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>fractured heart</label><description>Something in me broke when I became this. I want to be held, and I can't hold myself together.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li IsNull="True" />
+    </stages>
+  </ThoughtDef>
+
+  <DamageDef>
+    <defName>RZ_Thorns</defName>
+    <label>thorns</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>false</externalViolence>
+    <isRanged>false</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0}'s heart was pierced by thorns nobody could see.</deathMessage>
+    <hediff>Stab</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>2</defaultDamage>
+    <defaultArmorPenetration>999</defaultArmorPenetration>
+  </DamageDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_CurseOrb</defName>
+    <label>curse orb</label>
+    <description>A curse tool: a dark orb that holds a distance-surpassing killing curse. A curse arts user can bind people to it; anyone bound dies if they stray more than 60 cells from it or leave the map. Destroying it dispels every binding.</description>
+    <graphicData><texPath>Things/ReZero/CurseOrb</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <designationCategory>Misc</designationCategory>
+    <statBases><MaxHitPoints>150</MaxHitPoints><WorkToBuild>4000</WorkToBuild><Mass>4</Mass><Beauty>-2</Beauty><Flammability>0</Flammability></statBases>
+    <costList><Jade>20</Jade><Silver>120</Silver></costList>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Mark</defName>
+    <label>Carve Curse Mark</label>
+    <description>Carve a curse mark into someone who can't push you away (downed, captive, or one of your own). From then on you can wake it from any distance: crippling pain (once a day), or death. A marked slave's suppression holds better.</description>
+    <iconPath>ReZero/Spells/Curse_Mark</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Mark</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Bind</defName>
+    <label>Bind to Curse Orb</label>
+    <description>Bind someone to the nearest curse orb: if they stray more than 60 cells from it or leave the map, the curse kills them. Needs a curse orb on the map. Destroying the orb frees everyone bound to it.</description>
+    <iconPath>ReZero/Spells/Curse_Bind</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Bind</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Oath</defName>
+    <label>Oath-Bound Curse Mark</label>
+    <description>Bind someone's soul to an oath of your choosing: never harm your people, never try to escape, or never use their Authority. Breaking it burns them to death, and the soul never returns. Only once in your life, and it costs you too.</description>
+    <iconPath>ReZero/Spells/Curse_Oath</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>6</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Oath</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Doll</defName>
+    <label>Make Curse Doll</label>
+    <description>Carve a target's death into someone, and they become a curse doll: unkillable, regenerating, coming back from death, until the target dies. Most dolls lose their self and perish with the target. You choose the target from people on the map.</description>
+    <iconPath>ReZero/Spells/Curse_Doll</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>8</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Doll</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Thorns</defName>
+    <label>Curse of Thorns</label>
+    <description>Lay the Curse of Thorns on someone: their love becomes thorns in the hearts of everyone near them who they love. It can't be removed, only drawn out into someone else.</description>
+    <iconPath>ReZero/Spells/Curse_Thorns</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Thorns</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_SoulMarriage</defName>
+    <label>Soul Transcription</label>
+    <description>Drag a dead person's soul back from Od Lagna into a living vessel: a downed or captive outsider within 4 cells of the body. The vessel becomes them, face, name, nature, skills and bonds. The soul must then be fed: a death near them at least once a month, or it goes. Every 60 days.</description>
+    <iconPath>ReZero/Spells/Curse_SoulMarriage</iconPath>
+    <cooldownTicksRange>3600000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>10</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetCorpses>true</canTargetCorpses><canTargetItems>true</canTargetItems><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>SoulMarriage</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_KillingWeave</defName>
+    <label>Killing Curse</label>
+    <description>Weave a killing curse into your own claws and blades (it costs you a little blood). The next three people you strike in melee are cursed to die within two days. It doesn't work on the undead or the bloodless.</description>
+    <iconPath>ReZero/Spells/Curse_KillingWeave</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>KillingWeave</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Curse_Siphon</defName>
+    <label>Draw Out Curse</label>
+    <description>Touch someone and draw a curse out of them into yourself, even one that has taken hold: dragon's blood, a Wolgarm curse, a killing curse (you take a tenth of it), or the Curse of Thorns (all of it).</description>
+    <iconPath>ReZero/Spells/Curse_Siphon</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CurseArt"><art>Siphon</art></li></comps>
+  </AbilityDef>
+
+</Defs>

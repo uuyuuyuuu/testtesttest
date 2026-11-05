@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneDef>
+    <defName>RZ_InsectCage</defName>
+    <label>Insect Cage blood</label>
+    <labelShortAdj>Insect Cage</labelShortAdj>
+    <description>Born to the Insect Cage Tribe of Vollachia, and prepared from birth to take in an insect from the cave they call Abyss: a body trained to be a vessel, highly resistant to pain. A tribe-born vessel is far likelier to be accepted by an insect, feeds its insects more easily, and suffers far less when several of them turn on each other. An insect's egg laid in them might even become theirs.</description>
+    <iconPath>ReZero/Genes/InsectCage</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>30</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <statOffsets><PainShockThreshold>0.3</PainShockThreshold></statOffsets>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Thorns</defName>
+    <label>insect: purple thorn insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. A purple insect that fires thorns as long as an arm. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Thorns</kind><ability>RZ_InsectThorns</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Vines</defName>
+    <label>insect: vine insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. A purple insect whose thorns come on strong vines, to bind and hold. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Vines</kind><ability>RZ_InsectVines</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Wings</defName>
+    <label>insect: wing insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Six long insect wings: flight, and blurring speed that slips in and out of an enemy's awareness. Their edges cut. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>wing edge</label><capacities><li>Cut</li></capacities><power>13</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.3</armorPenetration></li></tools></li></comps><stages><li><statOffsets><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Wings</kind><ability>RZ_InsectWings</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Ribs</defName>
+    <label>insect: golden rib insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. A golden insect in the ribcage: the ribs open, and whatever they aim at is hollowed out. Hard on body and mind. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Ribs</kind><ability>RZ_InsectRibs</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Carapace</defName>
+    <label>insect: carapace insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Black carapace grown over the arms like gauntlets. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>carapace gauntlet</label><capacities><li>Blunt</li></capacities><power>15</power><cooldownTime>1.7</cooldownTime><armorPenetration>0.25</armorPenetration></li></tools></li></comps><stages><li><statOffsets><ArmorRating_Sharp>0.3</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Carapace</kind></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Antennae</defName>
+    <label>insect: antennae insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Red antennae grown from the shoulder bones, snapped off at the base and fired like cannonballs. Agony, every time. They grow back. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Antennae</kind><ability>RZ_InsectAntenna</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_WindBlades</defName>
+    <label>insect: wind insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. An insect that fires blades of wind. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>WindBlades</kind><ability>RZ_InsectWind</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_LightBullets</defName>
+    <label>insect: light insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. An insect that fires bullets of light. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>LightBullets</kind><ability>RZ_InsectLight</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_EggLayer</defName>
+    <label>insect: white egg-laying insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. A white insect that lays its egg through a wound, with a tube used in close combat. Most hosts die in agony as it transfigures them. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>EggLayer</kind><ability>RZ_InsectImplant</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_ManaDevourer</defName>
+    <label>insect: mana-devouring insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Insects fired like a sniper's bullets, that burrow into the target's Gate and eat its mana. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>ManaDevourer</kind><ability>RZ_InsectLeech</ability></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_CompoundEyes</defName>
+    <label>insect: compound-eye insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Great compound eyes in place of the old ones: nothing at a distance escapes them. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Sight</capacity><offset>0.35</offset></li></capMods></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>CompoundEyes</kind></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Insect_Sickles</defName>
+    <label>insect: sickle insect</label>
+    <description>An insect from Abyss living in this body, its Od merged with its host's. Sickle-like blades grown from the forearms. It must be fed (mana first, then the host's hunger); starved, it eats its host.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Insect</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>sickle</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.4</armorPenetration></li></tools></li></comps>
+    <modExtensions><li Class="ReZeroAuthorities.InsectExt"><kind>Sickles</kind></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Chrysalis</defName>
+    <label>chrysalis</label>
+    <description>Wrapped in a chrysalis while an insect from Abyss tests its new vessel, three days and nights. It feels like the blood itself has turned to poison. At the end, the insect either accepts the body, or dissolves and eats it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Chrysalis</hediffClass>
+    <defaultLabelColor>(170, 120, 210)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><painOffset>0.5</painOffset><capMods><li><capacity>Moving</capacity><setMax>0</setMax></li><li><capacity>Consciousness</capacity><setMax>0.35</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_InsectsFeeding</defName>
+    <label>insects feeding</label>
+    <description>Starved of mana and food, the insects are eating their host from inside. It eases once they're fed again.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_InsectsFeeding</hediffClass>
+    <defaultLabelColor>(200, 120, 150)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>gnawing</label><painOffset>0.1</painOffset></li>
+      <li><minSeverity>0.4</minSeverity><label>eating</label><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.7</minSeverity><label>devouring</label><painOffset>0.5</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.2</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_InsectEgg</defName>
+    <label>insect egg</label>
+    <description>An insect's egg laid in a wound. When it hatches, it transfigures its host: most die in agony; a tribe-born body may adapt and keep it. Healing magic can't stop it. Fire on the host can burn it out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_InsectEgg</hediffClass>
+    <defaultLabelColor>(220, 220, 200)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.02</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>dormant</label></li>
+      <li><minSeverity>0.2</minSeverity><label>hatching</label><painOffset>0.2</painOffset></li>
+      <li><minSeverity>0.5</minSeverity><label>transfiguring</label><painOffset>0.5</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li><li><capacity>Moving</capacity><offset>-0.3</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>consuming</label><painOffset>0.7</painOffset><lifeThreatening>true</lifeThreatening><capMods><li><capacity>Consciousness</capacity><offset>-0.45</offset></li><li><capacity>Moving</capacity><offset>-0.5</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_GateParasite</defName>
+    <label>Gate parasite</label>
+    <description>Insects burrowed into the Gate, eating its mana. Nothing more is drawn from the air while they're there. They die off in a couple of days.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_GateParasite</hediffClass>
+    <defaultLabelColor>(150, 210, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectThorns</defName>
+    <label>Thorns</label>
+    <description>Fire six purple thorns, each as long as an arm, with a spear's speed and precision. (Feeds the insects: mana, or hunger.)</description>
+    <iconPath>ReZero/Spells/InsectThorns</iconPath>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <displayOrder>260</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>27.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_InsectThorn</projectile><count>6</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Thorns</kind><nourish>0.12</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectVines</defName>
+    <label>Thorn Vines</label>
+    <description>Throw out thorns on vines over an area: every enemy in it is caught and held for about five seconds (something huge breaks free sooner, and that hurts the insect, and you).</description>
+    <iconPath>ReZero/Spells/InsectVines</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>261</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Vines</kind><nourish>0.15</nourish><radius>2.9</radius></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectWings</defName>
+    <label>Insect wings</label>
+    <description>Six wings: fly over walls and heads to anywhere in range.</description>
+    <iconPath>ReZero/Spells/InsectWings</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>262</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Wings</kind><nourish>0.08</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectRibs</defName>
+    <label>Golden ribs</label>
+    <description>The ribs open out of the chest and the golden insect inside fires: everything along the line is hollowed out, walls included. It wears hard on body and mind, and can't be fired often.</description>
+    <iconPath>ReZero/Spells/InsectRibs</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>263</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>55~70</amount><armorPenetration>0.9</armorPenetration><rays>1</rays><spread>0</spread><maxHits>0</maxHits><buildingDamage>250</buildingDamage><width>1.3</width><pierceAuthority>false</pierceAuthority><rainbow>false</rainbow><color>(1,0.82,0.3)</color></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Ribs</kind><nourish>0.3</nourish><burden>0.3</burden></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectAntenna</defName>
+    <label>Antenna cannon</label>
+    <description>Snap a red antenna off at the shoulder and fire it like a cannonball: it hits hard and throws the target back. The pain is intense. It grows back in a day.</description>
+    <iconPath>ReZero/Spells/InsectAntenna</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>264</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_Antenna</projectile><count>1</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Antennae</kind><nourish>0.1</nourish><selfHarm>6</selfHarm></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectWind</defName>
+    <label>Wind insect</label>
+    <description>The wind insect fires three blades of wind.</description>
+    <iconPath>ReZero/Spells/InsectWind</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>265</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ElFura</projectile><count>3</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>WindBlades</kind><nourish>0.1</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectLight</defName>
+    <label>Light insect</label>
+    <description>The light insect fires a burst of six bullets of light.</description>
+    <iconPath>ReZero/Spells/InsectLight</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>266</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>27.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_LightBullet</projectile><count>6</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>LightBullets</kind><nourish>0.12</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectImplant</defName>
+    <label>Lay an egg</label>
+    <description>Up close, the white insect's tube lays an egg in a wounded enemy. It hatches within a day and transfigures them: most die in agony. Healing magic can't stop it; fire can burn it out.</description>
+    <iconPath>ReZero/Spells/InsectImplant</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>267</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>EggLayer</kind><nourish>0.1</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectLeech</defName>
+    <label>Mana-devouring shot</label>
+    <description>Fire an insect like a sniper's bullet. If it hits a mage, it burrows into their Gate and eats their mana for two days, and nothing more is drawn from the air.</description>
+    <iconPath>ReZero/Spells/InsectLeech</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>268</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>49.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ManaLeech</projectile><count>1</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>ManaDevourer</kind><nourish>0.05</nourish></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InsectOrgan</defName>
+    <label>The organ</label>
+    <description>An organ that belongs to none of the insects, grown out of the host's symbiosis with all of them (six or more). The chest opens, and the shockwave crushes every enemy around from the inside, past any armour.</description>
+    <iconPath>ReZero/Spells/InsectOrgan</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>269</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_InsectArt"><kind>Thorns</kind><nourish>0.4</nourish><burden>0.3</burden><radius>4.9</radius><organ>true</organ></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_InsectThorn</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>thorn</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.9</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>10</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>60</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Antenna</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Antenna</thingClass>
+    <label>antenna</label>
+    <graphicData><texPath>Things/ReZero/Projectile/HellNeedle</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>1.4</drawSize></graphicData>
+    <projectile><damageDef>Blunt</damageDef><damageAmountBase>32</damageAmountBase><armorPenetrationBase>0.5</armorPenetrationBase><speed>32</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_ManaLeech</defName>
+    <thingClass>ReZeroAuthorities.Projectile_ManaLeech</thingClass>
+    <label>mana-devouring insect</label>
+    <graphicData><texPath>Things/ReZero/Projectile/HellNeedle</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.6</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>8</damageAmountBase><armorPenetrationBase>0.6</armorPenetrationBase><speed>90</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_AbyssInsect</defName>
+    <label>Abyss insect</label>
+    <description>One of the insects of Abyss, the poisoned cave beneath the Insect Cage Tribe's village. Fundamentally unlike any ordinary insect. Someone of twelve or older can take it into their body: three days in a chrysalis while it tests them, and then it either accepts them, or dissolves and eats them. The tribe prepares its children from birth for this, and even so it's dangerous; for anyone else it's usually death. Each insect after the first is harder still.</description>
+    <graphicData><texPath>ReZero/Mana/AbyssInsect</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>1200</MarketValue><Mass>0.2</Mass><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>ReZeroAuthorities.CompAbyssInsect</compClass></li>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Take in the insect</useLabel><useDuration>300</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_TakeInsect" />
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_InsectAssassins</defName>
+    <label>Insect Cage assassins</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_InsectAssassins</workerClass>
+    <baseChance>0.4</baseChance>
+    <minThreatPoints>300</minThreatPoints>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+
+</Defs>

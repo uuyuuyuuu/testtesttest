@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= COLD ================= -->
+
+  <HediffDef>
+    <defName>RZ_Freezing</defName>
+    <label>freezing</label>
+    <description>Ice magic's cold, building in the body. If it goes on, the body freezes solid. It drains away by itself.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 200, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>12</recoveryPerDay></li></comps>
+    <stages>
+      <li><label>cold</label><capMods><li><capacity>Moving</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><label>stiffening</label><capMods><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FrozenSolid</defName>
+    <label>frozen solid</label>
+    <description>Frozen solid in a shell of ice: alive, but unable to move a muscle. Anyone can carry them off. Fire thaws them at once; a warm place, sooner; otherwise it melts off in a few hours.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_FrozenSolid</hediffClass>
+    <defaultLabelColor>(150, 200, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>6000~9000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><setMax>0</setMax></li>
+          <li><capacity>Manipulation</capacity><setMax>0</setMax></li>
+          <li><capacity>Talking</capacity><setMax>0</setMax></li>
+        </capMods>
+        <painFactor>0.2</painFactor>
+        <totalBleedFactor>0</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HumaVeil</defName>
+    <label>Huma veil</label>
+    <description>A shining barrier of water. Bullets and spells break on it until it runs out; anything stronger than what is left of it goes through.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HumaVeil</hediffClass>
+    <defaultLabelColor>(150, 210, 255)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_IceFlower</defName>
+    <label>ice flower</label>
+    <description>A flower of ice growing out of the wound, drinking blood as it opens. When it blooms it shatters and takes flesh with it. Tending the wound breaks it off.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_IceFlower</hediffClass>
+    <defaultLabelColor>(170, 220, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>budding</label><painOffset>0.05</painOffset></li>
+      <li><minSeverity>0.5</minSeverity><label>opening</label><painOffset>0.12</painOffset></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= THE HUMA FAMILY, AS EMILIA USES IT ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HumaVeil</defName>
+    <label>Huma (barrier)</label>
+    <description>Huma as a shining barrier of water around yourself or an ally, for thirty seconds. It stops bullets, arrows, blasts and spells until it runs out; anything stronger than what's left goes through, and hurts. The deeper the caster's Gate, the more it holds. (Water magic, base rank; fire mages can cast it too)</description>
+    <iconPath>ReZero/Spells/HumaVeil</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>99</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.25</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_HumaVeil"><strength>30</strength></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= EMILIA'S SPELLS ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceFlower</defName>
+    <label>Ice Flower</label>
+    <description>Flowers of ice bloom in the wounds of everyone in an area, drinking their blood, and the life they drink comes back to you as mana. When they bloom they shatter. Until you have deep practice in ice (2000), you can't hold its edges: it takes allies as well as enemies. Tending a wound breaks the flower off. (Water magic, Ul rank; fire mages can cast it too)</description>
+    <iconPath>ReZero/Spells/IceFlower</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>104</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.7</mana><xp>25</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_IceFlower"><radius>5.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceAge</defName>
+    <label>Ice Age</label>
+    <description>A controlled piece of the magic that once froze a forest: the sky goes white over an area for an hour, snow comes down thick, fires go out, and every enemy caught in it goes numb with cold and slows to a crawl. Only a Gate as deep as a half-elf's can hold it (mana capacity 3+). (Water magic; fire mages can cast it too)</description>
+    <iconPath>ReZero/Spells/IceAge</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>105</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.6</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_IceField"><kind>IceAge</kind><radius>9.9</radius><durationTicks>2500</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minCapacity>3</minCapacity><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AbsoluteZero</defName>
+    <label>Absolute Zero</label>
+    <description>The trump card. Freeze the air around you so completely that nothing is left in it: almost no enemy inside survives, and whatever does is frozen solid. For fifteen seconds afterwards the space is a vacuum: fire can't burn in it, and nothing fired into it arrives, not even a dragon's breath. It costs an enormous amount of mana, and only a Gate as deep as Emilia's can hold it at all (mana capacity 3.5+). Allies inside are chilled to the bone (unless set otherwise). (Water magic; fire mages can cast it too)</description>
+    <iconPath>ReZero/Spells/AbsoluteZero</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>106</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_IceField"><kind>Vacuum</kind><radius>8.9</radius><durationTicks>900</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><minCapacity>3.5</minCapacity><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Cocytus</defName>
+    <label>Cocytus</label>
+    <description>A spell for two. A yin mage of your side (within ten cells) hems the enemy in, and you pour fire into a Minya until it becomes a cage of ice that tears the ground up and lifts everything inside into the air. A few seconds later it comes down in pieces, and whatever was in it freezes. Your partner pays part of the mana. (Fire or water magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/Cocytus</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>107</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.9</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Cocytus"><radius>3.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><yinPartner>true</yinPartner><alsoElements><li>Water</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= ICE BRAND ARTS ================= -->
+
+  <TraitDef>
+    <defName>RZ_IceBrandArts</defName>
+    <commonality>0.003</commonality>
+    <degreeDatas>
+      <li>
+        <label>Ice Brand Arts</label>
+        <description>[PAWN_nameDef] knows Ice Brand Arts, a technique of conjured ice: weapons formed in an instant (and formed again the moment they break), an armory of them for [PAWN_possessive] allies, a cage of ice particles that turns into blades, soldiers of ice, and wings to glide on. It takes a clear picture in the mind: the better an artist [PAWN_pronoun] is, the finer the weapons. Mastered, they freeze whoever they strike.\n\nOnly a mage of water or fire can use it.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceBrand</defName>
+    <label>Ice Brand</label>
+    <description>Conjure a weapon of ice into your hands: a sword, a halberd, a spear or a hammer. Whatever you were holding goes into your pack. Ice is fragile: it shatters after a dozen blows, and you form another on the spot for a sliver of mana. The better an artist you are, the better the weapon. With enough practice (1500, or Artistic 14), it freezes whoever it strikes, so they can be taken alive.</description>
+    <iconPath>ReZero/Spells/IceBrand</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>110</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>Brand</art><mana>0.15</mana><xp>8</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceGift</defName>
+    <label>Ice Brand: Arm an Ally</label>
+    <description>Conjure an ice weapon straight into an ally's hands (you choose which). In hands that didn't make it, it's fragile: about six blows, and it melts within a day, faster in the warm.</description>
+    <iconPath>ReZero/Spells/IceGift</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>110</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>Gift</art><mana>0.2</mana><xp>6</xp><count>6</count></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceArmory</defName>
+    <label>Ice Brand: Armory</label>
+    <description>Strew ice weapons over an area for your allies to pick up. They melt within a day.</description>
+    <iconPath>ReZero/Spells/IceArmory</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>111</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>Armory</art><mana>0.6</mana><xp>12</xp><radius>2.9</radius><count>6</count></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IcicleLine</defName>
+    <label>Ice Brand: Icicle Line</label>
+    <description>Close a barrier of ice particles around the enemies at the target. Nobody inside gets out for ten seconds, weapons form out of the particles and strike from every side, and the cold wears them down until they freeze. The cage draws itself just wide enough to hold them: the tighter it is, the colder.</description>
+    <iconPath>ReZero/Spells/IcicleLine</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>112</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>IcicleLine</art><mana>0.7</mana><xp>15</xp><durationTicks>600</durationTicks></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceSoldiers</defName>
+    <label>Ice Brand: Ice Soldiers</label>
+    <description>Form a soldier of ice, armed with ice, who follows you and does as told. The more mana you have to put in, the harder it is: at full density, as hard as steel. Broken, they mend themselves out of your mana. Heat is their weakness, and they melt in warm weather. Emilia, with the deepest Gate there is, can hold seven whole soldiers and ten more half-formed ones. Each use forms one.</description>
+    <iconPath>ReZero/Spells/IceSoldiers</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>113</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>Soldiers</art><mana>0.45</mana><xp>12</xp></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_IceWings</defName>
+    <label>Ice Brand: Ice Wings</label>
+    <description>Spread wings of ice and glide over walls and heads to anywhere in range. They can't make you fly, only catch the air.</description>
+    <iconPath>ReZero/Spells/IceWings</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>114</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_IceArt"><art>Wings</art><mana>0.25</mana><xp>6</xp></li></comps>
+  </AbilityDef>
+
+  <!-- Conjured ice weapons -->
+
+  <ThingDef Name="RZ_IceWeaponBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Rare</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Medieval</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_IceWeapon</li></weaponTags>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompEquippable</compClass></li>
+      <li><compClass>CompQuality</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_IceWeapon"><uses>12</uses><meltDays>1</meltDays></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceWeaponBase">
+    <defName>RZ_IceSword</defName>
+    <label>ice sword</label>
+    <description>A longsword of clear ice, conjured with Ice Brand Arts: as sturdy as steel and colder. It shatters after a dozen blows, and melts within a day out of its maker's hands.</description>
+    <graphicData><texPath>Things/ReZero/Ice/IceSword</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <statBases><MaxHitPoints>60</MaxHitPoints><Mass>1.5</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>4</Beauty></statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>21</power><cooldownTime>2</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>19</power><cooldownTime>2</cooldownTime><armorPenetration>0.4</armorPenetration></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceWeaponBase">
+    <defName>RZ_IceHalberd</defName>
+    <label>ice halberd</label>
+    <description>A halberd of ice, conjured with Ice Brand Arts, the kind Emilia swung at Sirius: a long haft, an axe blade and a spike. Heavy, slow and hard-hitting. It shatters after a dozen blows.</description>
+    <graphicData><texPath>Things/ReZero/Ice/IceHalberd</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.6</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <statBases><MaxHitPoints>70</MaxHitPoints><Mass>3</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>4</Beauty></statBases>
+    <tools>
+      <li><label>axe blade</label><capacities><li>Cut</li></capacities><power>27</power><cooldownTime>2.7</cooldownTime><armorPenetration>0.45</armorPenetration></li>
+      <li><label>spike</label><capacities><li>Stab</li></capacities><power>23</power><cooldownTime>2.5</cooldownTime><armorPenetration>0.55</armorPenetration></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceWeaponBase">
+    <defName>RZ_IceSpear</defName>
+    <label>ice spear</label>
+    <description>A spear of ice, conjured with Ice Brand Arts: light, quick, and it goes through armour. It shatters after a dozen blows.</description>
+    <graphicData><texPath>Things/ReZero/Ice/IceSpear</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.6</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <statBases><MaxHitPoints>50</MaxHitPoints><Mass>1.8</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>4</Beauty></statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>22</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.6</armorPenetration></li>
+      <li><label>haft</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceWeaponBase">
+    <defName>RZ_IceHammer</defName>
+    <label>ice hammer</label>
+    <description>A war hammer of solid ice, conjured with Ice Brand Arts. It crushes what blades can't cut, and breaks after a dozen blows.</description>
+    <graphicData><texPath>Things/ReZero/Ice/IceHammer</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize><shaderType>Transparent</shaderType></graphicData>
+    <statBases><MaxHitPoints>80</MaxHitPoints><Mass>3.5</Mass><MarketValue>5</MarketValue><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><Beauty>4</Beauty></statBases>
+    <tools>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>28</power><cooldownTime>2.8</cooldownTime><armorPenetration>0.4</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>14</amount></li></extraMeleeDamages></li>
+      <li><label>haft</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <!-- Ice soldiers -->
+
+  <ThinkTreeDef>
+    <defName>RZ_IceSoldier</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
+        <li Class="ReZeroAuthorities.JobGiver_IceSoldier" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <HediffDef>
+    <defName>RZ_IceBody</defName>
+    <label>body of ice</label>
+    <description>A body of conjured ice. It feels no pain and doesn't bleed, mends from its maker's mana, takes double from heat, and melts in warm weather. How hard it is depends on how much mana went into it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_IceBody</hediffClass>
+    <defaultLabelColor>(170, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>brittle</label><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor><statOffsets><ArmorRating_Sharp>-0.3</ArmorRating_Sharp><ArmorRating_Blunt>-0.2</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>0.75</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.55</minSeverity><label>dense</label><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor></li>
+      <li><minSeverity>0.85</minSeverity><label>hard as steel</label><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor><statOffsets><ArmorRating_Sharp>0.3</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="AnimalThingBase" Name="RZ_IceSoldierRaceBase" Abstract="True">
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-270</ComfyTemperatureMin>
+      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <MeleeDodgeChance>0</MeleeDodgeChance>
+    </statBases>
+    <race>
+      <body>Human</body>
+      <thinkTreeMain>RZ_IceSoldier</thinkTreeMain>
+      <intelligence>Animal</intelligence>
+      <baseBodySize>1</baseBodySize>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <hasCorpse>false</hasCorpse>
+      <hasMeat>false</hasMeat>
+      <bloodDef IsNull="True" />
+      <lifeExpectancy>1000</lifeExpectancy>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_Punch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceSoldierRaceBase">
+    <defName>RZ_IceSoldierRace</defName>
+    <label>ice soldier</label>
+    <description>A soldier made entirely of ice, armed with ice, and shaped like a young man in a tracksuit: Emilia models every one of them on Subaru. It moves like a person but has no muscles to read, so it's hard to predict.</description>
+    <statBases><MoveSpeed>4.4</MoveSpeed></statBases>
+    <tools>
+      <li><label>ice blade</label><capacities><li>Cut</li></capacities><power>16</power><cooldownTime>2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>ice fist</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.8</cooldownTime><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseHealthScale>1.4</baseHealthScale></race>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_IceSoldierRaceBase">
+    <defName>RZ_IceBustRace</defName>
+    <label>half-formed ice soldier</label>
+    <description>An ice soldier formed in haste: head, torso and arms on a stump of ice. It slides slowly over the ground and hits as hard as the whole ones.</description>
+    <statBases><MoveSpeed>2.2</MoveSpeed></statBases>
+    <tools>
+      <li><label>ice blade</label><capacities><li>Cut</li></capacities><power>14</power><cooldownTime>2</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>ice fist</label><capacities><li>Blunt</li></capacities><power>8</power><cooldownTime>1.8</cooldownTime><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup></li>
+    </tools>
+    <race><baseHealthScale>0.9</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_IceSoldier</defName>
+    <label>ice soldier</label>
+    <race>RZ_IceSoldierRace</race>
+    <combatPower>70</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Ice/IceSoldier</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize><shaderType>Transparent</shaderType></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_IceBust</defName>
+    <label>half-formed ice soldier</label>
+    <race>RZ_IceBustRace</race>
+    <combatPower>45</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Ice/IceBust</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize><shaderType>Transparent</shaderType></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>1.5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= HALF-ELF BLOOD ================= -->
+
+  <GeneCategoryDef>
+    <defName>RZ_Lineage</defName>
+    <label>Re:Zero lineage</label>
+    <displayPriorityInXenotype>997.37</displayPriorityInXenotype>
+  </GeneCategoryDef>
+
+  <GeneDef>
+    <defName>RZ_HalfElf</defName>
+    <label>half-elf blood</label>
+    <labelShortAdj>half-elven</labelShortAdj>
+    <description>Elven blood on one side. Half-elves are rarely without a working Gate, and theirs run deep (half again the mana capacity). The body stops ageing much once grown: a half-elf of a hundred can look like a girl in her late teens.\n\nPeople are wary of half-elves, and a silver-haired one frightens them: the Witch of Envy, who swallowed half the world, was a silver-haired half-elf. Kind people don't mind; hiding under a recognition obstruction robe stops anyone noticing.</description>
+    <iconPath>ReZero/Genes/HalfElf</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>10</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <statOffsets><PsychicSensitivity>0.15</PsychicSensitivity></statOffsets>
+    <biologicalAgeTickFactorFromAgeCurve>
+      <points>
+        <li>(17, 1)</li>
+        <li>(19, 0.12)</li>
+      </points>
+    </biologicalAgeTickFactorFromAgeCurve>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+
+  <ThoughtDef>
+    <defName>RZ_HalfElfStigma</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_HalfElfStigma</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>half-elf</label><baseOpinionOffset>-8</baseOpinionOffset></li>
+      <li><label>looks like the Witch of Envy</label><baseOpinionOffset>-25</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ================= THE ROBE ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_RecognitionObstructed</defName>
+    <label>recognition obstructed</label>
+    <description>Under the robe's hood, nobody can make out that anyone is there, unless they're strong enough to see through it. Attacking gives the wearer away for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 225)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li></comps>
+  </HediffDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_RecognitionRobe</defName>
+    <label>recognition obstruction robe</label>
+    <description>A pale hooded travelling robe, enchanted so that nobody can perceive whoever is under it, unless the wearer allows it or the onlooker is strong enough to see through (a Witch Factor bearer, a prodigy mage, a powerful psychic). Roswaal gave one to Emilia so that nobody would see a silver-haired half-elf. Attacking from under it gives the wearer away for a while. It can be switched off. A matching hood is made separately.</description>
+    <graphicData>
+      <texPath>Things/ReZero/Apparel/RecognitionRobe/RecognitionRobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList><Cloth>70</Cloth><RZ_MagicStone>4</RZ_MagicStone></costList>
+    <recipeMaker><skillRequirements><Crafting>8</Crafting></skillRequirements></recipeMaker>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+      <MarketValue>1800</MarketValue>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RecognitionRobe/RecognitionRobe</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <comps><li><compClass>ReZeroAuthorities.CompRecognitionRobe</compClass></li></comps>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_RecognitionHood</defName>
+    <label>recognition obstruction hood</label>
+    <description>The deep hood that goes with a recognition obstruction robe, cut so that the face stays in shadow. On its own it does nothing; with the robe, it completes the look.</description>
+    <graphicData>
+      <texPath>Things/ReZero/Apparel/RecognitionHood/RecognitionHood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList><Cloth>20</Cloth></costList>
+    <statBases>
+      <WorkToMake>1500</WorkToMake>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Mass>0.2</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>4</Insulation_Cold>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>FullHead</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RecognitionHood/RecognitionHood</wornGraphicPath>
+      <layers><li>Overhead</li></layers>
+      <renderSkipFlags><li>Hair</li><li>Beard</li></renderSkipFlags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+  </ThingDef>
+
+  <!-- ================= PUCK ================= -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_PuckCrystal</defName>
+    <label>green crystal pendant</label>
+    <description>A pendant of high-purity green crystal, home of a great spirit: Puck, who looks like a small grey cat, calls himself Emilia's father, and is far more dangerous than he looks. Carried by a mage, it makes a contract with him.\n\nHe's awake from nine in the morning until five in the evening. Awake, he floats at the contractor's shoulder: he doubles their mana regeneration, cuts the cost of every spell by a quarter, throws ice at anyone who hurts them, and lends his own arts (icicles, Shamak, soothing pain, lifting curses that haven't gone off, drinking mana from a touch, fighting at a real cat's size, and, once in a long while, his true form). His contract has conditions: going near a large body of water, or a half-elf hiding what she is, will make him sulk for hours.\n\nIf his contractor dies, he becomes the Beast of the End.</description>
+    <graphicData><texPath>ReZero/Mana/PuckCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>6000</MarketValue><Mass>0.05</Mass><Beauty>12</Beauty><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <generateCommonality>0</generateCommonality>
+    <comps><li Class="CompProperties_Forbiddable" /></comps>
+  </ThingDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Puck</defName>
+    <label>Puck</label>
+    <description>The great spirit Puck, contracted through a green crystal pendant. Awake from nine to five: double mana regeneration, every spell a quarter cheaper, and ice thrown back at anyone who hurts his contractor. He sulks if the contract's conditions are broken.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Puck</hediffClass>
+    <defaultLabelColor>(170, 230, 180)</defaultLabelColor>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>asleep</label></li>
+      <li><minSeverity>0.3</minSeverity><label>sulking</label></li>
+      <li><minSeverity>0.9</minSeverity><label>awake</label></li>
+    </stages>
+  </HediffDef>
+
+</Defs>

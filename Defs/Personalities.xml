@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Personalities of the story's people ═══════════════ -->
+
+  <TraitDef>
+    <defName>RZ_P_Haven</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Psychopath</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>haven-maker</label>
+        <description>Like Yorna Mishigure of Chaosflame, {PAWN_nameDef} makes a refuge of wherever {PAWN_pronoun} is for the people nobody else will shelter: children, demi-humans, anyone hunted for their blood. With them around, {PAWN_pronoun}'s happier. {PAWN_nameDef} can kill when there's no other way, but {PAWN_pronoun} never stops feeling it.
+
+Relaxed, teasing, a little spoiled, and dangerous to anyone who tries to drag {PAWN_objective} into their affairs.</description>
+        <statOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>-0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Sovereign</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>sovereign</label>
+        <description>Like Vincent Vollachia: proud, exacting, coldly rational, and almost always right. {PAWN_nameDef} sees what other people could be better than they do, and expects it of them. {PAWN_nameDef} turns fear into loyalty, and remembers every name.
+
+{PAWN_nameDef} despises Stargazers: people who let the stars hollow them out.</description>
+        <statOffsets><SocialImpact>0.2</SocialImpact><NegotiationAbility>0.12</NegotiationAbility><MentalBreakThreshold>-0.06</MentalBreakThreshold><GlobalLearningFactor>0.1</GlobalLearningFactor></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_SunProud</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>Nerves</li><li>Wimp</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>sun-proud</label>
+        <description>Like Priscilla Barielle: the world is beautiful, and it turns for {PAWN_nameDef}'s convenience. {PAWN_nameDef} doesn't lie, has no use for the uninteresting, never flinches, and loves it when someone reaches for something beyond them.
+
+Boredom is the only enemy {PAWN_pronoun} truly fears.</description>
+        <statOffsets><SocialImpact>0.15</SocialImpact><MentalBreakThreshold>-0.08</MentalBreakThreshold><PainShockThreshold>0.1</PainShockThreshold></statOffsets>
+        <disallowedMentalStates><li>Wander_Sad</li></disallowedMentalStates>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_CarriesItAlone</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Psychopath</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>carries it alone</label>
+        <description>Like Natsuki Subaru: kind to everyone, even people who can't stand {PAWN_objective}, quick to speak and slow to think, and a habitual promise breaker. {PAWN_nameDef} tries to carry everyone's burdens alone, takes injuries for others without a second thought, and blames {PAWN_objective}self for every death {PAWN_pronoun} couldn't stop.
+
+{PAWN_nameDef} loathes the Witch Cult with everything {PAWN_pronoun} has.</description>
+        <statOffsets><SocialImpact>0.08</SocialImpact><PainShockThreshold>0.12</PainShockThreshold><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_PromiseKeeper</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Psychopath</li><li>Bloodlust</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>promise-keeper</label>
+        <description>Like Emilia: kind, earnest, a terrible liar, and certain that a promise must be kept. {PAWN_nameDef} would rather talk to an enemy than fight one, and fights to capture rather than kill. Taking a life weighs on {PAWN_objective}.</description>
+        <statOffsets><SocialImpact>0.1</SocialImpact><NegotiationAbility>0.15</NegotiationAbility><ArrestSuccessChance>0.25</ArrestSuccessChance></statOffsets>
+        <disallowedMentalStates><li>MurderousRage</li></disallowedMentalStates>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Knight</defName>
+    <commonality>0.15</commonality>
+    <conflictingTraits><li>Psychopath</li><li>Bloodlust</li><li>Abrasive</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>knight amongst knights</label>
+        <description>Like Reinhard van Astrea: chivalrous to everyone, fair, brave, and never willing to hurt anyone more than {PAWN_pronoun} has to. {PAWN_nameDef} keeps the rules of a duel, judges nobody by their blood, and takes no pleasure in killing.</description>
+        <statOffsets><SocialImpact>0.15</SocialImpact><MeleeHitChance>2</MeleeHitChance><ArrestSuccessChance>0.3</ArrestSuccessChance><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets>
+        <disallowedMentalStates><li>Berserk</li><li>MurderousRage</li><li>Tantrum</li></disallowedMentalStates>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Curious</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>insatiable curiosity</label>
+        <description>Like Echidna, the Witch of Greed: {PAWN_nameDef} wants to know everything, and calls that love. Polite, gentle, and secretly unable to understand what other people feel. Also clumsy, forgetful, and bad at tidying up.</description>
+        <statOffsets><ResearchSpeed>0.25</ResearchSpeed><GlobalLearningFactor>0.15</GlobalLearningFactor><SocialImpact>-0.12</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_ClownsMask</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>clown's mask</label>
+        <description>Like Roswaal L Mathers: an eccentric clown on the outside, and underneath, a schemer who reads people and never negotiates from below. {PAWN_nameDef} is a little cowardly about it, and very fond of demi-humans.</description>
+        <statOffsets><NegotiationAbility>0.2</NegotiationAbility><TradePriceImprovement>0.05</TradePriceImprovement><MeleeHitChance>-2</MeleeHitChance></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Strategist</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>Brawler</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>cold strategist</label>
+        <description>Like Chisha Gold: calm, polite, uncanny, and calculating every step. A poor fighter and socially clumsy, and too impulsive to keep {PAWN_possessive} real thoughts to {PAWN_objective}self. {PAWN_nameDef} won't die for anyone. {PAWN_nameDef} might do something stranger.</description>
+        <statOffsets><ResearchSpeed>0.1</ResearchSpeed><GlobalLearningFactor>0.1</GlobalLearningFactor><NegotiationAbility>0.1</NegotiationAbility><MeleeHitChance>-4</MeleeHitChance><SocialImpact>-0.08</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_LeadingActor</defName>
+    <commonality>0.15</commonality>
+    <conflictingTraits><li>Nerves</li><li>Wimp</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>leading actor</label>
+        <description>Like Cecilus Segmunt: the world is a stage and {PAWN_nameDef} is its leading actor. Dramatic, childish, generous, a promise breaker, and happiest in the middle of a fight where everyone's watching. Off stage, with nobody around, {PAWN_pronoun} sulks.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><MeleeDodgeChance>4</MeleeDodgeChance><SocialImpact>0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_SwordMad</defName>
+    <commonality>0.15</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>sword-mad</label>
+        <description>Like Rowan Segmunt: everything goes to the sword. {PAWN_nameDef} drinks like a fish and fights straight even drunk, works for whoever pays, and thinks chaos is good for a blade: the more enemies, the better. Kin, strangers, it doesn't matter who stands in the way.</description>
+        <statOffsets><MeleeHitChance>4</MeleeHitChance><MeleeDodgeChance>2</MeleeDodgeChance><SocialImpact>-0.1</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_UnluckyStar</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>born under an unlucky star</label>
+        <description>Like Otto Suwen: whatever can go wrong for {PAWN_nameDef}, does, in small ways, all the time. A shrewd merchant, a pacifist at heart, and fiercely loyal: when someone {PAWN_pronoun} cares about goes down, {PAWN_pronoun} stops being a pacifist.</description>
+        <statOffsets><TradePriceImprovement>0.1</TradePriceImprovement><NegotiationAbility>0.1</NegotiationAbility></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Shield</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>Wimp</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>the shield</label>
+        <description>Like Garfiel Tinzel: protective, loud, and full of idioms from old stories. {PAWN_nameDef} wants to be the strongest so {PAWN_pronoun} never loses anyone, and takes it hard when {PAWN_pronoun} does. Hurt a woman, a child or a friend in front of {PAWN_objective} and {PAWN_pronoun} goes wild.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><PainShockThreshold>0.1</PainShockThreshold><MeleeDamageFactor>0.1</MeleeDamageFactor></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_MyRights</defName>
+    <commonality>0.1</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>self-satisfied</label>
+        <description>Like Regulus Corneas: {PAWN_nameDef} is completely satisfied, wants nothing from anyone, and talks about it at tremendous length. Anyone who's better than {PAWN_objective} at what {PAWN_pronoun} does best is, somehow, violating {PAWN_possessive} rights.</description>
+        <statOffsets><MentalBreakThreshold>-0.1</MentalBreakThreshold><SocialImpact>-0.2</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_MustBeAdored</defName>
+    <commonality>0.1</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>must be adored</label>
+        <description>Like Capella Emerada Lugunica: all the love in the world is meant for {PAWN_nameDef}, and every person in it should love {PAWN_objective}. When they don't, it's unbearable.</description>
+        <statOffsets><SocialImpact>0.1</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_BeastRaised</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>beast-raised</label>
+        <description>Like Meili Portroute: raised by beasts before anyone taught {PAWN_objective} to speak. {PAWN_nameDef} finds animals (witchbeasts most of all) adorable, can feel how dangerous someone is, and can act as sweet and timid as a little girl when it suits.</description>
+        <statOffsets><TameAnimalChance>0.3</TameAnimalChance><TrainAnimalChance>0.3</TrainAnimalChance><MeleeDodgeChance>4</MeleeDodgeChance><SocialImpact>-0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Devoted</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>devoted</label>
+        <description>Like Shaula: simple, cheerful, unsuited to thinking, and completely given over to one person, {PAWN_possessive} master. Near them, everything's wonderful. Away from them, {PAWN_nameDef} counts the days.</description>
+        <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal><GlobalLearningFactor>-0.15</GlobalLearningFactor></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Upright</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Psychopath</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>upright</label>
+        <description>Like Crusch Karsten: honest, righteous, serious, with a warrior's pride and a habit of believing whatever {PAWN_possessive} friends tell {PAWN_objective}. Utterly oblivious to anyone's feelings for {PAWN_objective}.</description>
+        <statOffsets><MeleeHitChance>2</MeleeHitChance><MentalBreakThreshold>-0.04</MentalBreakThreshold><SocialImpact>0.08</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_HealersContempt</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>healer's contempt</label>
+        <description>Like Ferris: cute, teasing, and an extraordinary healer, with contempt from the bottom of the heart for anyone who's given up on living. Underneath, {PAWN_nameDef} thinks of {PAWN_objective}self as useless, and every patient lost is {PAWN_possessive} fault.</description>
+        <statOffsets><MedicalTendQuality>0.15</MedicalTendQuality><MedicalTendSpeed>0.1</MedicalTendSpeed><SurgerySuccessChanceFactor>0.1</SurgerySuccessChanceFactor><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Bitter</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>bitter</label>
+        <description>Like Heinkel Astrea: drunk at all hours, insulting everyone, and hating {PAWN_objective}self more than anyone else could. {PAWN_nameDef} is frightened of the strong and won't hurt a child. And for all {PAWN_possessive} fear, {PAWN_pronoun} never quite drops {PAWN_possessive} sword.</description>
+        <statOffsets><SocialImpact>-0.15</SocialImpact><MentalBreakThreshold>0.04</MentalBreakThreshold><PainShockThreshold>0.15</PainShockThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_NumbToDeath</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>numb to death</label>
+        <description>Like Al: easygoing, goofy, frightened and quick to anger underneath it, and numb to death, his own or anyone's. Seeing someone die doesn't touch {PAWN_nameDef} any more. When {PAWN_pronoun} kills, {PAWN_pronoun} says the same thing every time, with something like pity.</description>
+        <statOffsets><SocialImpact>0.08</SocialImpact><MentalBreakThreshold>-0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_SlumSurvivor</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>slum survivor</label>
+        <description>Like Felt: short-tempered, unladylike, a stickler about money, and never willing to lose. Grew up in the slums and survived by adapting. {PAWN_nameDef} won't take charity and won't be ordered around.</description>
+        <statOffsets><TradePriceImprovement>0.08</TradePriceImprovement><MoveSpeed>0.3</MoveSpeed><GlobalLearningFactor>0.08</GlobalLearningFactor></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_OwnPace</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Industriousness</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>own pace</label>
+        <description>Like Ram: a genius who does exactly as much as {PAWN_pronoun} wants, when {PAWN_pronoun} wants, and teases everyone while doing it. Sardonic, distant, quietly caring, and never flustered (outwardly).</description>
+        <statOffsets><WorkSpeedGlobal>-0.15</WorkSpeedGlobal><GlobalLearningFactor>0.25</GlobalLearningFactor><ResearchSpeed>0.1</ResearchSpeed><MentalBreakThreshold>-0.04</MentalBreakThreshold><SocialImpact>0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Atoning</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Industriousness</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>atoning servant</label>
+        <description>Like Rem: competent, loyal, hard on {PAWN_objective}self, and working twice as hard to make up for something {PAWN_pronoun} thinks {PAWN_pronoun} took from someone else. With {PAWN_possessive} hero nearby, {PAWN_nameDef} shines.</description>
+        <statOffsets><WorkSpeedGlobal>0.15</WorkSpeedGlobal><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Admirer</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>Abrasive</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>admirer</label>
+        <description>Like Halibel: easygoing, fond of free drinks, whimsical about whom {PAWN_pronoun} helps, and always finding something to praise in people. Everyone likes {PAWN_nameDef} a little more for it.</description>
+        <statOffsets><SocialImpact>0.15</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Gallant</defName>
+    <commonality>0.25</commonality>
+    <conflictingTraits><li>Abrasive</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>gallant</label>
+        <description>Like Julius Juukulius: proper, considerate, a little stiff, a history buff, and the very picture of a knight, because someone has to be one for others to look up to. Underneath, {PAWN_nameDef} clings to {PAWN_possessive} bonds: plenty of friends and {PAWN_pronoun} glows; none, and {PAWN_pronoun} falls apart.</description>
+        <statOffsets><SocialImpact>0.15</SocialImpact><MeleeHitChance>1</MeleeHitChance></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_MerchantsGreed</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>merchant's greed</label>
+        <description>Like Anastasia Hoshin: openly greedy, ruthlessly realistic, and secretly loyal. An orphan who wants everything. {PAWN_nameDef} loves good food, good liquor, and demi-humans, the fluffier the better.</description>
+        <statOffsets><TradePriceImprovement>0.15</TradePriceImprovement><NegotiationAbility>0.08</NegotiationAbility></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_ThatPerson</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>waiting for that person</label>
+        <description>Like Beatrice: haughty, prickly, proud of what {PAWN_pronoun} knows, and terribly lonely underneath it. {PAWN_nameDef} is waiting for that one person. Once {PAWN_pronoun} has them, {PAWN_pronoun} won't let go.</description>
+        <statOffsets><ResearchSpeed>0.1</ResearchSpeed><SocialImpact>-0.08</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_PawnsAndPets</defName>
+    <commonality>0.08</commonality>
+    <conflictingTraits><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>pawns and pets</label>
+        <description>Like Pandora, the Witch of Vainglory: graceful, calm, never angry, and completely without remorse. Other people are pawns, or pets.</description>
+        <statOffsets><MentalBreakThreshold>-0.15</MentalBreakThreshold><NegotiationAbility>0.2</NegotiationAbility><SocialImpact>0.05</SocialImpact></statOffsets>
+        <disallowedMentalStates><li>Berserk</li><li>Tantrum</li><li>TargetedTantrum</li><li>BedroomTantrum</li><li>MurderousRage</li></disallowedMentalStates>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_HotBlooded</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>hot-blooded</label>
+        <description>Like Kafma Irulux: short-tempered, says what {PAWN_pronoun} thinks to anyone's face, and quick to admit when {PAWN_pronoun}'s wrong. Respects a worthy opponent, and is happiest fighting one with everything {PAWN_pronoun} has.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><PainShockThreshold>0.1</PainShockThreshold><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_CarefulCoward</defName>
+    <commonality>0.15</commonality>
+    <conflictingTraits><li>Brawler</li><li>Kind</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>careful coward</label>
+        <description>Like Todd Fang: friendly on the outside, ruthless underneath, and very, very careful. {PAWN_nameDef} is weak and knows it, so {PAWN_pronoun} sees everything, kills whatever frightens {PAWN_objective} as soon as possible, and runs when {PAWN_pronoun} has to.</description>
+        <statOffsets><AimingDelayFactor>-0.15</AimingDelayFactor><MoveSpeed>0.2</MoveSpeed><MentalBreakThreshold>-0.04</MentalBreakThreshold><SocialImpact>-0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_SmallButBrave</defName>
+    <commonality>0.25</commonality>
+    <degreeDatas>
+      <li>
+        <label>small but brave</label>
+        <description>Like Petra Leyte: sweet, bright, kind to everyone, and much braver than anyone {PAWN_possessive} size has any right to be. {PAWN_nameDef} puts everyone else's safety before {PAWN_possessive} own.</description>
+        <statOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>-0.03</MentalBreakThreshold><PainShockThreshold>0.05</PainShockThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Observer</defName>
+    <commonality>0.1</commonality>
+    <degreeDatas>
+      <li>
+        <label>observation: required</label>
+        <description>Like Sphinx: flat, robotic, only interested in learning things, and barely able to tell what {PAWN_pronoun} feels. {PAWN_nameDef} narrates {PAWN_possessive} own decisions out loud.</description>
+        <statOffsets><ResearchSpeed>0.2</ResearchSpeed><SocialImpact>-0.25</SocialImpact><MentalBreakThreshold>-0.12</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_StrongBecauseStrong</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>strong because strong</label>
+        <description>Like Reid Astrea: frank, crude, lecherous and clever. Titles mean nothing to {PAWN_nameDef}: {PAWN_pronoun}'s not strong because of the sword, {PAWN_pronoun}'s strong because {PAWN_pronoun}'s strong.</description>
+        <statOffsets><MeleeHitChance>4</MeleeHitChance><SocialImpact>-0.1</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_NeedsAPillar</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>needs a pillar</label>
+        <description>Like Arakiya: {PAWN_nameDef}'s sense of self is thin, held together by one person, {PAWN_possessive} sun. With them near, {PAWN_pronoun}'s steady and fierce. Without them, {PAWN_pronoun} comes apart.</description>
+        <statOffsets><MeleeHitChance>2</MeleeHitChance><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThoughtDef>
+    <defName>RZ_HavenThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Haven</workerClass>
+    <requiredTraits><li>RZ_P_Haven</li></requiredTraits>
+    <stages><li><label>a haven for them</label><description>The children and the half-bloods here are safe with me. That's what matters.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BoredThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Bored</workerClass>
+    <requiredTraits><li>RZ_P_SunProud</li></requiredTraits>
+    <stages><li><label>bored</label><description>How tedious. Boredom is the one thing I will not tolerate.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_OnStage</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_InAFight</workerClass>
+    <requiredTraits><li>RZ_P_LeadingActor</li></requiredTraits>
+    <stages><li><label>on stage</label><description>The curtain's up, the audience is watching, and the leading actor has the stage!</description><baseMoodEffect>6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_NoAudience</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_NoAudience</workerClass>
+    <requiredTraits><li>RZ_P_LeadingActor</li></requiredTraits>
+    <stages><li><label>no audience</label><description>Nobody watching. What's a leading actor without an audience?</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_WorthyFight</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_InAFight</workerClass>
+    <requiredTraits><li>RZ_P_HotBlooded</li></requiredTraits>
+    <stages><li><label>a fight worth having</label><description>Everything I have, against everything they have. This is what I'm for.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ChaosThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Chaos</workerClass>
+    <requiredTraits><li>RZ_P_SwordMad</li></requiredTraits>
+    <stages><li><label>chaos to cut through</label><description>Enemies on our doorstep. Good. Nothing sharpens a sword like this.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_SteadyDrunk</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>AlcoholHigh</hediff>
+    <requiredTraits><li>RZ_P_SwordMad</li></requiredTraits>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>a good drink in me</label><description>Doesn't slow the sword down one bit.</description><baseMoodEffect>4</baseMoodEffect></li><li><label>a good drink in me</label><description>Doesn't slow the sword down one bit.</description><baseMoodEffect>4</baseMoodEffect></li><li><label>a good drink in me</label><description>Doesn't slow the sword down one bit.</description><baseMoodEffect>4</baseMoodEffect></li><li><label>a good drink in me</label><description>Doesn't slow the sword down one bit.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BitterDrink</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>AlcoholHigh</hediff>
+    <requiredTraits><li>RZ_P_Bitter</li></requiredTraits>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>drowning it</label><description>A drink makes it bearable. For a while.</description><baseMoodEffect>5</baseMoodEffect></li><li><label>drowning it</label><description>A drink makes it bearable. For a while.</description><baseMoodEffect>5</baseMoodEffect></li><li><label>drowning it</label><description>A drink makes it bearable. For a while.</description><baseMoodEffect>5</baseMoodEffect></li><li><label>drowning it</label><description>A drink makes it bearable. For a while.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_AdoredThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Adored</workerClass>
+    <requiredTraits><li>RZ_P_MustBeAdored</li></requiredTraits>
+    <stages><li><label>adored</label><description>They love me. Of course they do. All of them.</description><baseMoodEffect>6</baseMoodEffect></li><li><label>not loved enough</label><description>Why don't they love me? They're supposed to love me.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_MasterThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Dearest</workerClass>
+    <requiredTraits><li>RZ_P_Devoted</li></requiredTraits>
+    <stages><li><label>with my master</label><description>Master's here! Everything's great!</description><baseMoodEffect>6</baseMoodEffect></li><li><label>master is away</label><description>Master's gone off somewhere. I'll wait. I'm good at waiting.</description><baseMoodEffect>-8</baseMoodEffect></li><li><label>no master</label><description>There's nobody to follow. What am I supposed to do?</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_HeroThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Dearest</workerClass>
+    <requiredTraits><li>RZ_P_Atoning</li></requiredTraits>
+    <stages><li><label>my hero is here</label><description>As long as they're here, I can do anything.</description><baseMoodEffect>5</baseMoodEffect></li><li><label>my hero is away</label><description>I hope they're all right. I'll work harder until they come back.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PillarThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Dearest</workerClass>
+    <requiredTraits><li>RZ_P_NeedsAPillar</li></requiredTraits>
+    <stages><li><label>my sun is near</label><description>They're here. I know who I am.</description><baseMoodEffect>6</baseMoodEffect></li><li><label>my sun is away</label><description>They're not here. Everything's blurring.</description><baseMoodEffect>-6</baseMoodEffect></li><li><label>no sun</label><description>There's nothing holding me together.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ThatPersonThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Dearest</workerClass>
+    <requiredTraits><li>RZ_P_ThatPerson</li></requiredTraits>
+    <stages><li><label>that person is here</label><description>I'm not lonely. Not that I ever was, I suppose.</description><baseMoodEffect>8</baseMoodEffect></li><li><label>that person is away</label><description>They'll be back. Obviously. In fact.</description><baseMoodEffect>-2</baseMoodEffect></li><li><label>still waiting</label><description>Still waiting. It's been such a long time.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BondsThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Bonds</workerClass>
+    <requiredTraits><li>RZ_P_Gallant</li></requiredTraits>
+    <stages><li><label>surrounded by friends</label><description>So many people I'm bound to. I mustn't let any of them down.</description><baseMoodEffect>4</baseMoodEffect></li><li><label>no bonds</label><description>Nobody here I can call a friend. Who am I, without anyone?</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_StargazerDisgust</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_StargazerDisgust</workerClass>
+    <requiredTraits><li>RZ_P_Sovereign</li></requiredTraits>
+    <stages><li><label>a Stargazer</label><baseOpinionOffset>-20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_WitchCultHatred</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_WitchCultHatred</workerClass>
+    <requiredTraits><li>RZ_P_CarriesItAlone</li></requiredTraits>
+    <stages><li><label>Witch Cult</label><baseOpinionOffset>-30</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_DemiFondRoswaal</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_DemiFondness</workerClass>
+    <requiredTraits><li>RZ_P_ClownsMask</li></requiredTraits>
+    <stages><li><label>demi-human</label><baseOpinionOffset>12</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_DemiFondAnastasia</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_DemiFondness</workerClass>
+    <requiredTraits><li>RZ_P_MerchantsGreed</li></requiredTraits>
+    <stages><li><label>fluffy demi-human</label><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_DemiFondYorna</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_DemiFondness</workerClass>
+    <requiredTraits><li>RZ_P_Haven</li></requiredTraits>
+    <stages><li><label>one of my people</label><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_Admired</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Admired</workerClass>
+    <stages><li><label>always praising me</label><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_Outshone</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Outshone</workerClass>
+    <requiredTraits><li>RZ_P_MyRights</li></requiredTraits>
+    <stages><li><label>violating my rights</label><baseOpinionOffset>-12</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TookALife</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>took a life</label><description>I had to. There was no other way. It doesn't make it any lighter.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_CouldntSaveThem</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>couldn't save them</label><description>One of ours is dead, and I was right here. I should have been stronger. Faster. Something.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RZ_ProtectiveFury</defName>
+    <label>protective fury</label>
+    <description>One of theirs is down, and the enemy is right here. No holding back now.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.55, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500~2500</disappearsAfterTicks></li></comps>
+    <stages><li><painFactor>0.7</painFactor><statOffsets><MeleeHitChance>8</MeleeHitChance><AimingDelayFactor>-0.2</AimingDelayFactor><MoveSpeed>0.5</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+</Defs>

@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Usually built by build.bat / build.sh, which pass:
+      -p:RWVersion=1.6|1.7     which game version to build for (default 1.7)
+      -p:ManagedDir=<folder>   the folder holding the game's Assembly-CSharp.dll
+    No ManagedDir → falls back to the Krafs.Rimworld.Ref ("RimRef") NuGet package.
+
+    1.6 = Unity/Mono → net472, output 1.6/Assemblies
+    1.7 = Waylith/.NET 10 → net10.0, output 1.7/Assemblies (Unity types live in UnityStubs.dll)
+  -->
+  <PropertyGroup>
+    <RWVersion Condition="'$(RWVersion)' == ''">1.7</RWVersion>
+    <TargetFramework Condition="'$(RWVersion)' == '1.7'">net10.0</TargetFramework>
+    <TargetFramework Condition="'$(RWVersion)' != '1.7'">net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ReZeroAuthorities</AssemblyName>
+    <RootNamespace>ReZeroAuthorities</RootNamespace>
+    <OutputPath>../$(RWVersion)/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <NoWarn>CS0649;CS0169;CS0414;NU1603;NU1701</NoWarn>
+  </PropertyGroup>
+
+  <!-- The Dubs Bad Hygiene bridge is its own small assembly (Source/Compat), loaded only when that mod is. -->
+  <ItemGroup>
+    <Compile Remove="Compat/**" />
+    <None Remove="Compat/**" />
+  </ItemGroup>
+
+  <!-- ===== Harmony (compile-time only; the Harmony mod supplies 0Harmony.dll at runtime) ===== -->
+  <ItemGroup>
+    <PackageReference Condition="'$(RWVersion)' != '1.7'" Include="Lib.Harmony" Version="2.3.6" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Condition="'$(RWVersion)' == '1.7'" Include="Lib.Harmony.Ref" Version="3.0.*-*" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ===== RimWorld 1.6 (Unity / Mono) ===== -->
+  <ItemGroup Condition="'$(RWVersion)' != '1.7'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RWVersion)' != '1.7' And '$(ManagedDir)' != ''">
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(ManagedDir)/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RWVersion)' != '1.7' And '$(ManagedDir)' == ''">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.*" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ===== RimWorld 1.7 (Waylith / .NET 10) ===== -->
+  <ItemGroup Condition="'$(RWVersion)' == '1.7' And '$(ManagedDir)' != ''">
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(ManagedDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Waylith" Condition="Exists('$(ManagedDir)/Waylith.dll')"><HintPath>$(ManagedDir)/Waylith.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Waylith.UnityCompat" Condition="Exists('$(ManagedDir)/Waylith.UnityCompat.dll')"><HintPath>$(ManagedDir)/Waylith.UnityCompat.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RWVersion)' == '1.7' And '$(ManagedDir)' == ''">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="ReZeroReport" BeforeTargets="Build">
+    <Message Importance="high" Condition="'$(ManagedDir)' != ''" Text="[Re:Zero] RimWorld $(RWVersion) ($(TargetFramework)) against game assemblies: $(ManagedDir)" />
+    <Message Importance="high" Condition="'$(ManagedDir)' == ''" Text="[Re:Zero] RimWorld $(RWVersion) ($(TargetFramework)) against the RimRef NuGet package" />
+  </Target>
+</Project>

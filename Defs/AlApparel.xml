@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_AlHelmet</defName>
+    <label>Al's helmet</label>
+    <description>A black iron great helm with a red crest, like the one Aldebaran never takes off. It covers the whole head; nobody sees the face beneath.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/AlHelmet/AlHelmet</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <costList><Steel>70</Steel></costList>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Mass>2.2</Mass>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>0.78</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.32</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.36</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets><SocialImpact>-0.08</SocialImpact></equippedStatOffsets>
+    <recipeMaker Inherit="False">
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+    <apparel>
+      <bodyPartGroups><li>FullHead</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/AlHelmet/AlHelmet</wornGraphicPath>
+      <layers><li>Overhead</li></layers>
+      <tags><li>RZ_Aldebaran</li></tags>
+      <renderSkipFlags><li>Hair</li><li>Beard</li></renderSkipFlags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_AlCloak</defName>
+    <label>shaggy cloak</label>
+    <description>A shaggy golden fur mantle knotted at the throat, falling past the knees behind. Warm, and it turns a careless blade.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/AlCloak/AlCloak</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <costList><Cloth>70</Cloth></costList>
+    <statBases>
+      <WorkToMake>4500</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>1.8</Mass>
+      <Flammability>1</Flammability>
+      <ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <Insulation_Cold>30</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/AlCloak/AlCloak</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_Aldebaran</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_AlVest</defName>
+    <label>fur-hemmed vest</label>
+    <description>A dark green sleeveless vest with gold piping and a white fur hem.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/AlVest/AlVest</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <costList><Cloth>40</Cloth></costList>
+    <statBases>
+      <WorkToMake>2600</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>0.6</Mass>
+      <Flammability>1</Flammability>
+      <ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+      <Insulation_Cold>8</Insulation_Cold>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/AlVest/AlVest</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_Aldebaran</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_AlPants</defName>
+    <label>ragged trousers</label>
+    <description>Pale, sturdy trousers with a belt and a brass buckle, worn ragged at the hems.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/AlPants/AlPants</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <costList><Cloth>35</Cloth></costList>
+    <statBases>
+      <WorkToMake>2200</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>0.5</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>4</Insulation_Cold>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/AlPants/AlPants</wornGraphicPath>
+      <layers><li>OnSkin</li></layers>
+      <tags><li>RZ_Aldebaran</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_Tracksuit</defName>
+    <label>tracksuit jacket</label>
+    <description>A zip-up jacket in white, black and orange, of a cut and a cloth nobody in this world has seen: the stitching too even, the zip too fine, a little logo nobody can read. Tailors can copy it, more or less. It's light and easy to move in, and keeps off a chill. Someone who came here from somewhere else feels a little more like themselves in it.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/Tracksuit/Tracksuit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <costList><Cloth>45</Cloth></costList>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>0.5</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>10</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>1.2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets><MoveSpeed>0.1</MoveSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/Tracksuit/Tracksuit</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_Tracksuit</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_PieceOfHome</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_PieceOfHome</workerClass>
+    <stages><li><label>a piece of home</label><description>The tracksuit. It's the only thing left from before, from the other world, or it feels like it. Wearing it, I'm still me.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_EchidnaDress</defName>
+    <label>Witch of Greed's dress</label>
+    <description>A black gown cut like the Witch of Greed's: a high collar, a winged cape over the shoulders, and long pleats striped in white. Echidna never stopped wanting to know everything. Whoever wears her dress learns a little faster, and looks as though they know more than they're saying.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/EchidnaDress/EchidnaDress</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>1.4</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.6</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>4</Beauty>
+    </statBases>
+    <equippedStatOffsets><GlobalLearningFactor>0.15</GlobalLearningFactor><SocialImpact>0.1</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/EchidnaDress/EchidnaDress</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_WitchDress</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_GreedSuit</defName>
+    <label>Archbishop of Greed's suit</label>
+    <description>A long white coat with a standing collar, gold piping and two rows of gold buttons: the clothes of the Sin Archbishop of Greed, who wanted for nothing and said so at length. Wearing it, people listen to you, and you find their faults harder to forgive. A bearer of Greed in it feels exactly as they should.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/GreedSuit/GreedSuit</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    <costList><Gold>10</Gold></costList>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.3</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.7</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><SocialImpact>0.2</SocialImpact><MentalBreakThreshold>0.03</MentalBreakThreshold></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/GreedSuit/GreedSuit</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_GreedSuit</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_GreedSuitThought</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_GreedSuit</workerClass>
+    <stages><li><label>dressed for Greed</label><description>White, spotless, perfectly cut. Exactly what someone who wants for nothing should wear.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

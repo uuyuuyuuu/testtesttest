@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Clothes of the people of the story, from the art in the v0.83 sheets. -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_AnastasiaDress</defName>
+    <label>Anastasia's dress</label>
+    <description>A white gown with a lilac cape that falls to the floor, a pink bow at the throat and a blue brooch above it: the dress of Anastasia Hoshin, the merchant of Kararagi who wants everything and says so with a smile. Whoever wears it drives a harder bargain and is listened to.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/AnastasiaDress/AnastasiaDress</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>4</Beauty>
+    </statBases>
+    <equippedStatOffsets><TradePriceImprovement>0.08</TradePriceImprovement><SocialImpact>0.1</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/AnastasiaDress/AnastasiaDress</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_CruschUniform</defName>
+    <label>Crusch's uniform</label>
+    <description>A dark blue military coat with gold epaulettes, gold braid across the chest, a red rose on the breast and white trim: the uniform of Duchess Crusch Karsten, who wears a soldier's clothes rather than a lady's. It stands straight, and so does whoever wears it.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/CruschUniform/CruschUniform</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    <costList><Gold>5</Gold></costList>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><SocialImpact>0.1</SocialImpact><MentalBreakThreshold>-0.03</MentalBreakThreshold><MeleeHitChance>2</MeleeHitChance></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/CruschUniform/CruschUniform</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><trait>RZ_DP_WindReading</trait></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_RamDress</defName>
+    <label>Ram's cape dress</label>
+    <description>A short mint-green dress with a white frilled hem, a brown laced corset and a hooded cape over it all: what Ram wears when she isn't in a maid's uniform. It's made for doing as little as possible, and looking good while doing it.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/RamDress/RamDress</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><MentalBreakThreshold>-0.05</MentalBreakThreshold><SocialImpact>0.08</SocialImpact><WorkSpeedGlobal>-0.04</WorkSpeedGlobal></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RamDress/RamDress</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><gene>RZ_Oni</gene></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_ReidKimono</defName>
+    <label>Reid's kimono</label>
+    <description>A red kimono worn off one shoulder, black under it, the hem torn to ribbons, a white crest on the side and a gourd of drink hanging from the sash: the clothes of Reid Astrea, the first Sword Saint, who fought a dragon and lost his way home. Wear it and a sword feels lighter, and so do your manners.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/ReidKimono/ReidKimono</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>1</Beauty>
+    </statBases>
+    <equippedStatOffsets><MeleeHitChance>3</MeleeHitChance><MeleeDodgeChance>3</MeleeDodgeChance><SocialImpact>-0.08</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/ReidKimono/ReidKimono</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><trait>RZ_DP_SwordSaint</trait></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_ReinhardCoat</defName>
+    <label>Reinhard's coat</label>
+    <description>A long white coat with a standing collar, lilac edging and a belt with a gold buckle: the Sword Saint Reinhard van Astrea's. Spotless, and somehow it stays that way. People trust whoever wears it a little more than they should.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/ReinhardCoat/ReinhardCoat</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList><Gold>5</Gold></costList>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>4</Beauty>
+    </statBases>
+    <equippedStatOffsets><SocialImpact>0.12</SocialImpact><MeleeHitChance>2</MeleeHitChance></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/ReinhardCoat/ReinhardCoat</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><trait>RZ_DP_SwordSaint</trait></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_RoswaalCloak</defName>
+    <label>Roswaal's cloak</label>
+    <description>A deep purple cloak lined in red, with a tall collar, a cream jabot, red diamonds along the shoulders and gold fleurs at the hem: Margrave Roswaal L Mathers's court magician's wear, a clown's and a lord's at once. A Gate in it feels wider.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/RoswaalCloak/RoswaalCloak</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><PsychicSensitivity>0.1</PsychicSensitivity><SocialImpact>0.05</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RoswaalCloak/RoswaalCloak</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_RoyTunic</defName>
+    <label>Roy Alphard's tunic</label>
+    <description>A dark green tunic with a standing collar and a toggle at the shoulder, ragged at the hem and slit up the side: what Roy Alphard, the Archbishop of Gluttony, Gourmet, wears to eat. Its wearer is quick on their feet, and always a little hungry.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/RoyTunic/RoyTunic</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>0</Beauty>
+    </statBases>
+    <equippedStatOffsets><MoveSpeed>0.25</MoveSpeed><MeleeDodgeChance>3</MeleeDodgeChance><HungerRateMultiplier>0.15</HungerRateMultiplier></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RoyTunic/RoyTunic</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><sin>RZ_Gluttony</sin></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_RuiDress</defName>
+    <label>Rui Arneb's dress</label>
+    <description>A white dress with a scalloped capelet, a great white bow at the neck and a ring of grey points around the hem: Rui Arneb's, the Archbishop of Gluttony who eats other people's lives because she never had one. Whoever wears it picks things up as if they'd already lived them.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/RuiDress/RuiDress</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>2</Beauty>
+    </statBases>
+    <equippedStatOffsets><GlobalLearningFactor>0.1</GlobalLearningFactor><HungerRateMultiplier>0.1</HungerRateMultiplier></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/RuiDress/RuiDress</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><sin>RZ_Gluttony</sin></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_SubaruCloak</defName>
+    <label>Subaru's travelling cloak</label>
+    <description>A dark hooded cloak lined in orange, over a green coat and a buttoned cream shirt: what Natsuki Subaru wore on the long road. Warm, plain, and hard to give up on in.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/SubaruCloak/SubaruCloak</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>1</Beauty>
+    </statBases>
+    <equippedStatOffsets><MentalBreakThreshold>-0.04</MentalBreakThreshold><SocialImpact>0.05</SocialImpact></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/SubaruCloak/SubaruCloak</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><rbd>true</rbd></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_VincentCoat</defName>
+    <label>Vincent's coat</label>
+    <description>A long crimson coat with gold trim and black lapels, a waistcoat on a gold chain, a frilled cravat and a spray of black feathers at one shoulder: Vincent Vollachia's, the Emperor of Vollachia, who expects to be obeyed and usually is.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/VincentCoat/VincentCoat</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList><Gold>10</Gold></costList>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>4</Beauty>
+    </statBases>
+    <equippedStatOffsets><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.1</NegotiationAbility></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/VincentCoat/VincentCoat</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_WilhelmTailcoat</defName>
+    <label>Wilhelm's tailcoat</label>
+    <description>A black tailcoat lined in blue, a white waistcoat and a frilled shirt with a bow tie: the butler's coat Wilhelm van Astrea wears in Duchess Karsten's house. Under it is the Sword Devil. Whoever wears it works neatly and fights the same way.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/WilhelmTailcoat/WilhelmTailcoat</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.75</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><MeleeHitChance>3</MeleeHitChance><GeneralLaborSpeed>0.06</GeneralLaborSpeed></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/WilhelmTailcoat/WilhelmTailcoat</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_ZarestiaKimono</defName>
+    <label>Zarestia's kimono</label>
+    <description>A short white kimono with long black sleeves, a black sash on a silver ring, green edges and a green spiral on each sleeve, crossed right over left like burial clothes: the Slasher Zarestia's. It moves like the wind does, and so does whoever wears it.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/ZarestiaKimono/ZarestiaKimono</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>1</Flammability>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.3</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Beauty>3</Beauty>
+    </statBases>
+    <equippedStatOffsets><MoveSpeed>0.3</MoveSpeed><MeleeDodgeChance>2</MeleeDodgeChance></equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/ZarestiaKimono/ZarestiaKimono</wornGraphicPath>
+      <layers><li>Middle</li></layers>
+      <tags><li>RZ_CharacterApparel</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <modExtensions><li Class="ReZeroAuthorities.ApparelBond"><sphere>true</sphere></li></modExtensions>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>RZ_DressedTheRole</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_DressedTheRole</workerClass>
+    <stages><li><label>dressed for the part</label><description>These are the clothes of someone like me. They fit as if they were made for me.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef Name="RZ_AuthorityHediff" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(196, 170, 110)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <makesSickThought>false</makesSickThought>
+  </HediffDef>
+
+  <!-- ================= GREED ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LionsHeart</defName>
+    <label>Lion's Heart</label>
+    <description>This body is outside of time. Nothing that strikes it lands, and the blows it throws land like iron. Its heart isn't beating.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LionsHeart</hediffClass>
+    <defaultLabelColor>(230, 190, 70)</defaultLabelColor>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <statFactors><MeleeDamageFactor>2</MeleeDamageFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HeartStall</defName>
+    <label>stalled heart</label>
+    <description>The heart was stopped by Lion's Heart and restarted unevenly. With no other heart to lean on, or held stopped past the safe time, it restarts worse; held far too long, it doesn't restart at all.</description>
+    <isBad>true</isBad>
+    <initialSeverity>0.35</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <label>uneven</label>
+        <painOffset>0.1</painOffset>
+        <capMods><li><capacity>BloodPumping</capacity><offset>-0.15</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>stalling</label>
+        <painOffset>0.25</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.3</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>failing</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.4</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.45</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.6</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HeartFragment</defName>
+    <label>heart fragment</label>
+    <description>A sliver of someone else's heart beats alongside this one. Its owner can lean on it to keep their own heart stopped for longer.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HeartFragment</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li><painOffset>0.03</painOffset></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SecondShift</defName>
+    <label>Second Shift</label>
+    <description>Harm meant for this person is split with the willing people around them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SecondShift</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2700</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BurdenTaken</defName>
+    <label>shouldered burden</label>
+    <description>Carrying someone else's exhaustion and pain on top of their own.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><painOffset>0.15</painOffset><restFallFactor>1.4</restFallFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BurdenLifted</defName>
+    <label>burden lifted</label>
+    <description>Someone took part of this person's weight. Pain is duller and tiredness comes slower.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><painFactor>0.5</painFactor><restFallFactor>0.6</restFallFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Enlightened</defName>
+    <label>enlightened</label>
+    <description>Fresh from the Book of Wisdom. Everything connects.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets><ResearchSpeed>0.5</ResearchSpeed><GlobalLearningFactor>0.5</GlobalLearningFactor></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_TomeOfWisdom</defName>
+    <label>tome of wisdom</label>
+    <description>Carrying a few pages copied from the Book of Wisdom. They hint at what's about to happen: blows are easier to dodge, some shots never land, and lessons stick better.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Tome</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets><MeleeDodgeChance>8</MeleeDodgeChance><ResearchSpeed>0.1</ResearchSpeed><GlobalLearningFactor>0.1</GlobalLearningFactor></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= SLOTH ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SlothFinger</defName>
+    <label>finger of Sloth</label>
+    <description>A fragment of the Witch Factor of Sloth sleeps in this body. If the one who planted it dies, it wakes up here, along with them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SlothFinger</hediffClass>
+    <defaultLabelColor>(150, 168, 70)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PressedFlat</defName>
+    <label>pressed flat</label>
+    <description>Something invisible is still leaning on this person. Every movement feels like wading.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.5</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HandsManifest</defName>
+    <label>hands manifest</label>
+    <description>The unseen hands are out and stay out, ready. Every Sloth art winds up faster and recovers sooner, and more is caught out of the air. Authority Strain won't ease while they are out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HandsManifest</hediffClass>
+    <defaultLabelColor>(176, 120, 230)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HandCocoon</defName>
+    <label>hand cocoon</label>
+    <description>Unseen hands wrapped around this body. Shots and blasts are caught (the number is how many more it can take), and blows land on the hands first.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HandCocoon</hediffClass>
+    <defaultLabelColor>(176, 120, 230)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.2</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MindContamination</defName>
+    <label>mental contamination</label>
+    <description>A black wave of Sloth went through this mind. Hallucinations, voices that aren't there, and pain with no wound behind it. It fades within a few hours.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(150, 90, 200)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-4</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>haunted</label>
+        <painOffset>0.15</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.08</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>hallucinating</label>
+        <painOffset>0.3</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.18</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>foaming at the mouth</label>
+        <painOffset>0.45</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.3</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.25</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.5</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Soothed</defName>
+    <label>soothed</label>
+    <description>An unseen hand calmed this animal. It is quiet for now, and much easier to tame.</description>
+    <defaultLabelColor>(176, 160, 230)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ================= GLUTTONY ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_NameEaten</defName>
+    <label>name eaten</label>
+    <description>Gluttony ate this person's name. Nobody remembers them: every relationship is gone, nobody holds any opinion of them, and whatever people feel about them now slips away again within hours. They still remember everyone themselves. If their memories are eaten too, they fall into an endless sleep. Depending on settings, a healer mech serum can bring the name back, or it returns on its own over time.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_NameEaten</hediffClass>
+    <defaultLabelColor>(160, 40, 45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>true</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Hollowed</defName>
+    <label>hollowed</label>
+    <description>Name and memories both eaten. There's nothing left to wake up, so the body sleeps on without end, barely needing food. It wakes if either the name or the memories are restored.</description>
+    <defaultLabelColor>(160, 40, 45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <hungerRateFactor>0.1</hungerRateFactor>
+        <capMods>
+          <li><capacity>Consciousness</capacity><setMax>0.1</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MemoryEaten</defName>
+    <label>memories eaten</label>
+    <description>Gluttony ate this person's memories. Their skills and passions are gone, along with every thought they had. They're an empty amnesiac who has to learn everything again. If their name is eaten too, they fall into an endless sleep.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_MemoryEaten</hediffClass>
+    <defaultLabelColor>(160, 40, 45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>true</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FalseNameSickness</defName>
+    <label>false-name sickness</label>
+    <description>Bit into a name that wasn't real. It sits badly.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.1</painOffset>
+        <vomitMtbDays>0.25</vomitMtbDays>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Overwritten</defName>
+    <label>overwritten</label>
+    <description>Ate someone with a far stronger self, and that self won. Their traits, skills, passions and history have replaced this person's own. Depending on settings it fades after a few days, or lasts until a healer mech serum restores the original.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Overwritten</hediffClass>
+    <defaultLabelColor>(160, 40, 45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>true</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LunarEclipse</defName>
+    <label>Lunar Eclipse</label>
+    <description>Wearing the knowledge of devoured people: their skills, passions, a trait and any feats they had. Skill levels earned during the eclipse are kept when it ends.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Eclipse</hediffClass>
+    <defaultLabelColor>(200, 190, 220)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SolarEclipse</defName>
+    <label>Solar Eclipse</label>
+    <description>Wearing a devoured person entirely: their name, face, skills and feats.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Eclipse</hediffClass>
+    <defaultLabelColor>(240, 170, 80)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_IdentityStrain</defName>
+    <label>identity strain</label>
+    <description>Who am I? Wearing other people's names and faces wears away your own. It fades slowly, but stacking Solar Eclipses invites a breakdown.</description>
+    <isBad>true</isBad>
+    <initialSeverity>0.45</initialSeverity>
+    <maxSeverity>1.5</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.15</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>lingering</label></li>
+      <li><label>unmoored</label><minSeverity>0.3</minSeverity><mentalBreakMtbDays>10</mentalBreakMtbDays></li>
+      <li>
+        <label>who am I</label><minSeverity>0.6</minSeverity><mentalBreakMtbDays>3</mentalBreakMtbDays>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods>
+      </li>
+      <li>
+        <label>lost in another's name</label><minSeverity>0.9</minSeverity><mentalBreakMtbDays>0.7</mentalBreakMtbDays>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Feats: granted by Eclipses from memories that carry them (and by Bizarre Feast). -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Feat_CarnivorousBeast</defName>
+    <label>Carnivorous Beast</label>
+    <description>A borrowed predator's body: tougher hide and a harder bite.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets><ArmorRating_Sharp>0.25</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt><MeleeHitChance>4</MeleeHitChance></statOffsets>
+        <statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Feat_Precision</defName>
+    <label>borrowed precision</label>
+    <description>A devoured healer's sure hands.</description>
+    <stages>
+      <li>
+        <statOffsets><MedicalTendQuality>0.2</MedicalTendQuality><MedicalSurgerySuccessChance>0.15</MedicalSurgerySuccessChance></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Feat_Gospel</defName>
+    <label>Gospel</label>
+    <description>Someone devoured knew what was coming. The first blow of a fight is foreseen and avoided. It recharges after an hour.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Gospel</hediffClass>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BeastVigor</defName>
+    <label>beast's vigor</label>
+    <description>The strength of a devoured animal: quicker on the feet and tireless at work.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><statOffsets><MoveSpeed>0.4</MoveSpeed><WorkSpeedGlobal>0.1</WorkSpeedGlobal></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= GLUTTONY: Devourer ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Insatiable</defName>
+    <label>insatiable</label>
+    <description>The Devourer's hunger never closes. They eat twice as much as anyone else and are never quite full.</description>
+    <defaultLabelColor>(160, 40, 45)</defaultLabelColor>
+    <stages>
+      <li><hungerRateFactor>2</hungerRateFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Famine</defName>
+    <label>famine</label>
+    <description>Struck by the Eye of Famine. Hunger fills every thought. They binge on anything they can reach, and when there's nothing left they gnaw on themselves.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Famine</hediffClass>
+    <defaultLabelColor>(200, 60, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>10000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <hungerRateFactor>8</hungerRateFactor>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Apastia</defName>
+    <label>apastia</label>
+    <description>Struck by the Eye of Apastia. The body refuses every kind of nourishment: food does nothing, wounds won't knit, and the flesh feeds on itself.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Apastia</hediffClass>
+    <defaultLabelColor>(200, 60, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <naturalHealingFactor>0</naturalHealingFactor>
+        <painOffset>0.1</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= GLUTTONY: Overeating ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_OvereatingBite</defName>
+    <label>bite mark</label>
+    <description>Pity left a bite. It spreads slowly, and whenever more pity is shown. One by one, the people in this person's memories get painted over by a single face, least important first and the most treasured last. Prisoners stop resisting, slaves stop rebelling, and a deep enough bite turns anyone to the bearer's side. It fades if the bearer dies.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OvereatingBite</hediffClass>
+    <defaultLabelColor>(230, 160, 170)</defaultLabelColor>
+    <initialSeverity>0.02</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>faint</label></li>
+      <li><label>spreading</label><minSeverity>0.25</minSeverity></li>
+      <li><label>deep</label><minSeverity>0.5</minSeverity></li>
+      <li><label>painted over</label><minSeverity>0.75</minSeverity></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DevotedGuard</defName>
+    <label>devoted guard</label>
+    <description>Running to protect the most important person in the world.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <statOffsets><MoveSpeed>0.6</MoveSpeed></statOffsets>
+        <statFactors><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= WRATH ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Sorrow</defName>
+    <label>drowned in sorrow</label>
+    <description>Someone else's grief was pushed into this person until it filled them up. It's hard to lift a hand, let alone a weapon.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.3</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SoulLink</defName>
+    <label>soul-linked</label>
+    <description>Bound to everyone else in the same link. Half of every wound one of them takes is felt by all the others. When one of them dies, the rest may die the same way.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SoulLink</hediffClass>
+    <defaultLabelColor>(214, 92, 40)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>7200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_WrathAnchor</defName>
+    <label>heart of wrath</label>
+    <description>This person's soul is the anchor of the link. Anyone who hurts them feels a third of it, and if they die, everyone they've soul-linked dies with them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WrathAnchor</hediffClass>
+    <defaultLabelColor>(214, 92, 40)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>6000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ================= LUST ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Captivated</defName>
+    <label>captivated</label>
+    <description>Can't look away. Every second spent watching sinks deeper: first pain stops registering, then breathing is forgotten, and in the end the heart simply stops. It ebbs once the captivating face is out of sight.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Captivated</hediffClass>
+    <defaultLabelColor>(230, 140, 170)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li><label>entranced</label><painFactor>0.4</painFactor></li>
+      <li>
+        <label>enthralled</label><minSeverity>0.3</minSeverity><painFactor>0</painFactor>
+        <capMods><li><capacity>Breathing</capacity><offset>-0.3</offset></li></capMods>
+      </li>
+      <li>
+        <label>forgetting to breathe</label><minSeverity>0.6</minSeverity><painFactor>0</painFactor><lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.7</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.3</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>heart slowing</label><minSeverity>0.85</minSeverity><painFactor>0</painFactor><lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.8</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>-0.6</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Allure</defName>
+    <label>faceless allure</label>
+    <description>This person is captivating whether they mean to be or not. Now and then someone nearby loses themselves just looking at them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Allure</hediffClass>
+    <defaultLabelColor>(230, 140, 170)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BeastLimbs</defName>
+    <label>beast limbs</label>
+    <description>Arms reshaped into a lion's jaws and a beast's claws.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li><label>lion jaws</label><capacities><li>Bite</li></capacities><power>22</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+          <li><label>beast claws</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.2</armorPenetration></li>
+        </tools>
+      </li>
+    </comps>
+    <stages>
+      <li><statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp><ArmorRating_Blunt>0.1</ArmorRating_Blunt></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DragonForm</defName>
+    <label>black dragon</label>
+    <description>Transformed into a black dragon. Enormously tough, fast and strong, and able to breathe black flames.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonForm</hediffClass>
+    <defaultLabelColor>(120, 60, 90)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li><label>dragon jaws</label><capacities><li>Bite</li></capacities><power>40</power><cooldownTime>2.2</cooldownTime><armorPenetration>0.7</armorPenetration></li>
+          <li><label>dragon claws</label><capacities><li>Scratch</li></capacities><power>28</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.5</armorPenetration></li>
+        </tools>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <statOffsets><MoveSpeed>1.5</MoveSpeed></statOffsets>
+        <statFactors><IncomingDamageFactor>0.45</IncomingDamageFactor><MeleeDamageFactor>1.8</MeleeDamageFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FleshShaper</defName>
+    <label>shapeable flesh</label>
+    <description>Flesh that can be reshaped at will. Damaged parts quietly turn back into undamaged ones.</description>
+    <defaultLabelColor>(196, 70, 110)</defaultLabelColor>
+    <stages>
+      <li><regeneration>60</regeneration><showRegenerationStat>true</showRegenerationStat><naturalHealingFactor>2</naturalHealingFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Transfigured</defName>
+    <label>transfigured</label>
+    <description>This animal used to be a person. Restore Form can turn them back. If the animal dies, so does the person.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Transfigured</hediffClass>
+    <defaultLabelColor>(196, 70, 110)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Mimicry</defName>
+    <label>borrowed face</label>
+    <description>Wearing someone else's face, hair and build.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Mimicry</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DragonBloodCurse</defName>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonBloodCurse</hediffClass>
+    <label>dragon's blood curse</label>
+    <description>Cursed dragon's blood in the veins. Black veins spread across the skin and the body slowly fails. With good care and time the immune system can win; left alone, it kills.</description>
+    <defaultLabelColor>(120, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <initialSeverity>0.05</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>24</baseTendDurationHours><severityPerDayTended>-0.06</severityPerDayTended></li>
+      <li Class="HediffCompProperties_Immunizable"><severityPerDayNotImmune>0.12</severityPerDayNotImmune><immunityPerDaySick>0.08</immunityPerDaySick><severityPerDayImmune>-0.3</severityPerDayImmune></li>
+    </comps>
+    <stages>
+      <li><label>black veins</label><painOffset>0.1</painOffset></li>
+      <li>
+        <label>spreading</label><minSeverity>0.3</minSeverity><painOffset>0.2</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>bedridden</label><minSeverity>0.6</minSeverity><painOffset>0.3</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.25</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.3</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>failing</label><minSeverity>0.85</minSeverity><painOffset>0.4</painOffset><lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.4</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.5</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>-0.6</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DragonBlooded</defName>
+    <label>dragon-blooded</label>
+    <description>Cursed dragon's blood that took to this body instead of killing it. Wounds close faster, pain is easier to bear, and sickness struggles to take hold.</description>
+    <defaultLabelColor>(120, 60, 90)</defaultLabelColor>
+    <stages>
+      <li>
+        <regeneration>15</regeneration>
+        <statOffsets><PainShockThreshold>0.1</PainShockThreshold><ImmunityGainSpeed>0.25</ImmunityGainSpeed></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= PRIDE ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_RingCurse</defName>
+    <label>ring</label>
+    <description>A ring of the Hubristic Ten Commandments. The wearer is a puppet who obeys the ring's master and can't break down. Outsiders fight for the master's side for as long as the ring is on, and go back to their own the moment it comes off.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_RingCurse</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li><blocksMentalBreaks>true</blocksMentalBreaks></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LimbRot</defName>
+    <label>limb rot</label>
+    <description>The Scarlet ring's curse. The limbs rot from the inside and the body's strength drains away. Unless the ring comes off, it ends in death.</description>
+    <defaultLabelColor>(230, 70, 70)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.02</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>numb fingers</label><capMods><li><capacity>Manipulation</capacity><offset>-0.05</offset></li></capMods></li>
+      <li>
+        <label>rotting</label><minSeverity>0.3</minSeverity><painOffset>0.15</painOffset>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.25</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>falling apart</label><minSeverity>0.65</minSeverity><painOffset>0.3</painOffset><lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.5</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.45</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Strangled</defName>
+    <label>strangling bruise</label>
+    <description>The Amethyst ring's curse. A dark red bruise on the chest tightens whenever the wearer is close to someone they love, and slowly loosens when they're apart.</description>
+    <defaultLabelColor>(170, 110, 230)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.1</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-3</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>tight</label><capMods><li><capacity>Breathing</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><label>choking</label><minSeverity>0.4</minSeverity><capMods><li><capacity>Breathing</capacity><offset>-0.5</offset></li></capMods></li>
+      <li><label>suffocating</label><minSeverity>0.75</minSeverity><lifeThreatening>true</lifeThreatening><capMods><li><capacity>Breathing</capacity><offset>-0.85</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Overdrawn</defName>
+    <label>overdrawn</label>
+    <description>The rings are wringing every drop of potential out of this body. Faster, stronger, tireless and feeling nothing, for about an hour, and then the body tears itself apart. Stop it in time.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Overdrawn</hediffClass>
+    <defaultLabelColor>(240, 200, 120)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>24</severityPerDay><showHoursToRecover>false</showHoursToRecover></li>
+    </comps>
+    <stages>
+      <li>
+        <label>unleashed</label><painFactor>0</painFactor>
+        <statOffsets><MeleeHitChance>8</MeleeHitChance></statOffsets>
+        <statFactors><MoveSpeed>1.6</MoveSpeed><MeleeDamageFactor>2</MeleeDamageFactor><WorkSpeedGlobal>2</WorkSpeedGlobal><IncomingDamageFactor>0.7</IncomingDamageFactor><AimingDelayFactor>0.5</AimingDelayFactor></statFactors>
+      </li>
+      <li>
+        <label>tearing</label><minSeverity>0.6</minSeverity><painFactor>0</painFactor><lifeThreatening>true</lifeThreatening>
+        <statOffsets><MeleeHitChance>8</MeleeHitChance></statOffsets>
+        <statFactors><MoveSpeed>1.6</MoveSpeed><MeleeDamageFactor>2</MeleeDamageFactor><WorkSpeedGlobal>2</WorkSpeedGlobal><IncomingDamageFactor>0.7</IncomingDamageFactor><AimingDelayFactor>0.5</AimingDelayFactor></statFactors>
+        <capMods><li><capacity>BloodPumping</capacity><offset>-0.2</offset></li></capMods>
+      </li>
+      <li>
+        <label>breaking</label><minSeverity>0.85</minSeverity><painFactor>0</painFactor><lifeThreatening>true</lifeThreatening>
+        <statFactors><MoveSpeed>1.6</MoveSpeed><MeleeDamageFactor>2</MeleeDamageFactor><IncomingDamageFactor>0.7</IncomingDamageFactor></statFactors>
+        <capMods>
+          <li><capacity>BloodPumping</capacity><offset>-0.4</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Spent</defName>
+    <label>spent</label>
+    <description>Pulled back from the limit in time. Every muscle aches and the body needs a long rest.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>2</restFallFactor><painOffset>0.2</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.3</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.3</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= RETURN BY DEATH ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Miasma</defName>
+    <label>the Witch's scent</label>
+    <description>A smell nobody can place, and that the psychically sensitive can't stand. It thickens every time its bearer comes back. Wild beasts go mad near it, and at its thickest a dark haze clings to the bearer. It barely fades.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Miasma</hediffClass>
+    <defaultLabelColor>(120, 110, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.5</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.01</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>faint</label></li>
+      <li><label>noticeable</label><minSeverity>0.25</minSeverity></li>
+      <li><label>thick</label><minSeverity>0.5</minSeverity></li>
+      <li><label>overwhelming</label><minSeverity>0.8</minSeverity></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PhantomPain</defName>
+    <label>remembered death</label>
+    <description>The body is whole, but it remembers how it died. The pain fades over about half a day.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_PhantomPain</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-2</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fading</label><painOffset>0.1</painOffset></li>
+      <li>
+        <label>vivid</label><minSeverity>0.5</minSeverity><painOffset>0.35</painOffset>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LoopTrauma</defName>
+    <label>loop trauma</label>
+    <description>Every death is remembered. The more of them pile up, the closer this person comes to breaking.</description>
+    <isBad>true</isBad>
+    <maxSeverity>1.5</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.03</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>haunted</label><mentalBreakMtbDays>40</mentalBreakMtbDays></li>
+      <li><label>fraying</label><minSeverity>0.3</minSeverity><mentalBreakMtbDays>12</mentalBreakMtbDays></li>
+      <li><label>breaking</label><minSeverity>0.6</minSeverity><mentalBreakMtbDays>5</mentalBreakMtbDays></li>
+      <li><label>lost in the loops</label><minSeverity>1</minSeverity><mentalBreakMtbDays>2</mentalBreakMtbDays></li>
+    </stages>
+  </HediffDef>
+
+</Defs>

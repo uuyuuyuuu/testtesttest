@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Re:Zero — Authorities of the Witch</name>
+  <author>sorryimoffline</author>
+  <packageId>sorryimoffline.rezero.authorities</packageId>
+  <modVersion>0.86.0</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Re:Zero's world of Witch Factors, magic, divine protections and dragons, brought into RimWorld as systems rather than characters (no named pawns are forced on you; "make like..." options exist in dev mode).
+
+WITCH FACTORS AND AUTHORITIES
+Genes that can't be removed. One bearer per sin in the whole world. Which Authority blossoms depends on the bearer: Greed, Sloth, Gluttony, Wrath, Lust, Pride, Vainglory, Melancholy, and Return by Death in place of Envy, with hidden checkpoints, a repeating world, the Witch's scent and the taboo. Every use builds Authority Strain.
+
+MAGIC
+A Gate, six elements, El/Ul/Al ranks, grimoires, compound magic, spirits and spirit arts, Ice Brand Arts and Earth Brand Arts, the Flow Method, Yin and Yang, and mana training.
+
+PROGRESSION
+Mana levels and Authority levels earned through use, and a grimoire for each colonist with skill trees for every element and every Authority. Its satchel ribbon lets you set abilities aside to keep the bar tidy, choose which buffs are raised on their own when a fight starts, and let colonists cast attack spells by themselves while drafted.
+
+THE WORLD
+Divine Protections, the Witch Cult, witchbeasts great and small, Divine Dragons and dragonkin, demi-humans, Stargazers, shinobi, curses, the undead, Al's Domain, enchanted swords and the Sword Saint, lagmite crystals, and the Pleiades Watchtower: a mirage in the desert with the Augria Sand Dunes, Sand Time, Shaula on the balcony, the star exam, Reid, Volcanica at the summit, the library of the Books of the Dead, and the seven doors of the Sand Palace.
+
+Nearly everything has a switch or a slider in the mod settings. Works mid-save. RimWorld 1.6 and 1.7; needs Biotech.
+
+Compatible with Combat Extended (spell and art armour penetration rescaled for CE), Giddy-Up 2 (ground dragons are mounts; dragons and witchbeasts aren't), Vanilla Expanded, Humanoid Alien Races and Character Editor.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Dubwise.DubsBadHygiene</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>erdelf.HumanoidAlienRaces</li>
+    <li>CETeam.CombatExtended</li>
+    <li>Owlchemist.GiddyUp</li>
+  </loadAfter>
+</ModMetaData>

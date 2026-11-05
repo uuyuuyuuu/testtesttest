@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= ENVY ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Envy_Shadow</defName>
+    <label>Witch Factor of Envy: Shadow</label>
+    <labelShortAdj>shadowed</labelShortAdj>
+    <description>Whatever the Authority of Envy truly is, this bearer has only its shadow: tendrils that seize and impale, hands that pass through flesh to squeeze the heart, a darkness that swallows everything loose, a veil no blade or bullet can touch, and a watch kept over one beloved person. And the shadow will not let them stay dead: about half an hour after dying, the body is dragged back to life (once every ten days).</description>
+    <iconPath>ReZero/Genes/Envy_Shadow</iconPath>
+    <displayOrderInCategory>66</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Envy</li></exclusionTags>
+    <abilities>
+      <li>RZ_ShadowTendrils</li>
+      <li>RZ_ShadowHeart</li>
+      <li>RZ_DevouringShadow</li>
+      <li>RZ_ShadowVeil</li>
+      <li>RZ_WatchOver</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_ShadowTendrils</AbilityDef>
+      <AbilityDef>RZ_ShadowHeart</AbilityDef>
+      <AbilityDef>RZ_DevouringShadow</AbilityDef>
+      <AbilityDef>RZ_ShadowVeil</AbilityDef>
+      <AbilityDef>RZ_WatchOver</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Envy</sin>
+        <authorityLabel>Shadow of the Witch</authorityLabel>
+        <reviveDelayTicks>1800</reviveDelayTicks>
+        <reviveCooldownDays>10</reviveCooldownDays>
+        <reviveStrain>0.6</reviveStrain>
+        <reviveText>RZ_RevivedEnvy</reviveText>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Jealous</trait><weight>4</weight></li>
+          <li><trait>NaturalMood</trait><degree>-1</degree><weight>1</weight></li>
+          <li><trait>NaturalMood</trait><degree>-2</degree><weight>1.5</weight></li>
+          <li><trait>Kind</trait><weight>1</weight></li>
+          <li><trait>Abrasive</trait><weight>0.5</weight></li>
+          <li><trait>Psychopath</trait><weight>-1</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= VAINGLORY ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Vainglory_Rewrite</defName>
+    <label>Witch Factor of Vainglory: Rewrite</label>
+    <labelShortAdj>vainglorious</labelShortAdj>
+    <description>The bearer narrates, and it comes to pass, as long as the conditions favor them: wounds that were never dealt, someone who was always buried, someone who never existed or never came here at all (and never hurt anyone), memories that were always kind, enemies who see the bearer where they aren't, or see their friends as the bearer; the fire that was never lit, the sky that was always clear, the walls that never fell; witchbeasts going where they point. Death is just another thing to rewrite: if they die with Authority Strain under three quarters, it simply didn't happen, without a scratch, again and again (at most twice a day).</description>
+    <iconPath>ReZero/Genes/Vainglory_Rewrite</iconPath>
+    <displayOrderInCategory>67</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Vainglory</li></exclusionTags>
+    <abilities>
+      <li>RZ_RewriteUndo</li>
+      <li>RZ_RewriteBuried</li>
+      <li>RZ_RewriteNeverWas</li>
+      <li>RZ_RewriteMemory</li>
+      <li>RZ_NeverCame</li>
+      <li>RZ_Misperceive</li>
+      <li>RZ_Deceive</li>
+      <li>RZ_Narrate</li>
+      <li>RZ_CallWitchbeasts</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_RewriteUndo</AbilityDef>
+      <AbilityDef>RZ_RewriteBuried</AbilityDef>
+      <AbilityDef>RZ_RewriteNeverWas</AbilityDef>
+      <AbilityDef>RZ_RewriteMemory</AbilityDef>
+      <AbilityDef>RZ_NeverCame</AbilityDef>
+      <AbilityDef>RZ_Misperceive</AbilityDef>
+      <AbilityDef>RZ_Deceive</AbilityDef>
+      <AbilityDef>RZ_Narrate</AbilityDef>
+      <AbilityDef>RZ_CallWitchbeasts</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Vainglory</sin>
+        <authorityLabel>Rewrite</authorityLabel>
+        <reviveDelayTicks>90</reviveDelayTicks>
+        <reviveCooldownDays>0.5</reviveCooldownDays>
+        <reviveMaxStrain>0.75</reviveMaxStrain>
+        <reviveStrain>0.2</reviveStrain>
+        <reviveText>RZ_RevivedVainglory</reviveText>
+        <baseAffinity>1</baseAffinity>
+        <traitAffinities>
+          <li><trait>Beauty</trait><degree>1</degree><weight>2</weight></li>
+          <li><trait>Beauty</trait><degree>2</degree><weight>3</weight></li>
+          <li><trait>Psychopath</trait><weight>2</weight></li>
+          <li><trait>TooSmart</trait><weight>1.5</weight></li>
+          <li><trait>Greedy</trait><weight>1</weight></li>
+          <li><trait>Kind</trait><weight>-1</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= MELANCHOLY ================= -->
+
+  <GeneDef ParentName="RZ_WitchFactorBase">
+    <defName>RZ_WF_Melancholy_Compression</defName>
+    <label>Witch Factor of Melancholy: Compression</label>
+    <labelShortAdj>melancholic</labelShortAdj>
+    <description>Compression folds space, time and feeling: crushing a target (worse the closer they are), folding away the distance to anywhere in sight, shrinking someone's pain or the time they need to think, and wrapping the bearer in Hector's crushing field. Nobody but Hector was ever compatible with it, and nobody ever will be. To use it cleanly the bearer must pay Od Lagna: give up a trait, a passion, a skill's mastery, the chance of a future with someone they love, or of ever having children. Each payment buys a number of uses. Forced without payment, it fights back like any incompatible factor. Unlike other factors, it never changes who the bearer is.</description>
+    <iconPath>ReZero/Genes/Melancholy_Compression</iconPath>
+    <displayOrderInCategory>68</displayOrderInCategory>
+    <exclusionTags><li>RZ_WitchFactor_Melancholy</li></exclusionTags>
+    <abilities>
+      <li>RZ_CompressCrush</li>
+      <li>RZ_CompressDistance</li>
+      <li>RZ_CompressAgony</li>
+      <li>RZ_CompressThought</li>
+      <li>RZ_HectorField</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>RZ_CompressCrush</AbilityDef>
+      <AbilityDef>RZ_CompressDistance</AbilityDef>
+      <AbilityDef>RZ_CompressAgony</AbilityDef>
+      <AbilityDef>RZ_CompressThought</AbilityDef>
+      <AbilityDef>RZ_HectorField</AbilityDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.WitchFactorExtension">
+        <sin>RZ_Melancholy</sin>
+        <authorityLabel>Compression</authorityLabel>
+        <alwaysIncompatible>true</alwaysIncompatible>
+        <odLagna>true</odLagna>
+        <baseAffinity>0.5</baseAffinity>
+        <traitAffinities>
+          <li><trait>NaturalMood</trait><degree>-2</degree><weight>3</weight></li>
+          <li><trait>NaturalMood</trait><degree>-1</degree><weight>2</weight></li>
+          <li><trait>Industriousness</trait><degree>-1</degree><weight>1</weight></li>
+          <li><trait>NaturalMood</trait><degree>2</degree><weight>-2</weight></li>
+        </traitAffinities>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <!-- ================= Shared defs for the three ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_ShadowVeil</defName>
+    <label>shadow veil</label>
+    <description>A veil of shadow over the body. Cuts, stabs, bullets and blows dissipate on it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ShadowVeil</hediffClass>
+    <defaultLabelColor>(150, 110, 220)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SwollenShadow</defName>
+    <label>swollen shadow</label>
+    <description>The shadow has eaten and grown heavier. The body it clings to is harder to hurt and hits harder. It shrinks back over a few days.</description>
+    <defaultLabelColor>(150, 110, 220)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>0.35</recoveryPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fed</label><statFactors><IncomingDamageFactor>0.92</IncomingDamageFactor><MeleeDamageFactor>1.08</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.35</minSeverity><label>heavy</label><statFactors><IncomingDamageFactor>0.82</IncomingDamageFactor><MeleeDamageFactor>1.18</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.7</minSeverity><label>gorged</label><statFactors><IncomingDamageFactor>0.72</IncomingDamageFactor><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Watched</defName>
+    <label>watched over</label>
+    <description>Someone who carries the Witch Factor of Envy is always aware of this person. Whoever hurts them may feel a shadow hand close on their own heart.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Watched</hediffClass>
+    <defaultLabelColor>(150, 110, 220)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Buried</defName>
+    <label>was always buried</label>
+    <description>The world was rewritten so this person had always been buried up to the neck. They dug out, but they're still clumsy and slow with packed earth.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(150, 120, 80)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.6</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_CompressedAgony</defName>
+    <label>compressed agony</label>
+    <description>Their pain has been compressed into almost nothing.</description>
+    <defaultLabelColor>(120, 145, 180)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><painFactor>0.25</painFactor></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_CompressedThought</defName>
+    <label>compressed thought</label>
+    <description>The time it takes them to think has been compressed. Everything comes quickly.</description>
+    <defaultLabelColor>(120, 145, 180)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><statFactors><WorkSpeedGlobal>1.5</WorkSpeedGlobal><ResearchSpeed>2</ResearchSpeed><GlobalLearningFactor>2</GlobalLearningFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MelancholyField</defName>
+    <label>Hector's field</label>
+    <description>A crushing field surrounds this person. Anything hostile nearby is pressed flat, hardest up close.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_MelancholyField</hediffClass>
+    <defaultLabelColor>(120, 145, 180)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <DamageDef>
+    <defName>RZ_Compression</defName>
+    <label>compression</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>false</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was folded into nothing.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Blunt</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <defaultArmorPenetration>1</defaultArmorPenetration>
+    <buildingDamageFactor>0.5</buildingDamageFactor>
+  </DamageDef>
+
+  <ThoughtDef>
+    <defName>RZ_RewrittenMemory</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li><label>has always been good to me</label><baseOpinionOffset>30</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

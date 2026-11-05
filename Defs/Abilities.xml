@@ -1,0 +1,1786 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Generated from a table; every Authority: no AI use, usable undrafted, costs Authority Strain via its comp. -->
+  <AbilityDef Name="RZ_AbilityBase" Abstract="True">
+    <aiCanUse>false</aiCanUse>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LionsHeart</defName>
+    <label>Lion's Heart</label>
+    <description>Stop time for your own body. While it holds, nothing can harm you and your blows land twice as hard. Your heart stops too. It holds until you let it go, but it's only safe for so long: about five seconds alone, and twenty more for each heart fragment held by a captive (see Little King). If a host dies, the safe time is cut short. Past it, the strain builds every second, and the heart restarts worse the longer it was held; much too long and it doesn't restart at all. Without a host, it always restarts badly.</description>
+    <iconPath>ReZero/Abilities/LionsHeart</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_LionsHeart"><baseTicks>300</baseTicks><ticksPerHost>1200</ticksPerHost><strain>0.15</strain><lonelyStrain>0.25</lonelyStrain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LittleKing</defName>
+    <label>Little King</label>
+    <description>Plant a fragment of your heart in a prisoner or slave. While they carry it, Lion's Heart can borrow their heartbeat. Never works on free colonists. The fragment withers if the host is freed, recruited or sold.</description>
+    <iconPath>ReZero/Abilities/LittleKing</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_LittleKing"><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SecondShift</defName>
+    <label>Cor Leonis: Second Shift</label>
+    <description>For 45 seconds, harm meant for you is split. You keep 40% and willing colonists nearby take the rest as bruises. Only colonists who think well enough of you count (see mod settings), up to three of them.</description>
+    <iconPath>ReZero/Abilities/SecondShift</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SecondShift"><strain>0.15</strain><holderShare>0.4</holderShare><maxVolunteers>3</maxVolunteers></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShoulderBurden</defName>
+    <label>Cor Leonis: Shoulder the Burden</label>
+    <description>Take an ally's exhaustion and pain onto yourself. They feel lighter for eight hours and you feel heavier.</description>
+    <iconPath>ReZero/Abilities/ShoulderBurden</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShoulderBurden"><strain>0.08</strain><restTransfer>0.3</restTransfer></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ConsultBook</defName>
+    <label>Consult the Book of Wisdom</label>
+    <description>The book answers a question you didn't know to ask. Adds research progress to the current project (more with higher Intellectual skill) and leaves you sharp-minded for half a day.</description>
+    <iconPath>ReZero/Abilities/ConsultBook</iconPath>
+    <cooldownTicksRange>90000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ConsultBook"><strain>0.15</strain><basePoints>250</basePoints><pointsPerLevel>30</pointsPerLevel></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ReadPerson</defName>
+    <label>Read a Person</label>
+    <description>Turn to someone's page in the Book of Wisdom: their true name, traits, skills and how strong a self they have. Uncovers anyone hiding behind an alias.</description>
+    <iconPath>ReZero/Abilities/ReadPerson</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ReadPerson"><strain>0.04</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_GrantTome</defName>
+    <label>Grant a Tome</label>
+    <description>Copy a few pages from the Book of Wisdom for an ally. For three days they dodge blows more easily, sidestep some shots they saw coming, and learn and research faster. You can keep up to three tomes out at once.</description>
+    <iconPath>ReZero/Abilities/GrantTome</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GrantTome"><maxTomes>3</maxTomes><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenHands</defName>
+    <label>Unseen Hands</label>
+    <description>Three invisible hands crush the target. They pass through walls, armor and shields. Each hand can be seen and dodged by people with high psychic sensitivity. The psychically deaf never see them.</description>
+    <iconPath>ReZero/Abilities/UnseenHands</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UnseenHands"><hands>3</hands><damagePerHand>6~9</damagePerHand><armorPenetration>1</armorPenetration><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_InvisibleProvidence</defName>
+    <label>Invisible Providence</label>
+    <description>A single unseen hand: shorter reach, harder blow. It ignores walls, armor and shields, but it costs you dearly. The psychically sensitive can see it coming.</description>
+    <iconPath>ReZero/Abilities/InvisibleProvidence</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UnseenHands"><hands>1</hands><damagePerHand>10~14</damagePerHand><armorPenetration>1</armorPenetration><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenSeize</defName>
+    <label>Seize</label>
+    <description>An unseen hand grabs the target and holds them still for a few seconds. Can be dodged by the psychically sensitive.</description>
+    <iconPath>ReZero/Abilities/UnseenSeize</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UnseenSeize"><stunTicks>180~300</stunTicks><strain>0.06</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PressWound</defName>
+    <label>Press the Wound</label>
+    <description>Unseen fingers press the two worst bleeding wounds closed from a distance, through walls. A crude tend, but it can save a life.</description>
+    <iconPath>ReZero/Abilities/PressWound</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_PressWound"><maxTends>2</maxTends><quality>0.2~0.35</quality><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PressWoundProvidence</defName>
+    <label>Press the Wound</label>
+    <description>Invisible Providence is gentler than its zealous twin: it closes the three worst bleeding wounds with a steadier touch.</description>
+    <iconPath>ReZero/Abilities/PressWoundProvidence</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_PressWound"><maxTends>3</maxTends><quality>0.35~0.55</quality><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ChooseFinger</defName>
+    <label>Choose a Finger</label>
+    <description>Plant a fragment of the Witch Factor in a willing colonist, a prisoner or a slave (up to three). If you die, the Authority passes into one of your fingers along with your traits, skills and passions. By default it takes your name too. Each finger can only take this once.</description>
+    <iconPath>ReZero/Abilities/ChooseFinger</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ChooseFinger"><maxFingers>3</maxFingers><minOpinion>10</minOpinion><strain>0.2</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenLeap</defName>
+    <label>Unseen Leap</label>
+    <description>Your own hands cup you, throw you, carry you through the air and catch the ground on the other side. It looks like flight; really it's a game of catch. Lands you anywhere in range, over walls and heads alike.</description>
+    <iconPath>ReZero/Abilities/UnseenLeap</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UnseenLeap"><strain>0.06</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WitchsHands</defName>
+    <label>Witch's Hands</label>
+    <description>Five hands, each heavier than a grown man, reach out from very far away. They go through walls, armor and shields, and they are hard to see coming even for the psychically sensitive. Every use drains your rest as well as your strain.</description>
+    <iconPath>ReZero/Abilities/WitchsHands</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UnseenHands"><hands>5</hands><damagePerHand>9~13</damagePerHand><armorPenetration>1</armorPenetration><strain>0.1</strain><dodgeFactor>0.5</dodgeFactor><restCost>0.04</restCost></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CrushingWeight</defName>
+    <label>Crushing Weight</label>
+    <description>An unseen palm the size of a house comes down on an area. Every hostile pawn under it is crushed and stunned, and hostile buildings are damaged. Allies and bystanders are spared. It's exhausting.</description>
+    <iconPath>ReZero/Abilities/CrushingWeight</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_CrushingWeight"><radius>3.9</radius><damage>20~28</damage><stunTicks>120~240</stunTicks><buildingDamage>40</buildingDamage><dodgeFactor>0.5</dodgeFactor><strain>0.18</strain><restCost>0.08</restCost></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PressDown</defName>
+    <label>Press Down</label>
+    <description>Pin one target flat against the ground: a long stun and some crushing damage, and they move as if under water for half a minute afterwards.</description>
+    <iconPath>ReZero/Abilities/PressDown</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_PressDown"><stunTicks>360~480</stunTicks><damage>8~12</damage><dodgeFactor>0.5</dodgeFactor><strain>0.08</strain><restCost>0.05</restCost></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenFist</defName>
+    <label>Unseen Fist</label>
+    <description>An unseen hand balls into a fist and drives into the target like a cannonball, straight through walls and armor. Knocks them back several cells; a wall behind them makes it worse. Can be dodged by the psychically sensitive.</description>
+    <iconPath>ReZero/Abilities/UnseenFist</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>6</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.35</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SlothStrike"><mode>Fist</mode><damage>16~22</damage><armorPenetration>1</armorPenetration><knockback>3</knockback><stunTicks>45~75</stunTicks><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenChop</defName>
+    <label>Unseen Chop</label>
+    <description>A flat unseen hand comes down edge first on one of the target's limbs. It cuts like a blade and can take the limb off. Can be dodged by the psychically sensitive.</description>
+    <iconPath>ReZero/Abilities/UnseenChop</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>7</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SlothStrike"><mode>Chop</mode><damage>15~21</damage><armorPenetration>0.7</armorPenetration><stunTicks>20~40</stunTicks><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenSlam</defName>
+    <label>Unseen Slam</label>
+    <description>An unseen hand grabs the target, lifts them off their feet and smashes them into the ground. Heavy damage and a long stun, and anyone hostile standing close by gets knocked flat by the impact. Can be dodged by the psychically sensitive.</description>
+    <iconPath>ReZero/Abilities/UnseenSlam</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>8</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SlothStrike"><mode>Slam</mode><damage>18~26</damage><armorPenetration>1</armorPenetration><stunTicks>150~210</stunTicks><splashRadius>1.9</splashRadius><splashDamage>6~10</splashDamage><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UnseenBarrage</defName>
+    <label>Unseen Barrage</label>
+    <description>Every hand at once, punching down on an area again and again. Each blow picks an enemy in the area. The more hands the bearer can bring out, the more blows: seven while fingers carry pieces of the factor, three more for every finger slot left empty.</description>
+    <iconPath>ReZero/Abilities/UnseenBarrage</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>9</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_HandBarrage"><radius>3.9</radius><damage>5~8</damage><extraHits>4</extraHits><maxHits>20</maxHits><strain>0.2</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_JoinedHands</defName>
+    <label>Joined Hands</label>
+    <description>The hands fold together into one enormous hand and sweep it across everything in front of the bearer. Every enemy in the arc is hit, stunned and knocked back across the field.</description>
+    <iconPath>ReZero/Abilities/JoinedHands</iconPath>
+    <cooldownTicksRange>2000</cooldownTicksRange>
+    <displayOrder>10</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_JoinedHands"><range>7.9</range><angle>110</angle><damage>14~20</damage><knockback>4</knockback><stunTicks>90~150</stunTicks><strain>0.18</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HandCocoon</defName>
+    <label>Hand Cocoon</label>
+    <description>Wrap the hands around yourself for twenty seconds. They catch bullets, arrows and blasts (up to eight) and take the edge off every blow that gets through.</description>
+    <iconPath>ReZero/Abilities/HandCocoon</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>11</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_HandCocoon"><durationTicks>1200</durationTicks><catches>8</catches><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManifestHands</defName>
+    <label>Manifest Hands</label>
+    <description>Bring the hands out and leave them out. While they are out, every other Sloth art winds up in less than half the time and recovers 40% sooner, and more gets caught out of the air. Strain stops easing while they are out, and they go back in on their own if it gets too high or you go down. Use it again to put them away.</description>
+    <iconPath>ReZero/Abilities/ManifestHands</iconPath>
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <displayOrder>12</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ManifestHands"><strain>0.03</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MentalContamination</defName>
+    <label>Mental Contamination</label>
+    <description>A black wave rolls out of you and floods every hostile mind nearby. Anyone with no grounding in spiritual arts suffers hallucinations, voices and severe pain, and may be driven mad for a while; the psychically sensitive suffer worst. Anyone with a Gate or a Witch Factor shrugs most of it off, and the psychically deaf feel nothing. (From the web novel; cut from the light novel.)</description>
+    <iconPath>ReZero/Abilities/MentalContamination</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>13</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MentalContamination"><radius>7.9</radius><breakChance>0.35</breakChance><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SootheBeast</defName>
+    <label>Soothe Beast</label>
+    <description>The unseen hand rests on a frenzied animal and holds still until it calms, the way Subaru once stilled a panicking land dragon. Manhunters and berserk animals up to about the size of a bear come out of it and stay soothed for half a day (and are easier to tame). Bigger animals only hesitate for a few seconds. Witchbeasts can't be calmed.</description>
+    <iconPath>ReZero/Abilities/SootheBeast</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>14</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SootheBeast"><maxBodySize>2.2</maxBodySize><failStunTicks>240</failStunTicks><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_GentleTaming</defName>
+    <label>Gentle Taming</label>
+    <description>An unseen hand holds out long enough for a wild animal to lean into it: a taming attempt from range, through walls. It never ends in the animal turning on anyone. Your chance comes from your animal skill and how wild it is, and is much higher if you soothed it first.</description>
+    <iconPath>ReZero/Abilities/GentleTaming</iconPath>
+    <cooldownTicksRange>7500</cooldownTicksRange>
+    <displayOrder>15</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GentleTaming"><soothedBonus>0.25</soothedBonus><strain>0.06</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ProvidenceFetch</defName>
+    <label>Fetch</label>
+    <description>The hand picks something up and carries it to your side, through walls: someone who has fallen (friend or foe), an ally who needs to be out of the line of fire, or any item up to 60 kg. Standing enemies are too much for one gentle hand.</description>
+    <iconPath>ReZero/Abilities/ProvidenceFetch</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>16</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>13.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetItems>true</canTargetItems><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ProvidenceFetch"><maxMass>60</maxMass><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EatName</defName>
+    <label>Eat Name</label>
+    <description>Devour a helpless person's name. Everyone forgets them: every relationship is gone, nobody holds any opinion of them, and they drop out of everyone else's social tab. They stay awake and still remember everyone. Eat their memories too and they fall into an endless sleep. It must be their TRUE name: biting into an alias sickens you. Someone far stronger than you can't be eaten.</description>
+    <iconPath>ReZero/Abilities/EatName</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GluttonyEat"><eatName>true</eatName><strain>0.12</strain><nutrition>0.25</nutrition></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EatMemories</defName>
+    <label>Eat Memories</label>
+    <description>Devour a helpless person's memories. Their skills, passions and thoughts become yours to borrow through the Eclipses, and they wake up an empty amnesiac. Eat their name too and they fall into an endless sleep. It must be their TRUE name. If they are much stronger than you, their self may overwrite yours.</description>
+    <iconPath>ReZero/Abilities/EatMemories</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GluttonyEat"><eatMemories>true</eatMemories><strain>0.12</strain><nutrition>0.25</nutrition></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LunarEclipse</defName>
+    <label>Lunar Eclipse</label>
+    <description>For eight hours, wear the knowledge of the memories you prepared in the Memory Library: their skills, passions, one of their traits and any feats they carried. Your face stays your own.</description>
+    <iconPath>ReZero/Abilities/LunarEclipse</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Eclipse"><solar>false</solar><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SolarEclipse</defName>
+    <label>Solar Eclipse</label>
+    <description>For six hours, become someone you ate: their name, their face, their skills and feats. It badly erodes your own sense of self and can break your mind. Satiation bears it easily; the other aspects pay extra.</description>
+    <iconPath>ReZero/Abilities/SolarEclipse</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Eclipse"><solar>true</solar><strain>0.25</strain><identityStrain>0.45</identityStrain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Appraise</defName>
+    <label>Appraise</label>
+    <description>Taste someone from across the room: how remarkable they are, how much of them would be worth keeping, how strong their self is, and whether the name they use is real.</description>
+    <iconPath>ReZero/Abilities/Appraise</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Appraise" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BizarreFeast</defName>
+    <label>Bizarre Feast</label>
+    <description>Eat anything: a human corpse becomes a weak memory, and a beast (dead, or downed and alive) lends you its strength for a day. Predators make you a Carnivorous Beast.</description>
+    <iconPath>ReZero/Abilities/BizarreFeast</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetItems>true</canTargetItems><canTargetCorpses>true</canTargetCorpses><canTargetBuildings>false</canTargetBuildings><canTargetMechs>false</canTargetMechs><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_BizarreFeast"><strain>0.08</strain><nutrition>0.6</nutrition><humanPotency>0.5</humanPotency></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SharedTable</defName>
+    <label>Shared Table</label>
+    <description>Set a table for everyone nearby. Colonists in range are fed a little, cheered up, and come to like you.</description>
+    <iconPath>ReZero/Abilities/SharedTable</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SharedTable"><radius>7.9</radius><food>0.25</food><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Devour</defName>
+    <label>Devour</label>
+    <description>One bite out of anything: a person, a beast, a machine, an entity from beyond, a corpse. Anything that isn't a person dies easily and is eaten whole, and the bigger it is the bigger the bite. A person loses a large chunk of themselves. You are fed completely and mend a little.</description>
+    <iconPath>ReZero/Abilities/Devour</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetEntities>true</canTargetEntities><canTargetItems>true</canTargetItems><canTargetCorpses>true</canTargetCorpses><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Devour"><humanDamage>30</humanDamage><beastDamage>80</beastDamage><armorPenetration>0.6</armorPenetration><heal>20</heal><strain>0.2</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EyeFamine</defName>
+    <label>Eye of Famine</label>
+    <description>A single glance. The target is struck by hunger so extreme it pushes everything else out: people abandon the fight to binge on whatever food they can find, and anyone left wanting starts gnawing on their own arms. Lasts four hours. Needs line of sight, and a look can't be dodged.</description>
+    <iconPath>ReZero/Abilities/EyeFamine</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MagicEye"><hediff>RZ_Famine</hediff><binge>true</binge><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EyeApastia</defName>
+    <label>Eye of Apastia</label>
+    <description>The other eye, and the one to fear. The target's body refuses all nourishment: food does nothing, wounds stop healing on their own, and the flesh starts consuming itself. Lasts six hours and leaves them badly malnourished. (Canon never shows what Apastia does; this is an invention.)</description>
+    <iconPath>ReZero/Abilities/EyeApastia</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MagicEye"><hediff>RZ_Apastia</hediff><strain>0.25</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Plead</defName>
+    <label>Plead for Pity</label>
+    <description>Look small, look hurt, ask for help. Anyone who feels pity for you is bitten: a mark that slowly paints you over every person in their memory. Kind people give pity freely, enemies rarely, psychopaths never. It works better when you really are hurt, imprisoned or miserable.</description>
+    <iconPath>ReZero/Abilities/Plead</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Plead"><bite>0.08</bite><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FaithfulShield</defName>
+    <label>The Faithful</label>
+    <description>Call everyone you've bitten deeply enough (bite at 50% or more). They rush to your side, faster and tougher for half a minute, ready to throw themselves in front of anything aimed at you.</description>
+    <iconPath>ReZero/Abilities/FaithfulShield</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_FaithfulShield"><radius>29.9</radius><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MendingBlow</defName>
+    <label>Mending Blow</label>
+    <description>Punch someone (or something) whole. Every fresh wound closes, and up to three worse conditions are rewritten away: scars, lost limbs, diseases, chronic illness. No medicine, no skill. On a building or item it simply makes it new. Every use adds world debt, which can come back as a disaster.</description>
+    <iconPath>ReZero/Abilities/MendingBlow</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings><canTargetItems>true</canTargetItems><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MendingBlow"><injuryHeal>999</injuryHeal><fixes>3</fixes><strain>0.08</strain><debt>1</debt><thingDebt>0.5</thingDebt></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MendingQuake</defName>
+    <label>Wrathful Mending</label>
+    <description>Punch the ground. Everyone friendly within seven cells has their wounds partly closed and one worse condition rewritten, and friendly buildings nearby are partly repaired. A lot of mana all at once: it adds a lot of world debt.</description>
+    <iconPath>ReZero/Abilities/MendingQuake</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_MendingQuake"><radius>6.9</radius><injuryHeal>40</injuryHeal><fixes>1</fixes><repairFraction>0.35</repairFraction><strain>0.2</strain><debt>4</debt></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ResonanceJoy</defName>
+    <label>Resonance: Joy</label>
+    <description>Polarize your happiness and share it. Allies within eight cells get a big mood boost, and anyone in a non-violent breakdown snaps out of it.</description>
+    <iconPath>ReZero/Abilities/ResonanceJoy</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Resonance"><emotion>Joy</emotion><radius>7.9</radius><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ResonanceWrath</defName>
+    <label>Resonance: Wrath</label>
+    <description>Push fury into every enemy in an area until it boils over. Each has a chance to go berserk and attack whoever is nearest, friend or foe. The more psychically sensitive they are, the more likely; the psychically deaf feel nothing.</description>
+    <iconPath>ReZero/Abilities/ResonanceWrath</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Resonance"><emotion>Wrath</emotion><radius>5.9</radius><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ResonanceSorrow</defName>
+    <label>Resonance: Sorrow</label>
+    <description>Drown enemies in an area in grief: badly reduced consciousness and movement for an hour, and a mood crash. Psychic sensitivity raises the chance; the psychically deaf are immune.</description>
+    <iconPath>ReZero/Abilities/ResonanceSorrow</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Resonance"><emotion>Sorrow</emotion><radius>5.9</radius><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SharedSenses</defName>
+    <label>Shared Senses</label>
+    <description>Bind every enemy in an area into one link for two minutes. Half of every wound any of them takes is felt by all the others. When one dies, each of the others has a chance to die the same way, and the rest are badly hurt.</description>
+    <iconPath>ReZero/Abilities/SharedSenses</iconPath>
+    <cooldownTicksRange>90000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SharedSenses"><radius>6.9</radius><strain>0.25</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HeartOfWrath</defName>
+    <label>Heart of Wrath</label>
+    <description>Tie your own soul into your links for a hundred seconds. Anyone who hurts you feels a third of it. If you die, everyone you've soul-linked dies with you.</description>
+    <iconPath>ReZero/Abilities/HeartOfWrath</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_HeartOfWrath"><strain>0.2</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LethalCaptivation</defName>
+    <label>Lethal Captivation</label>
+    <description>Every enemy in the area who can see you is captivated. They freeze, stop feeling pain, then forget to breathe, and if they keep watching for about half a minute their hearts stop. It ebbs once you're out of their sight. The blind are immune; good eyesight makes it faster.</description>
+    <iconPath>ReZero/Abilities/LethalCaptivation</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_LethalCaptivation"><radius>5.9</radius><strain>0.25</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BelovedIllusion</defName>
+    <label>Beloved Illusion</label>
+    <description>Someone sees and hears you as the person they most want to see. Friends and neutrals are overjoyed and warm to you. Prisoners' resistance and will crumble. Enemies are likely to drop the fight and wander off, lost.</description>
+    <iconPath>ReZero/Abilities/BelovedIllusion</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_BelovedIllusion"><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EmpathicUnderstanding</defName>
+    <label>Empathic Understanding</label>
+    <description>Everyone friendly within eight cells suddenly understands how everyone else there feels. Grudges between them dissolve, they warm to each other, and fights and breakdowns end.</description>
+    <iconPath>ReZero/Abilities/EmpathicUnderstanding</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EmpathicUnderstanding"><radius>7.9</radius><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BeastLimbs</defName>
+    <label>Beast Limbs</label>
+    <description>Reshape your arms into a lion's jaws and a beast's claws for two hours. Brutal melee attacks and tougher hide.</description>
+    <iconPath>ReZero/Abilities/BeastLimbs</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_BeastLimbs</hediff><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DragonForm</defName>
+    <label>Black Dragon</label>
+    <description>Become a black dragon for a minute: you take less than half damage, move very fast, and bite and claw with terrifying force. Unlocks Black Flames while it lasts.</description>
+    <iconPath>ReZero/Abilities/DragonForm</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_DragonForm</hediff><strain>0.3</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BlackFlames</defName>
+    <label>Black Flames</label>
+    <description>Dragon form only. Breathe jet-black fire over an area: everyone in it is badly burned and the ground catches fire.</description>
+    <iconPath>ReZero/Abilities/BlackFlames</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_BlackFlames"><radius>3.9</radius><damage>18~26</damage><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Regenerate</defName>
+    <label>Regenerate</label>
+    <description>Turn every damaged part of yourself back into an undamaged one: all wounds and scars vanish and lost limbs and organs grow back.</description>
+    <iconPath>ReZero/Abilities/Regenerate</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Regenerate"><strain>0.25</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Transfigure</defName>
+    <label>Transfigure</label>
+    <description>Turn a downed person, prisoner or slave into an animal of your choice. The animal is yours and keeps their name. The person isn't gone: Restore Form brings them back. If the animal dies, they die. Close the menu without choosing and the cooldown is refunded.</description>
+    <iconPath>ReZero/Abilities/Transfigure</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Transfigure"><strain>0.2</strain><forms><li>Rat</li><li>Chicken</li><li>Pig</li><li>Cat</li><li>YorkshireTerrier</li><li>Husky</li><li>Horse</li><li>Bear_Grizzly</li></forms></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RestoreForm</defName>
+    <label>Restore Form</label>
+    <description>Turn a transfigured animal back into the person it used to be.</description>
+    <iconPath>ReZero/Abilities/RestoreForm</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>6</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RestoreForm" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Mimic</defName>
+    <label>Mimic</label>
+    <description>Take on someone else's face, hair and build for a day. You can drop it at any time.</description>
+    <iconPath>ReZero/Abilities/Mimic</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>7</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Mimic"><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RatScatter</defName>
+    <label>Scatter</label>
+    <description>Come apart into a swarm of rats and pull back together somewhere else, through any gap. Shakes off stuns.</description>
+    <iconPath>ReZero/Abilities/RatScatter</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>8</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RatScatter"><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DragonBlood</defName>
+    <label>Dragon's Blood</label>
+    <description>Give someone your cursed dragon's blood. Most fall gravely ill with black veins, and without care it can kill them. About one in five bonds with it instead and comes out stronger.</description>
+    <iconPath>ReZero/Abilities/DragonBlood</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>9</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_DragonBlood"><symbiosisChance>0.2</symbiosisChance><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Judgment</defName>
+    <label>Judgment</label>
+    <description>Weigh one person's soul. If you find them guilty, they crumble: fingers and toes first, then hands, feet, arms and legs, more of them the heavier the sin. Someone truly monstrous loses their heart. The innocent are untouched. Hover a target to see their verdict first.</description>
+    <iconPath>ReZero/Abilities/Judgment</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Judgment"><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MassJudgment</defName>
+    <label>Mass Judgment</label>
+    <description>Weigh everyone in an area at once (friend and foe alike), and condemn every guilty soul there.</description>
+    <iconPath>ReZero/Abilities/MassJudgment</iconPath>
+    <cooldownTicksRange>90000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Judgment"><radius>5.9</radius><strain>0.3</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_TenCommandments</defName>
+    <label>Hubristic Ten Commandments</label>
+    <description>Slip one of your ten rings onto someone and they become your puppet. Outsiders fight for you for as long as the ring stays on. Scarlet also rots their limbs; Amethyst strangles them near anyone they love. Downed people, captives and your own people can't resist; anyone else has a 50% chance to shake it off. You have two of each ring. Release a ring from the wearer at any time.</description>
+    <iconPath>ReZero/Abilities/TenCommandments</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TenCommandments"><resistChance>0.5</resistChance><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DrawOutLimit</defName>
+    <label>Draw Out Limit</label>
+    <description>The rings' last resort. One of your puppets becomes much faster and stronger, works twice as hard, takes less damage and feels no pain, for about an in-game hour. Then the body tears itself apart and they die. Stop it from the wearer before then and they're only left spent.</description>
+    <iconPath>ReZero/Abilities/DrawOutLimit</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_DrawOutLimit"><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShadowTendrils</defName>
+    <label>Shadow Tendrils</label>
+    <description>Tendrils of shadow seize the target, hold them in the air and run them through twice. If they are already wounded, the shadow slips in through the wounds and bursts outward, tearing an organ apart from the inside.</description>
+    <iconPath>ReZero/Abilities/ShadowTendrils</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShadowTendrils"><stunTicks>120~200</stunTicks><stabs>2</stabs><damagePerStab>7~10</damagePerStab><armorPenetration>0.4</armorPenetration><innerDamage>6~10</innerDamage><innerMinInjuries>2</innerMinInjuries><strain>0.1</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShadowHeart</defName>
+    <label>Shadow Hand</label>
+    <description>A hand of shadow passes through walls and through the chest, and closes around the heart. A long stun and a badly bruised heart. Doesn't work on anything without one.</description>
+    <iconPath>ReZero/Abilities/ShadowHeart</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShadowHeart"><damage>6~9</damage><stunTicks>240</stunTicks><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DevouringShadow</defName>
+    <label>Devouring Shadow</label>
+    <description>Shadow floods an area and swallows everything loose in it: items, corpses, filth, gone for good. Hostile people caught in it are crushed and pinned. Everything it swallows feeds your own shadow, making you tougher and harder-hitting for a few days. Careful: it eats your things too.</description>
+    <iconPath>ReZero/Abilities/DevouringShadow</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_DevouringShadow"><radius>4.9</radius><damage>8~14</damage><massPerThing>0.04</massPerThing><strain>0.25</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShadowVeil</defName>
+    <label>Shadow Veil</label>
+    <description>For about 20 seconds, a veil of shadow covers you and every cut, stab, bullet and blow simply dissipates on it. Fire, explosions' heat and stranger harm still get through. Each blow it eats costs a little strain.</description>
+    <iconPath>ReZero/Abilities/ShadowVeil</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_ShadowVeil</hediff><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WatchOver</defName>
+    <label>Watch Over</label>
+    <description>Turn your gaze on one person. Whatever happens to them, you know: you're told the moment they fall, and anyone who hurts them may find a shadow hand closing on their own heart. Only one person at a time.</description>
+    <iconPath>ReZero/Abilities/WatchOver</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_WatchOver"><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RewriteUndo</defName>
+    <label>Rewrite: It Never Happened</label>
+    <description>Rewrite the last hour of someone's life (or your own) so that nothing went wrong in it: wounds, lost limbs, sickness and blood loss from that hour simply never happened.</description>
+    <iconPath>ReZero/Abilities/RewriteUndo</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RewriteUndo"><windowTicks>2500</windowTicks><strain>0.15</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RewriteBuried</defName>
+    <label>Rewrite: Buried</label>
+    <description>Rewrite it so the target was always buried up to the neck. They are stuck fast for several seconds and can barely move or use their hands for a while after digging out.</description>
+    <iconPath>ReZero/Abilities/RewriteBuried</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_Buried</hediff><stunTicks>300~420</stunTicks><strain>0.12</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RewriteNeverWas</defName>
+    <label>Rewrite: Never Was</label>
+    <description>Rewrite the world so that a helpless person (downed, or your prisoner) never existed. No body, no belongings, no grief: nobody even remembers being related to them. Never works on your own people or on anyone a quest is waiting for.</description>
+    <iconPath>ReZero/Abilities/RewriteNeverWas</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <stunTargetWhileCasting>true</stunTargetWhileCasting>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RewriteNeverWas"><strain>0.3</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RewriteMemory</defName>
+    <label>Rewrite: Memory</label>
+    <description>Rewrite someone's memories: every bad memory they carried was never made, and they have always thought fondly of you. A prisoner's resistance and will are halved.</description>
+    <iconPath>ReZero/Abilities/RewriteMemory</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RewriteMemory"><strain>0.1</strain><prisonerFactor>0.5</prisonerFactor></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CompressCrush</defName>
+    <label>Compression: Crush</label>
+    <description>Fold the space around a target in on itself. Like Hector's own field, it is far worse up close: about 30 damage point-blank, about 8 at the edge of sight.</description>
+    <iconPath>ReZero/Abilities/CompressCrush</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>1</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_CompressCrush"><nearDamage>30</nearDamage><farDamage>8</farDamage><hits>2</hits><stunTicks>60</stunTicks><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CompressDistance</defName>
+    <label>Compression: Distance</label>
+    <description>Compress the distance between here and there to nothing, and simply be there.</description>
+    <iconPath>ReZero/Abilities/CompressDistance</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>2</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>34.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_CompressDistance"><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CompressAgony</defName>
+    <label>Compression: Agony</label>
+    <description>Compress someone's agony into almost nothing. For a day they feel only a quarter of their pain.</description>
+    <iconPath>ReZero/Abilities/CompressAgony</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_CompressedAgony</hediff><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CompressThought</defName>
+    <label>Compression: Thought</label>
+    <description>Compress the time it takes someone to think. For about an hour they work half again as fast and learn and research twice as fast. Costs two charges of compensation.</description>
+    <iconPath>ReZero/Abilities/CompressThought</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>4</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_CompressedThought</hediff><humanlikeOnly>true</humanlikeOnly><strain>0.1</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.OdLagnaCost"><cost>2</cost></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HectorField</defName>
+    <label>Melancholy: Hector's Field</label>
+    <description>For 20 seconds, a crushing field surrounds you. Every hostile within about five cells is pressed flat over and over, hardest right beside you. Costs two charges of compensation.</description>
+    <iconPath>ReZero/Abilities/HectorField</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>5</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_SelfHediff"><hediff>RZ_MelancholyField</hediff><strain>0.2</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.OdLagnaCost"><cost>2</cost></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_Warp</defName>
+    <label>Leaper</label>
+    <description>Dorkell's technique, borrowed from a devoured memory: a short-range teleport, in quick succession, behind an opponent or out of the way of a precise attack, through anything in between. Lye Batenkaitos has it as his own.</description>
+    <iconPath>ReZero/Abilities/Feat_Warp</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>10</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Warp"><strain>0.05</strain></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_UltimatePalm</defName>
+    <label>Ultimate Palm</label>
+    <description>A feat borrowed from a devoured fighter: a palm strike that passes through most armor and always lands on an internal organ.</description>
+    <iconPath>ReZero/Abilities/Feat_UltimatePalm</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>11</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_UltimatePalm"><damage>16~24</damage><armorPenetration>0.85</armorPenetration><strain>0.08</strain></li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

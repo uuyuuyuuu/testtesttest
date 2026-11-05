@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Meteors: magic tools anyone can use. Behaviour lives in Meteors.cs. Small ones (mirror, bracelet, ring, tube)
+    become a health entry on whoever takes them up, with a "Take off" button that gives the item back.
+  -->
+
+  <ThingDef Name="RZ_MeteorItemBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <rotatable>false</rotatable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <techLevel>Archotech</techLevel>
+    <tradeability>All</tradeability>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>3</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_ConversationMirror</defName>
+    <label>Conversation Mirror</label>
+    <description>A hand mirror that shows a face other than your own: whoever holds its twin. One of the Witch of Greed's meteors, and the most common: a way to copy them exists, but it costs too much to make many. The Witch Cult uses them constantly.\n\nCarried, it lets the bearer talk to any faction you know how to reach, from anywhere, with no comms console.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/ConversationMirror</texPath></graphicData>
+    <statBases><MarketValue>650</MarketValue><Mass>0.4</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carry the mirror</useLabel>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_WearMeteor"><hediff>RZ_MirrorCarried</hediff></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>3</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_SubservienceCollar</defName>
+    <label>Collar of Subservience</label>
+    <description>An iron collar set with a small jewel, bound to the Gate of whoever fits it. It can shock and scald its wearer, keeps them sluggish, and dulls their powers: no Divine Protections, and spells cost half again as much mana. Prisoners in one never join a prison break; slaves in one stay cowed. Made to hold war criminals, and mostly used to keep slaves.\n\nFit it on a prisoner, a slave, or anyone downed.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/SubservienceCollar</texPath></graphicData>
+    <statBases><MarketValue>1400</MarketValue><Mass>0.6</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Fit the collar on someone</useLabel>
+      </li>
+      <li Class="CompProperties_Targetable"><compClass>ReZeroAuthorities.CompTargetable_Collar</compClass></li>
+      <li><compClass>ReZeroAuthorities.CompTargetEffect_Collar</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>1.2</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_BeastBracelet</defName>
+    <label>Beast Protection Bracelet</label>
+    <description>A heavy bronze bracelet, made long ago out of pity for people who couldn't protect themselves. When its wearer is in danger, conscious or not, it floods them with mana and turns them into a beast: far stronger and faster, healing as they fight, and with no reason left. It fights whoever threatens them, and nobody can give it orders until the danger has passed.\n\nIt's tuned to the Gate of the first person to wear it. Anyone else who puts it on is flooded with mana meant for someone else: their Gate tears and they're violently sick.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/BeastBracelet</texPath></graphicData>
+    <statBases><MarketValue>2600</MarketValue><Mass>0.3</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Put on the bracelet</useLabel>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_WearMeteor"><hediff>RZ_BraceletWorn</hediff></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><registers>true</registers><commonality>0.8</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_FireRing</defName>
+    <label>fireball-spewing ring</label>
+    <description>A ring with a red jewel, holding a limited store of fire magic. It has to be kissed to accept a holder. After that, the jewel spits a fireball wherever they point. When the magic is spent, it goes dark for good. Vollachia's emperors carry these for self-defence.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/FireRing</texPath></graphicData>
+    <statBases><MarketValue>1100</MarketValue><Mass>0.05</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Kiss the ring</useLabel>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_WearMeteor"><hediff>RZ_FireRingWorn</hediff></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><charges>6</charges><commonality>1.2</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_AmplifierTube</defName>
+    <label>amplifying tube</label>
+    <description>A brass tube, etched inside and out, that magic can be pushed through. A spell cast through it comes out at least five times as strong: five times the bolts, five times the harm or healing, and a wider blast. It takes twice the mana, and the tube needs a day to settle between uses.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/AmplifierTube</texPath></graphicData>
+    <statBases><MarketValue>1800</MarketValue><Mass>0.5</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carry the tube</useLabel>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_WearMeteor"><hediff>RZ_TubeCarried</hediff></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.8</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_SilverCup</defName>
+    <label>dull silver cup</label>
+    <description>A plain, dull silver cup. Alcohol poured through it comes out as a strong painkiller. Rumour says it cures any illness. It doesn't.\n\nNeeds beer or other alcohol in the user's inventory, or within 12 cells of the cup.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/SilverCup</texPath></graphicData>
+    <statBases><MarketValue>700</MarketValue><Mass>0.3</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Pour a drink through the cup</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_Cup</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_AffinityPearl</defName>
+    <label>affinity pearl</label>
+    <description>A pearl that takes on the colour of the magic in whatever it rests on: black for Yin, gold for Yang, and so on. Placed on someone, it shows their Gate's elements and strength. A caster who learns their affinity this way gets a head start on practice.</description>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/AffinityPearl</texPath></graphicData>
+    <statBases><MarketValue>500</MarketValue><Mass>0.05</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Place the pearl on someone</useLabel>
+      </li>
+      <li Class="CompProperties_Targetable"><compClass>ReZeroAuthorities.CompTargetable_Pearl</compClass></li>
+      <li><compClass>ReZeroAuthorities.CompTargetEffect_Pearl</compClass></li>
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>1.5</commonality></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="RZ_MeteorItemBase">
+    <defName>RZ_MagicStone</defName>
+    <label>magic stone</label>
+    <description>A crystal holding mana. Meteors run on them. A caster can draw the mana out to refill their own (0.5 mana a stone).</description>
+    <stackLimit>50</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/MagicStone</texPath></graphicData>
+    <statBases><MarketValue>30</MarketValue><Mass>0.15</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Draw mana from a stone</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_MagicStone</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>RZ_VoidGarb</defName>
+    <label>Void Garb</label>
+    <description>A garment of black cloth that seems to drink the light. It lets its wearer draw shadowy figures out of their own hair: they fight for the wearer, and the wearer feels everything they feel. Each wound a shadow takes is a little pain of the wearer's own, and a shadow dying hits hard. Enough of that recoil kills. Tearing the garb ends it all at once, and the garb with it.</description>
+    <thingClass>Apparel</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <techLevel>Archotech</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>Apparel</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/VoidGarb</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.8</Mass>
+      <MarketValue>4200</MarketValue>
+      <EquipDelay>2</EquipDelay>
+      <Insulation_Cold>10</Insulation_Cold>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <layers><li>Shell</li></layers>
+      <wearPerDay>0</wearPerDay>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="ReZeroAuthorities.CompProperties_VoidGarb"><shadows>3</shadows></li>
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.6</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_ConcealmentCloak</defName>
+    <label>Cloak of Concealment</label>
+    <description>A grey cloak whose edges never quite stay in focus. Its wearer can make it trick the eye: for an hour they simply can't be seen. It does nothing to hide sound, smell or footsteps, though, so anyone hostile who gets close notices them, and attacking gives them away.</description>
+    <thingClass>Apparel</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <techLevel>Archotech</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>Apparel</li></thingCategories>
+    <graphicData><texPath>ReZero/Meteors/ConcealmentCloak</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>0.8</Mass>
+      <MarketValue>3200</MarketValue>
+      <EquipDelay>2</EquipDelay>
+      <Insulation_Cold>8</Insulation_Cold>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li></bodyPartGroups>
+      <layers><li>Shell</li></layers>
+      <wearPerDay>0</wearPerDay>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="ReZeroAuthorities.CompProperties_ConcealCloak" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.8</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_StarStaff</defName>
+    <label>Star Staff</label>
+    <description>A long white staff shaped like a spear, simple and plain. Fed mana, it lets out the starlight of Shario: a beam that mows down everything in its path, blasts holes through walls and leaves the ground steaming. Nobody needs to know how the magic works to fire it. The Witch of Greed made it, apparently to annoy the Divine Dragon.\n\nA caster pays in mana (and tears their Gate if they're short). Anyone else can still fire it, but pays in Od.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <pathCost>14</pathCost>
+    <techLevel>Archotech</techLevel>
+    <equipmentType>Primary</equipmentType>
+    <tradeability>All</tradeability>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponTags><li>RZ_StarStaff</li></weaponTags>
+    <graphicData>
+      <texPath>ReZero/Meteors/StarStaff</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>2</Mass>
+      <MarketValue>6500</MarketValue>
+    </statBases>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>17</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.45</armorPenetration></li>
+      <li><label>shaft</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_EquippableAbility"><abilityDef>RZ_StarBeam</abilityDef></li>
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.4</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_StarBeam</defName>
+    <label>Shario's starlight</label>
+    <description>Feed the Star Staff mana and loose a beam of starlight, 34 cells long. Everything in its path is burned (people are left scalded and steaming), walls and trees are blasted apart, and anything right next to it gets caught by the edge. It costs 0.6 mana, or Od if you have no caster's Gate.</description>
+    <iconPath>ReZero/Abilities/StarBeam</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>34</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_StarBeam"><mana>0.6</mana><length>34</length><damage>55</damage><buildingDamage>900</buildingDamage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RingFireball</defName>
+    <label>ring's fireball</label>
+    <description>Point the ring and its jewel spits a fireball. Each one spends one of its charges. When the last is gone, the ring goes dark for good.</description>
+    <iconPath>ReZero/Abilities/RingFireball</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>28</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_RingFire"><projectile>RZ_Bolt_ElGoa</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_BroadcastMeteor</defName>
+    <label>broadcast meteor</label>
+    <description>A meteor shaped like a small pipe organ. It carries a voice across a whole city, and Priestella warns its people of danger with them. It runs on magic stones.\n\nRally (1 stone): every colonist here hears it and steadies (harder to break, less pain, a little faster) for six hours.\nCalm (1 stone): ends every colonist's non-violent mental break.\nCall for aid (3 stones, every 10 days): an allied faction sends fighters.</description>
+    <thingClass>Building</thingClass>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>ReZero/Meteors/BroadcastMeteor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>42</pathCost>
+    <tickerType>Never</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <tradeability>All</tradeability>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Mass>18</Mass>
+      <MarketValue>3600</MarketValue>
+      <Beauty>12</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>6</fuelCapacity>
+        <initialFuelPercent>0.5</initialFuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelFilter><thingDefs><li>RZ_MagicStone</li></thingDefs></fuelFilter>
+        <fuelLabel>Magic stones</fuelLabel>
+        <fuelGizmoLabel>Magic stones</fuelGizmoLabel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="ReZeroAuthorities.CompProperties_Broadcast" />
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.4</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_ProtectiveMeteor</defName>
+    <label>protective meteor</label>
+    <description>A fist-sized crystal on a carved stand. The walls, doors and floor of the room it stands in become almost impossible to harm, able to take even a dragon's fire: they take a tenth of the damage, and fire doesn't hurt them at all. Fires inside the room go out. It does nothing outdoors.</description>
+    <thingClass>Building</thingClass>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>ReZero/Meteors/ProtectiveMeteor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>42</pathCost>
+    <tickerType>Never</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <tradeability>All</tradeability>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Mass>18</Mass>
+      <MarketValue>4800</MarketValue>
+      <Beauty>12</Beauty>
+    </statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Meteor"><commonality>0.4</commonality></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Health entries ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MirrorCarried</defName>
+    <label>Conversation Mirror</label>
+    <description>Carrying a Conversation Mirror. They can talk to any faction you know how to reach, from anywhere.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Mirror</hediffClass>
+    <defaultLabelColor>(150, 200, 230)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BraceletWorn</defName>
+    <label>beast protection bracelet</label>
+    <description>Wearing a Beast Protection Bracelet. If they're in danger, it will turn them into a beast.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_BeastBracelet</hediffClass>
+    <defaultLabelColor>(200, 150, 90)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FireRingWorn</defName>
+    <label>fireball-spewing ring</label>
+    <description>Wearing a ring with a store of fire magic in its jewel.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WornMeteor</hediffClass>
+    <defaultLabelColor>(240, 120, 70)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_GiveAbility"><abilityDef>RZ_RingFireball</abilityDef></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_TubeCarried</defName>
+    <label>amplifying tube</label>
+    <description>Carrying an amplifying tube. Once a day, it can make the next spell they cast five times as strong.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Tube</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_TubePrimed</defName>
+    <label>spell primed</label>
+    <description>The next spell this person casts goes through the amplifying tube: five times as strong, for twice the mana.</description>
+    <defaultLabelColor>(255, 220, 140)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Collared</defName>
+    <label>collar of subservience</label>
+    <description>An iron collar bound to someone else's Gate. It keeps the wearer sluggish and dulls their powers: no Divine Protections, and spells cost half again as much. Prisoners wearing one never join a prison break, and slaves stay cowed. Whoever holds it can shock them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Collared</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(170, 140, 120)</defaultLabelColor>
+    <stages><li><statFactors><MoveSpeed>0.85</MoveSpeed></statFactors><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_ShadowRecoil</defName>
+    <label>shadow recoil</label>
+    <description>Feeling every wound the Void Garb's shadows take, and every one that dies. It fades over a couple of days. Too much of it kills. Tearing the garb stops it getting worse.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(120, 90, 160)</defaultLabelColor>
+    <lethalSeverity>1</lethalSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.5</severityPerDay></li></comps>
+    <stages>
+      <li><label>faint</label><painOffset>0.08</painOffset></li>
+      <li><minSeverity>0.3</minSeverity><label>sharp</label><painOffset>0.2</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>crushing</label><painOffset>0.4</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li></capMods></li>
+      <li><minSeverity>0.85</minSeverity><label>fatal</label><lifeThreatening>true</lifeThreatening><painOffset>0.5</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.45</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_ShadowFigure</defName>
+    <label>shadow</label>
+    <description>A figure woven from someone's hair by the Void Garb. It doesn't bleed. Its maker feels what it feels.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ShadowFigure</hediffClass>
+    <defaultLabelColor>(120, 90, 160)</defaultLabelColor>
+    <stages><li><totalBleedFactor>0</totalBleedFactor><painFactor>0.3</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BeastForm</defName>
+    <label>beast form</label>
+    <description>The bracelet has turned them into a beast. A flood of mana: far stronger and faster, healing as they fight, and with no reason left. They attack anything that threatens them and won't take orders until it's over.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_BeastForm</hediffClass>
+    <defaultLabelColor>(220, 140, 70)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li><label>beast jaws</label><capacities><li>Bite</li></capacities><power>20</power><cooldownTime>1.7</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+          <li><label>beast claws</label><capacities><li>Scratch</li></capacities><power>16</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+        </tools>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.1</painFactor>
+        <regeneration>80</regeneration>
+        <showRegenerationStat>true</showRegenerationStat>
+        <statOffsets><MoveSpeed>1.2</MoveSpeed><MeleeHitChance>6</MeleeHitChance><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets>
+        <statFactors><MeleeDamageFactor>1.8</MeleeDamageFactor><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors>
+        <capMods><li><capacity>Talking</capacity><setMax>0.1</setMax></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BeastSpent</defName>
+    <label>beast-spent</label>
+    <description>Back to themselves after the bracelet's beast form. Everything aches and they're bone tired.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(200, 150, 90)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>20000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><restFallFactor>2</restFallFactor><painOffset>0.1</painOffset><statOffsets><MoveSpeed>-0.4</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_CloakConcealed</defName>
+    <label>concealed by cloak</label>
+    <description>The Cloak of Concealment is tricking every eye around them. It can't hide sound, smell or footsteps: an enemy who gets close notices them, and attacking gives them away.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CloakConcealed</hediffClass>
+    <defaultLabelColor>(170, 190, 170)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_CupDraught</defName>
+    <label>cup draught</label>
+    <description>Alcohol poured through the dull silver cup. The pain is far away. It doesn't cure anything else.</description>
+    <defaultLabelColor>(200, 200, 210)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0.35</painFactor><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Scalded</defName>
+    <label>scalded</label>
+    <description>Caught by Shario's starlight. Coils of scalding steam are still rising off them.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(255, 200, 160)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>6000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.2</painOffset></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Rallied</defName>
+    <label>rallied</label>
+    <description>Heard the broadcast. Steadier, faster, and less bothered by pain.</description>
+    <defaultLabelColor>(200, 210, 150)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0.85</painFactor><statOffsets><MoveSpeed>0.2</MoveSpeed><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <!-- ================= Void Garb shadows ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_ShadowFigureRace</defName>
+    <label>shadow</label>
+    <description>A humanoid figure woven out of someone's hair by the Void Garb, black and not quite solid. It fights for its maker, who feels everything it feels.</description>
+    <statBases>
+      <MoveSpeed>5</MoveSpeed>
+      <MarketValue>0</MarketValue>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin>
+      <ComfyTemperatureMax>80</ComfyTemperatureMax>
+      <Wildness>0</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left hand</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup></li>
+      <li><label>right hand</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>lashing hair</label><capacities><li>Cut</li></capacities><power>8</power><cooldownTime>1.3</cooldownTime></li>
+    </tools>
+    <race>
+      <body>RZ_SnowBlightBody</body>
+      <baseBodySize>1</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <baseHungerRate>0.01</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <lifeExpectancy>10</lifeExpectancy>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_Punch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_ShadowFigure_Kind</defName>
+    <label>shadow</label>
+    <race>RZ_ShadowFigureRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Meteor/ShadowFigure</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.2</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Copying Conversation Mirrors ================= -->
+
+  <RecipeDef>
+    <defName>RZ_MakeConversationMirror</defName>
+    <label>make Conversation Mirror</label>
+    <description>Copy a Conversation Mirror. The method works, but it's expensive enough that nobody makes many.</description>
+    <jobString>Making a Conversation Mirror.</jobString>
+    <workAmount>16000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <recipeUsers><li>FabricationBench</li></recipeUsers>
+    <skillRequirements><Crafting>10</Crafting></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>300</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>RZ_MagicStone</li></thingDefs></filter><count>4</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>Gold</li><li>RZ_MagicStone</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_ConversationMirror>1</RZ_ConversationMirror></products>
+  </RecipeDef>
+
+</Defs>

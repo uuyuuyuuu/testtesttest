@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= NOH ================= -->
+
+  <TraitDef>
+    <defName>RZ_NohArt</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Noh</label>
+        <description>{PAWN_nameDef} has lost {PAWN_possessive} own colour, and can steal other people's instead. {PAWN_pronoun} takes on the exact form of whoever {PAWN_pronoun} wears the mask of, with four-fifths of their skill and their techniques (a shinobi's rank and arts, a Divine Protection). A mask comes off only once: then it's dust, and the colours must be stolen again.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_NohMasks</defName>
+    <label>stolen colours</label>
+    <description>The colours of other people, each one a mask waiting to be worn.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_NohMasks</hediffClass>
+    <defaultLabelColor>(220, 205, 170)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_NohWorn</defName>
+    <label>wearing a mask</label>
+    <description>Wearing someone else's colours: their exact form, four-fifths of their skill, their techniques. Tearing it off turns the mask to dust.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_NohWorn</hediffClass>
+    <defaultLabelColor>(220, 205, 170)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_StealColors</defName>
+    <label>Steal colours</label>
+    <description>Touch someone and take their colours: a mask of them, to wear later. Up to six. They never know.</description>
+    <iconPath>ReZero/Spells/StealColors</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>300</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_NohArt"><art>Steal</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WearMask</defName>
+    <label>Wear a mask</label>
+    <description>Put on one of your stolen masks: the body twists itself into that person's exact form, with four-fifths of their skill and their techniques (a shinobi's rank and arts, Infantilization, a Divine Protection). Infantilization through a mask seals the target's memories too.</description>
+    <iconPath>ReZero/Spells/WearMask</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>301</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_NohArt"><art>Wear</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_TearMask</defName>
+    <label>Tear off the mask</label>
+    <description>Tear off the mask you're wearing. You go back to your own (colourless) self, and the mask crumbles to dust.</description>
+    <iconPath>ReZero/Spells/TearMask</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>302</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_NohArt"><art>Tear</art></li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ================= SPIRIT EATERS ================= -->
+
+  <TraitDef>
+    <defName>RZ_SpiritEater</defName>
+    <commonality>0.002</commonality>
+    <degreeDatas>
+      <li>
+        <label>spirit eater</label>
+        <description>{PAWN_nameDef} knows the secret art of the frontier tribes wiped out for it: {PAWN_pronoun} eats spirits, becomes one with them, and wields their element without any contract until they're digested. Every spirit eaten paints over a little more of who {PAWN_pronoun} is; too much, and {PAWN_pronoun} stops being human for a while. A great flood of mana makes {PAWN_objective} sick. {PAWN_pronoun} imprints on one person, a "pillar", who holds {PAWN_possessive} self together.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_SpiritSaturation</defName>
+    <label>spirit saturation</label>
+    <description>How much of this spirit eater's self is painted over by the spirits they've eaten. It fades with time. Too much, and they stop being human for a while.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SpiritSaturation</hediffClass>
+    <defaultLabelColor>(200, 170, 230)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.25</severityPerDay></li></comps>
+    <stages>
+      <li><label>slight</label></li>
+      <li><minSeverity>0.4</minSeverity><label>losing self</label><capMods><li><capacity>Consciousness</capacity><offset>-0.08</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>ceasing to be human</label><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ManaFlooded</defName>
+    <label>mana-flooded</label>
+    <description>Too much mana in the air for a spirit eater: confused and sick, as if with mana poisoning.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li><li><capacity>Sight</capacity><offset>-0.2</offset></li></capMods><vomitMtbDays>0.3</vomitMtbDays></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Pillar</defName>
+    <label>pillar</label>
+    <description>The person this spirit eater has imprinted on. Near them, stronger and steadier, and every spirit eaten paints over less of them. If they die, it's the worst thing that could happen.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Pillar</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>far</label></li>
+      <li><minSeverity>0.9</minSeverity><label>near</label><statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor></statFactors><statOffsets><MoveSpeed>0.3</MoveSpeed></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_PillarLost</defName>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>my pillar is gone</label><description>Everything I was, I was for them.</description><baseMoodEffect>-30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FlameBody</defName>
+    <label>body of fire</label>
+    <description>The whole body turned to fire: it can't be grabbed or struck properly (melee does a third), and whoever tries is burned.</description>
+    <defaultLabelColor>(255, 150, 90)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LightBody</defName>
+    <label>body of light</label>
+    <description>The body turned to light: half of everything passes straight through, and flashes back at whoever sent it.</description>
+    <defaultLabelColor>(255, 245, 190)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_WaterBody</defName>
+    <label>body of water</label>
+    <description>The body turned to water: it flows, fast and hard to catch.</description>
+    <defaultLabelColor>(130, 190, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1.6</MoveSpeed><MeleeDodgeChance>15</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_WindBody</defName>
+    <label>gone into the wind</label>
+    <description>Assimilated into the wind: invisible, and quick.</description>
+    <defaultLabelColor>(160, 240, 180)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages><li><statOffsets><MoveSpeed>0.8</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Fire</defName>
+    <label>eaten spirit: fire</label>
+    <description>A fire spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 150, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Fire</element><abilities><li>RZ_EaterFlameBody</li><li>RZ_EaterFlameBurst</li><li>RZ_EaterFlameFist</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Wind</defName>
+    <label>eaten spirit: wind</label>
+    <description>A wind spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 240, 180)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Wind</element><abilities><li>RZ_EaterGalePalm</li><li>RZ_EaterWindBody</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Water</defName>
+    <label>eaten spirit: water</label>
+    <description>A water spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(130, 190, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Water</element><abilities><li>RZ_EaterWaterJet</li><li>RZ_EaterWaterBody</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Yang</defName>
+    <label>eaten spirit: yang</label>
+    <description>A yang spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 245, 190)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Yang</element><abilities><li>RZ_EaterLightBody</li><li>RZ_EaterLightBelt</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Earth</defName>
+    <label>eaten spirit: earth</label>
+    <description>A earth spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster. With enough of it, magic crystals burst out of the body, some forming wings.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(210, 180, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label><statOffsets><ArmorRating_Sharp>0.2</ArmorRating_Sharp><ArmorRating_Blunt>0.15</ArmorRating_Blunt></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Earth</element><abilities><li>RZ_EaterCrystals</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Eaten_Yin</defName>
+    <label>eaten spirit: yin</label>
+    <description>A yin spirit, eaten and becoming one with this body. Its power can be used until it's digested; using it digests it faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(180, 140, 230)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li></comps>
+    <stages><li><label>digesting</label></li><li><minSeverity>1</minSeverity><label>overflowing</label></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.EatenExt"><element>Yin</element><abilities><li>RZ_EaterShadowDive</li></abilities></li></modExtensions>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DevourLesser</defName>
+    <label>Devour lesser spirits</label>
+    <description>Eat a few of the lesser spirits drifting in the air, of an element you choose: a little of its power, for a while. Only outdoors, and never near miasma (spirits don't gather there).</description>
+    <iconPath>ReZero/Spells/DevourLesser</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>310</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>DevourLesser</art><element>Fire</element></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DevourSpirit</defName>
+    <label>Devour spirit</label>
+    <description>Eat a whole spirit (a wild one, or an evil one, or any not bound to you), and its power is yours for days. An evil spirit is a bad meal. A great spirit's power (Zarestia's Light Sphere) may make your body burst; if it holds, it takes you over while you acclimate.</description>
+    <iconPath>ReZero/Spells/DevourSpirit</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>311</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetHumans>false</canTargetHumans><canTargetMechs>false</canTargetMechs><canTargetItems>true</canTargetItems><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>DevourSpirit</art><element>Fire</element></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ChoosePillar</defName>
+    <label>Choose a pillar</label>
+    <description>Imprint on someone: they become your pillar, the reason for everything you are. Near them you're stronger, and spirits paint over less of you. If they die, it will be the worst day of your life.</description>
+    <iconPath>ReZero/Spells/ChoosePillar</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>312</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>ChoosePillar</art><element>Fire</element></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterFlameBody</defName>
+    <label>Body of fire</label>
+    <description>Turn your whole body to fire for a while: faster, melee does a third to you, and whoever strikes you burns. (Fire spirit)</description>
+    <iconPath>ReZero/Spells/EaterFlameBody</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>313</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>FlameBody</art><element>Fire</element><hediff>RZ_FlameBody</hediff></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterFlameBurst</defName>
+    <label>Flames</label>
+    <description>Flames hot enough to burn down ranks of soldiers, scorching the ground and setting everything around alight. (Fire spirit)</description>
+    <iconPath>ReZero/Spells/EaterFlameBurst</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>314</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>FlameBurst</art><element>Fire</element><radius>3.9</radius><damage>22</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterFlameFist</defName>
+    <label>Fist of flame</label>
+    <description>A fist of flame ten metres across: it hits hard enough to send even a giant reeling. (Fire spirit)</description>
+    <iconPath>ReZero/Spells/EaterFlameFist</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>315</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>6.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>FlameFist</art><element>Fire</element><damage>35</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterGalePalm</defName>
+    <label>Gale</label>
+    <description>A gust like a giant's palm: everything in the area is hurled away and left reeling. (Wind spirit)</description>
+    <iconPath>ReZero/Spells/EaterGalePalm</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>316</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>GalePalm</art><element>Wind</element><radius>3.9</radius><damage>12</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterWindBody</defName>
+    <label>Into the wind</label>
+    <description>Assimilate into the wind: invisible, and quick, for half a minute. (Wind spirit)</description>
+    <iconPath>ReZero/Spells/EaterWindBody</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>317</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>WindBody</art><element>Wind</element><hediff>RZ_WindBody</hediff></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterWaterJet</defName>
+    <label>Water jet</label>
+    <description>A jet of water that cuts through everything in a line. (Water spirit)</description>
+    <iconPath>ReZero/Spells/EaterWaterJet</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>318</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>WaterJet</art><element>Water</element><damage>28</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterWaterBody</defName>
+    <label>Body of water</label>
+    <description>Turn your body to water: flowing, fast, hard to catch. (Water spirit)</description>
+    <iconPath>ReZero/Spells/EaterWaterBody</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>319</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>WaterBody</art><element>Water</element><hediff>RZ_WaterBody</hediff></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterLightBody</defName>
+    <label>Body of light</label>
+    <description>Turn your body to light: half of everything passes straight through you, and flashes back at whoever sent it. (Yang spirit)</description>
+    <iconPath>ReZero/Spells/EaterLightBody</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>320</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>LightBody</art><element>Yang</element><hediff>RZ_LightBody</hediff></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterLightBelt</defName>
+    <label>Belt of light</label>
+    <description>A belt of light that evaporates whatever it touches, all along its line. (Yang spirit)</description>
+    <iconPath>ReZero/Spells/EaterLightBelt</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>321</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>34.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>LightBelt</art><element>Yang</element><damage>35</damage></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterCrystals</defName>
+    <label>Crystal storm</label>
+    <description>Fire a storm of magic crystals, hard as diamonds, at the target and around it. (Earth spirit)</description>
+    <iconPath>ReZero/Spells/EaterCrystals</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>322</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>Crystals</art><element>Earth</element><projectile>RZ_Bolt_EaterMinya</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EaterShadowDive</defName>
+    <label>Shadow dive</label>
+    <description>Dive into the shadows: your presence is gone until you attack. (Yin spirit)</description>
+    <iconPath>ReZero/Spells/EaterShadowDive</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>323</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EaterArt"><art>ShadowDive</art><element>Yin</element><hediff>RZ_PresenceErased</hediff></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_EaterMinya</defName>
+    <thingClass>ReZeroAuthorities.Projectile_Spell</thingClass>
+    <label>magic crystal shard</label>
+    <graphicData><texPath>Things/ReZero/Projectile/Crystal</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>MoteGlow</shaderType><drawSize>0.9</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>11</damageAmountBase><armorPenetrationBase>0.6</armorPenetrationBase><speed>60</speed><stoppingPower>1</stoppingPower></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_EaterWand</defName>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <label>three-pronged wand</label>
+    <description>A wand with three prongs, of the kind a spirit eater carries to channel what's inside them: every spirit eaten paints over less of their self, and its power lasts longer.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/EaterWand</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases><Mass>0.6</Mass><MaxHitPoints>140</MaxHitPoints><MarketValue>2200</MarketValue></statBases>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <tools><li><label>prongs</label><capacities><li>Stab</li></capacities><power>9</power><cooldownTime>1.7</cooldownTime></li></tools>
+  </ThingDef>
+
+</Defs>

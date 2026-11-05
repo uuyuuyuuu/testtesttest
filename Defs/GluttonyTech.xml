@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= BORROWED TECHNIQUES ================= -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_FistKing</defName>
+    <label>Palm of the Fist King</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. A fist that blasts and drills through steel and flesh alike (34 damage, through almost any armour). From a master fighter (melee 16+).</description>
+    <iconPath>ReZero/Spells/FistKing</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>12</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>FistKing</art><strain>0.06</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_Serpent</defName>
+    <label>Serpent of the Twin Swords</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. A flurry of five slashes too fast to follow. From a fighter quick with a light blade (melee 12+, nimble or carrying a light weapon).</description>
+    <iconPath>ReZero/Spells/SerpentTwin</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>13</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>Serpent</art><strain>0.05</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_Compactor</defName>
+    <label>Compactor</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. Close the hands, and the earth from the edges of sight gathers on one spot and crushes everything there (radius 3.9). From a great builder or miner.</description>
+    <iconPath>ReZero/Spells/Compactor</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>14</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>Compactor</art><strain>0.07</strain><radius>3.9</radius></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_Balladeer</defName>
+    <label>Blighted Love Balladeer</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. A cursed ballad: whoever hears it can't move for a few seconds. From a great talker or artist.</description>
+    <iconPath>ReZero/Spells/Balladeer</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>15</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>Balladeer</art><strain>0.05</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_TwilightMage</defName>
+    <label>Twilight Mage</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. Twin water serpents that tear at the target, and whatever magic is around them comes undone (barriers, ice, veils, the Flow Method). From a water mage.</description>
+    <iconPath>ReZero/Spells/TwilightMage</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>16</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>TwilightMage</art><strain>0.07</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_ManusMagister</defName>
+    <label>Magic Manus Magister</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. Spears of flame, ice and earth at once, all homing in on one target. From a mage of three or more elements.</description>
+    <iconPath>ReZero/Spells/ManusMagister</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>17</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>ManusMagister</art><strain>0.07</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_BloodOni</defName>
+    <label>Blood-Weeping Oni</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. The spilt blood comes back into the body (bleeding stops), and what's on the ground lashes out and binds everyone hostile within five cells. From a bloodthirsty fighter, or an oni.</description>
+    <iconPath>ReZero/Spells/BloodOni</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>18</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>BloodOni</art><strain>0.06</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Feat_Rainbows</defName>
+    <label>Lord of Phantasmal Rainbows</label>
+    <description>A technique borrowed through an Eclipse from someone eaten. Lunar Eclipse brings out only a portion of its power (Lye gets more of it); Solar Eclipse, wearing its owner's face, all of it. Rainbow butterflies of every element that burst on contact. With a witchbeast's corpse within ten cells to make them from, six butterflies, and their leftover mana flows back into you; without one, three.</description>
+    <iconPath>ReZero/Spells/Rainbows</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>19</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>Rainbows</art><strain>0.07</strain><radius>5.9</radius></li></comps>
+  </AbilityDef>
+
+  <!-- ================= SIGNATURE ARTS ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EclipsingBinary</defName>
+    <label>Eclipsing Binary</label>
+    <description>Roy's: memories of agony pulled from the Stomach of Souls, blended, and thrown. Nobody can experience someone else's memory, so instead everyone hit relives their own worst pain. The more people Gluttony has eaten, the worse it is.</description>
+    <iconPath>ReZero/Spells/EclipsingBinary</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>40</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>EclipsingBinary</art><strain>0.1</strain><radius>5.9</radius></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AstralEclipse</defName>
+    <label>Astral Eclipse</label>
+    <description>Spica's own Eclipse: eat the thread between someone and whatever brings them back. An undead stops coming back (a zombie crumbles for good, a corpse soldier falls); a clone or split comes apart. Their face has to be in sight.</description>
+    <iconPath>ReZero/Spells/AstralEclipse</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>41</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>AstralEclipse</art><strain>0.06</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EarthThrow</defName>
+    <label>Earth throw</label>
+    <description>Peel the ground up as easily as lifting a carpet, and throw it. It hardens again in the air. Three chunks.</description>
+    <iconPath>ReZero/Spells/EarthThrow</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>42</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>EarthThrow</art><strain>0.03</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RuiSplit</defName>
+    <label>Split</label>
+    <description>Rui splits her Witch Factor and herself: a copy of her, as strong as she is, for about an hour.</description>
+    <iconPath>ReZero/Spells/RuiSplit</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>43</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>RuiSplit</art><strain>0.12</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RuiAttach</defName>
+    <label>Attach a split</label>
+    <description>Attach a split of yourself to someone. Another Gluttony bearer you simply take over for a while (they join your side for about four hours). Anyone else carries you around for three days: their memories trapped in the Corridor of Memories, and every so often you take over and they go berserk.</description>
+    <iconPath>ReZero/Spells/RuiAttach</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>44</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>RuiAttach</art><strain>0.12</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ErasingBlast</defName>
+    <label>Erasing blast</label>
+    <description>Only while wearing someone through Solar Eclipse: a blast that strips the flesh from whatever it grazes (26 burn, the first enemy in an 18-cell line).</description>
+    <iconPath>ReZero/Spells/ErasingBlast</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>45</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GlutArt"><art>ErasingBlast</art><strain>0.04</strain></li></comps>
+  </AbilityDef>
+
+  <!-- ================= HEDIFFS ================= -->
+
+  <HediffDef>
+    <defName>RZ_Feat_SnowVallum</defName>
+    <label>Snow Vallum</label>
+    <description>A borrowed technique: grappling strength said to stop an avalanche. Stops a charging beast bigger than they are; nothing staggers them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 220, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statFactors><StaggerDurationFactor>0</StaggerDurationFactor><MeleeDamageFactor>1.15</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Feat_Saintess</defName>
+    <label>Saintess of a Thousand Visages</label>
+    <description>A borrowed technique: sight all the way round, left to right and top to bottom. Nobody hidden within twelve cells stays hidden, and there's no striking from behind.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Saintess</hediffClass>
+    <defaultLabelColor>(230, 220, 170)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeDodgeChance>8</MeleeDodgeChance><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_RelivedAgony</defName>
+    <label>reliving agony</label>
+    <description>Someone threw memories of agony at them, and they're living through their own worst pain again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 40, 60)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><painOffset>0.55</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_RuiAttached</defName>
+    <label>Rui attached</label>
+    <description>A split of Rui is riding along inside them. Their memories are trapped in the Corridor of Memories, and every so often she takes over and they go berserk. It lasts three days, or until Rui dies.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_RuiAttached</hediffClass>
+    <defaultLabelColor>(210, 100, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods><statFactors><GlobalLearningFactor>0.5</GlobalLearningFactor></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_RuiSplitBody</defName>
+    <label>split of Rui</label>
+    <description>A piece of Rui's Witch Factor split off into a body of its own: every bit as strong as she is, and gone within about an hour, or if Rui dies.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Clone</hediffClass>
+    <defaultLabelColor>(210, 100, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor><hungerRateFactor>0</hungerRateFactor><restFallFactor>0</restFallFactor></li></stages>
+  </HediffDef>
+
+  <!-- ================= THE WITCH CULT DAGGER ================= -->
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_WitchCultDagger</defName>
+    <label>Witch Cult dagger</label>
+    <description>The Witch Cult's dagger: a long, narrow blade and a crimson cross-shaped guard with spiked tips. Every cultist carries one. Lye Batenkaitos fought with two, wrapped to his arms, and turned aside blows that would shatter a sword.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/WitchCultDagger</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.75</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <weaponTags><li>RZ_CultDagger</li></weaponTags>
+    <weaponClasses><li>Melee</li></weaponClasses>
+    <costList><Steel>40</Steel></costList>
+    <recipeMaker>
+      <recipeUsers><li>ElectricSmithy</li><li>FueledSmithy</li></recipeUsers>
+      <skillRequirements><Crafting>4</Crafting></skillRequirements>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+    </recipeMaker>
+    <statBases><WorkToMake>6000</WorkToMake><Mass>0.5</Mass><MaxHitPoints>100</MaxHitPoints></statBases>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <tools>
+      <li><label>handle</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.6</cooldownTime></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>14</power><cooldownTime>1.1</cooldownTime></li>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>12</power><cooldownTime>1.1</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Clips from the anime, supplied by the player for personal use. Heard in the map, from where they happen. -->
+  <SoundDef>
+    <defName>RZ_Sfx_ShaulaShoot</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/ShaulaShoot</clipPath></li></grains><volumeRange>45~45</volumeRange><distRange>25~90</distRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RZ_Sfx_ShaulaBeam</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/ShaulaBeam</clipPath></li></grains><volumeRange>40~40</volumeRange><distRange>25~90</distRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RZ_Sfx_LionsHeart</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/LionsHeart</clipPath></li></grains><volumeRange>50~50</volumeRange><distRange>25~80</distRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RZ_Sfx_GluttonyEat</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/GluttonyEat</clipPath></li></grains><volumeRange>50~50</volumeRange><distRange>20~70</distRange></li></subSounds>
+  </SoundDef>
+</Defs>

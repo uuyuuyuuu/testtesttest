@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= HALIBEL ================= -->
+
+  <TraitDef>
+    <defName>RZ_ShinobiMaster</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>shinobi master</label>
+        <description>{PAWN_nameDef} has gone past every rank a shinobi can hold. {PAWN_pronoun} splits into four, each as strong as {PAWN_objective}; catches blows on a finger and lets them run off into the ground (1 in 5); swaps places with a log when a big hit comes (at most once an hour); and strikes the "dead spot" of a technique so it comes apart. {PAWN_possessive} nose finds anyone hiding within ten cells, and {PAWN_pronoun} is at {PAWN_possessive} best at night. A killing curse woven into {PAWN_possessive} claws rides {PAWN_possessive} thrown blades too.</description>
+        <statOffsets>
+          <MeleeHitChance>8</MeleeHitChance>
+          <MeleeDodgeChance>12</MeleeDodgeChance>
+          <ShootingAccuracyPawn>6</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+          <MoveSpeed>1.25</MoveSpeed>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_NightHunt</defName>
+    <label>night</label>
+    <description>The night is when a shinobi master is at full strength.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 150, 190)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MeleeHitChance>6</MeleeHitChance><MeleeDodgeChance>10</MeleeDodgeChance></statOffsets><statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor><MoveSpeed>1.1</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Clone</defName>
+    <label>clone</label>
+    <description>A clone made from a few strands of fur: exactly as strong as the original. It comes apart when it's beaten, when its time is up (about an hour), or if the original dies.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Clone</hediffClass>
+    <defaultLabelColor>(185, 180, 195)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor><hungerRateFactor>0</hungerRateFactor><restFallFactor>0</restFallFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Afterimages</defName>
+    <label>afterimages</label>
+    <description>Walking in a way that leaves afterimages behind, fading like mist. Half the blows aimed at them hit nothing but an afterimage.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(185, 180, 195)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DraggedUnder</defName>
+    <label>buried to the neck</label>
+    <description>Dragged into the earth, only the head still showing. Can't move or fight until they dig free.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 130, 100)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Moving</capacity><setMax>0</setMax></li><li><capacity>Manipulation</capacity><setMax>0.05</setMax></li></capMods></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HalfBuried</defName>
+    <label>buried to the waist</label>
+    <description>Dragged into the earth, but strong enough to stop halfway. Their legs are stuck; their arms still work.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 130, 100)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Moving</capacity><setMax>0.16</setMax></li></capMods><statOffsets><MeleeDodgeChance>-20</MeleeDodgeChance></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Cloning</defName>
+    <label>Cloning</label>
+    <description>Pull out a few strands of fur and become four. Each clone is exactly as strong as you are (skills, techniques, armour, weapon) and acts on its own. They last about an hour and come apart when beaten.</description>
+    <iconPath>ReZero/Spells/Cloning</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>330</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_HalibelArt"><art>Cloning</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Afterimage</defName>
+    <label>Afterimage walk</label>
+    <description>Walk in a way that leaves afterimages behind you for about twenty-five seconds. Half the blows and shots aimed at you hit an afterimage instead.</description>
+    <iconPath>ReZero/Spells/Afterimage</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>331</displayOrder>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_HalibelArt"><art>Afterimage</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EarthDrag</defName>
+    <label>Drag into the earth</label>
+    <description>Drag someone down into the ground up to their neck: they can't move or fight for about twenty-five seconds. Someone strong (big, a master swordsman, using the Flow Method) only goes in to the waist, for less time.</description>
+    <iconPath>ReZero/Spells/EarthDrag</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>332</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_HalibelArt"><art>EarthDrag</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_HalibelDeadSpot</defName>
+    <label>Strike the dead spot</label>
+    <description>See the flow of power in a technique and hit the one point where it comes apart: a spell still forming falls to pieces, barriers and fields of ice break, fire goes out, and a foe's veil, camouflage or Flow Method is undone.</description>
+    <iconPath>ReZero/Spells/HalibelDeadSpot</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>333</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>true</canTargetLocations><canTargetBuildings>false</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_HalibelArt"><art>DeadSpot</art></li></comps>
+  </AbilityDef>
+
+  <!-- ================= CECILUS ================= -->
+
+  <TraitDef>
+    <defName>RZ_BlueLightning</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>blue lightning</label>
+        <description>The fastest person alive, born already using the Flow Method (with no cost and twice as long). {PAWN_nameDef} senses everything around {PAWN_objective} and feels shots coming before they're fired: a third of them miss, more the longer the fight goes. The longer {PAWN_pronoun} fights, the further {PAWN_possessive} concentration goes, until an instant stops. When {PAWN_pronoun}'s fired up, the mana in {PAWN_objective} burns off any ice or cold. The Fiend Sword and the Dream Sword take no price from {PAWN_objective}. {PAWN_pronoun} knows the maximum power slash, Cloud Cutting, and how to kick off the sky.</description>
+        <statOffsets>
+          <MeleeHitChance>12</MeleeHitChance>
+          <MeleeDodgeChance>18</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.6</MeleeCooldownFactor>
+          <MoveSpeed>1.6</MoveSpeed>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_Concentration</defName>
+    <label>concentration</label>
+    <description>The longer the fight goes, the further this concentration goes and the faster thought runs, until an instant seems to stop.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(140, 180, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>focused</label><statOffsets><MeleeDodgeChance>5</MeleeDodgeChance><MeleeHitChance>4</MeleeHitChance></statOffsets></li>
+      <li><minSeverity>0.4</minSeverity><label>serious</label><statOffsets><MeleeDodgeChance>15</MeleeDodgeChance><MeleeHitChance>10</MeleeHitChance></statOffsets><statFactors><MeleeCooldownFactor>0.85</MeleeCooldownFactor></statFactors></li>
+      <li><minSeverity>0.85</minSeverity><label>the instant stops</label><statOffsets><MeleeDodgeChance>35</MeleeDodgeChance><MeleeHitChance>20</MeleeHitChance></statOffsets><statFactors><MeleeCooldownFactor>0.7</MeleeCooldownFactor><MoveSpeed>1.2</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CloudCutting</defName>
+    <label>Cloud Cutting</label>
+    <description>His father's life's work: a slash so fast it makes no sound, with a force that runs twenty-four cells and up into the sky. Anything in the air along it is split in two (arrows, bullets, spells, fire); anyone in its path is cut; anyone nearby without real courage (melee under 12) may feel their own flesh cleaved and freeze for two seconds.</description>
+    <iconPath>ReZero/Spells/CloudCutting</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>334</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>23.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CecilusArt"><art>CloudCutting</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SkyKick</defName>
+    <label>Kick off the sky</label>
+    <description>Kick off the sky itself: a crack like thunder knocks back anyone right next to you, and you're across the map in a blink (up to forty-five cells). The leg you kicked with is badly bruised.</description>
+    <iconPath>ReZero/Spells/SkyKick</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>335</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CecilusArt"><art>SkyKick</art></li></comps>
+  </AbilityDef>
+
+</Defs>

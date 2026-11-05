@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= THE WITCH OF GREED ================= -->
+
+
+  <HediffDef>
+    <defName>RZ_WitchOfGreed</defName>
+    <label>Witch of Greed</label>
+    <description>Every element at the height of the art, every spell there ever was, and a mind that has read the world's memory. The body, though, can't do much of anything.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WitchOfGreed</hediffClass>
+    <defaultLabelColor>(200, 200, 215)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MeleeHitChance>-6</MeleeHitChance><MeleeDodgeChance>-6</MeleeDodgeChance></statOffsets><statFactors><MoveSpeed>0.85</MoveSpeed><MeleeDamageFactor>0.6</MeleeDamageFactor><WorkSpeedGlobal>0.9</WorkSpeedGlobal></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_MiasmaUnleashed</defName>
+    <label>miasma let out</label>
+    <description>The Witch's miasma, let out in full. Within ten cells, everyone not on her side retches, then starts to lose their mind, then dies. Someone the Witch keeps sending back (a Sage candidate) feels nothing.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(120, 70, 150)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Foreseen</defName>
+    <label>future read</label>
+    <description>She has read today in the world's memory, and already knows how every blow will come: nearly half the shots at her are sidestepped, and blows find nothing.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 200, 230)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeDodgeChance>25</MeleeDodgeChance><ShootingAccuracyPawn>6</ShootingAccuracyPawn></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_RyuzuCopy</defName>
+    <label>Ryuzu copy</label>
+    <description>A copy of Ryuzu Meyer: an artificial Od and a body made from mana, with enough sense to follow orders from birth. Very little troubles her. The Witch of Greed can write her own soul over one of these.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(180, 225, 185)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MentalBreakThreshold>-0.15</MentalBreakThreshold></statOffsets><statFactors><GlobalLearningFactor>0.8</GlobalLearningFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EchidnaCharm</defName>
+    <label>Witch's charm</label>
+    <description>Something the Witch of Greed made for them (like the handkerchief that hardened at Subaru's will): for three days their blows cut what can't be cut, Authorities and Satella's shadows included.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 225, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_LearnedWithoutLearning</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>knew it without learning it</label><description>The answer was simply there, from the world's memory. Learning is the best part, and I skipped it. How dull.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_TeaParty</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>tea in the Castle of Dreams</label><description>A grassy hill, a white table, a witch in black pouring tea. The tea had no taste at all. Strange, but I feel lighter.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WorldMemory</defName>
+    <label>Memories of the World</label>
+    <description>Open the white Book of Wisdom and read the world's memory. The past: know any skill without learning it (a lot of it at once, though skipping the learning is dull). The present: the whole map, every hidden person and hidden circle, as it is right now. The future: for a day, every blow already seen coming.</description>
+    <iconPath>ReZero/Spells/WorldMemory</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>400</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>WorldMemory</art><mana>0</mana><strain>0.1</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EchidnaTeleport</defName>
+    <label>Teleport</label>
+    <description>Simply be somewhere else (anywhere visible within 45 cells). Next to nobody can do this, not even Roswaal.</description>
+    <iconPath>ReZero/Spells/EchidnaTeleport</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>401</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>Teleport</art><mana>0.3</mana><strain>0</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CastleOfDreams</defName>
+    <label>Castle of Dreams</label>
+    <description>Pull someone's soul into the Castle of Dreams for a cup of (tasteless) tea. Seal away every painful memory they have, or rummage through their memories and learn from their best skill.</description>
+    <iconPath>ReZero/Spells/CastleOfDreams</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>402</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>CastleOfDreams</art><mana>0.5</mana><strain>0</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EchidnaMiasma</defName>
+    <label>Let out miasma</label>
+    <description>Let your miasma out in full, or hold it in again. Within ten cells, everyone not on your side retches, then loses their mind, then dies; Omega killed eighteen bandits in thirty seconds. A Sage candidate feels nothing.</description>
+    <iconPath>ReZero/Spells/EchidnaMiasma</iconPath>
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <displayOrder>403</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>Miasma</art><mana>0</mana><strain>0</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MakeRyuzu</defName>
+    <label>Make a Ryuzu copy</label>
+    <description>Craft an artificial Od and build a body around it out of mana: a Ryuzu copy, who follows orders from birth. If you die, your soul goes on in one of them.</description>
+    <iconPath>ReZero/Spells/MakeRyuzu</iconPath>
+    <cooldownTicksRange>420000</cooldownTicksRange>
+    <displayOrder>404</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>6</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>MakeRyuzu</art><mana>1.5</mana><strain>0.1</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ForgeMeteor</defName>
+    <label>Forge a meteor</label>
+    <description>Make a meteor: a tool anyone can use magic through without a Gate. A conversation mirror, a Star Staff, or an experiment (any meteor at random).</description>
+    <iconPath>ReZero/Spells/ForgeMeteor</iconPath>
+    <cooldownTicksRange>600000</cooldownTicksRange>
+    <displayOrder>405</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>6</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>ForgeMeteor</art><mana>2</mana><strain>0.1</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ArtificialSpirit</defName>
+    <label>Create an artificial spirit</label>
+    <description>Make a spirit (as she made Puck and Beatrice) and bind it to someone with a Gate, yourself included: a full contract with a spirit of the element you choose.</description>
+    <iconPath>ReZero/Spells/ArtificialSpirit</iconPath>
+    <cooldownTicksRange>1800000</cooldownTicksRange>
+    <displayOrder>406</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>5</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>ArtificialSpirit</art><mana>3</mana><strain>0.15</strain></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EchidnaCharm</defName>
+    <label>Make a charm</label>
+    <description>Work something into an ally's keepsake (like Petra's handkerchief). For three days their blows cut what can't be cut: Authorities, and Satella's shadows.</description>
+    <iconPath>ReZero/Spells/EchidnaCharm</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>407</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EchidnaArt"><art>Charm</art><mana>0.8</mana><strain>0</strain></li></comps>
+  </AbilityDef>
+
+</Defs>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>RZ_RelinquishedLove</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>left for the stars</label><description>They broke it off. No fight, no reason, nothing I did. The stars told them to, and they didn't even look sorry.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_RelinquishedPassion</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>gave it up for the stars</label><description>The stars asked for it, so I let it go. It doesn't feel like losing anything. That's the strange part.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_AudienceCheers</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the audience is cheering</label><description>Can you hear them? All of them, every move I make! I haven't the faintest idea what they're saying, of course. Doesn't matter. The leading actor never disappoints.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="AnimalThingBase" Name="RZ_SpiritRaceBase" Abstract="True">
+    <statBases>
+      <MoveSpeed>5</MoveSpeed>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <Flammability>0</Flammability>
+      <ToxicResistance>1</ToxicResistance>
+      <MeleeDodgeChance>14</MeleeDodgeChance>
+    </statBases>
+    <tools>
+      <li><label>claws of light</label><capacities><li>Scratch</li></capacities><power>11</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>teeth of light</label><capacities><li>Bite</li></capacities><power>13</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <intelligence>Animal</intelligence>
+      <baseBodySize>0.7</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <hasCorpse>false</hasCorpse>
+      <hasMeat>false</hasMeat>
+      <bloodDef IsNull="True" />
+      <lifeExpectancy>5000</lifeExpectancy>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_SpiritRaceBase">
+    <defName>RZ_SpiritRace</defName>
+    <label>spirit</label>
+    <description>A spirit: a living thing of mana, given life by Od Lagna, taking the form of an animal of light. Spirits are self-centred and do as they please; it's well known that provoking one invites disaster. Someone with the affinity (and a crystal to anchor it in) can try for a contract. Struck down, a spirit leaves behind a magic crystal.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_SpiritRaceBase">
+    <defName>RZ_SpiritAllyRace</defName>
+    <label>manifested spirit</label>
+    <description>A contracted spirit called out of its crystal to fight for its contractor. It draws on their mana while it's out, and returns to its crystal when that runs low or its time is up.</description>
+    <race><thinkTreeMain>RZ_IceSoldier</thinkTreeMain></race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Fire</defName>
+    <label>fire spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(1,0.55,0.3)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Fire</defName>
+    <label>fire spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(1,0.55,0.3)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Water</defName>
+    <label>water spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.45,0.75,1)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Water</defName>
+    <label>water spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.45,0.75,1)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Wind</defName>
+    <label>wind spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.6,1,0.7)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Wind</defName>
+    <label>wind spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.6,1,0.7)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Earth</defName>
+    <label>earth spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.85,0.68,0.45)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Earth</defName>
+    <label>earth spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.85,0.68,0.45)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Yin</defName>
+    <label>yin spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.7,0.5,0.95)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Yin</defName>
+    <label>yin spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(0.7,0.5,0.95)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Spirit_Yang</defName>
+    <label>yang spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>80</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(1,0.95,0.7)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SpiritAlly_Yang</defName>
+    <label>yang spirit</label>
+    <race>RZ_SpiritAllyRace</race>
+    <combatPower>60</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.25</drawSize><shaderType>Transparent</shaderType><color>(1,0.95,0.7)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_EvilSpirit</defName>
+    <label>evil spirit</label>
+    <race>RZ_SpiritRace</race>
+    <combatPower>120</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Spirit/Spirit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.4</drawSize><shaderType>Transparent</shaderType><color>(0.35,0.18,0.45)</color></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <HediffDef>
+    <defName>RZ_SpiritBody</defName>
+    <label>body of mana</label>
+    <description>A spirit's body, made of mana. It feels no pain and doesn't bleed. If its Od takes a fatal blow, it perishes.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SpiritBody</hediffClass>
+    <defaultLabelColor>(220, 230, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0</painFactor><totalBleedFactor>0</totalBleedFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Possessed</defName>
+    <label>possessed</label>
+    <description>An evil spirit has taken this body, and drives it against everything living. It leaves on its own after a day (and is then still around, and hostile). Cutting magic away (Dead Spot, the yellow eye) drives it out early. If the body dies, it comes out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Possessed</hediffClass>
+    <defaultLabelColor>(160, 90, 190)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LightSphere</defName>
+    <label>Zarestia's Light Sphere</label>
+    <description>Carrying the core of the Slasher's power: far faster and deadlier, spells cheaper, a wind in the blood. And her bloodlust: with an enemy anywhere near, it can take over. Alcohol becomes unbearable.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LightSphere</hediffClass>
+    <defaultLabelColor>(180, 255, 190)</defaultLabelColor>
+    <stages><li><statOffsets><MoveSpeed>0.8</MoveSpeed><MeleeHitChance>8</MeleeHitChance><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets><statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_SphereFearsDrink</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_SphereFearsDrink</workerClass>
+    <stages><li><label>alcohol (the Sphere hates it)</label><description>The Light Sphere's fear of alcohol is mine now. I shouldn't have drunk.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_LightSphereItem</defName>
+    <label>Light Sphere</label>
+    <description>A sphere of light holding most of the power, and the bloodlust, of Zarestia the Slasher, one of the Four Great Spirits. Whoever carries it has her power: far faster and deadlier, spells cheaper. And her bloodlust: with an enemy anywhere near, it can take over. Even her fear of alcohol comes with it. Zarestia herself is still out there, acting of her own will.</description>
+    <graphicData><texPath>ReZero/Mana/LightSphere</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>9000</MarketValue><Mass>0.2</Mass><Beauty>15</Beauty><MaxHitPoints>500</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="CompProperties_Forbiddable" /></comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SeekContract</defName>
+    <label>Seek a spirit's contract</label>
+    <description>Approach a wild spirit and ask for a contract. It needs a crystal to anchor it (carry a glintstone, a magic crystal or a green crystal pendant) and a free spirit slot. Spirits reflect their contractor's affinity: one of your own element is far likelier to agree; one of another, only with real talent (a prodigy, or someone spirits favour). Each different element already bound makes another harder, and spirits are said to dislike black hair. Refused, a spirit may simply walk away, or take offence. A contracted spirit strengthens every spell of its element (+30%) and can be manifested to fight.</description>
+    <iconPath>ReZero/Spells/SeekContract</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetHumans>false</canTargetHumans><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SpiritContract" /></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManifestSpirit</defName>
+    <label>Manifest spirit</label>
+    <description>Call a contracted spirit out of its crystal to fight beside you, in its form of light. It draws on your mana while it's out (a little every few seconds) and goes back to its crystal when that runs low, after about four hours, or if you leave. Struck down, it's gone back to its crystal for good until you call it again.</description>
+    <iconPath>ReZero/Spells/ManifestSpirit</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SpiritContract"><manifest>true</manifest><manifestTicks>10000</manifestTicks></li></comps>
+  </AbilityDef>
+
+  <IncidentDef>
+    <defName>RZ_WildSpirit</defName>
+    <label>wild spirit</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_WildSpirit</workerClass>
+    <baseChance>1.2</baseChance>
+    <minRefireDays>6</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_EvilSpiritArrives</defName>
+    <label>evil spirit</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_EvilSpirit</workerClass>
+    <baseChance>0.5</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+
+</Defs>

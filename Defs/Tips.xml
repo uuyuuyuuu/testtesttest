@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TipSetDef>
+    <defName>RZ_Tips</defName>
+    <tips>
+      <li>The Pleiades Watchtower only shimmers into view for about a week. If you want what's inside, send a caravan while you can.</li>
+      <li>Sand Time keeps the tower out of reach. Walk in during a sandstorm, shatter it with E.M.M., or read the rift with Clairvoyance.</li>
+      <li>Shaula can't see through her own sandstorm, and walls and rock hide you from the balcony entirely.</li>
+      <li>Open a colonist's grimoire and use the satchel ribbon to set abilities aside and keep the gizmo bar tidy. Nothing is forgotten.</li>
+      <li>Colonists raise their buffs on their own when a fight starts. Turn it off, or switch off single buffs, in the grimoire's satchel.</li>
+      <li>Tick 'cast attack spells on their own' in a colonist's satchel and they'll throw spells while drafted and standing still.</li>
+      <li>The Flow Method is a toggle: use it again to let it go. Masters (melee 18+) hold it for five minutes.</li>
+      <li>Mana levels and Authority levels come from using them. Train at a mana training spot when there's nothing to fight.</li>
+      <li>Return by Death sets its checkpoint quietly, disguised as an autosave. Read the loop journal to see what you remember.</li>
+      <li>Miasma clings to anyone touched by the Witch. Witchbeasts can smell it from far away.</li>
+      <li>Al's Domain resets time for its holder alone, back to the Matrix and whole again. Each loop wears at the mind; too many and it won't hold.</li>
+      <li>Earth Brand Arts can shape a stone arm where one was lost. Holders of the Domain who use earth magic work it out for themselves.</li>
+      <li>Ice and stone weapons conjured for an ally are brittle in hands that didn't make them.</li>
+      <li>Fertile Earth turns sand to soil and soil to rich soil. Barren Earth does the reverse, and starves the enemies standing on it.</li>
+      <li>A dragonkin can step into their dragon's husk, but coming back is hard. It takes days before they can do it again.</li>
+      <li>Books of the Dead can only be read by those who knew the dead. To anyone else the pages are blank.</li>
+      <li>Reid fights to have fun, not to kill. In Electra, you choose the rule of your own exam.</li>
+      <li>The seven doors of the Sand Palace open to keys: every Witch Factor in the party counts, and so do Return by Death and the Domain.</li>
+      <li>Courtesan Bears lie still among the flowers. If a flower in the field is bigger than a person, keep your distance.</li>
+      <li>Volcanica holds back as the examiner of Maia: no breath, no shockwave. Climb the pillar and touch the monolith.</li>
+    </tips>
+  </TipSetDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Grimoire</defName>
+    <label>The grimoire</label>
+    <priority>62</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Colonists with a Gate or a Witch Factor grow stronger through use. Open their grimoire (the book button) to spend points on new spells, Authority arts and mana perks.
+
+The first ribbon, the satchel, holds everything they carry: set abilities aside to tidy the bar, mark which buffs they raise on their own when a fight starts, and let them cast attack spells by themselves while drafted.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Satchel</defName>
+    <label>Too many abilities</label>
+    <priority>58</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>When a colonist has a lot of abilities, the bar gets crowded. In their grimoire, the satchel ribbon lets you set aside anything you don't use (Divine Protections all at once, too). Nothing is lost; tick it to carry it again.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Mana</defName>
+    <label>Mana and the Gate</label>
+    <priority>60</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A Gate is the body's opening to mana. Its depth sets how much mana a colonist holds, and its elements decide what magic they can learn. Spells cost mana; casting past what you have hurts. Mana comes back with rest, and grows with practice and training.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_WitchFactor</defName>
+    <label>Witch Factors</label>
+    <priority>64</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A Witch Factor carries an Authority: powers far beyond magic. Using them strains the bearer, and a bearer whose personality doesn't fit their Factor suffers more. Authority levels come from use, and unlock new arts in the grimoire.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_RBD</defName>
+    <label>Return by Death</label>
+    <priority>66</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>When this colonist dies, the world goes back to a checkpoint the Witch chose. What was learned is kept; the loop journal remembers what happened. Speaking of it is forbidden, and the Witch punishes it.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Miasma</defName>
+    <label>Miasma</label>
+    <priority>55</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>The Witch's scent. It builds up on those she favours and on those who've been near her. Witchbeasts can smell it and come for it. Lots of it is bad for the mind.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Watchtower</defName>
+    <label>The Pleiades Watchtower</label>
+    <priority>57</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A mirage in the desert: it stays about a week and moves on. Send a caravan to approach it. In the dunes, wait for a sandstorm to slip through Sand Time, stay out of Shaula's sight, and mind the flowers. Inside, the gate and stairs carry along the drafted colonists and animals standing nearby.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>RZ_Concept_Domain</defName>
+    <label>The Domain</label>
+    <priority>61</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>While the Domain is up, dying inside it resets time for its holder alone: back at the Matrix, whole again. Each loop strains the mind, and if it's strained too far the Domain breaks. Leaving the Domain ends it.</helpText>
+  </ConceptDef>
+
+</Defs>

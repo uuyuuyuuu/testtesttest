@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A black box holding one Witch Factor. Rare: exotic traders sometimes stock one, and they very occasionally
+       turn up in ancient sites, item stashes and quest rewards (chances in Mod settings). Using it lets the factor
+       into the user. It didn't choose them, so it only fits if their nature already leans toward the sin. -->
+  <ThingDef Name="RZ_FactorBoxBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <rotatable>false</rotatable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <stackLimit>1</stackLimit>
+    <tickerType>Never</tickerType>
+    <techLevel>Archotech</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>Artifacts</li></thingCategories>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>1.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>2</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Open the box and take in the Witch Factor</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Greed</defName>
+    <label>Witch Factor box (greed)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Greed. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward greed, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Greed</texPath></graphicData>
+    <statBases><MarketValue>28000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Greed</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Sloth</defName>
+    <label>Witch Factor box (sloth)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Sloth. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward sloth, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Sloth</texPath></graphicData>
+    <statBases><MarketValue>26000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Sloth</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Gluttony</defName>
+    <label>Witch Factor box (gluttony)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Gluttony. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward gluttony, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Gluttony</texPath></graphicData>
+    <statBases><MarketValue>22000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Gluttony</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Wrath</defName>
+    <label>Witch Factor box (wrath)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Wrath. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward wrath, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Wrath</texPath></graphicData>
+    <statBases><MarketValue>24000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Wrath</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Lust</defName>
+    <label>Witch Factor box (lust)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Lust. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward lust, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Lust</texPath></graphicData>
+    <statBases><MarketValue>25000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Lust</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Pride</defName>
+    <label>Witch Factor box (pride)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Pride. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward pride, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Pride</texPath></graphicData>
+    <statBases><MarketValue>25000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Pride</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Envy</defName>
+    <label>Witch Factor box (envy)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Envy. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward envy, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Envy</texPath></graphicData>
+    <statBases><MarketValue>30000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Envy</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Vainglory</defName>
+    <label>Witch Factor box (vainglory)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Vainglory. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward vainglory, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Vainglory</texPath></graphicData>
+    <statBases><MarketValue>30000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Vainglory</sin></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RZ_FactorBoxBase">
+    <defName>RZ_FactorBox_Melancholy</defName>
+    <label>Witch Factor box (melancholy)</label>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Melancholy. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward melancholy, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <graphicData><texPath>ReZero/Items/FactorBox_Melancholy</texPath></graphicData>
+    <statBases><MarketValue>27000</MarketValue></statBases>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_TakeFactor"><sin>RZ_Melancholy</sin></li>
+    </comps>
+  </ThingDef>
+
+</Defs>

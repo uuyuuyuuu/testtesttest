@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Body parts (generic beast organs, plus fins and coils) ================= -->
+
+  <BodyPartDef>
+    <defName>RZ_BeastBrain</defName>
+    <label>brain</label>
+    <hitPoints>20</hitPoints>
+    <skinCovered>false</skinCovered>
+    <permanentInjuryChanceFactor>9999</permanentInjuryChanceFactor>
+    <bleedRate>1</bleedRate>
+    <tags><li>ConsciousnessSource</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_BeastJaw</defName>
+    <label>maw</label>
+    <hitPoints>30</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags><li>EatingSource</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_BeastStomach</defName>
+    <label>stomach</label>
+    <hitPoints>20</hitPoints>
+    <skinCovered>false</skinCovered>
+    <tags><li>MetabolismSource</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_BeastLiver</defName>
+    <label>liver</label>
+    <hitPoints>20</hitPoints>
+    <skinCovered>false</skinCovered>
+    <tags><li>BloodFiltrationLiver</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_BeastKidney</defName>
+    <label>kidney</label>
+    <hitPoints>15</hitPoints>
+    <skinCovered>false</skinCovered>
+    <tags><li>BloodFiltrationKidney</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_Fin</defName>
+    <frostbiteVulnerability>0.5</frostbiteVulnerability>
+    <label>fin</label>
+    <hitPoints>30</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags><li>MovingLimbCore</li></tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>RZ_Coil</defName>
+    <frostbiteVulnerability>0.5</frostbiteVulnerability>
+    <label>coil</label>
+    <hitPoints>35</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags><li>MovingLimbCore</li></tags>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>RZ_WhaleBody</defName>
+    <label>sky whale</label>
+    <corePart>
+      <def>Torso</def>
+      <customLabel>body</customLabel>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li><def>Heart</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>left lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>right lung</customLabel><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastStomach</def><coverage>0.03</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastLiver</def><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastKidney</def><customLabel>left kidney</customLabel><coverage>0.015</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastKidney</def><customLabel>right kidney</customLabel><coverage>0.015</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_Fin</def><customLabel>front left fin</customLabel><coverage>0.05</coverage><height>Middle</height></li>
+        <li><def>RZ_Fin</def><customLabel>front right fin</customLabel><coverage>0.05</coverage><height>Middle</height></li>
+        <li><def>RZ_Fin</def><customLabel>dorsal spines</customLabel><coverage>0.05</coverage><height>Top</height></li>
+        <li><def>RZ_Fin</def><customLabel>tail fluke</customLabel><coverage>0.08</coverage><height>Middle</height></li>
+        <li>
+          <def>Head</def>
+          <coverage>0.2</coverage>
+          <height>Top</height>
+          <groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>RZ_BeastBrain</def><coverage>0.08</coverage><depth>Inside</depth></li>
+            <li><def>Eye</def><customLabel>left eye</customLabel><coverage>0.03</coverage></li>
+            <li><def>Eye</def><customLabel>right eye</customLabel><coverage>0.03</coverage></li>
+            <li><def>RZ_BeastJaw</def><coverage>0.25</coverage><groups><li>Teeth</li></groups></li>
+          </parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <BodyDef>
+    <defName>RZ_SerpentBody</defName>
+    <label>serpent</label>
+    <corePart>
+      <def>Torso</def>
+      <customLabel>body</customLabel>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li><def>Heart</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Lung</def><customLabel>lung</customLabel><coverage>0.03</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastStomach</def><coverage>0.03</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastLiver</def><coverage>0.025</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_BeastKidney</def><coverage>0.02</coverage><depth>Inside</depth><groups><li>Torso</li></groups></li>
+        <li><def>RZ_Coil</def><customLabel>front coil</customLabel><coverage>0.08</coverage><height>Bottom</height></li>
+        <li><def>RZ_Coil</def><customLabel>middle coil</customLabel><coverage>0.08</coverage><height>Bottom</height></li>
+        <li><def>RZ_Coil</def><customLabel>rear coil</customLabel><coverage>0.08</coverage><height>Bottom</height></li>
+        <li>
+          <def>Head</def>
+          <customLabel>blossom</customLabel>
+          <coverage>0.18</coverage>
+          <height>Top</height>
+          <groups><li>HeadAttackTool</li></groups>
+          <parts>
+            <li><def>RZ_BeastBrain</def><coverage>0.08</coverage><depth>Inside</depth></li>
+            <li><def>Eye</def><customLabel>eye cluster</customLabel><coverage>0.06</coverage></li>
+            <li><def>RZ_BeastJaw</def><customLabel>tongue</customLabel><coverage>0.25</coverage><groups><li>Teeth</li></groups></li>
+          </parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- ================= The White Whale ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_WhiteWhale</defName>
+    <label>White Whale</label>
+    <description>One of the three Great Witchbeasts: an enormous white whale that swims through the sky in its own mist. Its hide shrugs off blades, its white hairs scatter magic, and its maw can tear up the ground. The mist it trails poisons the mind like mana sickness, and some people claw at their own faces to make the screeching stop. Bursts of its Mist of Annihilation don't just kill. Whoever dies in one is forgotten by the world. Badly hurt, it splits off two mist clones and climbs out of reach until they are gone.</description>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MoveSpeed>4.8</MoveSpeed>
+      <MarketValue>9000</MarketValue>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin>
+      <ComfyTemperatureMax>80</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <Wildness>1</Wildness>
+      <FilthRate>0</FilthRate>
+    </statBases>
+    <tools>
+      <li>
+        <label>maw</label>
+        <capacities><li>Bite</li></capacities>
+        <power>55</power>
+        <cooldownTime>3.4</cooldownTime>
+        <armorPenetration>0.7</armorPenetration>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>bulk</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>38</power>
+        <cooldownTime>3</cooldownTime>
+        <armorPenetration>0.5</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <body>RZ_WhaleBody</body>
+      <baseBodySize>12</baseBodySize>
+      <baseHealthScale>30</baseHealthScale>
+      <baseHungerRate>0.4</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <lifeExpectancy>3000</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <meatLabel>white whale meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WhiteWhale" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_WhiteWhale</defName>
+    <label>White Whale</label>
+    <race>RZ_WhiteWhale</race>
+    <combatPower>2500</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/WhiteWhale</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>8</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>5</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_WhiteWhaleClone</defName>
+    <label>White Whale (mist)</label>
+    <race>RZ_WhiteWhale</race>
+    <combatPower>800</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/WhiteWhaleMist</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>7</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= The Great Rabbit ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_GreatRabbit</defName>
+    <label>Great Rabbit</label>
+    <description>One of the three Great Witchbeasts. Not one rabbit but one hunger, split into a horde that shares a single mind. Each is small and easy to kill, but its bite takes off a hand as if there were no bone in it, and it keeps splitting until there are too many to stop. It strips the dead down to nothing and multiplies on what it eats; when nothing is left, it eats itself. It goes where mana is strongest. The Witch Factor of Gluttony seems to hold some sway over it.</description>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MoveSpeed>6</MoveSpeed>
+      <MarketValue>20</MarketValue>
+      <ComfyTemperatureMin>-40</ComfyTemperatureMin>
+      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <label>teeth</label>
+        <capacities><li>Bite</li></capacities>
+        <power>13</power>
+        <cooldownTime>1.3</cooldownTime>
+        <armorPenetration>0.45</armorPenetration>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>3</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.25</baseBodySize>
+      <baseHealthScale>0.45</baseHealthScale>
+      <baseHungerRate>1.5</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <lifeExpectancy>400</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <meatLabel>great rabbit meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_GreatRabbit" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_GreatRabbit</defName>
+    <label>Great Rabbit</label>
+    <race>RZ_GreatRabbit</race>
+    <combatPower>35</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/GreatRabbit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.1</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>0.9</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= The Black Serpent ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_BlackSerpent</defName>
+    <label>Black Serpent</label>
+    <description>The worst of the three Great Witchbeasts, made to cull the living. Anything it touches catches a hundred plagues at once, and touching it is no safer. The ground it crosses is cursed: plants die on it and anyone standing on it sickens. It rains plague-pus over whole areas and strikes people into Elder's Blight, a stasis of mind and body. Blunt force barely registers on it, and when hurt it slips into the shadows for a while. It is slow, and it can't be controlled, though Pandora's Authority (Vainglory) could direct it a little.</description>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MoveSpeed>2.2</MoveSpeed>
+      <MarketValue>9000</MarketValue>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin>
+      <ComfyTemperatureMax>80</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <PsychicSensitivity>0.2</PsychicSensitivity>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <label>tongue</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>24</power>
+        <cooldownTime>2.4</cooldownTime>
+        <armorPenetration>0.4</armorPenetration>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>coils</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>30</power>
+        <cooldownTime>3</cooldownTime>
+        <armorPenetration>0.4</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <body>RZ_SerpentBody</body>
+      <baseBodySize>8</baseBodySize>
+      <baseHealthScale>24</baseHealthScale>
+      <baseHungerRate>0.3</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <lifeExpectancy>3000</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <hasMeat>false</hasMeat>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_BlackSerpent" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_BlackSerpent</defName>
+    <label>Black Serpent</label>
+    <race>RZ_BlackSerpent</race>
+    <combatPower>3000</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/BlackSerpent</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>6.5</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>4</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>RZ_Filth_CursedGround</defName>
+    <label>cursed ground</label>
+    <description>Ground the Black Serpent has touched. Nothing grows on it, and anyone who stands on it sickens.</description>
+    <graphicData>
+      <texPath>Things/ReZero/Filth/CursedGround</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <filth>
+      <disappearsInDays>6~7</disappearsInDays>
+      <rainWashes>false</rainWashes>
+      <cleaningWorkToReduceThickness>200</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
+  <!-- ================= Afflictions ================= -->
+
+  <HediffDef>
+    <defName>RZ_WhaleMist</defName>
+    <label>whale mist</label>
+    <description>Poisoned by the White Whale's mist, like mana sickness. A screeching like nails on slate fills the head. It fades once out of the mist.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 210, 230)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>3</recoveryPerDay></li>
+    </comps>
+    <stages>
+      <li><label>faint</label><painOffset>0.05</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.4</minSeverity><label>poisoned</label><painOffset>0.15</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>screeching</label><painOffset>0.25</painOffset><mentalBreakMtbDays>1</mentalBreakMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_HighInSky</defName>
+    <label>high in the sky</label>
+    <description>The whale has climbed out of reach and watches while its clones fight. Very little reaches it until they are gone.</description>
+    <stages><li><statFactors><IncomingDamageFactor>0.2</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_MistClone</defName>
+    <label>mist clone</label>
+    <description>A copy made of mist, with half the original's strength. It vanishes when the original dies.</description>
+    <stages><li><statFactors><IncomingDamageFactor>2</IncomingDamageFactor><MeleeDamageFactor>0.5</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HundredPlagues</defName>
+    <label>hundred plagues</label>
+    <description>The Black Serpent's plague: a hundred diseases at once. Reddish-black burns and spots that weep black blood, until the body dries out and crumbles. Cutting off the infected part doesn't stop it. Tending slows it, and nothing natural cures it. Only those with dragon's blood are safe.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(140, 30, 40)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <initialSeverity>0.05</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>12</baseTendDurationHours><severityPerDayTended>-0.06</severityPerDayTended></li>
+    </comps>
+    <stages>
+      <li><label>spotted</label><painOffset>0.08</painOffset></li>
+      <li><minSeverity>0.3</minSeverity><label>weeping black blood</label><painOffset>0.2</painOffset><vomitMtbDays>1</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li><li><capacity>BloodPumping</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>drying out</label><painOffset>0.35</painOffset><vomitMtbDays>0.5</vomitMtbDays><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li><li><capacity>Moving</capacity><offset>-0.25</offset></li><li><capacity>BloodPumping</capacity><offset>-0.25</offset></li></capMods></li>
+      <li><minSeverity>0.85</minSeverity><label>crumbling</label><lifeThreatening>true</lifeThreatening><painOffset>0.5</painOffset><capMods><li><capacity>Consciousness</capacity><setMax>0.3</setMax></li><li><capacity>Moving</capacity><offset>-0.5</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EldersBlight</defName>
+    <label>Elder's Blight</label>
+    <description>A plague from the Black Serpent's Elder's Blight. It doesn't kill. It takes away movement and thought and leaves the victim in stasis, suffering in the dark. It lifts after about two weeks.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(110, 60, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>true</makesSickThought>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>840000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+    <stages>
+      <li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li><li><capacity>Moving</capacity><setMax>0.1</setMax></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_InShadow</defName>
+    <label>hidden in shadow</label>
+    <description>Sunk into the shadows, where nothing can see it.</description>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <DamageDef>
+    <defName>RZ_Annihilation</defName>
+    <label>annihilation</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <ignoreShields>true</ignoreShields>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was annihilated by the mist.</deathMessage>
+    <hediff>Crush</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>25</defaultDamage>
+    <defaultArmorPenetration>1</defaultArmorPenetration>
+  </DamageDef>
+
+  <!-- ================= Arrival ================= -->
+
+  <IncidentDef>
+    <defName>RZ_WhiteWhaleArrives</defName>
+    <label>the White Whale</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.12</baseChance>
+    <minThreatPoints>2500</minThreatPoints>
+    <earliestDay>40</earliestDay>
+    <minRefireDays>60</minRefireDays>
+    <letterLabel>The White Whale</letterLabel>
+    <letterText>A thick mist is rolling in, and something enormous is swimming through it.\n\nThe White Whale is here. Its mist sickens the mind, and anyone killed by its bursts of annihilating mist will be forgotten by the world. When it's badly hurt it splits off two mist clones and climbs out of reach: destroy the clones and the whale comes back within range.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_WhiteWhale</kind></li></modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_GreatRabbitArrives</defName>
+    <label>the Great Rabbit</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.15</baseChance>
+    <minThreatPoints>900</minThreatPoints>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>45</minRefireDays>
+    <letterLabel>The Great Rabbit</letterLabel>
+    <letterText>White rabbits, a dozen of them, coming from the side where the mana is strongest. Then more.\n\nThe Great Rabbit is one hunger split into a horde. Each rabbit is weak, but they keep splitting, they multiply on the dead, and their bite takes off hands. Kill every last one, fast, or there won't be anything left to save.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_GreatRabbit</kind><count>12</count><nearSensitive>true</nearSensitive></li></modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_BlackSerpentArrives</defName>
+    <label>the Black Serpent</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.07</baseChance>
+    <minThreatPoints>3000</minThreatPoints>
+    <earliestDay>60</earliestDay>
+    <minRefireDays>90</minRefireDays>
+    <letterLabel>The Black Serpent</letterLabel>
+    <letterText>The plants at the edge of the map are rotting where they stand.\n\nThe Black Serpent is here, the worst of the Great Witchbeasts. Touching it, or being touched by it, means catching a hundred plagues at once, and nothing but dragon's blood protects against them. Every cell it crosses is cursed. Kill it from range if you can. Blunt weapons barely affect it.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_BlackSerpent</kind></li></modExtensions>
+  </IncidentDef>
+
+</Defs>

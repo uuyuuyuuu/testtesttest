@@ -1,0 +1,1663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Generated: Divine Protections. Never rolled as normal traits; given at birth by DivineProtections.Roll. -->
+
+  <TraitDef>
+    <defName>RZ_DP_Evaluation</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Evaluation</label>
+        <description>{PAWN_nameDef} can tell good from bad at a glance, and judge the exact condition and quality of whatever is in front of {PAWN_objective}. {PAWN_pronoun} trades well for it.</description>
+        <statOffsets><TradePriceImprovement>0.1</TradePriceImprovement></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Reminiscence</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Reminiscence</label>
+        <description>{PAWN_nameDef} can read the memories held in objects. Each thing tells its story once, and what {PAWN_pronoun} learns becomes research. Mind-focused: using it brings headaches.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_Reminisce</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Mindspeak</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Mindspeak</label>
+        <description>Once a day, {PAWN_nameDef} can speak straight into one person's mind, however far away they are. The words lift their mood for a day.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_Mindspeak</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_EarthAttributes</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Earth Attributes</label>
+        <description>{PAWN_nameDef} can imbue walls and other buildings with the earth's attributes. An imbued building takes half damage, permanently.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks><abilities><li>RZ_DPA_ImbueWall</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Durability</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Durability</label>
+        <description>Whatever {PAWN_nameDef} wears holds together far better than it should: worn apparel slowly repairs itself, as long as {PAWN_pronoun} hasn't run out of mana.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Water</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Water</label>
+        <description>{PAWN_nameDef} has a gift for healing. {PAWN_possessive} healing magic is twice as strong, and if {PAWN_pronoun} can cast at all, {PAWN_possessive} Gate has the water element. Better at tending wounds too. Like Ferris, {PAWN_pronoun} can set a body to keep healing itself long after, and reach into the body of anyone {PAWN_pronoun} has healed: to hold them still, or shut their pain off.</description>
+        <statOffsets><MedicalTendQuality>0.15</MedicalTendQuality></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks><abilities><li>RZ_DPA_PerpetualHealing</li><li>RZ_DPA_Paralyze</li><li>RZ_DPA_NullPain</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_GatheringSpirits</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Gathering Spirits</label>
+        <description>Spirits can see {PAWN_nameDef}, talk to {PAWN_objective}, and grow to like {PAWN_objective}. If {PAWN_pronoun} can cast at all, {PAWN_pronoun} can contract quasi-spirits whatever {PAWN_possessive} aptitude, with two more slots than usual.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Morale</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Morale</label>
+        <description>The better {PAWN_nameDef} feels, the stronger, faster and sharper {PAWN_pronoun} becomes. It cuts both ways: in low spirits {PAWN_pronoun} is weaker than most.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WindEvasion</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Wind Evasion</label>
+        <description>The wind carries {PAWN_nameDef}: much faster on {PAWN_possessive} feet, harder to hit in melee, and some shots just miss. The same protection every earth dragon has.</description>
+        <statOffsets><MoveSpeed>1.2</MoveSpeed><MeleeDodgeChance>15</MeleeDodgeChance></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Linguistics</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Linguistics</label>
+        <description>{PAWN_nameDef} can talk to animals, and they talk back. Taming and training come easily, and a maddened animal can sometimes be talked down. Mind-focused: too much of it brings headaches and nosebleeds.</description>
+        <statOffsets><TameAnimalChance>0.4</TameAnimalChance><TrainAnimalChance>0.4</TrainAnimalChance><AnimalGatherYield>0.2</AnimalGatherYield></statOffsets><skillGains><Animals>4</Animals></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Telepathy</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Telepathy</label>
+        <description>{PAWN_nameDef} can share thoughts with people {PAWN_pronoun} knows well. Friends nearby feel {PAWN_objective} with them, and feel a little less alone. Mind-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Mind</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FarSight</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Far-Sight</label>
+        <description>{PAWN_nameDef} can look anywhere on the map as if standing there: fog lifts, and nothing concealed in that spot stays hidden. Mind-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_FarSight</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Ambushing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Ambushing</label>
+        <description>{PAWN_nameDef} can vanish from sight. The first blow from concealment lands twice as hard. Wind Reading and Far-Sight see through it.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks><abilities><li>RZ_DPA_Conceal</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Repetition</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Repetition</label>
+        <description>In a fight, every swing {PAWN_nameDef} repeats is more refined than the last: {PAWN_pronoun} hits more often and harder the longer a melee goes on.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Adaptability</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Adaptability</label>
+        <description>{PAWN_nameDef} adapts to anything: heat, cold, sickness, poison. The same kind of harm, again and again, gets through less each time.</description>
+        <statOffsets><ComfyTemperatureMin>-15</ComfyTemperatureMin><ComfyTemperatureMax>15</ComfyTemperatureMax><ImmunityGainSpeed>0.3</ImmunityGainSpeed><ToxicResistance>0.3</ToxicResistance></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_ArrowEvasion</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Arrow Evasion</label>
+        <description>Arrows, bullets and anything else fired at {PAWN_nameDef} usually miss. Explosions, and the power of an Authority, still land.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_EarthSpirit</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Earth Spirit</label>
+        <description>The earth itself looks after {PAWN_nameDef}. Standing on natural ground, {PAWN_possessive} wounds knit visibly fast, and the earth answers {PAWN_objective}: a wall of it thrown up as a shield, or burst out in front to tear into enemies. Body-focused: heavy use wears {PAWN_objective} out, though a demi-human's body barely feels it.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks><abilities><li>RZ_DPA_EarthShield</li><li>RZ_DPA_EarthBurst</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Sun</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Sun</label>
+        <description>Under the open sky by day, {PAWN_nameDef} is half again as capable: faster, stronger, quicker at work. Body-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Isolation</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Isolation</label>
+        <description>Fighting alone, with no ally nearby, {PAWN_nameDef} grows stronger and harder to hurt the longer the fight goes on. Body-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Coercion</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Coercion</label>
+        <description>{PAWN_nameDef}'s words can carry a force nobody can refuse: a spoken command makes someone drop their weapon and stand still. Mind-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_Coerce</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Trisection</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Trisection</label>
+        <description>Shared between siblings: when one of them is hurt, the others nearby who share it take a third each. It can turn a death blow into three bruises. Siblings are born with it together.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WindReading</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Wind Reading</label>
+        <description>{PAWN_nameDef} can see the wind, and the wind every person gives off: every lie, every intent behind words, is plain to {PAWN_objective}. {PAWN_pronoun} negotiates and persuades far better than most, can't be captivated by a face, nothing hidden nearby stays hidden from {PAWN_objective}, and reading an opponent's wind sharpens {PAWN_possessive} swordsmanship. {PAWN_pronoun} can read anyone's wind on purpose, and if {PAWN_pronoun} casts wind magic, cut with it: One Blow, One Hundred Felled.
+
+Only one person in the world holds it at a time.</description>
+        <statOffsets><SocialImpact>0.35</SocialImpact><NegotiationAbility>0.35</NegotiationAbility><TradePriceImprovement>0.08</TradePriceImprovement><MeleeHitChance>3</MeleeHitChance><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>true</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_ReadWind</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Phoenix</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Phoenix</label>
+        <description>Once in {PAWN_possessive} life, when {PAWN_nameDef} dies, {PAWN_pronoun} will rise again a few seconds later, whole, in a burst of flame.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_DeathGod</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Death God</label>
+        <description>Wounds {PAWN_nameDef} deals with a blade don't heal on their own and bleed more. The mark fades after ten days.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_DemonManipulation</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Demon Manipulation</label>
+        <description>Witchbeasts won't go through with an attack on {PAWN_nameDef}, and {PAWN_pronoun} can make up to three of them {PAWN_possessive} own. The Great Witchbeasts don't answer to it.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DemonManipulation</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Indomitability</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Indomitability</label>
+        <description>It wakes at the moment of death: {PAWN_nameDef} gets back up almost at once, feeling no pain for a while. It needs about twenty days before it can do it again.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_MindChanging</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Mind-Changing</label>
+        <description>{PAWN_nameDef} can change someone's mind outright: a captive decides to join, an enemy loses the will to fight, a breakdown simply ends. Nations have fallen to this protection. Heavily mind-focused, and only every few days.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_MindChange</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_SwordSaint</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Sword Saint</label>
+        <description>Only one person in the world holds the Sword Saint's protection, and it is {PAWN_nameDef}. {PAWN_pronoun} fights with a blade as no one else can, dodges almost everything aimed at {PAWN_objective}, and hits harder than anyone. When {PAWN_pronoun} dies, it leaves {PAWN_objective} for someone else, blood family first.</description>
+        <statOffsets><MeleeDodgeChance>20</MeleeDodgeChance><MeleeHitChance>10</MeleeHitChance><ShootingAccuracyPawn>6</ShootingAccuracyPawn></statOffsets><statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor></statFactors><skillGains><Melee>10</Melee><Shooting>3</Shooting></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>4</tier><unique>true</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Usurpation</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Usurpation</label>
+        <description>Only one person holds it: the power to tear another person's Divine Protection out of them and keep it. The victim must be helpless.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>4</tier><unique>true</unique><burden>Mind</burden><ticks>false</ticks><abilities><li>RZ_DPA_Usurp</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_PhoenixNext</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Phoenix: Next</label>
+        <description>Whenever {PAWN_nameDef} dies, {PAWN_pronoun} rises again moments later. The protection is used up, but the world keeps granting it anew ("Next Next") after about two months.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_ArrowStriking</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Arrow Striking</label>
+        <description>Whatever {PAWN_nameDef} shoots at, {PAWN_pronoun} hits. Against someone with Arrow Evasion, the two cancel each other out.</description>
+        <statOffsets><ShootingAccuracyPawn>20</ShootingAccuracyPawn></statOffsets><statFactors><AimingDelayFactor>0.8</AimingDelayFactor></statFactors>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_AntiMalignance</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Anti-Malignance</label>
+        <description>Magic can't buff or curse {PAWN_nameDef}: no spell's blessing or hex takes hold, no Wolgarm curse, no Death God's mark, and the White Whale's mist and Od Lagna's blind spot pass over {PAWN_objective}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FireAvoidance</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fire Avoidance</label>
+        <description>Fire magic does only a fifth of its damage to {PAWN_nameDef}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WindAbsorption</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Wind Absorption</label>
+        <description>{PAWN_nameDef} absorbs wind magic: only a fifth of it lands, and if {PAWN_pronoun} has a Gate, the rest feeds {PAWN_possessive} mana.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_MudSlippage</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Mud Slippage</label>
+        <description>Earth magic does only a fifth of its damage to {PAWN_nameDef}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WaterDrainage</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Water Drainage</label>
+        <description>{PAWN_nameDef} reflects water magic: four fifths of it goes back at whoever cast it.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WaterAvoidance</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Water Avoidance</label>
+        <description>Water magic does half damage to {PAWN_nameDef}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_DarknessNullification</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Darkness Nullification</label>
+        <description>Yin magic does only a fifth of its damage to {PAWN_nameDef}, and Shamak's darkness usually fails to take hold.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_LightDisentanglement</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Light Disentanglement</label>
+        <description>When Yang or water healing reaches {PAWN_nameDef}, most of it passes on through {PAWN_objective} to another wounded ally nearby.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_SwiftRunning</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Swift Running</label>
+        <description>{PAWN_nameDef} runs unusually fast.</description>
+        <statOffsets><MoveSpeed>1.6</MoveSpeed></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Initiative</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Initiative</label>
+        <description>{PAWN_nameDef}'s first blow on any opponent always counts for more, and {PAWN_pronoun} is never taken by surprise: no ambush or blow to the vitals catches {PAWN_objective} off guard.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FirstSight</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of First Sight</label>
+        <description>{PAWN_nameDef} instinctively knows how to dodge anything the first time it comes at {PAWN_objective}: the first attack from every new opponent misses, as long as {PAWN_pronoun} is able to move.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_SecondComing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Second Coming</label>
+        <description>Anything that has hit {PAWN_nameDef} twice, {PAWN_pronoun} answers with far greater speed: most further attacks from that opponent miss.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_TearySkies</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Teary Skies</label>
+        <description>Under rain, {PAWN_nameDef} grows stronger and faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_BlueSkies</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Blue Skies</label>
+        <description>Under clear blue skies, {PAWN_nameDef} grows stronger and faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_NightSkies</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Night Skies</label>
+        <description>Under the night sky, {PAWN_nameDef} grows stronger and faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_NewSkies</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of New Skies</label>
+        <description>Under the morning sky, {PAWN_nameDef} grows stronger and faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Handling</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Handling</label>
+        <description>{PAWN_nameDef} knows how to use, and master, anything {PAWN_pronoun} picks up.</description>
+        <statOffsets><MeleeHitChance>5</MeleeHitChance><ShootingAccuracyPawn>5</ShootingAccuracyPawn></statOffsets><skillGains><Crafting>3</Crafting></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_UnarmedCombat</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Unarmed Combat</label>
+        <description>With bare hands, {PAWN_nameDef} hits twice as hard as anyone else, and rarely misses.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WeaponGod</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Weapon God</label>
+        <description>{PAWN_nameDef} wields every weapon there is like a master.</description>
+        <statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>8</ShootingAccuracyPawn></statOffsets><skillGains><Melee>6</Melee><Shooting>6</Shooting></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>3</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Lakes</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Lakes</label>
+        <description>{PAWN_nameDef} can choose to walk on water: shallow water doesn't slow {PAWN_objective} at all.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Fog</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fog</label>
+        <description>Fog never blocks {PAWN_nameDef}'s view: {PAWN_pronoun} aims as if the air were clear.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_LightningCloud</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Lightning Cloud</label>
+        <description>Lightning never strikes {PAWN_nameDef} (though it can still hit whatever is near {PAWN_objective}).</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_AirDashing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Air Dashing</label>
+        <description>{PAWN_nameDef} can kick off the air itself and fly to a spot. Body-focused.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>Body</burden><ticks>false</ticks><abilities><li>RZ_DPA_AirDash</li></abilities></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Fireplay</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fireplay</label>
+        <description>Explosions do less than a third of their damage to {PAWN_nameDef}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Waterplay</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Waterplay</label>
+        <description>Water magic does half damage to {PAWN_nameDef}.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Nightmares</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Nightmares</label>
+        <description>{PAWN_nameDef} is unusually hard to break: mental contamination such as the White Whale's mist doesn't touch {PAWN_objective}, and {PAWN_pronoun} breaks down less easily. It can't stand against an Authority.</description>
+        <statOffsets><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Sunburn</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Sunburn</label>
+        <description>{PAWN_nameDef} can't be burned, by any fire, at all. (An Authority's black flames are another matter.)</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_BallBalancing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Ball Balancing</label>
+        <description>{PAWN_nameDef} can handle anything round, even fireballs and other bolts of magic: most magic projectiles aimed at {PAWN_objective} are simply turned aside.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_SheddingBlood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Shedding Blood</label>
+        <description>The more {PAWN_nameDef} bleeds, the stronger {PAWN_pronoun} gets.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>Body</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Drafts</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Drafts</label>
+        <description>{PAWN_nameDef} always knows where the way out is: when badly hurt, {PAWN_pronoun} runs far faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Detoxification</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Detoxification</label>
+        <description>Drugs and poisons barely touch {PAWN_nameDef}: no overdoses, no hangovers, no addictions, and little toxic buildup.</description>
+        <statOffsets><ToxicResistance>0.5</ToxicResistance></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Panacea</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Panacea</label>
+        <description>{PAWN_nameDef} never catches a disease.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>2</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_ChildOfWind</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Child of Wind</label>
+        <description>{PAWN_nameDef} rarely gets sick: most diseases never take hold.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FlavorKing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of the Flavor King</label>
+        <description>Whatever {PAWN_nameDef} cooks, however {PAWN_pronoun} cooks it, it comes out delicious, and never makes anyone sick.</description>
+        <statOffsets><CookSpeed>0.3</CookSpeed></statOffsets><statFactors><FoodPoisonChance>0</FoodPoisonChance></statFactors><skillGains><Cooking>8</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_RoastedFood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Roasted Food</label>
+        <description>{PAWN_nameDef} roasts anything to perfection.</description>
+        <statOffsets><CookSpeed>0.1</CookSpeed></statOffsets><skillGains><Cooking>3</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_BoiledFood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Boiled Food</label>
+        <description>{PAWN_nameDef} has a supreme touch with boiled food.</description>
+        <statOffsets><CookSpeed>0.1</CookSpeed></statOffsets><skillGains><Cooking>3</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_SteamedFood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Steamed Food</label>
+        <description>{PAWN_nameDef} has a supreme touch with steamed food.</description>
+        <statOffsets><CookSpeed>0.1</CookSpeed></statOffsets><skillGains><Cooking>3</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FriedFood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fried Food</label>
+        <description>{PAWN_nameDef} excels at frying.</description>
+        <statOffsets><CookSpeed>0.1</CookSpeed></statOffsets><skillGains><Cooking>3</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_BakingFood</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Baking Food</label>
+        <description>Something to do with {PAWN_nameDef}'s gift for baking.</description>
+        <statOffsets><CookSpeed>0.1</CookSpeed></statOffsets><skillGains><Cooking>3</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_FreshSashimi</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fresh Sashimi</label>
+        <description>Something to do with {PAWN_nameDef}'s way with raw fish.</description>
+        <statOffsets><CookSpeed>0.05</CookSpeed></statOffsets><skillGains><Cooking>2</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Plating</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Plating</label>
+        <description>Whatever {PAWN_nameDef} serves looks wonderful on the plate.</description>
+        <statOffsets><CookSpeed>0.05</CookSpeed></statOffsets><skillGains><Cooking>2</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_PhotoRealism</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Photo-Realism</label>
+        <description>{PAWN_nameDef}'s paintings and drawings could be mistaken for the real thing.</description>
+        <skillGains><Artistic>8</Artistic></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Fashion</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Fashion</label>
+        <description>{PAWN_nameDef} is a natural clothing designer and can mend any hole in moments.</description>
+        <skillGains><Crafting>4</Crafting></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Hairdressing</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Hairdressing</label>
+        <description>{PAWN_nameDef} is a charismatic hairdresser.</description>
+        <statOffsets><SocialImpact>0.05</SocialImpact></statOffsets><skillGains><Social>3</Social></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Instruction</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Instruction</label>
+        <description>Anyone of {PAWN_possessive} faction learning near {PAWN_nameDef} learns faster.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Training</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Training</label>
+        <description>{PAWN_nameDef} has a keen insight into training, {PAWN_possessive} own and others': {PAWN_pronoun} learns faster and trains animals better.</description>
+        <statOffsets><GlobalLearningFactor>0.3</GlobalLearningFactor><TrainAnimalChance>0.2</TrainAnimalChance></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Gardening</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Gardening</label>
+        <description>Gardening comes easily to {PAWN_nameDef}.</description>
+        <statOffsets><PlantWorkSpeed>0.3</PlantWorkSpeed><PlantHarvestYield>0.1</PlantHarvestYield></statOffsets><skillGains><Plants>4</Plants></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Vegetation</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Vegetation</label>
+        <description>Plants near {PAWN_nameDef} grow with new life.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>1</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Sandplay</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Sandplay</label>
+        <description>Sand doesn't slow {PAWN_nameDef} down.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Laundry</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Laundry</label>
+        <description>{PAWN_nameDef} can wash anything clean, even clothes soaked in a dead man's blood: worn clothes never count as taken from a corpse.</description>
+        
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>true</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Arithmetic</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Arithmetic</label>
+        <description>{PAWN_nameDef} works through hard sums in {PAWN_possessive} head.</description>
+        <statOffsets><ResearchSpeed>0.1</ResearchSpeed></statOffsets><skillGains><Intellectual>3</Intellectual></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Makeup</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Makeup</label>
+        <description>With makeup, {PAWN_nameDef} can look like a different person.</description>
+        <statOffsets><PawnBeauty>1</PawnBeauty></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Shoelaces</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Shoelaces</label>
+        <description>{PAWN_possessive} shoelaces never come undone.</description>
+        <statOffsets><MoveSpeed>0.15</MoveSpeed></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_WearingLayers</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Wearing Layers</label>
+        <description>{PAWN_nameDef} always knows exactly how to layer up.</description>
+        <statOffsets><ComfyTemperatureMin>-8</ComfyTemperatureMin></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_TeaCeremonies</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Tea Ceremonies</label>
+        <description>{PAWN_nameDef} performs the tea ceremony flawlessly.</description>
+        <skillGains><Social>2</Social></skillGains>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_DP_Doubt</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Doubt</label>
+        <description>{PAWN_nameDef} can tell when someone has an ulterior motive. Or so {PAWN_pronoun} claims.</description>
+        <statOffsets><NegotiationAbility>0.1</NegotiationAbility></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DPTicker</defName>
+    <label>divine protection</label>
+    <description>Keeps time for a Divine Protection.</description><hediffClass>ReZeroAuthorities.Hediff_DPTicker</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_EarthSpiritBlessing</defName>
+    <label>earth spirit</label>
+    <description>The earth knits this body back together.</description><hediffClass>ReZeroAuthorities.Hediff_EarthSpirit</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PhoenixSpent</defName>
+    <label>phoenix spent</label>
+    <description>The Phoenix's protection has already brought this person back once. It won't again.</description>
+    <defaultLabelColor>(230, 140, 80)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_IndomitableSpent</defName>
+    <label>indomitability resting</label>
+    <description>Indomitability brought this person back recently. It won't again until it has rested.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Indomitable</defName>
+    <label>indomitable</label>
+    <description>Just got back up from death. Feels no pain, and is hard to put down again.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0</painFactor><statFactors><IncomingDamageFactor>0.7</IncomingDamageFactor><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DeathGodMark</defName>
+    <label>Death God's wound</label>
+    <description>Cut by someone with the Death God's protection. Wounds won't heal on their own and bleed more, until the mark fades.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 40, 50)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><naturalHealingFactor>0</naturalHealingFactor><totalBleedFactor>1.5</totalBleedFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DemonControlled</defName>
+    <label>under Demon Manipulation</label>
+    <description>Bound to someone with the divine protection of Demon Manipulation. If they die, it goes wild again.</description><hediffClass>ReZeroAuthorities.Hediff_DemonControlled</hediffClass>
+    <defaultLabelColor>(150, 90, 170)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BlindSpot</defName>
+    <label>in Od Lagna's blind spot</label>
+    <description>Cut off from Od Lagna's sight. Divine Protections don't work here.</description>
+    <defaultLabelColor>(120, 110, 150)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BurdenBody</defName>
+    <label>protection's strain</label>
+    <description>A body-focused Divine Protection asks a lot of the body. It needs a rest. A sturdy body bears it better, and healing magic eases it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 170, 110)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>1.2</recoveryPerDay></li></comps>
+    <stages>
+      <li><label>slight</label></li>
+      <li><minSeverity>0.3</minSeverity><label>strained</label><capMods><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>exhausted</label><painOffset>0.1</painOffset><capMods><li><capacity>Moving</capacity><offset>-0.25</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BurdenMind</defName>
+    <label>protection's overload</label>
+    <description>A mind-focused Divine Protection can overload the brain: fatigue, headaches, nosebleeds. Healing magic eases it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 170, 110)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>1.2</recoveryPerDay></li></comps>
+    <stages>
+      <li><label>slight</label></li>
+      <li><minSeverity>0.3</minSeverity><label>headache</label><painOffset>0.08</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.6</minSeverity><label>nosebleeds</label><painOffset>0.18</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_SunActive</defName>
+    <label>under the sun</label>
+    <description>The Sun's protection: half again as capable under the open sky.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statFactors><MoveSpeed>1.25</MoveSpeed><WorkSpeedGlobal>1.5</WorkSpeedGlobal><MeleeDamageFactor>1.5</MeleeDamageFactor></statFactors><statOffsets><ShootingAccuracyPawn>5</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_MoraleHigh</defName>
+    <label>high morale</label>
+    <description>Spirits are high, and the body follows.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statFactors><MoveSpeed>1.15</MoveSpeed><WorkSpeedGlobal>1.15</WorkSpeedGlobal><MeleeDamageFactor>1.15</MeleeDamageFactor></statFactors><capMods><li><capacity>Sight</capacity><offset>0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_MoraleLow</defName>
+    <label>low morale</label>
+    <description>Low spirits drag the body down with them.</description>
+    <defaultLabelColor>(150, 130, 110)</defaultLabelColor>
+    <stages><li><statFactors><MoveSpeed>0.85</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal><MeleeDamageFactor>0.85</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_IsolationActive</defName>
+    <label>alone in battle</label>
+    <description>Fighting alone, and growing stronger for it.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages><li><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor></statFactors></li><li><minSeverity>0.5</minSeverity><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors><statOffsets><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li><li><minSeverity>0.95</minSeverity><statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors><statOffsets><ShootingAccuracyPawn>8</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_RepetitionFlow</defName>
+    <label>refined movements</label>
+    <description>Every repeated movement in this fight is sharper than the last.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="ReZeroAuthorities.HediffCompProperties_StrainRecovery"><recoveryPerDay>6</recoveryPerDay></li></comps>
+    <stages><li><statOffsets><MeleeHitChance>4</MeleeHitChance></statOffsets></li><li><minSeverity>0.35</minSeverity><statOffsets><MeleeHitChance>10</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor></statFactors></li><li><minSeverity>0.75</minSeverity><statOffsets><MeleeHitChance>18</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_Adapted</defName>
+    <label>adapted</label>
+    <description>Getting used to what keeps hurting them.</description><hediffClass>ReZeroAuthorities.Hediff_Adapted</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_Concealed</defName>
+    <label>concealed</label>
+    <description>Vanished from sight. The first blow from here lands twice as hard.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_TelepathicCompany</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>heard their thoughts</label><description>Their thoughts reached me without a word spoken.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_WordsFromAfar</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>words from afar</label><description>Their voice, straight into my mind, from wherever they are.</description><baseMoodEffect>8</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Reminisce</defName>
+    <label>Reminiscence</label>
+    <description>Touch an object or a body and read the memories it holds. Each thing tells its story once, and what you learn becomes research.</description>
+    <iconPath>ReZero/Spells/DP_Reminisce</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetItems>true</canTargetItems><canTargetCorpses>true</canTargetCorpses><canTargetPawns>false</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_Reminisce</compClass><burden>0.15</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Mindspeak</defName>
+    <label>Mindspeak</label>
+    <description>Speak straight into someone's mind, however far away. Once a day.</description>
+    <iconPath>ReZero/Spells/DP_Mindspeak</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>99.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_Mindspeak</compClass><burden>0.1</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_ImbueWall</defName>
+    <label>Imbue: Earth Attributes</label>
+    <description>Imbue one of your buildings with the earth's attributes: it's fully repaired and takes half damage from now on.</description>
+    <iconPath>ReZero/Spells/DP_ImbueWall</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_ImbueWall</compClass><burden>0.08</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_FarSight</defName>
+    <label>Far-Sight</label>
+    <description>Look at any spot on the map as if standing there: fog lifts within 10 cells, and anything concealed there is revealed.</description>
+    <iconPath>ReZero/Spells/DP_FarSight</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>99.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_FarSight</compClass><burden>0.25</burden><burdenKind>Mind</burdenKind><radius>10</radius></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Conceal</defName>
+    <label>Ambush</label>
+    <description>Vanish from sight for 20 seconds. The first blow from concealment lands twice as hard. Can't be used with an enemy who has Wind Reading or Far-Sight nearby.</description>
+    <iconPath>ReZero/Spells/DP_Conceal</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_Conceal</compClass><burden>0.1</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Coerce</defName>
+    <label>Coercion</label>
+    <description>A command nobody can refuse: they drop their weapon and stand still for a few seconds.</description>
+    <iconPath>ReZero/Spells/DP_Coerce</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_Coerce</compClass><burden>0.3</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_MindChange</defName>
+    <label>Mind-Changing</label>
+    <description>Change someone's mind: a prisoner of yours joins you, an enemy flees, a breakdown ends. Every three days.</description>
+    <iconPath>ReZero/Spells/DP_MindChange</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_MindChange</compClass><burden>0.5</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_Usurp</defName>
+    <label>Usurpation</label>
+    <description>Tear a Divine Protection out of someone helpless (downed, or your prisoner) and keep it. Every five days.</description>
+    <iconPath>ReZero/Spells/DP_Usurp</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_Usurp</compClass><burden>0.3</burden><burdenKind>Mind</burdenKind></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DemonManipulation</defName>
+    <label>Demon Manipulation</label>
+    <description>Bend a witchbeast to your will. It joins your side for as long as you live. Up to three at once. The Great Witchbeasts can't be controlled.</description>
+    <iconPath>ReZero/Spells/DemonManipulation</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DemonManipulation"><maxControlled>3</maxControlled></li></comps>
+  </AbilityDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PhoenixNextSpent</defName>
+    <label>phoenix: next (waiting)</label>
+    <description>The Phoenix's protection was used. The world will grant it again, "Next", in time.</description>
+    <defaultLabelColor>(230, 140, 80)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DPMemory</defName>
+    <label>foresight</label>
+    <description>Remembers who has attacked them before.</description><hediffClass>ReZeroAuthorities.Hediff_DPMemory</hediffClass>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_SkyBlessing</defName>
+    <label>blessed by the sky</label>
+    <description>Under the sky their protection favors: stronger and faster.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statFactors><MoveSpeed>1.2</MoveSpeed><WorkSpeedGlobal>1.3</WorkSpeedGlobal><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors><statOffsets><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_UnarmedActive</defName>
+    <label>bare-handed</label>
+    <description>Fighting with bare hands, as their protection likes it.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statFactors><MeleeDamageFactor>2</MeleeDamageFactor></statFactors><statOffsets><MeleeHitChance>10</MeleeHitChance><MeleeDodgeChance>5</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_BloodFury</defName>
+    <label>shedding blood</label>
+    <description>The more blood shed, the stronger they get.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages><li><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor></statFactors></li><li><minSeverity>0.25</minSeverity><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor><MoveSpeed>1.1</MoveSpeed></statFactors></li><li><minSeverity>0.5</minSeverity><painFactor>0.6</painFactor><statFactors><MeleeDamageFactor>1.45</MeleeDamageFactor><MoveSpeed>1.2</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_EscapeRoute</defName>
+    <label>sees the way out</label>
+    <description>Badly hurt, and knows exactly where to run.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statOffsets><MoveSpeed>1.2</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_SureFooted</defName>
+    <label>sure-footed</label>
+    <description>Water or sand doesn't slow them.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statOffsets><MoveSpeed>1.5</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_FogSight</defName>
+    <label>sees through fog</label>
+    <description>Fog doesn't block their view.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <stages><li><statOffsets><ShootingAccuracyPawn>8</ShootingAccuracyPawn></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_DP_Instructed</defName>
+    <label>well taught</label>
+    <description>Learning beside someone with the protection of Instruction.</description>
+    <defaultLabelColor>(230, 200, 120)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><GlobalLearningFactor>1.25</GlobalLearningFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DPA_AirDash</defName>
+    <label>Air Dash</label>
+    <description>Kick off the air itself and fly to a spot within range.</description>
+    <iconPath>ReZero/Spells/DP_AirDash</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DP"><compClass>ReZeroAuthorities.CompAbilityEffect_AirDash</compClass><burden>0.1</burden><burdenKind>Body</burdenKind></li></comps>
+  </AbilityDef>
+
+</Defs>

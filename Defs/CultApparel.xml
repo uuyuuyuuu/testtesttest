@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_CultRobe</defName>
+    <label>Witch Cult robe</label>
+    <description>The long black robe of the Witch Cult: floor length, a short capelet over the shoulders, red stitching along its edges and at the cuffs, a red medallion on a cord. Warm, and it hides whatever its wearer has on under it.</description>
+    <graphicData>
+      <texPath>Things/ReZero/Apparel/CultRobe/CultRobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList><Cloth>80</Cloth></costList>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>1.6</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>16</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Neck</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/CultRobe/CultRobe</wornGraphicPath>
+      <layers><li>Shell</li></layers>
+      <tags><li>RZ_WitchCult</li></tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RZ_Apparel_CultHood</defName>
+    <label>Witch Cult hood</label>
+    <description>A tall pointed hood that covers the whole head and face, with narrow slits for the eyes and the cult's mark on the brow. Nobody can tell who is under it, and people don't like talking to it.</description>
+    <graphicData>
+      <texPath>Things/ReZero/Apparel/CultHood/CultHood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList><Cloth>25</Cloth></costList>
+    <statBases>
+      <WorkToMake>1800</WorkToMake>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>0.3</Mass>
+      <Flammability>1</Flammability>
+      <Insulation_Cold>5</Insulation_Cold>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>-0.15</SocialImpact>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>FullHead</li></bodyPartGroups>
+      <wornGraphicPath>Things/ReZero/Apparel/CultHood/CultHood</wornGraphicPath>
+      <layers><li>Overhead</li></layers>
+      <tags><li>RZ_WitchCult</li></tags>
+      <renderSkipFlags><li>Hair</li><li>Beard</li></renderSkipFlags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+  </ThingDef>
+
+</Defs>

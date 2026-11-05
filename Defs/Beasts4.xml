@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Elgina ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_Elgina</defName>
+    <label>elgina</label>
+    <description>A snake witchbeast of Vollachia's Buddheim Jungle: ten metres long, green-scaled, its body as thick as a bundle of logs. Its venom easily kills a grown man, and its tail can kill with a mere graze. It sees heat through a pit organ, so nothing warm stays hidden from it. ("El" means giant; Subaru supposes "gina" means snake.)</description>
+    <statBases>
+      <MoveSpeed>3.8</MoveSpeed>
+      <MarketValue>900</MarketValue>
+      <ComfyTemperatureMin>5</ComfyTemperatureMin>
+      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>venomous fangs</label><capacities><li>ToxicBite</li></capacities><power>20</power><cooldownTime>2</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>32</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.35</armorPenetration></li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <baseBodySize>3.5</baseBodySize>
+      <baseHealthScale>3</baseHealthScale>
+      <baseHungerRate>0.5</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>2.5</maxPreyBodySize>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnDamageChance>0.8</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>elgina meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TropicalRainforest>0.025</TropicalRainforest>
+        <TropicalSwamp>0.02</TropicalSwamp>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PitOrgan" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Elgina</defName>
+    <label>elgina</label>
+    <race>RZ_Elgina</race>
+    <combatPower>220</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/Elgina</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.6</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <HediffDef>
+    <defName>RZ_ElginaVenom</defName>
+    <label>elgina venom</label>
+    <description>Venom from an Elgina's bite, enough to kill a grown man. It spreads fast unless it's treated; tended, the body can fight it off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(140, 200, 90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>8</baseTendDurationHours><severityPerDayTended>-1.4</severityPerDayTended></li>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.9</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>spreading</label><painOffset>0.15</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.5</minSeverity><label>severe</label><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li><li><capacity>Breathing</capacity><offset>-0.2</offset></li></capMods></li>
+      <li><minSeverity>0.8</minSeverity><label>deadly</label><lifeThreatening>true</lifeThreatening><painOffset>0.45</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.4</offset></li><li><capacity>Breathing</capacity><offset>-0.4</offset></li><li><capacity>BloodPumping</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= Double-headed serpent ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_DoubleSerpent</defName>
+    <label>double-headed serpent</label>
+    <description>A witchbeast snake (an Abonsconda) with a dark body as thick as a man's arm, red-slashed scales, and two heads with red eyes. The heads hunt together but strike on their own: one bites while the other waits for the opening, and taking off one head doesn't stop the other.</description>
+    <statBases>
+      <MoveSpeed>4.2</MoveSpeed>
+      <MarketValue>200</MarketValue>
+      <ComfyTemperatureMin>-5</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <MeleeDodgeChance>12</MeleeDodgeChance>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left head's fangs</label><capacities><li>ToxicBite</li></capacities><power>9</power><cooldownTime>1.1</cooldownTime></li>
+      <li><label>right head's fangs</label><capacities><li>ToxicBite</li></capacities><power>9</power><cooldownTime>1.1</cooldownTime></li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <baseBodySize>0.6</baseBodySize>
+      <baseHealthScale>1.1</baseHealthScale>
+      <baseHungerRate>0.3</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>0.6</maxPreyBodySize>
+      <lifeExpectancy>20</lifeExpectancy>
+      <manhunterOnDamageChance>0.6</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>serpent meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.04</TemperateForest>
+        <TemperateSwamp>0.05</TemperateSwamp>
+        <TropicalRainforest>0.04</TropicalRainforest>
+        <TropicalSwamp>0.04</TropicalSwamp>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_DoubleSerpent</defName>
+    <label>double-headed serpent</label>
+    <race>RZ_DoubleSerpent</race>
+    <combatPower>55</combatPower>
+    <ecoSystemWeight>0.4</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1~3</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/DoubleSerpent</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.5</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Small</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Rock pig ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_RockPig</defName>
+    <label>rock pig</label>
+    <description>A witchbeast (a Wagpig) with round red eyes and jet-black skin as thick and hard as rock. Its mouth looks big enough to swallow a giant whole, and its short, thick legs flatten almost anything they come down on. The paler belly is its weak spot: hit there, and the stone skin doesn't help it.</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+      <MarketValue>600</MarketValue>
+      <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <ArmorRating_Sharp>1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>huge maw</label><capacities><li>Bite</li></capacities><power>26</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>front left leg</label><capacities><li>Blunt</li></capacities><power>22</power><cooldownTime>2.2</cooldownTime><linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup></li>
+      <li><label>front right leg</label><capacities><li>Blunt</li></capacities><power>22</power><cooldownTime>2.2</cooldownTime><linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithHooves</body>
+      <baseBodySize>3</baseBodySize>
+      <baseHealthScale>2.6</baseHealthScale>
+      <baseHungerRate>1</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnDamageChance>0.6</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>rock pig meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes>
+        <TemperateForest>0.02</TemperateForest>
+        <AridShrubland>0.02</AridShrubland>
+        <BorealForest>0.015</BorealForest>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_RockPig</defName>
+    <label>rock pig</label>
+    <race>RZ_RockPig</race>
+    <combatPower>200</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1~2</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/RockPig</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.6</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Earth dragon: Gyrus species ================= -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_EarthDragonGyrus</defName>
+    <label>earth dragon (Gyrus)</label>
+    <description>An earth dragon of the Gyrus (or Agaress) species, bred for the desert: sandy tan hide, a frilled head, green eyes, and a build made for heat and long hauls over sand. Like every earth dragon it was born with the Divine Protection of Wind Evasion. Tenacious, and easily agitated under pressure (like Joseph). A good pack animal, easier to win over than a Diana.</description>
+    <statBases>
+      <MoveSpeed>5.6</MoveSpeed>
+      <MarketValue>800</MarketValue>
+      <ComfyTemperatureMin>-5</ComfyTemperatureMin>
+      <ComfyTemperatureMax>65</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <Wildness>0.6</Wildness>
+      <CaravanRidingSpeedFactor>1.45</CaravanRidingSpeedFactor>
+      <FilthRate>2</FilthRate>
+    </statBases>
+    <tools>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>12</power><cooldownTime>1.7</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>beak</label><capacities><li>Bite</li></capacities><power>13</power><cooldownTime>1.9</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>1.7</baseHealthScale>
+      <baseHungerRate>0.6</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <packAnimal>true</packAnimal>
+      <herdAnimal>true</herdAnimal>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnTameFailChance>0.15</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.45</manhunterOnDamageChance>
+      <trainability>Advanced</trainability>
+      <petness>0.35</petness>
+      <nuzzleMtbHours>40</nuzzleMtbHours>
+      <gestationPeriodDays>30</gestationPeriodDays>
+      <meatLabel>earth dragon meat</meatLabel>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.3</minAge></li>
+        <li><def>AnimalAdult</def><minAge>0.8</minAge></li>
+      </lifeStageAges>
+      <wildBiomes>
+        <Desert>0.03</Desert>
+        <ExtremeDesert>0.015</ExtremeDesert>
+        <AridShrubland>0.03</AridShrubland>
+      </wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tradeTags><li>AnimalUncommon</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_EarthDragonGyrus</defName>
+    <label>earth dragon (Gyrus)</label>
+    <race>RZ_EarthDragonGyrus</race>
+    <combatPower>100</combatPower>
+    <ecoSystemWeight>1</ecoSystemWeight>
+    <wildGroupSize>2~4</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Gyrus</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.2</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Gyrus</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.6</drawSize></dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/EarthDragon/Gyrus</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.8</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.2</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

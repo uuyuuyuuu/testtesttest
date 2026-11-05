@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>RZ_Shinobi</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>genin</label>
+        <degree>1</degree>
+        <description>{PAWN_nameDef} is a shinobi, of the lowest rank: genin. Only one trainee in a thousand gets this far. Swift, light on {PAWN_possessive} feet, trained to kill out of sight. A genin knows kunai, erasing {PAWN_possessive} presence, traps, and the survival technique.</description>
+        <statOffsets><MoveSpeed>0.4</MoveSpeed><MeleeDodgeChance>6</MeleeDodgeChance><MeleeHitChance>3</MeleeHitChance></statOffsets>
+      </li>
+      <li>
+        <label>chunin</label>
+        <degree>2</degree>
+        <description>{PAWN_nameDef} is a shinobi of the middle rank: chunin, one genin in a thousand. On top of a genin's techniques: exploding shuriken, fire-stone bombs, steel thread, a body hardened like steel, crossing through shadows, and interrogation.</description>
+        <statOffsets><MoveSpeed>0.8</MoveSpeed><MeleeDodgeChance>12</MeleeDodgeChance><MeleeHitChance>6</MeleeHitChance></statOffsets>
+      </li>
+      <li>
+        <label>jonin</label>
+        <degree>3</degree>
+        <description>{PAWN_nameDef} is a shinobi of the highest rank: jonin, one chunin in a thousand. Every technique below, and more: diving through the earth, a poisoned palm, pressure points, burying the dead without a trace. {PAWN_pronoun} misdirects every blow, turns a fifth of the blows aimed at {PAWN_objective} back into the one who threw them, and {PAWN_possessive} kunai fly unseen.</description>
+        <statOffsets><MoveSpeed>1.4</MoveSpeed><MeleeDodgeChance>20</MeleeDodgeChance><MeleeHitChance>10</MeleeHitChance><PainShockThreshold>0.2</PainShockThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_InfantilizationArt</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Infantilization</label>
+        <description>{PAWN_nameDef} knows the rarest shinobi technique of all: with a touch {PAWN_pronoun} alters a person's Od, and their body goes back to a child's. The mind follows it down, slowly. {PAWN_pronoun} can undo it too.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_PresenceErased</defName>
+    <label>presence erased</label>
+    <description>Nobody notices them, not even a curse that reaches everyone nearby. The first blow out of nowhere lands three to five times over. It ends the moment they attack (a jonin's kunai excepted).</description>
+    <hediffClass>ReZeroAuthorities.Hediff_PresenceErased</hediffClass>
+    <defaultLabelColor>(150, 150, 170)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility"><visibleToPlayer>true</visibleToPlayer></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SteelBody</defName>
+    <label>steel body</label>
+    <description>A shinobi technique hardening the body to the calibre of steel. Slower, for a while.</description>
+    <defaultLabelColor>(190, 195, 205)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><ArmorRating_Sharp>0.6</ArmorRating_Sharp><ArmorRating_Blunt>0.4</ArmorRating_Blunt><MoveSpeed>-0.4</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ShinobiPoison</defName>
+    <label>shinobi poison</label>
+    <description>A poison left in a handprint. The flesh bleeds, steams and burns down to the bone, and it spreads. Tending holds it back; left alone, it kills.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ShinobiPoison</hediffClass>
+    <defaultLabelColor>(200, 220, 140)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <initialSeverity>0.05</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration"><baseTendDurationHours>12</baseTendDurationHours><severityPerDayTended>-1.2</severityPerDayTended></li>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>1.2</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>steaming</label><painOffset>0.2</painOffset></li>
+      <li><minSeverity>0.4</minSeverity><label>burning to the bone</label><painOffset>0.4</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>spreading</label><painOffset>0.6</painOffset><lifeThreatening>true</lifeThreatening><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PressurePoint</defName>
+    <label>pressure point struck</label>
+    <description>A shinobi struck exactly the right place. Out cold for a few hours, unharmed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>6000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SurvivalTechnique</defName>
+    <label>survival technique</label>
+    <description>The will to live sent straight to the muscles and organs: bleeding closed off, pain held down.</description>
+    <defaultLabelColor>(190, 190, 205)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0.3</painFactor><totalBleedFactor>0.3</totalBleedFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Infantilized</defName>
+    <label>infantilized</label>
+    <description>A shinobi technique forced this body back into a child's. The mind is following it down, slowly. Only someone with the same technique can undo it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Infantilized</hediffClass>
+    <defaultLabelColor>(230, 210, 170)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>a child's body</label><statFactors><GlobalLearningFactor>0.8</GlobalLearningFactor></statFactors></li>
+      <li><minSeverity>0.3</minSeverity><label>mind slipping</label><statFactors><GlobalLearningFactor>0.6</GlobalLearningFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.7</minSeverity><label>a child's mind</label><statFactors><GlobalLearningFactor>0.4</GlobalLearningFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ShinobiTraining</defName>
+    <label>shinobi training</label>
+    <description>The brutal training that makes a shinobi: five days pushing body and mind to extremes. Most don't come out the other side as one.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ShinobiTraining</hediffClass>
+    <defaultLabelColor>(170, 170, 190)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><painOffset>0.2</painOffset><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods><hungerRateFactor>1.5</hungerRateFactor></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_Interrogated</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>interrogated by a shinobi</label><description>They knew exactly where to press.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_AteRationBall</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>ate a ration ball</label><description>Everything a body needs for a day, and it tastes like it.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShinobiKunai</defName>
+    <label>Kunai</label>
+    <description>Throw kunai: two from a genin, three from a chunin, four from a jonin, whose throws nobody sees (they don't break a hidden presence).</description>
+    <iconPath>ReZero/Spells/ShinobiKunai</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>280</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Kunai</art><projectile>RZ_Bolt_Kunai</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PresenceErasure</defName>
+    <label>Erase presence</label>
+    <description>Erase your presence: nobody notices you, not even a curse that reaches everyone near you. Your first blow out of nowhere lands three to five times over (by rank). It ends the moment you attack.</description>
+    <iconPath>ReZero/Spells/PresenceErasure</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>281</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Erase</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShinobiTrap</defName>
+    <label>Set a trap</label>
+    <description>Set a spike trap, instantly, wherever you stand next to.</description>
+    <iconPath>ReZero/Spells/ShinobiTrap</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>282</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Trap</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SurvivalTechnique</defName>
+    <label>Survival technique</label>
+    <description>Send the will to live straight to your muscles and organs: every bleeding wound closes off, and pain is held down for a couple of hours.</description>
+    <iconPath>ReZero/Spells/SurvivalTechnique</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>283</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Survival</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShinobiShuriken</defName>
+    <label>Exploding shuriken</label>
+    <description>Three poisoned shuriken that explode where they land, whether or not they hit.</description>
+    <iconPath>ReZero/Spells/ShinobiShuriken</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>284</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Shuriken</art><projectile>RZ_Bolt_Shuriken</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SteelBodyArt</defName>
+    <label>Steel body</label>
+    <description>Harden the body to the calibre of steel for a while: far harder to cut or break, a little slower.</description>
+    <iconPath>ReZero/Spells/SteelBody</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>285</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>SteelBody</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SteelThread</defName>
+    <label>Steel thread</label>
+    <description>Whip a steel wire out to the target: it cuts and binds everyone along its length.</description>
+    <iconPath>ReZero/Spells/SteelThread</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>286</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>SteelThread</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShadowCrossing</defName>
+    <label>Shadow crossing</label>
+    <description>Cross through the shadows to any dark place in range.</description>
+    <iconPath>ReZero/Spells/ShadowCrossing</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>287</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Shadow</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FireStoneBombs</defName>
+    <label>Fire-stone bombs</label>
+    <description>Throw compressed fire-stone bombs: two from a chunin, four from a jonin, scattering fire where they burst.</description>
+    <iconPath>ReZero/Spells/FireStoneBombs</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>288</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>22.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Bombs</art><projectile>RZ_Bolt_FireStoneBomb</projectile></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Interrogation</defName>
+    <label>Interrogation</label>
+    <description>A shinobi's interrogation of a prisoner: their resistance and will drop sharply. They won't forget it soon.</description>
+    <iconPath>ReZero/Spells/Interrogation</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>289</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Interrogate</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EarthDiving</defName>
+    <label>Earth diving</label>
+    <description>Sink into the ground and come up anywhere in range, through walls and all.</description>
+    <iconPath>ReZero/Spells/EarthDiving</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>290</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>EarthDive</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PoisonPalm</defName>
+    <label>Poisoned palm</label>
+    <description>Leave poison in a handprint. The flesh steams and burns down to the bone, and it spreads; only tending holds it back.</description>
+    <iconPath>ReZero/Spells/PoisonPalm</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>291</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>PoisonPalm</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PressurePoints</defName>
+    <label>Pressure points</label>
+    <description>Strike exactly the right place: the target is out cold for a few hours, unharmed. For when they're needed alive.</description>
+    <iconPath>ReZero/Spells/PressurePoints</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>292</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>PressurePoint</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShinobiBurial</defName>
+    <label>Burial</label>
+    <description>Tap the ground and it ripples like water: the body sinks into it, and it hardens again. Nobody will find it, or be troubled by it.</description>
+    <iconPath>ReZero/Spells/ShinobiBurial</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>293</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf><canTargetCorpses>true</canTargetCorpses><canTargetItems>true</canTargetItems></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Burial</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Infantilization</defName>
+    <label>Infantilization</label>
+    <description>A touch that alters someone's Od, and their body goes back to a child's (about ten years old). Clothes made for a grown body fall off them. The mind follows the body down, slowly. Only someone with this technique can undo it. (Needs Biotech.)</description>
+    <iconPath>ReZero/Spells/Infantilization</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>294</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>Infantilize</art></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RestoreAge</defName>
+    <label>Undo infantilization</label>
+    <description>Give someone back the age that was taken from them.</description>
+    <iconPath>ReZero/Spells/RestoreAge</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>295</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ShinobiArt"><art>RestoreAge</art></li>
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Kunai</defName>
+    <thingClass>Bullet</thingClass>
+    <label>kunai</label>
+    <graphicData><texPath>Things/ReZero/Weapons/Kunai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <projectile><damageDef>Stab</damageDef><damageAmountBase>10</damageAmountBase><speed>70</speed><armorPenetrationBase>0.35</armorPenetrationBase><stoppingPower>0.5</stoppingPower></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_Shuriken</defName>
+    <thingClass>Projectile_Explosive</thingClass>
+    <label>shuriken</label>
+    <graphicData><texPath>Things/ReZero/Weapons/Shuriken</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.5</drawSize></graphicData>
+    <projectile><damageDef>Bomb</damageDef><damageAmountBase>7</damageAmountBase><speed>55</speed><explosionRadius>1.1</explosionRadius></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Bolt_FireStoneBomb</defName>
+    <thingClass>Projectile_Explosive</thingClass>
+    <label>fire-stone bomb</label>
+    <graphicData><texPath>Things/ReZero/Weapons/FireStoneBomb</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.5</drawSize></graphicData>
+    <projectile><damageDef>Flame</damageDef><damageAmountBase>14</damageAmountBase><speed>30</speed><explosionRadius>2.2</explosionRadius><flyOverhead>true</flyOverhead></projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Kunai</defName>
+    <label>kunai</label>
+    <description>A shinobi's throwing knife from Kararagi: a short, leaf-shaped blade with a ring at the pommel. Quick in the hand.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Kunai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <costList><Steel>25</Steel></costList>
+    <statBases><WorkToMake>4000</WorkToMake><Mass>0.3</Mass><MaxHitPoints>90</MaxHitPoints></statBases>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <tools>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>12</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>10</power><cooldownTime>1.3</cooldownTime></li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_RationBall</defName>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <label>ration ball</label>
+    <description>A small ball packed with everything a body needs to keep going for a day, with no thought at all for taste. Shinobi carry them in their sleeves. It never spoils.</description>
+    <graphicData><texPath>Things/ReZero/Items/RationBall</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases><MarketValue>8</MarketValue><Mass>0.05</Mass><Nutrition>0.9</Nutrition><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>FoodMeals</li></thingCategories>
+    <ingestible>
+      <foodType>Meal</foodType>
+      <preferability>MealAwful</preferability>
+      <tasteThought>RZ_AteRationBall</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_MakeRationBall</defName>
+    <label>make ration ball</label>
+    <description>Pound raw food down into a ration ball: a day's nutrition, terrible to eat, that never spoils.</description>
+    <jobString>Making a ration ball.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <workSkill>Cooking</workSkill>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients><li><filter><categories><li>FoodRaw</li></categories></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><categories><li>FoodRaw</li></categories></fixedIngredientFilter>
+    <products><RZ_RationBall>1</RZ_RationBall></products>
+    <recipeUsers><li>FueledStove</li><li>ElectricStove</li><li>Campfire</li></recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_BookOfTechniques</defName>
+    <label>Book of Techniques</label>
+    <description>A shinobi's record of every combat technique and skill they've ever seen. Someone strong enough (melee 8, thirteen or older) can begin a shinobi's brutal training from it: five days, and most fail. A jonin who studies it may master the rarest technique written in it: Infantilization.</description>
+    <graphicData><texPath>Things/ReZero/Items/BookOfTechniques</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>2800</MarketValue><Mass>0.8</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the Book of Techniques</useLabel><useDuration>1200</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_TechniqueBook" />
+    </comps>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_ShinobiAssassins</defName>
+    <label>shinobi assassins</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_ShinobiAssassins</workerClass>
+    <baseChance>0.4</baseChance>
+    <minThreatPoints>250</minThreatPoints>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+
+</Defs>

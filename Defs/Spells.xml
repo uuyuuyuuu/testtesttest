@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Generated: spells. Known spells are granted and removed by the Gate (Mana.cs). -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Goa</defName>
+    <label>Goa</label>
+    <description>A ball of fire. The first spell any fire mage learns. (Fire magic, base rank)</description>
+    <iconPath>ReZero/Spells/Goa</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_Goa</projectile><count>1</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElGoa</defName>
+    <label>El Goa</label>
+    <description>A much larger fireball that bursts into flame around its target. (Fire magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElGoa</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.7</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ElGoa</projectile><count>1</count></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>1.5</radius><hits>1</hits><fireChance>0.3</fireChance><color>(1,0.45,0.15)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicFire</damage><amount>6~9</amount></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlGoa</defName>
+    <label>Ul Goa</label>
+    <description>A storm of fire over an area. Only hostiles are burned by the blast itself, but the fires it starts don't care. (Fire magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlGoa</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>3.5</radius><hits>1</hits><fireChance>0.4</fireChance><color>(1,0.45,0.15)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicFire</damage><amount>14~20</amount></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlGoa</defName>
+    <label>Al Goa</label>
+    <description>The highest rank of fire magic. Learned only from a grimoire. (Fire magic, Al rank)</description>
+    <iconPath>ReZero/Spells/AlGoa</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>6</radius><hits>1</hits><fireChance>0.5</fireChance><color>(1,0.45,0.15)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicFire</damage><amount>26~36</amount></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Huma</defName>
+    <label>Huma</label>
+    <description>A spike of ice that chills whoever it hits. (Water magic, base rank; fire mages can cast it too, by chilling the moisture in the air)</description>
+    <iconPath>ReZero/Spells/Huma</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_Huma</projectile><count>1</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WaterHealing</defName>
+    <label>Healing Water</label>
+    <description>Water magic closes wounds. Also eases a torn Gate a little. (Water magic, base rank)</description>
+    <iconPath>ReZero/Spells/WaterHealing</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellHeal"><heal>12</heal><radius>0</radius><gateMend>0.05</gateMend><full>false</full></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElHuma</defName>
+    <label>El Huma</label>
+    <description>A barrage of ice spears out of the hands: they punch through flesh, chill whoever they hit, and vanish a moment later. (Water magic, El rank; fire mages can cast it too, by chilling the moisture in the air)</description>
+    <iconPath>ReZero/Spells/ElHuma</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.7</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.35</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ElHuma</projectile><count>4</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlHuma</defName>
+    <label>Ul Huma</label>
+    <description>Pillars of ice burst out of the ground under every enemy in an area, one after another, smashing into them and stunning them; the rest erupt around them. (Water magic, Ul rank; fire mages can cast it too, by chilling the moisture in the air)</description>
+    <iconPath>ReZero/Spells/UlHuma</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_IcePillars"><radius>3.9</radius><count>6</count><amount>14~20</amount><armorPenetration>0.35</armorPenetration><freeze>0.25</freeze><stunTicks>60~120</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlHuma</defName>
+    <label>Al Huma</label>
+    <description>One enormous pillar of ice, dropped out of the sky on the target: whatever is under it is crushed, buildings included, and everything around it is thrown down and half frozen. Learned only from a grimoire. (Water magic, Al rank; fire mages can cast it too, by chilling the moisture in the air)</description>
+    <iconPath>ReZero/Spells/AlHuma</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_IcePillars"><fall>true</fall><radius>5.9</radius><amount>70~90</amount><armorPenetration>0.6</armorPenetration><freeze>0.6</freeze><stunTicks>240~360</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><alsoElements><li>Fire</li></alsoElements></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Fura</defName>
+    <label>Fura</label>
+    <description>A blade of wind. (Wind magic, base rank)</description>
+    <iconPath>ReZero/Spells/Fura</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_Fura</projectile><count>1</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElFura</defName>
+    <label>El Fura</label>
+    <description>Two heavy blades of wind. (Wind magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElFura</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ElFura</projectile><count>2</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlFura</defName>
+    <label>Ul Fura</label>
+    <description>A whirl of wind blades that cuts everything hostile in an area. (Wind magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlFura</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>3.5</radius><hits>3</hits><fireChance>0</fireChance><color>(0.75,1,0.8)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicWind</damage><amount>8~12</amount></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlFura</defName>
+    <label>Al Fura</label>
+    <description>A cyclone of blades. Learned only from a grimoire. (Wind magic, Al rank)</description>
+    <iconPath>ReZero/Spells/AlFura</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>6</radius><hits>3</hits><fireChance>0</fireChance><color>(0.75,1,0.8)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicWind</damage><amount>10~14</amount><stunTicks>120~180</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Dona</defName>
+    <label>Dona</label>
+    <description>A spike of stone bursts out of the ground under the target. (Earth magic, base rank)</description>
+    <iconPath>ReZero/Spells/Dona</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>0.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.6,0.48,0.32)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicEarth</damage><amount>11~15</amount><stunTicks>60~90</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElDona</defName>
+    <label>El Dona</label>
+    <description>Raise a wall of stone three cells wide, across the line from you to the spot. It crumbles after a day. (Earth magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElDona</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellWall"><wall>RZ_DonaWall</wall><length>3</length></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlDona</defName>
+    <label>Ul Dona</label>
+    <description>A field of stone spikes. (Earth magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlDona</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>3.5</radius><hits>1</hits><fireChance>0</fireChance><color>(0.6,0.48,0.32)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicEarth</damage><amount>14~20</amount><stunTicks>60~120</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlDona</defName>
+    <label>Al Dona</label>
+    <description>The ground itself heaves and tears. Learned only from a grimoire. (Earth magic, Al rank)</description>
+    <iconPath>ReZero/Spells/AlDona</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>6</radius><hits>1</hits><fireChance>0</fireChance><color>(0.6,0.48,0.32)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicEarth</damage><amount>22~30</amount><stunTicks>180~300</stunTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Shamak</defName>
+    <label>Shamak</label>
+    <description>A cloud of darkness that cuts its victims off from sight and sound for half a minute. (Yin magic, base rank)</description>
+    <iconPath>ReZero/Spells/Shamak</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>2.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.3,0.15,0.45)</color><hostileOnly>true</hostileOnly><hediff>RZ_Shamak</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Murak</defName>
+    <label>Murak</label>
+    <description>Gravity lets go. On an ally (or yourself): their weight falls away, and for two hours they move faster and carry more. On an enemy: their footing goes, and with it their guard. (Yin magic, base rank)</description>
+    <iconPath>ReZero/Spells/Murak</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Murak"><light>RZ_Murak</light></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElMinya</defName>
+    <label>El Minya</label>
+    <description>A volley of ten stakes of crystallised mana. Each bursts where it strikes into smaller stakes that fly on after anyone else nearby. (Yin magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElMinya</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_ElMinya</projectile><count>10</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlShamak</defName>
+    <label>Ul Shamak</label>
+    <description>Darkness over a wide area. (Yin magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlShamak</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>5.5</radius><hits>1</hits><fireChance>0</fireChance><color>(0.3,0.15,0.45)</color><hostileOnly>true</hostileOnly><stunTicks>60~60</stunTicks><hediff>RZ_Shamak</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_BlindSpot</defName>
+    <label>Blind Spot</label>
+    <description>Hide an area from Od Lagna's sight for an hour. Inside it, Divine Protections stop working, friend and foe alike. (Yin magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/BlindSpot</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>6</radius><hits>1</hits><fireChance>0</fireChance><color>(0.3,0.15,0.45)</color><hostileOnly>false</hostileOnly><hediff>RZ_BlindSpot</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlShamak</defName>
+    <label>Al Shamak</label>
+    <description>A forbidden darkness that swallows everyone hostile in an area into unconsciousness for an hour. Learned only from a grimoire. (Yin magic, Al rank)</description>
+    <iconPath>ReZero/Spells/AlShamak</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>4</radius><hits>1</hits><fireChance>0</fireChance><color>(0.3,0.15,0.45)</color><hostileOnly>true</hostileOnly><hediff>RZ_DarknessSleep</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YangHealing</defName>
+    <label>Yang Healing</label>
+    <description>Light that closes wounds, and mends a torn Gate. (Yang magic, base rank)</description>
+    <iconPath>ReZero/Spells/YangHealing</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>15</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellHeal"><heal>15</heal><radius>0</radius><gateMend>0.1</gateMend><full>false</full></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YangBlessing</defName>
+    <label>Yang Blessing</label>
+    <description>Strengthen someone for an hour: harder blows, tougher skin, quicker feet. (Yang magic, El rank)</description>
+    <iconPath>ReZero/Spells/YangBlessing</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_YangBlessing</hediff><humanlikeOnly>true</humanlikeOnly><strain>0</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlYangHealing</defName>
+    <label>Ul Yang Healing</label>
+    <description>Heals every ally in an area and mends their Gates. (Yang magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlYangHealing</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellHeal"><heal>20</heal><radius>4.9</radius><gateMend>0.15</gateMend><full>false</full></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlYang</defName>
+    <label>Sanctuary</label>
+    <description>Every wound and all blood loss of every ally in a wide area, gone. Learned only from a grimoire. (Yang magic, Al rank)</description>
+    <iconPath>ReZero/Spells/AlYang</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.0</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellHeal"><heal>0</heal><radius>5.9</radius><gateMend>0</gateMend><full>true</full></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManaTransfer</defName>
+    <label>Mana Transfer</label>
+    <description>Pour some of your mana into another caster's Gate. The only way a starved Gate fills.</description>
+    <iconPath>ReZero/Spells/ManaTransfer</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.0</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_ManaTransfer"><amount>0.4</amount></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>0</tier><spirit>false</spirit><anyElement>true</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CallQuasiSpirit</defName>
+    <label>Call Quasi-spirit</label>
+    <description>Contract a quasi-spirit: a small orb of one element that circles you. Each one adds a little to your mana and halves the cost of its element's spells. Your own elements answer first. Average casters can hold 3, gifted 4, prodigies 6.</description>
+    <iconPath>ReZero/Spells/CallQuasiSpirit</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3.0</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_ContractSpirit" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>0</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlClarista</defName>
+    <label>Al Clarista</label>
+    <description>Pour every quasi-spirit you have into one rainbow strike. Needs at least three. The spirits need a day's rest afterwards.</description>
+    <iconPath>ReZero/Spells/AlClarista</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>101</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.4</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_Clarista"><damagePerSpirit>11</damagePerSpirit></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+</Defs>

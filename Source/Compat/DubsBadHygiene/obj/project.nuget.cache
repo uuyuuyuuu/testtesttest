@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "zN5o9G0Mf8E=",
+  "success": true,
+  "projectFilePath": "/home/user/ReZeroAuthorities/Source/Compat/DubsBadHygiene/ReZeroDBH.csproj",
+  "expectedPackageFiles": [
+    "/root/.nuget/packages/krafs.rimworld.ref/1.7.4995-unstable/krafs.rimworld.ref.1.7.4995-unstable.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A sin is one Witch Factor. maxHolders = how many living pawns in the world may carry it at once.
+       Variants (Authorities) are the GeneDefs whose WitchFactorExtension points at this sin. -->
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Greed</defName>
+    <label>greed</label>
+    <description>The Witch Factor of Greed. Its Authorities answer a wish to keep what is yours — your body, your time, your people — unchanged and untouched.</description>
+    <maxHolders>1</maxHolders>
+    <color>(201, 162, 39)</color>
+    <order>10</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Sloth</defName>
+    <label>sloth</label>
+    <description>The Witch Factor of Sloth. Its Authorities are hands that cannot be seen, reaching where the body will not go.</description>
+    <maxHolders>1</maxHolders>
+    <color>(122, 138, 52)</color>
+    <order>20</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Gluttony</defName>
+    <label>gluttony</label>
+    <description>The Witch Factor of Gluttony. It devours names and memories. Unlike the other sins it can be split: up to three bearers may share it at once, each holding a different aspect (Gourmet, Bizarre Eating, Satiation, Devourer or Overeating).</description>
+    <maxHolders>3</maxHolders>
+    <color>(140, 32, 38)</color>
+    <order>30</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Wrath</defName>
+    <label>wrath</label>
+    <description>The Witch Factor of Wrath. Its Authorities are fury turned outward: fury at a world where people suffer, or fury shared until everyone burns with it.</description>
+    <maxHolders>1</maxHolders>
+    <color>(214, 92, 40)</color>
+    <order>40</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Lust</defName>
+    <label>lust</label>
+    <description>The Witch Factor of Lust. Its Authorities change how bodies are seen and what they are: captivating faces, illusions of the beloved, and flesh that can be reshaped into anything at all.</description>
+    <maxHolders>1</maxHolders>
+    <color>(196, 70, 110)</color>
+    <order>50</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Pride</defName>
+    <label>pride</label>
+    <description>The Witch Factor of Pride. Its Authorities set the bearer above everyone else: as a judge who weighs every soul, or as a master who puts rings on puppets.</description>
+    <maxHolders>1</maxHolders>
+    <color>(150, 175, 215)</color>
+    <order>60</order>
+  </ReZeroAuthorities.SinDef>
+
+  <!-- The three whose Authorities are least known. Envy is built from the Witch of Envy's own feats;
+       Vainglory from what Pandora has been seen to do; Melancholy from Hector's field and Compression. -->
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Envy</defName>
+    <label>envy</label>
+    <description>The Witch Factor of Envy. Nobody alive knows what its true Authority is. What answers to it is shadow: shadow that seizes, swallows and will not let its bearer stay dead.</description>
+    <maxHolders>1</maxHolders>
+    <color>(130, 90, 210)</color>
+    <order>66</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Vainglory</defName>
+    <label>vainglory</label>
+    <description>The Witch Factor of Vainglory. Its Authority rewrites what happened in the bearer's favor, again and again, as long as the conditions allow it.</description>
+    <maxHolders>1</maxHolders>
+    <color>(235, 228, 205)</color>
+    <order>67</order>
+  </ReZeroAuthorities.SinDef>
+
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_Melancholy</defName>
+    <label>melancholy</label>
+    <description>The Witch Factor of Melancholy. Only one person was ever compatible with it. Everyone since has had to pay Od Lagna for every use: something that could have changed the world.</description>
+    <maxHolders>1</maxHolders>
+    <color>(105, 130, 165)</color>
+    <order>68</order>
+  </ReZeroAuthorities.SinDef>
+
+  <!-- Not a sin: the Witch of Envy's favor. Return by Death is "an Authority", not the Authority of Envy. -->
+  <ReZeroAuthorities.SinDef>
+    <defName>RZ_WitchsFavor</defName>
+    <label>the Witch's favor</label>
+    <description>Not one of the seven sins. Something given by the Witch who loves the bearer, whether they want it or not.</description>
+    <maxHolders>1</maxHolders>
+    <color>(185, 185, 200)</color>
+    <order>70</order>
+  </ReZeroAuthorities.SinDef>
+
+</Defs>

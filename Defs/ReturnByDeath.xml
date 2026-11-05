@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Two mental states unique to the holder of Return by Death. They drive their own jobs (MentalState_RBD). -->
+
+  <MentalStateDef>
+    <defName>RZ_Confession</defName>
+    <label>confession</label>
+    <stateClass>ReZeroAuthorities.MentalState_Confession</stateClass>
+    <category>Misc</category>
+    <colonistsOnly>true</colonistsOnly>
+    <minTicksBeforeRecovery>2500</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>10000</maxTicksBeforeRecovery>
+    <recoveryMtbDays>0.3</recoveryMtbDays>
+    <nameColor>(0.72, 0.72, 0.82)</nameColor>
+    <beginLetterLabel>confession</beginLetterLabel>
+    <beginLetter>{PAWN_nameDef} can't carry it alone anymore. They're going to tell someone everything.</beginLetter>
+    <beginLetterDef>NegativeEvent</beginLetterDef>
+    <baseInspectLine>Mental state: Confessing</baseInspectLine>
+    <recoveryMessage>{PAWN_nameDef} is no longer trying to confess.</recoveryMessage>
+  </MentalStateDef>
+
+  <MentalStateDef>
+    <defName>RZ_ForceReset</defName>
+    <label>forcing a reset</label>
+    <stateClass>ReZeroAuthorities.MentalState_ForceReset</stateClass>
+    <category>Misc</category>
+    <colonistsOnly>true</colonistsOnly>
+    <minTicksBeforeRecovery>5000</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>15000</maxTicksBeforeRecovery>
+    <recoveryMtbDays>0.5</recoveryMtbDays>
+    <nameColor>(0.85, 0.35, 0.35)</nameColor>
+    <beginLetterLabel>trying to start over</beginLetterLabel>
+    <beginLetter>{PAWN_nameDef} can't accept this. They're going somewhere quiet to die, so that it can all start over.\n\nStop {PAWN_objective} if you can.</beginLetter>
+    <beginLetterDef>ThreatBig</beginLetterDef>
+    <baseInspectLine>Mental state: Trying to start over</baseInspectLine>
+    <recoveryMessage>{PAWN_nameDef} has given up on starting over, for now.</recoveryMessage>
+  </MentalStateDef>
+
+  <MentalBreakDef>
+    <defName>RZ_ConfessionBreak</defName>
+    <mentalState>RZ_Confession</mentalState>
+    <workerClass>ReZeroAuthorities.MentalBreakWorker_Confession</workerClass>
+    <baseCommonality>2</baseCommonality>
+    <intensity>Major</intensity>
+  </MentalBreakDef>
+
+  <JobDef>
+    <defName>RZ_Confess</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_Confess</driverClass>
+    <reportString>trying to tell TargetA everything.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>RZ_EndItAll</defName>
+    <driverClass>ReZeroAuthorities.JobDriver_EndItAll</driverClass>
+    <reportString>trying to end it all.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

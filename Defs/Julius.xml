@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= CALLING ON ONE SPIRIT ================= -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpiritIn</defName>
+    <label>In: Strength</label>
+    <description>Spirit arts: call on your yang spirit to pour strength into you or an ally for a minute: harder blows, much faster, surer hands. Stronger once your spirits have bloomed.</description>
+    <iconPath>ReZero/Spells/SpiritIn</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>170</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Strength</art></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>0</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requires><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpiritNes</defName>
+    <label>Nes: Weaken</label>
+    <description>Spirit arts: call on your yin spirit to drain an enemy's body for a minute: weaker blows, slower feet, clumsier hands. Stronger once your spirits have bloomed.</description>
+    <iconPath>ReZero/Spells/SpiritNes</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>171</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Weaken</art></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requires><li>Yin</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpiritKua</defName>
+    <label>Kua: Mend</label>
+    <description>Spirit arts: your water spirit heals an ally's wounds.</description>
+    <iconPath>ReZero/Spells/SpiritKua</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>172</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpellHeal"><heal>16</heal><radius>0</radius><gateMend>0.03</gateMend><full>false</full></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>0</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requires><li>Water</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpiritAro</defName>
+    <label>Aro: Gust</label>
+    <description>Spirit arts: El Fura from your wind spirit. A burst of wind that throws back every enemy in the area and churns up a cloud of dust nobody can see through.</description>
+    <iconPath>ReZero/Spells/SpiritAro</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>173</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.25</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Gust</art><radius>2.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>0</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requires><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= CLARISTA, AND AL CLAUZERIA AS A DOME ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Clarista</defName>
+    <label>Clarista</label>
+    <description>Spirit arts: clad your sword (or fists) in every spirit you have for a minute. Each blow carries their light (+2.5 damage per spirit). With all six, it cuts through almost anything: armour stops none of it. Needs at least three spirits.</description>
+    <iconPath>ReZero/Spells/Clarista</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>174</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Clarista</art></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ClauzeriaDome</defName>
+    <label>Al Clauzeria: Dome</label>
+    <description>Spirit arts: the six-element wall of Al Clauzeria drawn into a dome around you for thirty seconds. Nothing fired from outside gets in to anyone of your side. Once your spirits have bloomed, it's nearly twice as wide. The spirits need half a day to recover.</description>
+    <iconPath>ReZero/Spells/ClauzeriaDome</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>194</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Dome</art><radius>6.9</radius><durationTicks>1800</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= THE YIN SEAL ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YinSealSpell</defName>
+    <label>Yin Seal</label>
+    <description>The seal that held the Witch of Envy, as two yin mages can make it: you, and another yin mage of your side within ten cells (yin from the Gate or from a spirit; they pay part of the mana). The one sealed can't move and can't die: no bleeding, no sickness advancing, no hunger, and no blow lands. Seal a dying friend to keep them until they can be saved, or an enemy to take them out of the fight. Only a yin mage can open it.</description>
+    <iconPath>ReZero/Spells/YinSeal</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>175</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Seal</art><partnerMana>0.6</partnerMana></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><yinPartner>true</yinPartner><requires><li>Yin</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_YinUnseal</defName>
+    <label>Open a Yin Seal</label>
+    <description>Undo a yin seal: only someone versed in yin magic can.</description>
+    <iconPath>ReZero/Spells/YinUnseal</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>176</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Unseal</art></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude><requires><li>Yin</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <!-- ================= HEDIFFS ================= -->
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_SpiritStrength</defName>
+    <label>In's strength</label>
+    <description>A yang spirit's strength poured into the body: harder blows, much faster, surer hands.</description>
+    <defaultLabelColor>(255, 235, 150)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><statOffsets><MoveSpeed>0.8</MoveSpeed><MeleeHitChance>4</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.9</minSeverity><label>bloomed</label><statOffsets><MoveSpeed>1.4</MoveSpeed><MeleeHitChance>8</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.55</MeleeDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SpiritWeakened</defName>
+    <label>drained by Nes</label>
+    <description>A yin spirit draining the body: weaker blows, slower feet, clumsier hands.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 110, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><statFactors><MeleeDamageFactor>0.7</MeleeDamageFactor></statFactors><capMods><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.9</minSeverity><label>bloomed</label><statFactors><MeleeDamageFactor>0.5</MeleeDamageFactor></statFactors><capMods><li><capacity>Moving</capacity><offset>-0.35</offset></li><li><capacity>Manipulation</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_ClaristaEdge</defName>
+    <label>Clarista</label>
+    <description>A blade clad in the light of every contracted spirit. Each blow carries it; with all six, armour stops none of it.</description>
+    <defaultLabelColor>(255, 245, 210)</defaultLabelColor>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_YinSeal</defName>
+    <label>yin seal</label>
+    <description>Sealed in yin magic, the way the Witch of Envy was sealed. They can't move, and they can't die: nothing bleeds, no sickness advances, no hunger grows, no blow lands. They can still dimly sense the world outside. Only a yin mage can open it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_YinSeal</hediffClass>
+    <defaultLabelColor>(160, 110, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><setMax>0</setMax></li>
+          <li><capacity>Manipulation</capacity><setMax>0</setMax></li>
+        </capMods>
+        <painFactor>0</painFactor>
+        <totalBleedFactor>0</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

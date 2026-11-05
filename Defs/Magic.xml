@@ -1,0 +1,782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- More spells, compound magic, spirit arts, forbidden arts and the Flow Method (MagicArts.cs). -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElShiha</defName>
+    <label>El Shiha</label>
+    <description>Water wells up around the target and holds them where they stand: a binding that does little harm to them or anything around them. (Water magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElShiha</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>102</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>22.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>1.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.4,0.7,1)</color><hostileOnly>true</hostileOnly><stunTicks>90~150</stunTicks><hediff>RZ_WaterBind</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Anesthesia</defName>
+    <label>Numbing Touch</label>
+    <description>Water magic reaches into the body and quiets its sense of pain: an anaesthetic for surgery, or a way to keep fighting through wounds for about six hours. It heals nothing. (Water magic, El rank)</description>
+    <iconPath>ReZero/Spells/Anesthesia</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>103</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.2</mana><xp>18</xp></li><li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_Numbed</hediff><humanlikeOnly>false</humanlikeOnly><strain>0</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_GateRupture</defName>
+    <label>Circulation Break</label>
+    <description>The same skill that heals, turned around: the circulation through the target's Gate is broken, and their body stops answering for a while. Seldom used, and meant only for fighting. (Water magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/GateRupture</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>104</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>30</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>0.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.4,0.7,1)</color><hostileOnly>true</hostileOnly><stunTicks>420~540</stunTicks><hediff>RZ_CirculationBroken</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Minya</defName>
+    <label>Minya</label>
+    <description>A stake of crystallised purple mana, burning with pale violet flame. It ignores defences, and where it strikes it bursts into smaller stakes that fly on after anyone else nearby. (Yin magic, base rank)</description>
+    <iconPath>ReZero/Spells/Minya</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>141</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellBolt"><projectile>RZ_Bolt_Minya</projectile><count>1</count></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Vita</defName>
+    <label>Vita</label>
+    <description>Gravity pulls harder on the target: every step is a struggle for a while. (Yin magic, base rank)</description>
+    <iconPath>ReZero/Spells/Vita</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>142</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>0.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.45,0.3,0.7)</color><hostileOnly>true</hostileOnly><hediff>RZ_Vita</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElVita</defName>
+    <label>El Vita</label>
+    <description>Gravity and mass both multiply on everything hostile in an area: they are pressed down and hurt. (Yin magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElVita</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>143</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>2.5</radius><hits>1</hits><fireChance>0</fireChance><color>(0.45,0.3,0.7)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicCrystal</damage><amount>8~12</amount><stunTicks>60~120</stunTicks><hediff>RZ_Vita</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElShamak</defName>
+    <label>El Shamak</label>
+    <description>Separates the target's senses from their body: they can't make it move at all for several seconds, then stay in darkness a while. (Yin magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElShamak</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>144</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>0.9</radius><hits>1</hits><fireChance>0</fireChance><color>(0.3,0.15,0.45)</color><hostileOnly>true</hostileOnly><stunTicks>300~420</stunTicks><hediff>RZ_Shamak</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlMinya</defName>
+    <label>Ul Minya</label>
+    <description>A ring of violet light closes around the target and binds them, spreading over the whole body; then a huge purple-blue light comes down on them. Nothing caught in it moves until it lands. (Yin magic, Ul rank)</description>
+    <iconPath>ReZero/Spells/UlMinya</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>145</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>30</xp></li><li Class="ReZeroAuthorities.CompProperties_UlMinya"><damage>45</damage><bindTicks>150</bindTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Jiwald</defName>
+    <label>Jiwald</label>
+    <description>A ray of light from a fingertip. Yang is not only for strengthening: it pierces and severs. (Yang magic, base rank)</description>
+    <iconPath>ReZero/Spells/Jiwald</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <displayOrder>161</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>26.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.15</mana><xp>15</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>11~15</amount><armorPenetration>0.6</armorPenetration><rays>1</rays><spread>0</spread><maxHits>1</maxHits><buildingDamage>0</buildingDamage><width>0.3</width><pierceAuthority>false</pierceAuthority><rainbow>false</rainbow><color>(1,0.95,0.7)</color></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>0</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ElJiwald</defName>
+    <label>El Jiwald</label>
+    <description>Heat rays from all five fingertips at once, raised and then dragged down across the target like a claw: everything in the fan they sweep through is burned. (Yang magic, El rank)</description>
+    <iconPath>ReZero/Spells/ElJiwald</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>162</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>22</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>7~10</amount><armorPenetration>0.6</armorPenetration><rays>5</rays><spread>26</spread><maxHits>1</maxHits><buildingDamage>0</buildingDamage><width>0.22</width><pierceAuthority>false</pierceAuthority><rainbow>false</rainbow><claw>true</claw><color>(1,0.95,0.7)</color></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlJiwald</defName>
+    <label>Al Jiwald</label>
+    <description>A massive blast of light from the palm that erases everything in its path, walls included. Only Sphinx was ever known to use it. (Yang magic, Al rank: only from a grimoire)</description>
+    <iconPath>ReZero/Spells/AlJiwald</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>164</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>34.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>34~44</amount><armorPenetration>0.9</armorPenetration><rays>1</rays><spread>0</spread><maxHits>0</maxHits><buildingDamage>160</buildingDamage><width>1.6</width><pierceAuthority>false</pierceAuthority><rainbow>false</rainbow><color>(1,0.95,0.7)</color></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Lightning</defName>
+    <label>Lightning Magic</label>
+    <description>Compound magic. Fire and water raise a thundercloud; earth and wind make a lightning rod of the target. Bolts come down on and around it. Needs all four main elements (from the Gate or contracted spirits). Weaving them alone strains the body; spirits weaving it carry the burden.</description>
+    <iconPath>ReZero/Spells/Lightning</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>180</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.8</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellLightning"><strikes>3</strikes><radius>2.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><requires><li>Fire</li><li>Water</li><li>Earth</li><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FlyingMagic</defName>
+    <label>Flying Magic</label>
+    <description>Compound magic of earth, wind and yang: lift off and fly to anywhere in range, over walls and heads. Roswaal flies about as fast as a flying dragon.</description>
+    <iconPath>ReZero/Spells/FlyingMagic</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>181</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>34.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellFlight" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><requires><li>Earth</li><li>Wind</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OpticalCamouflage</defName>
+    <label>Optical Camouflage</label>
+    <description>Compound magic: yang bends the light around you and wind hides your presence. You can't be seen, but only as long as you keep still. Moving breaks it.</description>
+    <iconPath>ReZero/Spells/OpticalCamouflage</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>182</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_Camouflage</hediff><humanlikeOnly>false</humanlikeOnly><strain>0</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Yang</li><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MultiBarrier</defName>
+    <label>Multi-Elemental Barrier</label>
+    <description>All six elements at once, in a dome around you for twenty seconds. Nothing fired from outside reaches anyone of your side inside it. A mage can do it alone, at great cost; six contracted spirits do it easily.</description>
+    <iconPath>ReZero/Spells/MultiBarrier</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>183</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.5</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellBarrier"><radius>5.9</radius><durationTicks>1200</durationTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Altemillion</defName>
+    <label>Weather Manipulation</label>
+    <description>Altemillion: change the weather over the whole map. Too complex to cast unaided: it needs a carried glintstone as a catalyst, which is spent. Needs water, wind and fire.</description>
+    <iconPath>ReZero/Spells/Altemillion</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>184</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellWeather" />
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>2</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>4</minAptitude><requires><li>Water</li><li>Wind</li><li>Fire</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_UlGora</defName>
+    <label>Ul Gora</label>
+    <description>Spirit arts: fire and wind quasi-spirits together raise a firestorm that burns and blinds everything hostile in an area.</description>
+    <iconPath>ReZero/Spells/UlGora</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>190</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellArea"><radius>3.5</radius><hits>2</hits><fireChance>0.3</fireChance><color>(1,0.55,0.25)</color><hostileOnly>true</hostileOnly><damage>RZ_MagicFire</damage><amount>8~12</amount><hediff>RZ_Shamak</hediff></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Fire</li><li>Wind</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Nect</defName>
+    <label>Nect</label>
+    <description>Spirit arts: yin and yang quasi-spirits join the Gates of up to five allies around you. Their senses are shared, and each sees what the others see (better aim and footing) for about six hours.</description>
+    <iconPath>ReZero/Spells/Nect</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>191</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.4</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellNect"><radius>7.9</radius><maxLinked>5</maxLinked></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlClauzeria</defName>
+    <label>Al Clauzeria</label>
+    <description>Spirit arts: all six quasi-spirits poured into one blast of rainbow light that tears through everything in its path, even an Authority that would stop anything else (Lion's Heart, the hands that catch bullets). The shockwave also rolls out from your own body, throwing back every enemy near you and burning away any unseen hands they have out. It takes them a day to recover.</description>
+    <iconPath>ReZero/Spells/AlClauzeria</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>192</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>29.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.6</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_SpellLine"><damage>RZ_MagicLight</damage><amount>40~55</amount><armorPenetration>1</armorPenetration><rays>1</rays><spread>0</spread><maxHits>0</maxHits><buildingDamage>80</buildingDamage><width>1.4</width><pierceAuthority>true</pierceAuthority><rainbow>true</rainbow><tiresSpirits>true</tiresSpirits><color>(1,0.95,0.7)</color></li>
+      <li Class="ReZeroAuthorities.CompProperties_SpiritArt"><art>Wave</art><radius>6.9</radius></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlCranvel</defName>
+    <label>Al Cranvel</label>
+    <description>Spirit arts: all six quasi-spirits wrap you in rainbow light and strengthen your body: much stronger, much faster, much harder to hurt, for about forty-five seconds.</description>
+    <iconPath>ReZero/Spells/AlCranvel</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>193</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.5</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_GiveHediff"><hediff>RZ_Cranvel</hediff><humanlikeOnly>false</humanlikeOnly><strain>0</strain></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>true</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude><requires><li>Fire</li><li>Water</li><li>Wind</li><li>Earth</li><li>Yin</li><li>Yang</li></requires></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlShamak</defName>
+    <label>Ol Shamak</label>
+    <description>A forbidden art made for fighting the bearers of Witch Factors. Cast on one, it closes them in a black orb for a day: they can't move, their Gate stops, no Authority answers, and nothing outside can reach in. On anyone else it only binds them for a few seconds. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlShamak</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>200</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.5</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_OlShamak"><sealTicks>60000</sealTicks><boundTicks>480</boundTicks></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlShario</defName>
+    <label>Al Shario</label>
+    <description>A forbidden art: draw down a star, a burning mass of mana as strong as a great spirit, by the pull between like mana. Its fall surpasses a dragon's breath. It needs a prodigy's Gate and almost more mana than any Gate holds. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/AlShario</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <displayOrder>201</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>3</mana><xp>0</xp></li><li Class="ReZeroAuthorities.CompProperties_StarFall"><radius>7.9</radius><damage>90</damage><delay>2.5</delay></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>3</tier><spirit>false</spirit><anyElement>true</anyElement><minAptitude>4</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FlowMethod</defName>
+    <label>Flow Method</label>
+    <description>Not magic as mages cast it: mana run through the body to make it harder, faster and stronger for a minute. A warrior's art. Any fighter of real skill (melee 10+) knows it, and some find it in themselves when their life is on the line. Masters (melee 18+) don't tire from it and hold it for five minutes. It's a toggle: use it again to let it go.</description>
+    <iconPath>ReZero/Spells/FlowMethod</iconPath>
+    <cooldownTicksRange>7500</cooldownTicksRange>
+    <displayOrder>210</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_FlowMethod"><restCost>0.08</restCost></li>
+    </comps>
+  </AbilityDef>
+
+
+  <DamageDef>
+    <defName>RZ_MagicLight</defName>
+    <label>yang light</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesBlood>true</makesBlood>
+    <deathMessage>{0} was pierced by light.</deathMessage>
+    <hediff>Burn</hediff>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>12</defaultDamage>
+    <defaultArmorPenetration>0.5</defaultArmorPenetration>
+    <modExtensions><li Class="ReZeroAuthorities.MagicDamage"><element>Yang</element></li></modExtensions>
+  </DamageDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_WaterBind</defName>
+    <label>bound in water</label>
+    <description>Held in place by water magic.</description>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.6</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Numbed</defName>
+    <label>numbed</label>
+    <description>Water magic has quieted this body's sense of pain. Nothing is healed: the wounds are still there, just not felt.</description>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_CirculationBroken</defName>
+    <label>Gate circulation broken</label>
+    <description>The flow through this person's Gate was broken by water magic. The body barely answers.</description>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.5</offset></li><li><capacity>Manipulation</capacity><offset>-0.3</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Vita</defName>
+    <label>heavy</label>
+    <description>Yin magic has made gravity pull harder on this body.</description>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Moving</capacity><offset>-0.4</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Camouflage</defName>
+    <label>optical camouflage</label>
+    <description>Light bent around the body and the presence hidden by wind. It holds only while they keep still.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Camouflage</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility" />
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Nect</defName>
+    <label>Nect</label>
+    <description>Linked to others by Nect: senses shared, each seeing what the others see.</description>
+    <defaultLabelColor>(200, 180, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><ShootingAccuracyPawn>0.06</ShootingAccuracyPawn><MeleeHitChance>0.06</MeleeHitChance></statOffsets><capMods><li><capacity>Sight</capacity><offset>0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Cranvel</defName>
+    <label>Al Cranvel</label>
+    <description>Wrapped in rainbow light by six spirits: far stronger, faster and harder to hurt.</description>
+    <defaultLabelColor>(220, 220, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2700</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1.5</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.6</MeleeDamageFactor><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Flow</defName>
+    <label>Flow Method</label>
+    <description>Mana run through the body: tough enough to turn a blade, fast enough to cross a field in seconds, strong enough to hit like a falling tree.</description>
+    <defaultLabelColor>(210, 225, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MoveSpeed>1</MoveSpeed></statOffsets><statFactors><MeleeDamageFactor>1.35</MeleeDamageFactor><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_FlowAwakened</defName>
+    <label>Gate opened</label>
+    <description>In a moment of mortal danger, a Gate that had never opened opened on its own. The body remembers how: it knows the Flow Method now.</description>
+    <stages><li><becomeVisible>true</becomeVisible></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Overflowed</defName>
+    <label>magic overflow</label>
+    <description>Their magic broke loose in grief and took them with it: frozen in their own ice, burned out, emptied. They will come back to themselves in a couple of days.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(170, 200, 255)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_OlShamakSeal</defName>
+    <label>Ol Shamak</label>
+    <description>Sealed in the black orb of Ol Shamak: unable to move, the Gate stopped, no Authority answering, and nothing from outside able to reach in.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_OlShamakSeal</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(120, 70, 190)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_AlJiwald</defName>
+    <label>notes on Al Jiwald</label>
+    <description>Pages in a careful hand describing Al Jiwald, the great ray of Yang light. A gifted caster (Gifted or Prodigy) with the yang element can learn it. Reading it doesn't use it up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_AlJiwald</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>3200</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlJiwald</spell></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlShamak</defName>
+    <label>forbidden grimoire: Ol Shamak</label>
+    <description>A black book, its pages warm to the touch. It teaches Ol Shamak, the forbidden art made to fight Witch Factor bearers. A gifted yin caster can learn it. Forbidden arts survive only in books like this, and in certain bloodlines.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlShamak</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>7000</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlShamak</spell></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_AlShario</defName>
+    <label>forbidden grimoire: Al Shario</label>
+    <description>A book with a single star burned into its cover. It teaches Al Shario, the forbidden art of dropping a star. Only a prodigy can learn it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_AlShario</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>9000</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlShario</spell></li>
+    </comps>
+  </ThingDef>
+
+</Defs>

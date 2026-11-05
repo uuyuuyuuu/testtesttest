@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Clips from the anime, supplied by the player for personal use. -->
+  <SoundDef>
+    <defName>RZ_Sfx_BookOfTheDead</defName>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>ReZero/Sfx/BookOfTheDead</clipPath></li></grains>
+        <volumeRange>55~55</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RZ_RBD_CallOfTheWitch</defName>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>ReZero/RBD/CallOfTheWitch</clipPath></li></grains>
+        <volumeRange>55~55</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RZ_RBD_Aishiteru</defName>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>ReZero/RBD/Aishiteru</clipPath></li></grains>
+        <volumeRange>60~60</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RZ_RBD_Respawn</defName>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>ReZero/RBD/Respawn</clipPath></li></grains>
+        <volumeRange>60~60</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RZ_RBD_DeathTheme</defName>
+    <sustain>true</sustain>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>2</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>ReZero/RBD/DeathTheme</clipPath></li></grains>
+        <volumeRange>50~50</volumeRange>
+        <sustainAttack>1.2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
