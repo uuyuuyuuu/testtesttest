@@ -8,6 +8,19 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.91.3: Gate editor (dev mode)
+
+A proper Gate editor, so you don't have to use "make prodigy" for everything. Open it from the pawn's dev menu (Magic… → Edit Gate) or the debug action "Magic: edit Gate…". It sets each of these on its own:
+- **Strength:** none, weak, average, gifted or prodigy. "None" removes the Gate and its spells.
+- **Elements (affinities):** tick any of the six.
+- **Practice:** a 0–2000 slider per element. 300 unlocks El spells and 1200 Ul spells, if the strength allows that tier.
+- **Quirks:** Wide, Swift, Efficient, Spirit-touched, Narrow, Leaky, Starved, Volatile, Pseudo.
+- **Damage** and **broken**.
+- **Spirits:** a quasi-spirit or full contract per element.
+- **Mana:** fill it.
+
+Spells update as you change things, so you only get what that Gate would really know.
+
 ## v0.91.2: Al's Domain fixes
 
 - **The Domain now snapshots Al's body when the Matrix is set, and a reset restores him to exactly that.**

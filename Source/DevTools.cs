@@ -509,6 +509,7 @@ namespace ReZeroAuthorities
 
         private static IEnumerable<FloatMenuOption> MagicOptions(Pawn p)
         {
+            yield return new FloatMenuOption("Edit Gate (strength, elements, practice, quirks, spirits)...", () => Find.WindowStack.Add(new Dialog_GateEditor(p)));
             for (int apt = 1; apt <= 4; apt++)
             {
                 int a = apt;
@@ -601,6 +602,9 @@ namespace ReZeroAuthorities
         }
 
         // ── Debug actions ──
+
+        [DebugAction(Cat, "Magic: edit Gate...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugEditGate(Pawn p) => Find.WindowStack.Add(new Dialog_GateEditor(p));
 
         [DebugAction(Cat, "Magic: make prodigy (all six)", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugProdigy(Pawn p) => Progression.Dev(() => DoProdigy(p));
