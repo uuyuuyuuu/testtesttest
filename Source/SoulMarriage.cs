@@ -391,10 +391,16 @@ namespace ReZeroAuthorities
             // A clone doesn't die: it comes apart.
             if (Undead.InterceptDeath(__instance)) return false;
             if (Halibel.IsClone(__instance)) { Pawn k = __instance; WitchFactorComponent.Instance?.Defer(() => Halibel.Vanish(k)); return false; }
+            // Inside Al's Domain, death resets time for him: any death with a cause (a blow, a wound, an illness, a failing
+            // heart). Only a bare forced kill, with no cause at all, gets through.
+            if (dinfo.HasValue || exactCulprit != null)
+            {
+                try { if (DomainAuthority.TryRewind(__instance)) return false; }
+                catch (System.Exception e) { Log.ErrorOnce($"[Re:Zero] Domain rewind failed: {e}", 0x52AB1); }
+            }
+            // Already dying inside the Domain, with the reset a tick away: the health system's own re-checks don't get to finish him.
+            else if (DomainAuthority.Of(__instance)?.rewindPending == true) return false;
             if (!(dinfo.HasValue || exactCulprit is Hediff_Injury || exactCulprit?.def == HediffDefOf.BloodLoss)) return true;
-            // Inside Al's Domain, death resets time for him.
-            try { if (DomainAuthority.TryRewind(__instance)) return false; }
-            catch (System.Exception e) { Log.ErrorOnce($"[Re:Zero] Domain rewind failed: {e}", 0x52AB1); }
             bool candidate = SoulMarriage.Knows(__instance) || __instance.health.hediffSet.HasHediff(RZ_SoulDefOf.RZ_SoulBond);
             if (!candidate) return true;
             try { return !SoulMarriage.TrySave(__instance); }

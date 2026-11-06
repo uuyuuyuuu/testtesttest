@@ -8,6 +8,20 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.91.2: Al's Domain fixes
+
+- **The Domain now snapshots Al's body when the Matrix is set, and a reset restores him to exactly that.**
+  - Damage that merged into a wound he already had is now wound back too. Before, it stayed, so he could reset and still die, and a double death threw errors.
+  - Parts lost since the Matrix grow back.
+  - New conditions, chronic ones included, are removed.
+- **Any death with a cause now resets inside the Domain:** illness, a failing heart, the health system's own re-checks while a reset is pending, and many blows landing in one tick.
+  - Before, a shotgun or explosion that "killed" him more than five times in a single tick got through.
+- **What still kills him** (intended):
+  - Being outside the Domain's radius or on another map.
+  - Domain recoil at its limit (about eight loops in quick succession).
+  - A bare forced kill with no cause.
+- If the Domain was already up in your save from before this version, release and re-expand it so it takes a snapshot.
+
 ## v0.91.1: Fixes
 
 - **Gusteko no longer settles on the ice sheet.** Its towns could land on tiles with no growing season, which crashed Rim Embark's tile info panel when clicked.

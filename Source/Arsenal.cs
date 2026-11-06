@@ -134,7 +134,7 @@ namespace ReZeroAuthorities
 
         public static Hediff_Domain Of(Pawn p) => p?.health?.hediffSet?.GetFirstHediff<Hediff_Domain>();
 
-        private static Pawn guardPawn;
+        private static Pawn guardPawn, restoring;
         private static int guardTick = -1, guardCount;
 
         /// <summary>
@@ -147,9 +147,10 @@ namespace ReZeroAuthorities
         public static bool TryRewind(Pawn p)
         {
             Hediff_Domain d = Of(p);
+            if (restoring == p) return true;
             if (d == null || !d.Inside) return false;
             int now = Find.TickManager.TicksGame;
-            if (guardPawn == p && guardTick == now) return ++guardCount <= 5;
+            if (guardPawn == p && guardTick == now) { guardCount++; return true; }
             if (d.rewindPending) return true;
             Hediff recoil = p.health.hediffSet.GetFirstHediffOfDef(RZ_ArsenalDefOf.RZ_DomainRecoil);
             if (recoil != null && recoil.Severity >= 0.95f)
@@ -168,20 +169,42 @@ namespace ReZeroAuthorities
         /// <summary>Undo everything that happened to his body since the Matrix was set.</summary>
         public static void Restore(Pawn p, Hediff_Domain d)
         {
+            Pawn was = restoring;
+            restoring = p;   // nothing that happens while his body is being put back counts as a death
+            try { RestoreInner(p, d); }
+            finally { restoring = was; }
+        }
+
+        private static bool Undoable(Hediff h) =>
+            h is Hediff_Injury || h.def == HediffDefOf.BloodLoss || (h.def.isBad && !(h is Hediff_AddedPart) && !(h is Hediff_Implant) && !(h is Hediff_MissingPart));
+
+        private static void RestoreInner(Pawn p, Hediff_Domain d)
+        {
             HediffSet set = p.health.hediffSet;
             int since = d.ageTicks;
-            // Lost limbs and organs first (outermost loss only: restoring a part restores what hangs off it).
-            foreach (Hediff_MissingPart m in set.hediffs.OfType<Hediff_MissingPart>().Where(h => h.ageTicks <= since).ToList())
+            bool Known(Hediff h) => d.snap != null ? d.snap.ContainsKey(h.loadID) : h.ageTicks > since;
+            // Lost limbs and organs first (restoring a part restores what hangs off it).
+            foreach (Hediff_MissingPart m in set.hediffs.OfType<Hediff_MissingPart>().Where(h => !Known(h)).ToList())
                 if (m.Part != null && set.hediffs.Contains(m)) p.health.RestorePart(m.Part);
             foreach (Hediff h in set.hediffs.ToList())
             {
-                if (h == d || h.ageTicks > since) continue;
+                if (h == d || !set.hediffs.Contains(h)) continue;
                 if (h.def == RZ_ArsenalDefOf.RZ_DomainRecoil || h.def == RZ_ArsenalDefOf.RZ_Foreknowledge) continue;
-                if (h is Hediff_Injury || h.def == HediffDefOf.BloodLoss || (h.def.isBad && !h.def.chronic && !(h is Hediff_AddedPart) && !(h is Hediff_Implant)))
-                    p.health.RemoveHediff(h);
+                if (!Undoable(h)) continue;
+                if (!Known(h)) { p.health.RemoveHediff(h); continue; }
+                // Damage that landed on a wound he already had merges into it: wind that back too.
+                if (d.snap != null && d.snap.TryGetValue(h.loadID, out float sev) && h.Severity > sev)
+                {
+                    if (sev <= 0.001f) p.health.RemoveHediff(h);
+                    else h.Severity = sev;
+                }
             }
-            Hediff blood = set.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
-            if (blood != null) blood.Severity = Mathf.Min(blood.Severity, 0.1f);
+            if (d.snap == null)
+            {
+                Hediff blood = set.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                if (blood != null) blood.Severity = Mathf.Min(blood.Severity, 0.1f);
+            }
+            set.DirtyCache();
             // Whatever was already wrong before the Domain went up and is still killing him: patch that too.
             if (p.health.ShouldBeDead()) SoulMarriage.Revive(p);
         }
@@ -191,7 +214,13 @@ namespace ReZeroAuthorities
             d.rewindPending = false;
             if (p == null || p.Dead || p.Destroyed || !p.health.hediffSet.hediffs.Contains(d)) return;
             Restore(p, d);
-            if (p.health.ShouldBeDead()) { p.Kill(null); return; }
+            if (p.Dead) return;
+            if (p.health.ShouldBeDead())
+            {
+                Log.Warning("[Re:Zero] The Domain could not put " + p.LabelShort + " back together; the death stands.");
+                p.Kill(null);
+                return;
+            }
             Hediff recoil = p.health.hediffSet.GetFirstHediffOfDef(RZ_ArsenalDefOf.RZ_DomainRecoil);
             p.mindState?.mentalStateHandler?.Reset();
             Map map = p.Map;
@@ -230,6 +259,21 @@ namespace ReZeroAuthorities
         public int mapId = -1;
         public int loops;
         public bool rewindPending;
+        /// <summary>The body as it was when the Matrix was set: every condition's load ID and its severity.</summary>
+        public Dictionary<int, float> snap;
+
+        public override void PostAdd(DamageInfo? dinfo)
+        {
+            base.PostAdd(dinfo);
+            TakeSnapshot();
+        }
+
+        public void TakeSnapshot()
+        {
+            snap = new Dictionary<int, float>();
+            foreach (Hediff h in pawn.health.hediffSet.hediffs)
+                if (h != this) snap[h.loadID] = h.Severity;
+        }
 
         public bool Inside => pawn.Spawned && pawn.Map.uniqueID == mapId && matrix.IsValid && pawn.Position.InHorDistOf(matrix, DomainAuthority.Radius);
 
@@ -259,6 +303,7 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref matrix, "matrix", IntVec3.Invalid);
             Scribe_Values.Look(ref mapId, "mapId", -1);
             Scribe_Values.Look(ref loops, "loops");
+            Scribe_Collections.Look(ref snap, "snap", LookMode.Value, LookMode.Value);
         }
     }
 
