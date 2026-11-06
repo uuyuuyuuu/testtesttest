@@ -1531,7 +1531,7 @@ Capacity {2}, regenerating {3} a day</RZ_GrimoireGateLine>
   <RZ_NeedAuthLevel>Needs Authority level {0}.</RZ_NeedAuthLevel>
   <RZ_NeedManaLevel>Needs mana level {0}.</RZ_NeedManaLevel>
   <RZ_NeedDeeperGate>This rank is beyond this Gate for now. A deeper Gate reaches it: mana level 10, or the Widened Gate refinement.</RZ_NeedDeeperGate>
-  <RZ_NeedGrimoire>Al-rank magic can only be learned from a grimoire.</RZ_NeedGrimoire>
+  <RZ_NeedGrimoire>Read its grimoire first; then it can be learned with points.</RZ_NeedGrimoire>
   <RZ_NeedPoints>Needs {0} points.</RZ_NeedPoints>
   <RZ_NeedPractice>Needs more practice in {0}: {1} of {2}. Cast spells of that element, or train at a mana training spot.</RZ_NeedPractice>
   <RZ_NeedPrevCircle>Learn something from the circle before it first.</RZ_NeedPrevCircle>

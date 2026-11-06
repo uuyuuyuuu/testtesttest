@@ -8,6 +8,20 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.91.4: Every spell costs points
+
+With progression on (the default), nothing is learned for free any more:
+- **Every spell is bought with mana points**, including Al-rank spells and forbidden arts.
+  - Reading a grimoire no longer teaches the spell. It opens it in the pawn's grimoire to be learned with points.
+  - Forbidden arts get their own tree, showing the ones you've read.
+- **Costs are steeper at the top:** 1 for a first-rank spell, 2 for El, 4 for Ul, 6 for Al. Compound arts cost 1 more; forbidden arts cost 2 more.
+- **Gates start with 1 point** (a prodigy gets 2), instead of 2–5 by strength. You still earn 1 point per mana level.
+- **New settings:**
+  - Spell point costs (0.5×–3×).
+  - Starting mana points (0–6).
+  - Together with the existing progression XP slider, these set how fast mages grow.
+- Spells your colonists already know are kept. Raiders and other non-colonists are unaffected: they still know everything.
+
 ## v0.91.3: Gate editor (dev mode)
 
 A proper Gate editor, so you don't have to use "make prodigy" for everything. Open it from the pawn's dev menu (Magic… → Edit Gate) or the debug action "Magic: edit Gate…". It sets each of these on its own:

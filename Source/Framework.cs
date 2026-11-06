@@ -579,6 +579,8 @@ namespace ReZeroAuthorities
         public int towerSnipeSeconds = 20;
         public float towerMiasma = 1f;
         public float progressionXp = 1f;
+        public float spellPointCost = 1f;
+        public int progressionStartPoints = 1;
         public bool witchCult = true;
         public bool enemyMagic = true;
         public bool shaula = true;
@@ -767,6 +769,8 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref towerSnipeSeconds, "towerSnipeSeconds", 20);
             Scribe_Values.Look(ref towerMiasma, "towerMiasma", 1f);
             Scribe_Values.Look(ref progressionXp, "progressionXp", 1f);
+            Scribe_Values.Look(ref spellPointCost, "spellPointCost", 1f);
+            Scribe_Values.Look(ref progressionStartPoints, "progressionStartPoints", 1);
             Scribe_Values.Look(ref witchCult, "witchCult", true);
             Scribe_Values.Look(ref enemyMagic, "enemyMagic", true);
             Scribe_Values.Look(ref shaula, "shaula", true);

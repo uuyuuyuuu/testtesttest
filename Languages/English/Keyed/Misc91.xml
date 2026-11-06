@@ -33,4 +33,12 @@
   <RZ_Compat_Grade>sorcerer: {0}</RZ_Compat_Grade>
   <RZ_Compat_SixEyes>the Six Eyes</RZ_Compat_SixEyes>
   <RZ_Compat_Level>level {0} ({1})</RZ_Compat_Level>
+
+  <!-- Progression -->
+  <RZ_Set_SpellPointCost>Spell point costs: {0}</RZ_Set_SpellPointCost>
+  <RZ_Set_SpellPointCostDesc>With progression on, every spell is bought with mana points: 1 for a first-rank spell, 2 for El, 4 for Ul and 6 for Al (which also needs its grimoire read). Compound arts cost 1 more and forbidden arts 2 more. This scales all of it. Mana points come from mana levels, one per level.</RZ_Set_SpellPointCostDesc>
+  <RZ_Set_StartPoints>Starting mana points: {0}</RZ_Set_StartPoints>
+  <RZ_Set_StartPointsDesc>How many points a Gate starts with before any mana levels (a prodigy gets 1 more).</RZ_Set_StartPointsDesc>
+  <RZ_TreeForbidden>Forbidden arts</RZ_TreeForbidden>
+  <RZ_GrimoireRead>{PAWN_labelShort} has read the grimoire for {1}. It can now be learned with points in {PAWN_possessive} grimoire.</RZ_GrimoireRead>
 </LanguageData>

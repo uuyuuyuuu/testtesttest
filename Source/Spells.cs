@@ -460,6 +460,9 @@ namespace ReZeroAuthorities
             if (g == null) return;
             g.grimoires.Add(Props.spell);
             g.RefreshSpells(true);
+            // With progression on, reading only opens the spell in the grimoire; it still has to be learned with points.
+            if (Progression.Applies(usedBy) && usedBy.abilities?.GetAbility(Props.spell, true) == null)
+                Messages.Message("RZ_GrimoireRead".Translate(usedBy.Named("PAWN"), Props.spell.LabelCap), usedBy, MessageTypeDefOf.PositiveEvent);
         }
     }
 

@@ -228,6 +228,8 @@ namespace ReZeroAuthorities
             Section(l, "RZ_Set_HeaderProgression");
             Check(l, "RZ_Set_Progression", ref s.progression);
             s.progressionXp = Pct(l, "RZ_Set_ProgressionXp", s.progressionXp, 0.1f, 5f);
+            s.spellPointCost = Pct(l, "RZ_Set_SpellPointCost", s.spellPointCost, 0.5f, 3f);
+            s.progressionStartPoints = Int(l, "RZ_Set_StartPoints", s.progressionStartPoints, 0, 6);
             Section(l, "RZ_Set_HeaderGate");
             Check(l, "RZ_Set_ManaPoisoning", ref s.manaPoisoning);
             Check(l, "RZ_Set_OdAging", ref s.odAging);

@@ -75,8 +75,8 @@ namespace ReZeroAuthorities
 
         public override bool Visible => false;
 
-        public int StartingManaPoints => (ManaUtility.GateOf(pawn)?.aptitude ?? 0) + 1;
-        public int ManaPoints => StartingManaPoints + (manaLevel - 1) - manaSpent;
+        public int StartingManaPoints => ManaUtility.GateOf(pawn) == null ? 0 : RZMod.Settings.progressionStartPoints + ((ManaUtility.GateOf(pawn)?.aptitude ?? 0) >= 4 ? 1 : 0);
+        public int ManaPoints => Mathf.Max(0, StartingManaPoints + (manaLevel - 1) - manaSpent);
         public static int ManaXpFor(int level) => 100 + 50 * level;
 
         public int AuthLevel(GeneDef g) => authLevel.TryGetValue(g, out int l) ? l : 1;
@@ -125,7 +125,7 @@ namespace ReZeroAuthorities
             nodeCache ??= new Dictionary<AbilityDef, bool>();
             if (nodeCache.TryGetValue(def, out bool v)) return v;
             SpellInfo s = def.GetModExtension<SpellInfo>();
-            bool node = s != null ? (!s.forbidden && s.tier < 3)
+            bool node = s != null ? true
                 : DefDatabase<GeneDef>.AllDefsListForReading.Any(g => g.HasModExtension<WitchFactorExtension>() && g.abilities != null && g.abilities.Contains(def));
             nodeCache[def] = node;
             return node;
@@ -307,6 +307,7 @@ namespace ReZeroAuthorities
                 }
                 trees.Add(gt);
                 var spells = DefDatabase<AbilityDef>.AllDefsListForReading.Where(d => d.GetModExtension<SpellInfo>() is SpellInfo s && !s.forbidden).ToList();
+                var forbidden = DefDatabase<AbilityDef>.AllDefsListForReading.Where(d => d.GetModExtension<SpellInfo>() is SpellInfo s && s.forbidden).ToList();
                 foreach (ManaElement e in gate.elements.OrderBy(x => (int)x))
                 {
                     var tr = new ProgTree { kind = TreeKind.Element, element = e, label = ManaUtility.Label(e), color = ManaUtility.ColorOf(e) };
@@ -324,6 +325,9 @@ namespace ReZeroAuthorities
                 AddSpellTree(trees, p, spells, TreeKind.Compound, "RZ_TreeCompound".Translate(), new Color(0.7f, 0.55f, 0.85f), s => s.Compound && !s.spirit, ranks);
                 AddSpellTree(trees, p, spells, TreeKind.Spirit, "RZ_TreeSpirit".Translate(), new Color(0.55f, 0.85f, 0.75f), s => s.spirit, ranks);
                 AddSpellTree(trees, p, spells, TreeKind.General, "RZ_TreeGeneral".Translate(), new Color(0.65f, 0.6f, 0.5f), s => s.anyElement && !s.Compound && !s.spirit, ranks);
+                // Forbidden arts: only the ones this Gate has a grimoire for, and only with the setting on.
+                if (RZMod.Settings.forbiddenArts)
+                    AddSpellTree(trees, p, forbidden.Where(d => gate.grimoires.Contains(d)).ToList(), TreeKind.General, "RZ_TreeForbidden".Translate(), new Color(0.45f, 0.2f, 0.3f), s => true, ranks);
             }
             foreach (Gene_WitchFactor f in WitchFactorUtility.FactorsOf(p))
             {
@@ -341,8 +345,16 @@ namespace ReZeroAuthorities
             return trees;
         }
 
-        private static ProgNode SpellNode(AbilityDef d, SpellInfo s) =>
-            new ProgNode { ability = d, tier = s.tier, cost = s.tier >= 3 ? 0 : s.tier + 1 + (s.Compound ? 1 : 0), grimoireOnly = s.tier >= 3 };
+        // Every spell costs points: 1, 2, 4, then 6 for an Al-rank spell (which also needs its grimoire). Compound arts
+        // cost one more, forbidden arts two more. All of it scaled by the setting.
+        private static readonly int[] TierCost = { 1, 2, 4, 6 };
+
+        private static ProgNode SpellNode(AbilityDef d, SpellInfo s)
+        {
+            int baseCost = TierCost[Mathf.Clamp(s.tier, 0, 3)] + (s.Compound ? 1 : 0) + (s.forbidden ? 2 : 0);
+            int cost = Mathf.Max(1, Mathf.RoundToInt(baseCost * RZMod.Settings.spellPointCost));
+            return new ProgNode { ability = d, tier = Mathf.Min(s.tier, 3), cost = cost, grimoireOnly = s.tier >= 3 || s.forbidden };
+        }
 
         private static void AddSpellTree(List<ProgTree> trees, Pawn p, List<AbilityDef> spells, TreeKind kind, string label, Color col, System.Func<SpellInfo, bool> pick, string[] ranks)
         {
@@ -393,11 +405,11 @@ namespace ReZeroAuthorities
             }
             // A spell.
             if (has || h.learned.Contains(n.ability)) return NodeState.Learned;
-            if (n.grimoireOnly) { reason = "RZ_NeedGrimoire".Translate(); return NodeState.Locked; }
             Hediff_Gate gate = ManaUtility.GateOf(p);
+            if (n.grimoireOnly && (gate == null || !gate.grimoires.Contains(n.ability))) { reason = "RZ_NeedGrimoire".Translate(); return NodeState.Locked; }
             SpellInfo s = n.ability.GetModExtension<SpellInfo>();
             if (gate == null || !gate.Knows(n.ability, s)) { reason = WhyNot(gate, s); return NodeState.Locked; }
-            if (n.tier > 0 && !tree.nodes.Any(o => o.tier == n.tier - 1 && p.abilities?.GetAbility(o.ability, true) != null)) { reason = "RZ_NeedPrevRank".Translate(); return NodeState.Locked; }
+            if (n.tier > 0 && !n.grimoireOnly && !tree.nodes.Any(o => o.tier == n.tier - 1 && p.abilities?.GetAbility(o.ability, true) != null)) { reason = "RZ_NeedPrevRank".Translate(); return NodeState.Locked; }
             if (h.ManaPoints < n.cost) { reason = "RZ_NeedPoints".Translate(n.cost); return NodeState.Locked; }
             return NodeState.Open;
         }
