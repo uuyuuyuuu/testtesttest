@@ -8,6 +8,48 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.91: The Four Great Nations, anime mod integration, Al's Start Over
+
+**The Four Great Nations** are now real factions. Each is added to new worlds, and to existing saves when you load them.
+- They're built from the vanilla outlander factions, so groups, caravans and balance follow vanilla. But they fight with swords, spears, bows and magic, never guns, and their towns have names from the story (Priestella, Lupgana, Banan, Pardochia...).
+- **The Dragon Kingdom of Lugunica** (crimson and gold, led by the Council of Elders):
+  - Knights, court mages and Royal Guard captains, some with Divine Protections.
+  - Warms slowly to a colony sheltering a Royal Selection candidate.
+  - Its requests come countersigned by the camps.
+- **The Sacred Vollachian Empire** (iron and blood red, starts hostile):
+  - Might makes right: its soldiers are far better in melee, and its generals are formidable.
+  - Every Vollachian soldier your colony kills raises its opinion of you (up to +40). Fight your way to peace.
+- **The Kararagi City-States** (gold):
+  - Merchant princes, ronin blades and Iron Fang mercenaries, many with the Kararagi merchant trait.
+  - Prefers warm lands, and its caravans sell magic stones, grimoires and mayonnaise. Its requests pay 25% more silver.
+- **The Holy Kingdom of Gusteko** (snow white, led by the pontiff):
+  - Spirit priests and church knights, many bound to spirits. It settles in the coldest lands and sells magic ore in bulk.
+  - Its faithful think much less of half-elves and black-haired people, and the Church slowly cools on a colony that shelters them.
+- Everyone pays for witchbeast horns.
+
+**Kindred, Jujutsu Kaisen and Isekai RPG Leveling** (soft integration; it only switches on if the mod is loaded):
+- **Kindred:**
+  - Vampires take 40% more fire damage, refill mana at half speed (but hold a little more), and spirits avoid them.
+  - Garou hit witchbeasts, the Witch Cult and Witch Factor bearers 25% harder ("the Wyrm"), and spirits like them.
+- **Jujutsu Kaisen:**
+  - Cursed energy speeds mana regeneration.
+  - The Six Eyes cut spell costs by 40%, improve spirit contracts, and strip shinobi presence erasure from nearby enemies.
+  - Cursed spirits count towards witchbeast bounties.
+- **Isekai RPG:**
+  - The White Whale, Black Serpent and Volcanica are Nation-rank; other true dragons are SSS.
+  - Intelligence deepens a Gate, and wisdom refills it.
+  - Kept requests give the whole colony experience; slaying Archbishops, Witch Factor bearers, dragons and great witchbeasts gives the killer a lot.
+- The registry shows vampire, Garou, sorcerer grade, Six Eyes and Isekai level and rank.
+
+**Al's Start Over:**
+- Al gets his own Start Over button. Inside his expanded Domain, he ends it and resets to the Matrix.
+- No weapon needed, and it works while downed.
+
+**New option (on by default):** enemies finish off a downed Return by Death holder instead of kidnapping them, so the loop resets.
+- A chance slider controls how often they do it.
+- With the option on, the holder is never kidnapped.
+- It only applies while there's a checkpoint to return to.
+
 ## v0.90: The fun update (requests, renown, registry, scenarios, traits, Ideology)
 
 **Requests, in the vanilla Quests tab:**

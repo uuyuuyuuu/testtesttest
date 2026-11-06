@@ -200,6 +200,13 @@ namespace ReZeroAuthorities
                 .Where(f => !f.IsPlayer && !f.defeated && !f.temporary && f.def.humanlikeFaction && !f.HostileTo(Faction.OfPlayer) && f != WitchCultDefs.Get())
                 .RandomElementWithFallback();
             if (r.giver != null && r.giver == Faction.OfEmpire) r.patron = "Empire";
+            switch (NationDefs.Of(r.giver))
+            {
+                case Nation.Lugunica: r.patron = new[] { "Crusch", "Anastasia", "Priscilla", "Felt", "Emilia", "Kingdom" }.RandomElement(); break;
+                case Nation.Vollachia: r.patron = "Vollachia"; break;
+                case Nation.Kararagi: r.patron = Rand.Bool ? "Kararagi" : "Anastasia"; break;
+                case Nation.Gusteko: r.patron = "Gusteko"; break;
+            }
 
             int day = GenDate.DaysPassed;
             var kinds = new List<RequestKind> { RequestKind.Bounty, RequestKind.Delivery, RequestKind.Delivery };
@@ -229,6 +236,8 @@ namespace ReZeroAuthorities
                     value = r.item.BaseMarketValue * r.need * 1.6f; r.days = 7; r.renown = 1; break;
             }
             value *= Pay;
+            // Kararagi pays in hard silver and little else.
+            if (NationDefs.Of(r.giver) == Nation.Kararagi) value *= 1.25f;
             r.silver = Mathf.Max(50, GenMath.RoundTo((int)value, 10));
             r.goodwill = r.giver != null ? Mathf.Clamp(r.renown * 5, 5, 25) : 0;
             if (r.giver != null && r.giver == Faction.OfEmpire) r.honor = Mathf.Clamp(r.renown * 2, 2, 12);
@@ -453,6 +462,7 @@ namespace ReZeroAuthorities
             if (r.honor > 0 && r.giver != null && q.AccepterPawn?.royalty != null) q.AccepterPawn.royalty.GainFavor(r.giver, r.honor);
             kept++;
             Gain(r.renown, ("RZ_Req_Name_" + r.kind).Translate());
+            AnimeCompat.RequestKept(map, r.renown);
             q.End(QuestEndOutcome.Success, true);
         }
 
@@ -544,7 +554,7 @@ namespace ReZeroAuthorities
             bool ours = killer?.Faction == Faction.OfPlayer || victim.MapHeld?.IsPlayerHome == true;
             Faction cult = WitchCultDefs.Get();
 
-            if (Witchbeasts.IsBeast(victim) && ours)
+            if (AnimeCompat.CountsAsBeast(victim) && ours)
             {
                 w.beastsSlain++;
                 if (great.Contains(victim.kindDef.defName)) { w.greatSlain++; w.Gain(victim.kindDef.defName == "RZ_WhiteWhale" ? 8 : 5, victim.LabelShortCap); }

@@ -288,6 +288,7 @@ namespace ReZeroAuthorities
                 yield return new Mark { text = t.LabelCap, tip = t.TipString(p) };
             if (HalfElf.Is(p)) yield return new Mark { text = "RZ_Ledger_HalfElf".Translate() };
             if (Insignia.Chosen(p)) yield return new Mark { text = "RZ_Ledger_Insignia".Translate(), crimson = true };
+            foreach (string s in AnimeCompat.Marks(p)) yield return new Mark { text = s };
         }
     }
 }

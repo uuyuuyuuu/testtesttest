@@ -199,6 +199,8 @@ namespace ReZeroAuthorities
             s.rbdCheckpointMinDays = Mathf.Round(l.Slider(s.rbdCheckpointMinDays, 0.25f, 10f) * 4f) / 4f;
             s.rbdCheckpointMaxDays = Mathf.Max(s.rbdCheckpointMinDays + 0.5f, Mathf.Round(l.Slider(s.rbdCheckpointMaxDays, 0.5f, 20f) * 4f) / 4f);
             s.rbdXpCarry = Pct(l, "RZ_Set_RBDXp", s.rbdXpCarry, 0f, 1f);
+            Check(l, "RZ_Set_RBDFinishOff", ref s.rbdFinishOff);
+            if (s.rbdFinishOff) s.rbdFinishOffChance = Pct(l, "RZ_Set_RBDFinishOffChance", s.rbdFinishOffChance, 0.05f, 1f);
             Check(l, "RZ_Set_RBDReplay", ref s.rbdReplay);
             Check(l, "RZ_Set_RBDSuppress", ref s.rbdSuppressNew);
             Check(l, "RZ_Set_RBDAbsorb", ref s.rbdAbsorb);
@@ -393,6 +395,9 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_Requests", ref s.requests);
             if (s.requests) s.requestFrequency = Pct(l, "RZ_Set_RequestFrequency", s.requestFrequency, 0.25f, 4f);
             Check(l, "RZ_Set_Renown", ref s.renown);
+            Check(l, "RZ_Set_Nations", ref s.nations);
+            if (s.nations) Check(l, "RZ_Set_NationDrift", ref s.nationDrift);
+            Check(l, "RZ_Set_AnimeCompat", ref s.animeCompat);
             bool ledger = s.ledgerButton;
             Check(l, "RZ_Set_LedgerButton", ref s.ledgerButton);
             if (ledger != s.ledgerButton) Ledger.ApplyVisibility();

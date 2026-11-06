@@ -434,7 +434,9 @@ namespace ReZeroAuthorities
 
         public static IEnumerable<Gizmo> Gizmos(Pawn p)
         {
-            if (p == null || !p.Spawned || p.Dead || p.Faction != Faction.OfPlayerSilentFail || !RBDComponent.IsHolder(p)) yield break;
+            if (p == null || !p.Spawned || p.Dead || p.Faction != Faction.OfPlayerSilentFail) yield break;
+            foreach (Gizmo g in AlGizmos(p)) yield return g;
+            if (!RBDComponent.IsHolder(p)) yield break;
             Thing blade = Blade(p);
             var cmd = new Command_Action
             {
@@ -446,6 +448,39 @@ namespace ReZeroAuthorities
             if (blade == null) cmd.Disable("RZ_StartOverNoBlade".Translate());
             else if (!RBDComponent.Enabled || RBDComponent.Instance?.Active != true) cmd.Disable("RZ_StartOverNoReturn".Translate());
             yield return cmd;
+        }
+
+        /// <summary>
+        /// Al's version: inside his own Domain, with the Matrix set, death only sends him back to it. He doesn't need a
+        /// blade (he's done this more ways than anyone should know), and it works downed, which is the point.
+        /// </summary>
+        private static IEnumerable<Gizmo> AlGizmos(Pawn p)
+        {
+            bool al = RZ_ArsenalDefOf.RZ_Domain != null && p.story?.traits?.HasTrait(RZ_ArsenalDefOf.RZ_Domain) == true;
+            Hediff_Domain d = DomainAuthority.Of(p);
+            if (!al && d == null) yield break;
+            var cmd = new Command_Action
+            {
+                defaultLabel = "RZ_StartOverAl".Translate(),
+                defaultDesc = "RZ_StartOverAlDesc".Translate(),
+                icon = Icon,
+                action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RZ_StartOverAlConfirm".Translate(p.Named("PAWN")), () => DoAl(p), true)),
+            };
+            Hediff recoil = RZ_ArsenalDefOf.RZ_DomainRecoil == null ? null : p.health.hediffSet.GetFirstHediffOfDef(RZ_ArsenalDefOf.RZ_DomainRecoil);
+            if (d == null) cmd.Disable("RZ_StartOverAlNoDomain".Translate());
+            else if (!d.Inside) cmd.Disable("RZ_StartOverAlOutside".Translate());
+            else if (recoil != null && recoil.Severity >= 0.95f) cmd.Disable("RZ_StartOverAlBreaking".Translate());
+            yield return cmd;
+        }
+
+        private static void DoAl(Pawn p)
+        {
+            if (p.Dead) return;
+            Hediff_Domain d = DomainAuthority.Of(p);
+            if (d == null || !d.Inside) return;
+            if (p.Spawned && p.RaceProps.BloodDef != null) FilthMaker.TryMakeFilth(p.Position, p.Map, p.RaceProps.BloodDef);
+            BodyPartRecord neck = p.health.hediffSet.GetNotMissingParts().FirstOrDefault(x => x.def == BodyPartDefOf.Neck);
+            p.Kill(new DamageInfo(DamageDefOf.Cut, 9999f, 999f, -1f, p, neck));
         }
 
         private static void Do(Pawn p, Thing blade)

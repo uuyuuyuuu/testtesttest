@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Al's Start Over -->
+  <RZ_StartOverAl>Start Over (Domain)</RZ_StartOverAl>
+  <RZ_StartOverAlDesc>End it, inside the Domain. Time snaps back to the Matrix for Al alone: whole again, remembering. No blade needed, and it works downed. Each loop adds to the Domain's recoil.</RZ_StartOverAlDesc>
+  <RZ_StartOverAlConfirm>{PAWN_labelShort} will end {PAWN_possessive} own life inside the Domain.\n\nThe Domain will reset {PAWN_objective} to the Matrix, healed of everything since it was set. It still hurts.</RZ_StartOverAlConfirm>
+  <RZ_StartOverAlNoDomain>The Domain isn't expanded. Set a Matrix first, or this is only death.</RZ_StartOverAlNoDomain>
+  <RZ_StartOverAlOutside>Outside the Domain. Get back within range of the Matrix first, or this is only death.</RZ_StartOverAlOutside>
+  <RZ_StartOverAlBreaking>The Domain's recoil is too great: it would shatter instead of resetting.</RZ_StartOverAlBreaking>
+
+  <!-- RBD finish-off -->
+  <RZ_Set_RBDFinishOff>Enemies finish off a downed Return by Death holder</RZ_Set_RBDFinishOff>
+  <RZ_Set_RBDFinishOffDesc>When a Return by Death holder is downed with hostiles nearby, one of them kills them a moment later instead of carrying them off, so the loop simply resets. With this on, raiders never kidnap the holder. Only applies while Return by Death has a checkpoint to return to.</RZ_Set_RBDFinishOffDesc>
+  <RZ_Set_RBDFinishOffChance>Chance they're finished off: {0}</RZ_Set_RBDFinishOffChance>
+  <RZ_Set_RBDFinishOffChanceDesc>How often a downed holder is executed rather than left lying there. They're never kidnapped either way.</RZ_Set_RBDFinishOffChanceDesc>
+  <RZ_FinishedOff>finished off by {0}</RZ_FinishedOff>
+
+  <!-- Nations -->
+  <RZ_Set_Nations>The Four Great Nations (factions)</RZ_Set_Nations>
+  <RZ_Set_NationsDesc>Lugunica, Vollachia, Kararagi and Gusteko as real factions, with their own people, towns, traders and temperaments. They're added to new worlds, and to existing saves when loaded. Turn off to stop them being added (factions already in a world stay).</RZ_Set_NationsDesc>
+  <RZ_Set_NationDrift>Nations react to who you shelter</RZ_Set_NationDrift>
+  <RZ_Set_NationDriftDesc>Lugunica slowly warms to a colony sheltering a Royal Selection candidate. Gusteko's Church slowly cools on one that shelters half-elves or black-haired people (to -40 at worst). Vollachia's respect rises with every one of its soldiers you beat.</RZ_Set_NationDriftDesc>
+  <RZ_Nation_VollachiaRespect>{0} has taken note of your strength. In Vollachia, that is the only thing that counts.</RZ_Nation_VollachiaRespect>
+  <RZ_Patron_Gusteko>the Gustekan Church</RZ_Patron_Gusteko>
+
+  <!-- Anime mods -->
+  <RZ_Set_AnimeCompat>Kindred, Jujutsu Kaisen and Isekai RPG integration</RZ_Set_AnimeCompat>
+  <RZ_Set_AnimeCompatDesc>Only does anything if those mods are loaded.\nKindred: vampires take 40% more fire, refill mana slowly and repel spirits; Garou hit witchbeasts, the cult and Witch Factor bearers 25% harder and draw spirits.\nJJK: cursed energy speeds mana regeneration, the Six Eyes cut spell costs and see through presence erasure, and cursed spirits count towards witchbeast bounties.\nIsekai RPG: the Great Witchbeasts and dragons get proper ranks, intelligence deepens a Gate and wisdom refills it, and kept requests and slain Archbishops, dragons and great witchbeasts give experience.</RZ_Set_AnimeCompatDesc>
+  <RZ_Compat_SixEyesSee>the Six Eyes see you</RZ_Compat_SixEyesSee>
+  <RZ_Compat_Vampire>Kindred (vampire)</RZ_Compat_Vampire>
+  <RZ_Compat_Garou>Garou</RZ_Compat_Garou>
+  <RZ_Compat_Grade>sorcerer: {0}</RZ_Compat_Grade>
+  <RZ_Compat_SixEyes>the Six Eyes</RZ_Compat_SixEyes>
+  <RZ_Compat_Level>level {0} ({1})</RZ_Compat_Level>
+</LanguageData>

@@ -564,6 +564,8 @@ namespace ReZeroAuthorities
         public bool fiveObstacles = true, sanctuary = true, greatSpirits = true, characterTraits = true, subaruExtras = true;
         public bool requests = true, renown = true, ledgerButton = true;
         public float requestFrequency = 1f;
+        public bool rbdFinishOff = true, nations = true, nationDrift = true, animeCompat = true;
+        public float rbdFinishOffChance = 1f;
         public int obstaclesHours = 24, obstaclesDelayHours = 8;
         public bool displacement = true;
         public float possessCooldownDays = 10f;
@@ -746,6 +748,11 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref renown, "renown", true);
             Scribe_Values.Look(ref ledgerButton, "ledgerButton", true);
             Scribe_Values.Look(ref requestFrequency, "requestFrequency", 1f);
+            Scribe_Values.Look(ref rbdFinishOff, "rbdFinishOff", true);
+            Scribe_Values.Look(ref rbdFinishOffChance, "rbdFinishOffChance", 1f);
+            Scribe_Values.Look(ref nations, "nations", true);
+            Scribe_Values.Look(ref nationDrift, "nationDrift", true);
+            Scribe_Values.Look(ref animeCompat, "animeCompat", true);
             Scribe_Values.Look(ref obstaclesHours, "obstaclesHours", 24);
             Scribe_Values.Look(ref obstaclesDelayHours, "obstaclesDelayHours", 8);
             Scribe_Values.Look(ref displacement, "displacement", true);

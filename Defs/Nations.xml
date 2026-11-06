@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ The Four Great Nations: town names ═══════════════ -->
+  <!-- The factions themselves are built in code from the vanilla outlanders (Nations.cs). -->
+
+  <RulePackDef>
+    <defName>RZ_NamerSettlement_Lugunica</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[canon]</li>
+        <li>r_name(p=4)->[root][suffix]</li>
+        <li>r_name(p=2)->[root] [place]</li>
+        <li>canon->Priestella</li>
+        <li>canon->Pickutah</li>
+        <li>canon->Arlam Village</li>
+        <li>canon->Castour Field</li>
+        <li>canon->Shamrock Valley</li>
+        <li>canon->Flanders</li>
+        <li>canon->Costuul</li>
+        <li>canon->Earlham</li>
+        <li>canon->Mathers Manor-town</li>
+        <li>canon->Karsten Keep</li>
+        <li>canon->Lifaus Crossing</li>
+        <li>canon->Foutour</li>
+        <li>root->Lug</li><li>root->Val</li><li>root->Ast</li><li>root->Rein</li><li>root->Hel</li><li>root->Ard</li><li>root->Clau</li><li>root->Mar</li><li>root->Ferr</li><li>root->Cris</li><li>root->Elm</li><li>root->Fal</li>
+        <li>suffix->ham</li><li>suffix->ford</li><li>suffix->stein</li><li>suffix->ia</li><li>suffix->burg</li><li>suffix->wick</li><li>suffix->mere</li><li>suffix->dale</li>
+        <li>place->Village</li><li>place->Keep</li><li>place->Field</li><li>place->Crossing</li><li>place->Hold</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>RZ_NamerSettlement_Vollachia</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[canon]</li>
+        <li>r_name(p=4)->[root][suffix]</li>
+        <li>r_name(p=2)->[place] [root][suffix]</li>
+        <li>canon->Lupgana</li>
+        <li>canon->Guaral</li>
+        <li>canon->Chaosflame</li>
+        <li>canon->Badheim Fortress</li>
+        <li>canon->Castle Crystal</li>
+        <li>canon->Demon City</li>
+        <li>canon->Blood Moon Plain</li>
+        <li>canon->Iron Wolf Barracks</li>
+        <li>canon->Shudraq Forest Camp</li>
+        <li>root->Grim</li><li>root->Varg</li><li>root->Bel</li><li>root->Zarg</li><li>root->Mog</li><li>root->Tod</li><li>root->Gur</li><li>root->Dra</li><li>root->Ulk</li><li>root->Kaz</li>
+        <li>suffix->ana</li><li>suffix->heim</li><li>suffix->gard</li><li>suffix->rak</li><li>suffix->vol</li><li>suffix->ach</li><li>suffix->ost</li>
+        <li>place->Fort</li><li>place->Camp</li><li>place->Garrison</li><li>place->Bastion</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>RZ_NamerSettlement_Kararagi</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[canon]</li>
+        <li>r_name(p=4)->[root][suffix]</li>
+        <li>r_name(p=2)->[root] [place]</li>
+        <li>canon->Banan</li>
+        <li>canon->Shatzbort Ruins</li>
+        <li>canon->Hoshin's Market</li>
+        <li>canon->Kararagi Port</li>
+        <li>canon->Iron Fang Hall</li>
+        <li>canon->Gold Lantern Street</li>
+        <li>canon->Horohoro Oasis</li>
+        <li>root->Kara</li><li>root->Hoshi</li><li>root->Mizu</li><li>root->Tsuru</li><li>root->Kane</li><li>root->Sora</li><li>root->Aki</li><li>root->Naga</li><li>root->Ishi</li><li>root->Kaze</li>
+        <li>suffix->ragi</li><li>suffix->machi</li><li>suffix->hama</li><li>suffix->zaki</li><li>suffix->mura</li><li>suffix->yama</li><li>suffix->bashi</li>
+        <li>place->Market</li><li>place->Port</li><li>place->Exchange</li><li>place->Quarter</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>RZ_NamerSettlement_Gusteko</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[canon]</li>
+        <li>r_name(p=4)->[root][suffix]</li>
+        <li>r_name(p=2)->[place] of [root][suffix]</li>
+        <li>canon->Holy City of Gusteko</li>
+        <li>canon->Pardochia Monastery</li>
+        <li>canon->Eder Snowfield Hermitage</li>
+        <li>canon->Silbarell Glacier Shrine</li>
+        <li>canon->Gina Pass</li>
+        <li>canon->Cathedral of the Mother</li>
+        <li>root->Gus</li><li>root->Sil</li><li>root->Ed</li><li>root->Par</li><li>root->Ol</li><li>root->Fros</li><li>root->Nev</li><li>root->Ilt</li><li>root->Mor</li>
+        <li>suffix->teko</li><li>suffix->barell</li><li>suffix->der</li><li>suffix->dochia</li><li>suffix->vane</li><li>suffix->holm</li><li>suffix->rime</li>
+        <li>place->Shrine</li><li>place->Abbey</li><li>place->Chapel</li><li>place->Sanctum</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <ThoughtDef>
+    <defName>RZ_GustekanHeresy</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_GustekanHeresy</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>heretic</label><baseOpinionOffset>-30</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+</Defs>

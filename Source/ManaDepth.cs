@@ -26,7 +26,7 @@ namespace ReZeroAuthorities
     {
         public static bool Hexcel(Pawn p) => p.health.hediffSet.HasHediff(RZ_ManaDepthDefOf.RZ_Hexcel);
 
-        public static float CapacityFactor(Pawn p) => p?.health?.hediffSet == null ? 1f : (Hexcel(p) ? 1.5f : 1f) * (HalfElf.Is(p) ? 1.5f : 1f) * Demihumans.ManaFactor(p) * Progression.CapacityFactor(p);
+        public static float CapacityFactor(Pawn p) => p?.health?.hediffSet == null ? 1f : (Hexcel(p) ? 1.5f : 1f) * (HalfElf.Is(p) ? 1.5f : 1f) * Demihumans.ManaFactor(p) * Progression.CapacityFactor(p) * AnimeCompat.CapacityFactor(p);
 
         public static float RegenFactor(Pawn p)
         {
@@ -34,10 +34,10 @@ namespace ReZeroAuthorities
             if (ManaFields.AntiMana(p)) return 0f;   // the crystal turns mana in the air colourless and still
             if (RZ_InsectDefOf.RZ_GateParasite != null && p.health.hediffSet.HasHediff(RZ_InsectDefOf.RZ_GateParasite)) return 0f;   // insects in the Gate eat it all
             // An oni's horn, out, draws mana from the air like a second Gate.
-            return (Hexcel(p) ? 4f : 1f) * (Puck.Awake(p) ? 2f : 1f) * (Oni.HornOut(p) ? 3f : 1f) * RZMod.Settings.manaRegenMultiplier * Progression.RegenFactor(p);
+            return (Hexcel(p) ? 4f : 1f) * (Puck.Awake(p) ? 2f : 1f) * (Oni.HornOut(p) ? 3f : 1f) * RZMod.Settings.manaRegenMultiplier * Progression.RegenFactor(p) * AnimeCompat.RegenFactor(p);
         }
 
-        public static float CostFactor(Pawn p) => (ManaFields.AntiMana(p) ? 2f : 1f) * (Hexcel(p) ? 0.6f : 1f) * (Puck.Awake(p) ? 0.75f : 1f) * (RamWand.Holds(p) ? 0.8f : 1f) * (Spirits.HoldsSphere(p) ? 0.7f : 1f) * MiscMagic.CostFactor(p) * (Sphinx.HoldsStaff(p) ? 0.85f : 1f) * RZMod.Settings.spellCostMultiplier * Progression.CostFactor(p);
+        public static float CostFactor(Pawn p) => (ManaFields.AntiMana(p) ? 2f : 1f) * (Hexcel(p) ? 0.6f : 1f) * (Puck.Awake(p) ? 0.75f : 1f) * (RamWand.Holds(p) ? 0.8f : 1f) * (Spirits.HoldsSphere(p) ? 0.7f : 1f) * MiscMagic.CostFactor(p) * (Sphinx.HoldsStaff(p) ? 0.85f : 1f) * RZMod.Settings.spellCostMultiplier * Progression.CostFactor(p) * AnimeCompat.CostFactor(p);
 
         /// <summary>Mana flowing freely through an open Gate keeps the body well. Toggled from the mana need.</summary>
         public static void UpdateFlow(Pawn p, Hediff_Gate g, float pct)
