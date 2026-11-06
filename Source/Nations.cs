@@ -97,7 +97,7 @@ namespace ReZeroAuthorities
         {
             public Nation n;
             public string defName, label, adjective, leader, desc, pawn, pawns, iconPath, namer;
-            public string[] baseFactions;
+            public string[] baseFactions, cultures;
             public Color c1, c2, apparel;
             public bool rough;
         }
@@ -106,28 +106,28 @@ namespace ReZeroAuthorities
         {
             new NationInfo {
                 n = Nation.Lugunica, defName = "RZ_Nation_Lugunica", label = "the Dragon Kingdom of Lugunica", adjective = "Lugunican",
-                leader = "elder of the council", pawn = "Lugunican", pawns = "Lugunicans", iconPath = "World/ReZero/Nations/Lugunica", namer = "RZ_NamerSettlement_Lugunica",
+                leader = "elder of the council", pawn = "Lugunican", pawns = "Lugunicans", iconPath = "World/ReZero/Nations/Lugunica", cultures = new[] { "Rustican", "Astropolitan" }, namer = "RZ_NamerSettlement_Lugunica",
                 baseFactions = new[] { "OutlanderCivil" },
                 c1 = new Color(0.62f, 0.12f, 0.12f), c2 = new Color(0.78f, 0.62f, 0.25f), apparel = new Color(0.22f, 0.32f, 0.55f),
                 desc = "A feudal monarchy held together by ancient institutions and a four-hundred-year covenant with the Divine Dragon Volcanica. Nobles rule; commoners rarely rise. The royal family has died out, and the Council of Elders is choosing a new ruler through the Royal Selection. Demi-humans and half-elves still meet old prejudice here, though it has eased.\n\nIts knights fight with sword, spear and spell. Its people want witchbeasts thinned and the Witch Cult gone, and they pay for both.",
             },
             new NationInfo {
                 n = Nation.Vollachia, defName = "RZ_Nation_Vollachia", label = "the Sacred Vollachian Empire", adjective = "Vollachian",
-                leader = "emperor", pawn = "Vollachian", pawns = "Vollachians", iconPath = "World/ReZero/Nations/Vollachia", namer = "RZ_NamerSettlement_Vollachia",
+                leader = "emperor", pawn = "Vollachian", pawns = "Vollachians", iconPath = "World/ReZero/Nations/Vollachia", cultures = new[] { "Rustican", "Corunan" }, namer = "RZ_NamerSettlement_Vollachia",
                 baseFactions = new[] { "OutlanderRough", "OutlanderCivil" }, rough = true,
                 c1 = new Color(0.16f, 0.16f, 0.18f), c2 = new Color(0.58f, 0.1f, 0.12f), apparel = new Color(0.3f, 0.12f, 0.12f),
                 desc = "A militaristic empire where strength and pride are everything, and birth counts for nothing. Might makes right: diplomacy and succession alike come down to violence, and every change of emperor brings a civil war that its people consider simply part of being Vollachian.\n\nThe Empire respects strength above all. Beat its soldiers in battle and its opinion of you rises.",
             },
             new NationInfo {
                 n = Nation.Kararagi, defName = "RZ_Nation_Kararagi", label = "the Kararagi City-States", adjective = "Kararagi",
-                leader = "head of the trading houses", pawn = "Kararagian", pawns = "Kararagians", iconPath = "World/ReZero/Nations/Kararagi", namer = "RZ_NamerSettlement_Kararagi",
+                leader = "head of the trading houses", pawn = "Kararagian", pawns = "Kararagians", iconPath = "World/ReZero/Nations/Kararagi", cultures = new[] { "Sophian", "Rustican" }, namer = "RZ_NamerSettlement_Kararagi",
                 baseFactions = new[] { "OutlanderCivil" },
                 c1 = new Color(0.85f, 0.6f, 0.18f), c2 = new Color(0.55f, 0.25f, 0.12f), apparel = new Color(0.62f, 0.42f, 0.2f),
                 desc = "A league of merchant cities with no central authority, built from the nations Alec Hoshin conquered four hundred years ago. Commerce is king, with no restrictions and every implication: mercenaries are hired freely, and street children can be sold to the mines. Its people speak with a lilting accent, eat food that would look familiar to anyone from Japan, and haggle over everything.\n\nIts caravans are many and well-stocked, and its requests pay in hard silver.",
             },
             new NationInfo {
                 n = Nation.Gusteko, defName = "RZ_Nation_Gusteko", label = "the Holy Kingdom of Gusteko", adjective = "Gustekan",
-                leader = "pontiff", pawn = "Gustekan", pawns = "Gustekans", iconPath = "World/ReZero/Nations/Gusteko", namer = "RZ_NamerSettlement_Gusteko",
+                leader = "pontiff", pawn = "Gustekan", pawns = "Gustekans", iconPath = "World/ReZero/Nations/Gusteko", cultures = new[] { "Rustican", "Corunan" }, namer = "RZ_NamerSettlement_Gusteko",
                 baseFactions = new[] { "OutlanderCivil" },
                 c1 = new Color(0.82f, 0.88f, 0.95f), c2 = new Color(0.35f, 0.55f, 0.78f), apparel = new Color(0.85f, 0.88f, 0.92f),
                 desc = "A barren, snow-covered theocracy run by the Gustekan Church, which worships the spirits of the world. On the surface it outlaws slavery and racial prejudice. In truth prejudice is common, slavery is an unspoken secret, and the Church is violent towards anyone it calls a heretic: elves, half-elves, and the black-haired most of all.\n\nGusteko sits on the largest deposits of magic ore in the world, and many of its faithful are bound to spirits.",
@@ -194,9 +194,12 @@ namespace ReZeroAuthorities
                 f.canMakeRandomly = false;
                 f.xenotypeSet = null;
                 f.requiredMemes = null;
-                f.allowedCultures = src.allowedCultures;
+                // Pin a vanilla culture, so a nation never draws some other mod's culture (and its naming rules) at random.
+                List<CultureDef> cultures = info.cultures.Select(c => DefDatabase<CultureDef>.GetNamedSilentFail(c)).Where(c => c != null).ToList();
+                f.allowedCultures = cultures.Count > 0 ? cultures : src.allowedCultures;
                 if (info.n == Nation.Gusteko)
-                    f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-30f, 1f), new CurvePoint(-5f, 1f), new CurvePoint(5f, 0.15f), new CurvePoint(20f, 0.02f) };
+                    // Snowy, but not the ice sheet: towns need some kind of summer.
+                    f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-50f, 0f), new CurvePoint(-38f, 0.05f), new CurvePoint(-28f, 1f), new CurvePoint(-2f, 1f), new CurvePoint(6f, 0.25f), new CurvePoint(20f, 0.03f) };
                 if (info.n == Nation.Kararagi)
                     f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-20f, 0.05f), new CurvePoint(0f, 0.6f), new CurvePoint(10f, 1f) };
 
@@ -367,7 +370,36 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref vollachiaRespect, "vollachiaRespect");
         }
 
-        public override void LoadedGame() => LongEventHandler.ExecuteWhenFinished(Ensure);
+        public override void LoadedGame() => LongEventHandler.ExecuteWhenFinished(() => { Ensure(); Relocate(); });
+
+        /// <summary>A town needs at least one month warm enough to grow anything. (Some world-map mods also choke on tiles without one.)</summary>
+        public static bool Livable(PlanetTile t)
+        {
+            try { return GenTemperature.TwelfthsInAverageTemperatureRange(t, 6f, 42f).Count > 0; }
+            catch { return true; }
+        }
+
+        /// <summary>Earlier versions could put Gustekan towns on the ice sheet. Move any such town to somewhere with a summer.</summary>
+        private static void Relocate()
+        {
+            if (Find.World == null) return;
+            foreach (Settlement s in Find.WorldObjects.Settlements.ToList())
+            {
+                if (s.HasMap || NationDefs.Of(s.Faction) == Nation.None || Livable(s.Tile)) continue;
+                try
+                {
+                    PlanetTile tile = TileFinder.RandomSettlementTileFor(s.Faction, false, Livable);
+                    if (!tile.Valid) continue;
+                    Settlement n = (Settlement)WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.Settlement);
+                    n.SetFaction(s.Faction);
+                    n.Tile = tile;
+                    n.Name = s.Name;
+                    s.Destroy();
+                    Find.WorldObjects.Add(n);
+                }
+                catch (System.Exception e) { Log.Warning("[Re:Zero] Could not move " + s.Label + ": " + e.Message); }
+            }
+        }
         public override void StartedNewGame() => LongEventHandler.ExecuteWhenFinished(Ensure);
 
         private static void Ensure()
@@ -383,7 +415,7 @@ namespace ReZeroAuthorities
                     int towns = Rand.RangeInclusive(3, 5);
                     for (int i = 0; i < towns; i++)
                     {
-                        PlanetTile tile = TileFinder.RandomSettlementTileFor(f);
+                        PlanetTile tile = TileFinder.RandomSettlementTileFor(f, false, Livable);
                         if (!tile.Valid) continue;
                         Settlement s = (Settlement)WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.Settlement);
                         s.SetFaction(f);

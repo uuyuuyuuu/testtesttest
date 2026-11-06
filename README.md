@@ -8,6 +8,13 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.91.1: Fixes
+
+- **Gusteko no longer settles on the ice sheet.** Its towns could land on tiles with no growing season, which crashed Rim Embark's tile info panel when clicked.
+  - Gusteko now prefers tundra and boreal land.
+  - Existing Gustekan towns on such tiles are moved somewhere with a summer when the save loads.
+- **The nations now use vanilla cultures** (Rustican, Sophian, Corunan…), so they can't draw another mod's culture whose naming rules are broken.
+
 ## v0.91: The Four Great Nations, anime mod integration, Al's Start Over
 
 **The Four Great Nations** are now real factions. Each is added to new worlds, and to existing saves when you load them.
