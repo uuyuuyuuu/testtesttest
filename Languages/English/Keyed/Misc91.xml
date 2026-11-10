@@ -99,7 +99,7 @@ It will take about a minute, and it will be agony. Return by Death will take {PA
 Undead return from death unless their soul is devoured. Spica's Star Eating ends them for good.</RZ_Arc8Elite>
   <RZ_Arc8EliteOf_Eugard>the King of Thorns, who never felt pain. Thorns pierce the hearts of the living near him, and his blade burns.</RZ_Arc8EliteOf_Eugard>
   <RZ_Arc8EliteOf_Balleroy>the Magic Bullet Sharpshooter, deadly from impossible range. His flying dragon, Carillon, came back with him.</RZ_Arc8EliteOf_Balleroy>
-  <RZ_Arc8EliteOf_Rowan>burning his soul for the Heavenly Sword: fire around him, and a blade that sets what it cuts alight.</RZ_Arc8EliteOf_Rowan>
+  <RZ_Arc8EliteOf_Rowan>burning his soul for the Heavenly Sword: fire around him, a blade that sets what it cuts alight. His soul is spread over a squad of himself. "Next."</RZ_Arc8EliteOf_Rowan>
   <RZ_ColossusLabel>The Giant Magic Crystal Soldier</RZ_ColossusLabel>
   <RZ_Colossus>The ground shakes. A colossus of magic crystal, wrapped in white cloth woven from mana, has risen at the Witch's call. It swings a pillar of crystal like a greatsword, and its crystals loose the light of destruction from far off.</RZ_Colossus>
   <RZ_StarCircleLabel>The five-pointed star</RZ_StarCircleLabel>
@@ -110,4 +110,7 @@ Break every point within {1}.</RZ_StarCircle>
   <RZ_StarCircleBroken>Every point of the five-pointed star is broken. The Witch's circle will not close here.</RZ_StarCircleBroken>
   <RZ_StarCircleClosedLabel>The star closes</RZ_StarCircleClosedLabel>
   <RZ_StarCircleClosed>The five-pointed star closed. The colony's mana poured into the Witch: every Gate here is empty and half the magic stones crumbled. And then the starlight fell.</RZ_StarCircleClosed>
+  <RZ_Arc8EliteOf_Izmail>the "Giant Eye" of the Cyclops Tribe. His golden eye sees every blow coming.</RZ_Arc8EliteOf_Izmail>
+  <RZ_Arc8EliteOf_Lamia>the Poison Princess, Vincent's sister, who understood the soul: in a fight she keeps making more of herself, and her touch poisons.</RZ_Arc8EliteOf_Lamia>
+  <RZ_NextCopy>"Next."</RZ_NextCopy>
 </LanguageData>

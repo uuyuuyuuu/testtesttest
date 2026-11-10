@@ -20,7 +20,7 @@ namespace ReZeroAuthorities
     public static class RZ_Arc8DefOf
     {
         public static AbilityDef RZ_StarEating, RZ_ShamakSwallow;
-        public static HediffDef RZ_ShamakVoid, RZ_KingOfThorns, RZ_Sharpshooter, RZ_BurningSoul, RZ_SuicidePoison, RZ_StarCircleFed;
+        public static HediffDef RZ_ShamakVoid, RZ_KingOfThorns, RZ_Sharpshooter, RZ_BurningSoul, RZ_SuicidePoison, RZ_StarCircleFed, RZ_GiantEye, RZ_LamiaInsight;
         public static ThingDef RZ_PoisonCapsule, RZ_StarCircleAnchor;
         public static PawnKindDef RZ_CrystalColossus;
         static RZ_Arc8DefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_Arc8DefOf));
@@ -77,7 +77,7 @@ namespace ReZeroAuthorities
 
         // ───────────────────────── The Great Disaster's dead ─────────────────────────
 
-        private static readonly string[] EliteKinds = { "Eugard", "Balleroy", "Rowan" };
+        private static readonly string[] EliteKinds = { "Eugard", "Balleroy", "Rowan", "Izmail", "Lamia" };
 
         /// <summary>Called by the Great Disaster: some of its dead are people the Empire remembers, and with enough of an army
         /// behind it, the Witch raises the Giant Magic Crystal Soldier and lays the five-pointed star.</summary>
@@ -89,8 +89,9 @@ namespace ReZeroAuthorities
             var named = new List<Pawn>();
             foreach (string kind in EliteKinds.InRandomOrder().Take(Mathf.Min(n, vessels.Count)))
             {
-                Pawn v = vessels[named.Count];
-                if (MakeElite(v, kind, f, map)) named.Add(v);
+                Pawn v = kind == "Lamia" ? vessels.FirstOrDefault(x => x.gender == Gender.Female && !named.Contains(x)) : null;
+                v ??= vessels.FirstOrDefault(x => !named.Contains(x));
+                if (v != null && MakeElite(v, kind, f, map)) named.Add(v);
             }
             if (named.Count > 0)
                 Find.LetterStack.ReceiveLetter("RZ_Arc8EliteLabel".Translate(), "RZ_Arc8Elite".Translate(string.Join("\n", named.Select(p => "  - " + p.LabelShortCap + ": " + ("RZ_Arc8EliteOf_" + Kind(p)).Translate()))),
@@ -104,6 +105,8 @@ namespace ReZeroAuthorities
             HediffSet s = p.health.hediffSet;
             if (s.HasHediff(RZ_Arc8DefOf.RZ_KingOfThorns)) return "Eugard";
             if (s.HasHediff(RZ_Arc8DefOf.RZ_Sharpshooter)) return "Balleroy";
+            if (s.HasHediff(RZ_Arc8DefOf.RZ_GiantEye)) return "Izmail";
+            if (s.HasHediff(RZ_Arc8DefOf.RZ_LamiaInsight)) return "Lamia";
             return "Rowan";
         }
 
@@ -150,16 +153,46 @@ namespace ReZeroAuthorities
                             else dragon.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true);
                         }
                         break;
+                    case "Izmail":
+                        p.Name = new NameTriple("Izmail", "Izmail", "");
+                        Skill(p, SkillDefOf.Melee, 16);
+                        Equip(p, "MeleeWeapon_Mace");
+                        if (p.genes != null && RZ_DemiDefOf.RZ_Cyclops != null && !p.genes.HasActiveGene(RZ_DemiDefOf.RZ_Cyclops)) p.genes.AddGene(RZ_DemiDefOf.RZ_Cyclops, true);
+                        p.health.AddHediff(RZ_Arc8DefOf.RZ_GiantEye);
+                        break;
+                    case "Lamia":
+                        p.Name = new NameTriple("Lamia", "Lamia", "Godwin");
+                        Skill(p, SkillDefOf.Melee, 14);
+                        Skill(p, SkillDefOf.Intellectual, 16);
+                        p.health.AddHediff(RZ_Arc8DefOf.RZ_LamiaInsight);
+                        break;
                     default:
                         p.Name = new NameTriple("Rowan", "Rowan", "Segmunt");
                         Skill(p, SkillDefOf.Melee, 19);
                         Equip(p, "MeleeWeapon_LongSword");
                         p.health.AddHediff(RZ_Arc8DefOf.RZ_BurningSoul);
+                        // "Next." The same soul, spread over a squad of himself.
+                        for (int i = 0; i < 3; i++) Copy(p, map, RZ_Arc8DefOf.RZ_BurningSoul);
                         break;
                 }
                 return true;
             }
             catch (System.Exception e) { Log.Warning("[Re:Zero] Could not raise " + kind + ": " + e.Message); return false; }
+        }
+
+        /// <summary>Another vessel for the same soul (no cap: the Witch is generous with the Empire's dead). Star Eating ends them all at once.</summary>
+        public static Pawn Copy(Pawn p, Map map, HediffDef mark)
+        {
+            Hediff_Undead u = Undead.Of(p);
+            if (u == null || map == null || !p.Spawned) return null;
+            Pawn k = Undead.MakeZombie(p, u.master, CellFinder.RandomClosewalkCellNear(p.Position, map, 3), map, u.soul, u.revives);
+            if (k == null) return null;
+            k.Name = p.Name;
+            if (mark != null && !k.health.hediffSet.HasHediff(mark)) k.health.AddHediff(mark);
+            Lord lord = p.GetLord();
+            if (lord != null && k.GetLord() == null) lord.AddPawn(k);
+            if (map == Find.CurrentMap) MoteMaker.ThrowText(k.DrawPos, map, "RZ_NextCopy".Translate(), new Color(0.85f, 0.85f, 0.95f), 2f);
+            return k;
         }
 
         // ───────────────────────── The Giant Magic Crystal Soldier ─────────────────────────
@@ -213,6 +246,10 @@ namespace ReZeroAuthorities
             if (by != null && by.health?.hediffSet != null && !Ranged(dinfo, by, victim) &&
                 (by.health.hediffSet.HasHediff(RZ_Arc8DefOf.RZ_KingOfThorns) || by.health.hediffSet.HasHediff(RZ_Arc8DefOf.RZ_BurningSoul)) && Rand.Chance(0.3f))
                 victim.TryAttachFire(0.3f, by);
+            // The Poison Princess.
+            if (by != null && by.health?.hediffSet != null && RZ_Arc8DefOf.RZ_LamiaInsight != null && by.health.hediffSet.HasHediff(RZ_Arc8DefOf.RZ_LamiaInsight)
+                && !Ranged(dinfo, by, victim) && victim.RaceProps.IsFlesh)
+                HealthUtility.AdjustSeverity(victim, HediffDefOf.ToxicBuildup, 0.06f);
         }
 
         private static bool Ranged(DamageInfo d, Pawn by, Pawn victim) =>
@@ -476,6 +513,39 @@ namespace ReZeroAuthorities
             bool has = p.abilities.GetAbility(RZ_Arc8DefOf.RZ_ShamakSwallow, true) != null;
             if (want && !has) p.abilities.GainAbility(RZ_Arc8DefOf.RZ_ShamakSwallow);
             else if (!want && has) p.abilities.RemoveAbility(RZ_Arc8DefOf.RZ_ShamakSwallow);
+        }
+    }
+}
+
+namespace ReZeroAuthorities
+{
+    /// <summary>
+    /// Lamia Godwin's insight into the soul: dilute it and fill another vessel. In battle she keeps making more of herself,
+    /// a few at a time, the way she filled the coupled dragon carriages with Lamias.
+    /// </summary>
+    public class Hediff_LamiaInsight : HediffWithComps
+    {
+        public override void TickInterval(int delta)
+        {
+            base.TickInterval(delta);
+            if (!pawn.Spawned || pawn.Downed || !pawn.IsHashIntervalTick(900, delta)) return;
+            Hediff_Undead u = Undead.Of(pawn);
+            if (u == null) return;
+            Map map = pawn.Map;
+            if (!map.mapPawns.AllPawnsSpawned.Any(o => o.HostileTo(pawn) && !o.Downed && o.Position.InHorDistOf(pawn.Position, 25f))) return;
+            if (map.mapPawns.AllPawnsSpawned.Count(o => Undead.Of(o)?.soul == u.soul) >= 5) return;
+            Arc8.Copy(pawn, map, null);
+        }
+    }
+
+    /// <summary>Vollachia hates wolfpeople and molepeople, because of the woman Iris and her betrayal four hundred years ago.</summary>
+    public class ThoughtWorker_VollachianWolfScorn : ThoughtWorker
+    {
+        protected override ThoughtState CurrentSocialStateInternal(Pawn p, Pawn other)
+        {
+            if (!RZMod.Settings.nations || !p.RaceProps.Humanlike || !other.RaceProps.Humanlike) return false;
+            if (NationDefs.Of(p) != Nation.Vollachia || RZ_DemiDefOf.RZ_Beast_Wolf == null) return false;
+            return other.genes?.HasActiveGene(RZ_DemiDefOf.RZ_Beast_Wolf) == true;
         }
     }
 }

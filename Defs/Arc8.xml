@@ -204,4 +204,90 @@
     </lifeStages>
   </PawnKindDef>
 
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_GiantEye</defName>
+    <label>Giant Eye</label>
+    <description>Izmail, the "Giant Eye", hope of the Cyclops Tribe, called back from death. His single great eye, once blue, now glows gold like a moon on a moonless night. It sees every blow coming.</description>
+    <defaultLabelColor>(240, 200, 80)</defaultLabelColor>
+    <stages><li><statOffsets><MeleeHitChance>12</MeleeHitChance><MeleeDodgeChance>18</MeleeDodgeChance><ShootingAccuracyPawn>10</ShootingAccuracyPawn></statOffsets><statFactors><MeleeDamageFactor>1.25</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_LamiaInsight</defName>
+    <label>Lamia's insight</label>
+    <description>Lamia Godwin, the sister Vincent judged most dangerous in the Imperial Selection Ceremony, called back from death. She understood the soul well enough to dilute her own and fill more vessels: in a fight she keeps making more of herself, up to five at once. Star Eating ends every one of them together.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LamiaInsight</hediffClass>
+    <defaultLabelColor>(180, 120, 200)</defaultLabelColor>
+    <stages><li><statOffsets><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_VollachianWolfScorn</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_VollachianWolfScorn</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>wolfperson (Iris's betrayal)</label><baseOpinionOffset>-20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- The Galewind Horse -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_GalewindHorse</defName>
+    <label>Galewind Horse</label>
+    <description>A red horse bred in Vollachia, born with a gift like the earth dragons' Divine Protection of Wind Evasion: the wind never slows it. Fast, hardy and tireless, it carried the Pleiades Battalion's breakthrough through the Imperial Capital. A superb mount, if a little proud.</description>
+    <statBases>
+      <MoveSpeed>7.2</MoveSpeed>
+      <MarketValue>750</MarketValue>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <CaravanRidingSpeedFactor>1.8</CaravanRidingSpeedFactor>
+      <Wildness>0.45</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left hoof</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup></li>
+      <li><label>right hoof</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup></li>
+      <li><label>teeth</label><capacities><li>Bite</li></capacities><power>8</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithHooves</body>
+      <herdAnimal>true</herdAnimal>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <baseHungerRate>0.9</baseHungerRate>
+      <foodType>VegetarianRoughAnimal</foodType>
+      <leatherDef>Leather_Plain</leatherDef>
+      <gestationPeriodDays>28</gestationPeriodDays>
+      <trainability>Intermediate</trainability>
+      <packAnimal>true</packAnimal>
+      <manhunterOnTameFailChance>0.05</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.05</manhunterOnDamageChance>
+      <lifeExpectancy>25</lifeExpectancy>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.5</minAge></li>
+        <li><def>AnimalAdult</def><minAge>1.2</minAge></li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <wildBiomes><TemperateForest>0.04</TemperateForest><AridShrubland>0.06</AridShrubland></wildBiomes>
+    </race>
+    <tradeTags><li>AnimalUncommon</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_GalewindHorse</defName>
+    <label>Galewind Horse</label>
+    <race>RZ_GalewindHorse</race>
+    <combatPower>85</combatPower>
+    <ecoSystemWeight>0.6</ecoSystemWeight>
+    <wildGroupSize>2~5</wildGroupSize>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse</texPath><graphicClass>Graphic_Multi</graphicClass><color>(170,55,45)</color><drawSize>1.9</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedMedium</texPath><drawSize>1.9</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse</texPath><graphicClass>Graphic_Multi</graphicClass><color>(170,55,45)</color><drawSize>2.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedMedium</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Horse/Horse</texPath><graphicClass>Graphic_Multi</graphicClass><color>(170,55,45)</color><drawSize>2.9</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedLarge</texPath><drawSize>2.9</drawSize></dessicatedBodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
 </Defs>

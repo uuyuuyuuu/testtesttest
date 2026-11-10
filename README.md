@@ -8,6 +8,21 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.94: Arc 8, chapters 1–49
+
+What the first half of the arc had that the mod didn't:
+
+- **Two more of the Empire's dead in the Great Disaster:**
+  - **Izmail, the "Giant Eye"** of the Cyclops Tribe, with a golden eye that sees every blow coming: far better hit and dodge, and heavier blows.
+  - **Lamia Godwin, the Poison Princess**, Vincent's sister. She keeps diluting her soul into more vessels during a fight (up to five of her at once), and her touch poisons. Star Eating ends every Lamia together.
+- **Rowan Segmunt comes as a squad of himself.** "Next." His soul is spread over four bodies, and Star Eating ends all of them.
+- **Vollachia rules the sky:** its raids now bring war-tamed flying dragons.
+- **Vollachia hates wolfpeople**, because of Iris's betrayal four hundred years ago: −20 opinion from Vollachians towards wolf beastfolk.
+- **The Galewind Horse:**
+  - A red Vollachian horse that the wind never slows: very fast, a pack animal, and a fast caravan mount.
+  - Found wild in temperate forest and arid shrubland, and sold by animal traders.
+  - It's a mount under Giddy-up, and the Giant Magic Crystal Soldier is now marked as not ridable.
+
 ## v0.93: Arc 8 — the Great Disaster in the Imperial Capital
 
 What the end of the Vollachia arc had that the mod didn't. The Great Disaster now plays out much more like the book:

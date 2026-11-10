@@ -14,12 +14,12 @@
       <operations>
         <li Class="PatchOperationAddModExtension">
           <success>Always</success>
-          <xpath>Defs/ThingDef[defName="RZ_EarthDragonDiana" or defName="RZ_EarthDragonGyrus" or defName="RZ_FlyingDragonBound"]</xpath>
+          <xpath>Defs/ThingDef[defName="RZ_EarthDragonDiana" or defName="RZ_EarthDragonGyrus" or defName="RZ_FlyingDragonBound" or defName="RZ_GalewindHorse"]</xpath>
           <value><li Class="GiddyUp.Mountable" /></value>
         </li>
         <li Class="PatchOperationAddModExtension">
           <success>Always</success>
-          <xpath>Defs/ThingDef[defName="RZ_Volcanica" or defName="RZ_Mezoreia" or defName="RZ_WhiteWhale" or defName="RZ_BlackSerpent" or defName="RZ_HungryHorseKing" or defName="RZ_Elgina" or defName="RZ_Guiltylowe" or defName="RZ_SnowBlight" or defName="RZ_Orthrus" or defName="RZ_CourtesanBear" or defName="RZ_CrimsonScorpion" or defName="RZ_GolemRace" or defName="RZ_DemiBeastRace" or defName="RZ_DemiBeastRaceB" or defName="RZ_DemiBeastRaceC" or defName="RZ_DemiBeastRaceD" or defName="RZ_FlyingDragon" or defName="RZ_ShadowFigureRace" or defName="RZ_IceSoldierRace" or defName="RZ_IceBustRace" or defName="RZ_RockPig" or defName="RZ_PuckCatRace" or defName="RZ_BeastOfTheEndRace"]</xpath>
+          <xpath>Defs/ThingDef[defName="RZ_Volcanica" or defName="RZ_Mezoreia" or defName="RZ_WhiteWhale" or defName="RZ_BlackSerpent" or defName="RZ_HungryHorseKing" or defName="RZ_Elgina" or defName="RZ_Guiltylowe" or defName="RZ_SnowBlight" or defName="RZ_Orthrus" or defName="RZ_CourtesanBear" or defName="RZ_CrimsonScorpion" or defName="RZ_GolemRace" or defName="RZ_DemiBeastRace" or defName="RZ_DemiBeastRaceB" or defName="RZ_DemiBeastRaceC" or defName="RZ_DemiBeastRaceD" or defName="RZ_FlyingDragon" or defName="RZ_ShadowFigureRace" or defName="RZ_IceSoldierRace" or defName="RZ_IceBustRace" or defName="RZ_RockPig" or defName="RZ_PuckCatRace" or defName="RZ_BeastOfTheEndRace" or defName="RZ_CrystalColossusRace"]</xpath>
           <value><li Class="GiddyUp.NotMountable" /></value>
         </li>
       </operations>

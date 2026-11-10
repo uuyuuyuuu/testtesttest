@@ -215,6 +215,11 @@ namespace ReZeroAuthorities
                         carriers = g.carriers?.Select(o => new PawnGenOption { kind = Map(o.kind), selectionWeight = o.selectionWeight }).ToList() ?? new List<PawnGenOption>(),
                         guards = g.guards?.Select(o => new PawnGenOption { kind = Map(o.kind), selectionWeight = o.selectionWeight }).ToList() ?? new List<PawnGenOption>(),
                     }).ToList();
+                // Vollachia rules the sky: its raids bring flying dragons, tamed for war.
+                PawnKindDef flyer = DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_FlyingDragon");
+                if (info.n == Nation.Vollachia && flyer != null && f.pawnGroupMakers != null)
+                    foreach (PawnGroupMaker g in f.pawnGroupMakers.Where(g => g.kindDef == PawnGroupKindDefOf.Combat))
+                        g.options.Add(new PawnGenOption { kind = flyer, selectionWeight = 1.2f });
                 f.caravanTraderKinds = src.caravanTraderKinds?.Select(t => Trader(info, t)).ToList() ?? new List<TraderKindDef>();
                 f.visitorTraderKinds = src.visitorTraderKinds?.Select(t => Trader(info, t)).ToList() ?? new List<TraderKindDef>();
                 f.baseTraderKinds = src.baseTraderKinds?.Select(t => Trader(info, t)).ToList() ?? new List<TraderKindDef>();
