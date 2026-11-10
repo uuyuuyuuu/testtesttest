@@ -94,6 +94,25 @@
     </rulePack>
   </RulePackDef>
 
+  <RulePackDef>
+    <defName>RZ_NamerSettlement_Shudraq</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[canon]</li>
+        <li>r_name(p=4)->[root][suffix]</li>
+        <li>r_name(p=2)->[place] of the [thing]</li>
+        <li>canon->Shudraq Village</li>
+        <li>canon->Buddheim Hollow</li>
+        <li>canon->Great Tree Encampment</li>
+        <li>canon->Ritual Ground</li>
+        <li>root->Shu</li><li>root->Mize</li><li>root->Tari</li><li>root->Uta</li><li>root->Holl</li><li>root->Kuna</li><li>root->Draq</li>
+        <li>suffix->raq</li><li>suffix->lda</li><li>suffix->tta</li><li>suffix->kata</li><li>suffix->ya</li>
+        <li>place->Camp</li><li>place->Hollow</li><li>place->Grove</li><li>place->Village</li>
+        <li>thing->Great Bow</li><li>thing->Red Paint</li><li>thing->Elgina</li><li>thing->Lifeblood</li><li>thing->Tall Trees</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <ThoughtDef>
     <defName>RZ_GustekanHeresy</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>

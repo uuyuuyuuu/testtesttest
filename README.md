@@ -8,6 +8,17 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.95: Arc 7 — the Land of Wolves
+
+I went through all of Arc 7. Most of it was already in the mod: Yorna and the Crimson Lapis Castle, Natsumi Schwartz, Chisha, Cecilus, Olbart, Groovy's curse tools, Medium's Divine Protection of Morale, Otto's Soul of Language, Garfiel's Earth Spirits, Madelyn's flying dragons, Ginunhive, and the Pleiades Battalion's cry. What wasn't:
+
+- **The People of Shudraq**, a fifth faction:
+  - A forest tribe of women warriors with great bows and deadly aim, led by their chief. They settle in warm forest.
+  - Requests from them can be **the Lifeblood Ritual**: they choose the forest's greatest danger, an Elgina, and you hunt it. Pass it and they count you as their own (+40 goodwill).
+- **Sparka**, a Vollachian request: Gladiator Island's trial. A gladiator beast is loosed on the colony to prove you're strong citizens of the Empire; kill it.
+- **Magical Shroud Excitation:** the Pleiades Battalion's cry forces mana through the bodies of everyone who raises it.
+  - Each of them now has a chance to awaken the Flow, which lets them learn the Flow Method in the martial arts tree at any skill.
+
 ## v0.94: Arc 8, chapters 1–49
 
 What the first half of the arc had that the mod didn't:

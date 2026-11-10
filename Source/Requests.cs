@@ -17,7 +17,7 @@ namespace ReZeroAuthorities
         static RZ_RequestDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_RequestDefOf));
     }
 
-    public enum RequestKind { Bounty, CultCell, Capture, Delivery, Envoy, WhiteWhale }
+    public enum RequestKind { Bounty, CultCell, Capture, Delivery, Envoy, WhiteWhale, Lifeblood, Sparka }
 
     /// <summary>
     /// One posted request, living inside a real vanilla quest so it shows in the Quests tab with its accept button and expiry.
@@ -206,6 +206,7 @@ namespace ReZeroAuthorities
                 case Nation.Vollachia: r.patron = "Vollachia"; break;
                 case Nation.Kararagi: r.patron = Rand.Bool ? "Kararagi" : "Anastasia"; break;
                 case Nation.Gusteko: r.patron = "Gusteko"; break;
+                case Nation.Shudraq: r.patron = "Shudraq"; break;
             }
 
             int day = GenDate.DaysPassed;
@@ -213,6 +214,9 @@ namespace ReZeroAuthorities
             if (RZMod.Settings.witchCult && WitchCultDefs.Get() != null) { kinds.Add(RequestKind.CultCell); if (day >= 15) kinds.Add(RequestKind.Capture); }
             if (r.giver != null && day >= 10) kinds.Add(RequestKind.Envoy);
             if (day >= 40 && RZMod.Settings.witchbeasts && Tier >= 1 && Rand.Chance(0.35f)) kinds.Add(RequestKind.WhiteWhale);
+            // The Shudraq test outsiders with the Lifeblood Ritual; Vollachia's Gladiator Island with Sparka.
+            if (NationDefs.Of(r.giver) == Nation.Shudraq && DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_Elgina") != null) { kinds.Add(RequestKind.Lifeblood); kinds.Add(RequestKind.Lifeblood); }
+            if (NationDefs.Of(r.giver) == Nation.Vollachia && day >= 8 && DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_Guiltylowe") != null) kinds.Add(RequestKind.Sparka);
             r.kind = forced ?? kinds.RandomElement();
 
             float points = StorytellerUtility.DefaultThreatPointsNow(map);
@@ -231,6 +235,10 @@ namespace ReZeroAuthorities
                     r.days = Rand.RangeInclusive(3, 5); value = 260f * r.days; r.renown = 2; break;
                 case RequestKind.WhiteWhale:
                     r.need = 1; r.days = 10; value = 6000f; r.renown = 10; break;
+                case RequestKind.Lifeblood:
+                    r.need = 1; r.days = 5; value = 500f; r.renown = 2; break;
+                case RequestKind.Sparka:
+                    r.need = 1; r.days = 5; value = 900f; r.renown = 2; break;
                 default:
                     PickDelivery(r, map);
                     value = r.item.BaseMarketValue * r.need * 1.6f; r.days = 7; r.renown = 1; break;
@@ -240,6 +248,8 @@ namespace ReZeroAuthorities
             if (NationDefs.Of(r.giver) == Nation.Kararagi) value *= 1.25f;
             r.silver = Mathf.Max(50, GenMath.RoundTo((int)value, 10));
             r.goodwill = r.giver != null ? Mathf.Clamp(r.renown * 5, 5, 25) : 0;
+            // Pass the Lifeblood Ritual and the Shudraq are yours.
+            if (r.kind == RequestKind.Lifeblood) r.goodwill = 40;
             if (r.giver != null && r.giver == Faction.OfEmpire) r.honor = Mathf.Clamp(r.renown * 2, 2, 12);
             if (r.kind != RequestKind.Delivery && Rand.Chance(0.35f + 0.1f * Tier)) PickBonus(r);
 
@@ -354,6 +364,12 @@ namespace ReZeroAuthorities
                 case RequestKind.WhiteWhale:
                     Execute("RZ_WhiteWhaleArrives", map, 1f);
                     break;
+                case RequestKind.Lifeblood:
+                    SpawnOne(map, "RZ_Elgina", "RZ_Req_ElginaComes");
+                    break;
+                case RequestKind.Sparka:
+                    SpawnOne(map, "RZ_Guiltylowe", "RZ_Req_SparkaBeast");
+                    break;
                 case RequestKind.Envoy:
                     r.envoy = SpawnEnvoy(r);
                     if (r.envoy == null) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
@@ -388,6 +404,16 @@ namespace ReZeroAuthorities
                 spawned.Add(p);
             }
             Find.LetterStack.ReceiveLetter("RZ_Req_BeastsCome".Translate(), "RZ_Req_BeastsComeDesc".Translate(count), LetterDefOf.ThreatSmall, spawned);
+        }
+
+        private static void SpawnOne(Map map, string kind, string letter)
+        {
+            PawnKindDef k = DefDatabase<PawnKindDef>.GetNamedSilentFail(kind);
+            if (k == null || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, CellFinder.EdgeRoadChance_Animal, false, null)) return;
+            Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(k, null));
+            GenSpawn.Spawn(p, entry, map);
+            p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true);
+            Find.LetterStack.ReceiveLetter((letter + "Label").Translate(), letter.Translate(), LetterDefOf.ThreatSmall, p);
         }
 
         private static Pawn SpawnEnvoy(QuestPart_RZRequest r)
@@ -560,6 +586,11 @@ namespace ReZeroAuthorities
                 if (great.Contains(victim.kindDef.defName)) { w.greatSlain++; w.Gain(victim.kindDef.defName == "RZ_WhiteWhale" ? 8 : 5, victim.LabelShortCap); }
                 foreach (var (q, r) in Open().Where(x => x.q.State == QuestState.Ongoing))
                     if (r.kind == RequestKind.Bounty || (r.kind == RequestKind.WhiteWhale && victim.kindDef.defName == "RZ_WhiteWhale")) r.have++;
+            }
+            if (ours && victim.kindDef != null)
+            {
+                foreach (var (q, r) in Open().Where(x => x.q.State == QuestState.Ongoing))
+                    if (r.kind == RequestKind.Lifeblood && victim.kindDef.defName == "RZ_Elgina" || r.kind == RequestKind.Sparka && victim.kindDef.defName == "RZ_Guiltylowe") r.have++;
             }
             if (cult != null && victim.Faction == cult && ours)
             {

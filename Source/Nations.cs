@@ -8,7 +8,7 @@ using Verse;
 
 namespace ReZeroAuthorities
 {
-    public enum Nation { None, Lugunica, Vollachia, Kararagi, Gusteko }
+    public enum Nation { None, Lugunica, Vollachia, Kararagi, Gusteko, Shudraq }
 
     /// <summary>
     /// The Four Great Nations. Built at startup as copies of the vanilla outlander factions (so pawn groups, traders and
@@ -99,7 +99,7 @@ namespace ReZeroAuthorities
             public string defName, label, adjective, leader, desc, pawn, pawns, iconPath, namer;
             public string[] baseFactions, cultures;
             public Color c1, c2, apparel;
-            public bool rough;
+            public bool rough, tribal;
         }
 
         private static readonly NationInfo[] Infos =
@@ -131,6 +131,13 @@ namespace ReZeroAuthorities
                 baseFactions = new[] { "OutlanderCivil" },
                 c1 = new Color(0.82f, 0.88f, 0.95f), c2 = new Color(0.35f, 0.55f, 0.78f), apparel = new Color(0.85f, 0.88f, 0.92f),
                 desc = "A barren, snow-covered theocracy run by the Gustekan Church, which worships the spirits of the world. On the surface it outlaws slavery and racial prejudice. In truth prejudice is common, slavery is an unspoken secret, and the Church is violent towards anyone it calls a heretic: elves, half-elves, and the black-haired most of all.\n\nGusteko sits on the largest deposits of magic ore in the world, and many of its faithful are bound to spirits.",
+            },
+            new NationInfo {
+                n = Nation.Shudraq, defName = "RZ_Shudraq", label = "the People of Shudraq", adjective = "Shudraqian",
+                leader = "chief", pawn = "Shudraqian", pawns = "Shudraqians", iconPath = "World/ReZero/Nations/Shudraq", cultures = new[] { "Corunan" }, namer = "RZ_NamerSettlement_Shudraq",
+                baseFactions = new[] { "TribeCivil", "TribeRough" }, tribal = true,
+                c1 = new Color(0.55f, 0.35f, 0.2f), c2 = new Color(0.2f, 0.45f, 0.25f), apparel = new Color(0.45f, 0.32f, 0.2f),
+                desc = "A forest tribe of the Vollachian Empire's far south, in the Buddheim Jungle: women warriors with great bows, painted skin, and enormous pride. They value commitment above everything, and test outsiders with the Lifeblood Ritual: hunting the forest's greatest danger together. Their chief, Mizelda, rules with her sister Taritta at her side.\n\nThey owe their loyalty to whoever passes the ritual, and to the Imperial bloodline that once made a promise to them.",
             },
         };
 
@@ -179,7 +186,7 @@ namespace ReZeroAuthorities
                 f.leaderTitleFemale = null;
                 f.pawnSingular = info.pawn;
                 f.pawnsPlural = info.pawns;
-                f.techLevel = TechLevel.Medieval;
+                f.techLevel = info.tribal ? TechLevel.Neolithic : TechLevel.Medieval;
                 f.categoryTag = "RZ_GreatNation";
                 f.colorSpectrum = new List<Color> { info.c1, info.c2 };
                 if (ContentFinder<Texture2D>.Get(info.iconPath, false) != null) f.factionIconPath = info.iconPath;
@@ -200,6 +207,8 @@ namespace ReZeroAuthorities
                 if (info.n == Nation.Gusteko)
                     // Snowy, but not the ice sheet: towns need some kind of summer.
                     f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-50f, 0f), new CurvePoint(-38f, 0.05f), new CurvePoint(-28f, 1f), new CurvePoint(-2f, 1f), new CurvePoint(6f, 0.25f), new CurvePoint(20f, 0.03f) };
+                if (info.n == Nation.Shudraq)
+                    f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-10f, 0f), new CurvePoint(5f, 0.6f), new CurvePoint(15f, 1f) };
                 if (info.n == Nation.Kararagi)
                     f.minSettlementTemperatureChanceCurve = new SimpleCurve { new CurvePoint(-20f, 0.05f), new CurvePoint(0f, 0.6f), new CurvePoint(10f, 1f) };
 
@@ -231,7 +240,7 @@ namespace ReZeroAuthorities
         private static PawnKindDef KindFor(NationInfo info, PawnKindDef k)
         {
             Roles.TryGetValue(k.defName, out var role);
-            string label = role.labels != null ? role.labels[(int)info.n - 1] : info.adjective + " " + k.label;
+            string label = role.labels != null && (int)info.n - 1 < role.labels.Length ? role.labels[(int)info.n - 1] : info.adjective + " " + k.label;
             if (role.role == "commoner" || role.role == "trader" || role.role == "blade" && info.n == Nation.Lugunica)
                 label = info.adjective + " " + label;
             PawnKindDef c = Clone(k, k.defName + "_" + info.n, label, k.description);
@@ -240,6 +249,13 @@ namespace ReZeroAuthorities
             if (role.role == "mage") ranged = true;
             c.weaponTags = new List<string>(ranged ? rangedTags : meleeTags);
             c.apparelTags = new List<string>(apparelTags);
+            if (info.tribal)
+            {
+                // The Shudraq: a tribe of women warriors, bows first, in their own tribal dress.
+                c.apparelTags.Add("Neolithic");
+                c.fixedGender = Gender.Female;
+                if (!ranged && role.role == null && k.weaponTags != null) c.weaponTags = new List<string>(k.weaponTags);
+            }
             c.apparelColor = info.apparel;
             c.techHediffsChance = 0f;
             c.techHediffsTags = null;
@@ -304,7 +320,7 @@ namespace ReZeroAuthorities
             Nation n = Of(p);
             if (n == Nation.None || p.RaceProps?.Humanlike != true) return;
             string role = Role(p) ?? "commoner";
-            bool fighter = role != "commoner" && role != "trader";
+            bool fighter = role != "commoner" && role != "trader" || n == Nation.Shudraq && role != "trader";
             float caster = role == "mage" ? 0.9f : role == "elite" || role == "noble" ? 0.25f : fighter ? 0.04f : 0f;
             if (n == Nation.Gusteko && (role == "mage" || role == "elite")) caster += 0.1f;
             if (RZMod.Settings.mana && Rand.Chance(caster) && ManaUtility.Eligible(p)) ManaUtility.MakeCaster(p, role == "mage" || role == "elite" ? 2 : 1);
@@ -317,6 +333,9 @@ namespace ReZeroAuthorities
                     int bonus = n == Nation.Vollachia ? 5 : role == "elite" ? 4 : role == "blade" || role == "heavy" ? 2 : 0;
                     melee.Level = Mathf.Min(20, melee.Level + bonus);
                 }
+                // The Shudraq live by the great bow.
+                SkillRecord shoot = n == Nation.Shudraq ? p.skills.GetSkill(SkillDefOf.Shooting) : null;
+                if (shoot != null && !shoot.TotallyDisabled) shoot.Level = Mathf.Min(20, shoot.Level + 5);
             }
             if (p.story?.traits != null && p.story.traits.allTraits.Count < 4)
             {
@@ -327,6 +346,7 @@ namespace ReZeroAuthorities
                     case Nation.Kararagi: if (Rand.Chance(role == "trader" || role == "noble" ? 0.7f : 0.2f)) t = RZ_TraitDefOf90.RZ_T_KararagiMerchant; break;
                     case Nation.Gusteko: if (Rand.Chance(0.3f)) t = Rand.Bool ? RZ_TraitDefOf90.RZ_T_WitchFearing : RZ_TraitDefOf90.RZ_T_OdSensitive; break;
                     case Nation.Vollachia: if (fighter && Rand.Chance(0.2f)) t = RZ_TraitDefOf90.RZ_T_BeastHunter; break;
+                    case Nation.Shudraq: if (Rand.Chance(0.3f)) t = RZ_TraitDefOf90.RZ_T_BeastHunter; break;
                 }
                 if (t != null && !p.story.traits.HasTrait(t) && !p.story.traits.allTraits.Any(x => x.def.ConflictsWith(t)))
                     p.story.traits.GainTrait(new Trait(t));

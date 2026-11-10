@@ -292,6 +292,13 @@ namespace ReZeroAuthorities
                 Hediff h = c.health.hediffSet.GetFirstHediffOfDef(RZ_SubaruDefOf.RZ_BattalionCry) ?? c.health.AddHediff(RZ_SubaruDefOf.RZ_BattalionCry);
                 if (h.TryGetComp<HediffComp_Disappears>() is HediffComp_Disappears d) d.ticksToDisappear = GenDate.TicksPerHour;
                 MoteMaker.ThrowText(c.DrawPos, c.Map, ("RZ_CryLine_" + Rand.RangeInclusive(0, 3)).Translate(), Star, 2.4f);
+                // Magical Shroud Excitation: the cry forces mana through bodies that never learned to move it. Some of them remember how.
+                if (c != p && RZ_MagicDefOf.RZ_FlowAwakened != null && !c.health.hediffSet.HasHediff(RZ_MagicDefOf.RZ_FlowAwakened)
+                    && (RZ_MagicDefOf.RZ_FlowMethod == null || c.abilities?.GetAbility(RZ_MagicDefOf.RZ_FlowMethod, true) == null) && Rand.Chance(0.12f))
+                {
+                    c.health.AddHediff(RZ_MagicDefOf.RZ_FlowAwakened);
+                    Messages.Message("RZ_ShroudExcitation".Translate(c.Named("PAWN")), c, MessageTypeDefOf.PositiveEvent);
+                }
             }
             if (RZ_SubaruDefOf.RZ_CarryingTheBattalion != null)
             {

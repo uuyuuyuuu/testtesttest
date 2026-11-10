@@ -18,7 +18,7 @@
 
   <!-- Nations -->
   <RZ_Set_Nations>The Four Great Nations (factions)</RZ_Set_Nations>
-  <RZ_Set_NationsDesc>Lugunica, Vollachia, Kararagi and Gusteko as real factions, with their own people, towns, traders and temperaments. They're added to new worlds, and to existing saves when loaded. Turn off to stop them being added (factions already in a world stay).</RZ_Set_NationsDesc>
+  <RZ_Set_NationsDesc>Lugunica, Vollachia, Kararagi and Gusteko (and the Shudraq tribe) as real factions, with their own people, towns, traders and temperaments. They're added to new worlds, and to existing saves when loaded. Turn off to stop them being added (factions already in a world stay).</RZ_Set_NationsDesc>
   <RZ_Set_NationDrift>Nations react to who you shelter</RZ_Set_NationDrift>
   <RZ_Set_NationDriftDesc>Lugunica slowly warms to a colony sheltering a Royal Selection candidate. Gusteko's Church slowly cools on one that shelters half-elves or black-haired people (to -40 at worst). Vollachia's respect rises with every one of its soldiers you beat.</RZ_Set_NationDriftDesc>
   <RZ_Nation_VollachiaRespect>{0} has taken note of your strength. In Vollachia, that is the only thing that counts.</RZ_Nation_VollachiaRespect>
@@ -113,4 +113,16 @@ Break every point within {1}.</RZ_StarCircle>
   <RZ_Arc8EliteOf_Izmail>the "Giant Eye" of the Cyclops Tribe. His golden eye sees every blow coming.</RZ_Arc8EliteOf_Izmail>
   <RZ_Arc8EliteOf_Lamia>the Poison Princess, Vincent's sister, who understood the soul: in a fight she keeps making more of herself, and her touch poisons.</RZ_Arc8EliteOf_Lamia>
   <RZ_NextCopy>"Next."</RZ_NextCopy>
+
+  <!-- Arc 7 -->
+  <RZ_Patron_Shudraq>Mizelda, chief of the Shudraq</RZ_Patron_Shudraq>
+  <RZ_Req_Name_Lifeblood>The Lifeblood Ritual</RZ_Req_Name_Lifeblood>
+  <RZ_Req_Desc_Lifeblood>The People of Shudraq test anyone who would stand with them by the Lifeblood Ritual: together, you hunt the forest's greatest danger. Mizelda has chosen the Elgina. Accept, and it will come. Kill it within {2} days and the Shudraq will count you as their own.</RZ_Req_Desc_Lifeblood>
+  <RZ_Req_Name_Sparka>Sparka</RZ_Req_Name_Sparka>
+  <RZ_Req_Desc_Sparka>On the Gladiator Island Ginunhive, every new gladiator must survive Sparka: a gladiator beast loosed on them in the arena. Vollachia wants proof the colony is made of strong citizens of the Empire. Accept, and a gladiator beast will come. Kill it within {2} days.</RZ_Req_Desc_Sparka>
+  <RZ_Req_ElginaComesLabel>The Elgina</RZ_Req_ElginaComesLabel>
+  <RZ_Req_ElginaComes>The Shudraq's chosen quarry has come: the Elgina, the forest's greatest danger. Its bite carries a venom that kills grown men. Bring it down and pass the Lifeblood Ritual.</RZ_Req_ElginaComes>
+  <RZ_Req_SparkaBeastLabel>Sparka</RZ_Req_SparkaBeastLabel>
+  <RZ_Req_SparkaBeast>"As is desired by His Excellency the Emperor, prove your prestige as strong citizens of the Empire!" A gladiator beast has been loosed: lion's head, a body built to run you down. Kill it.</RZ_Req_SparkaBeast>
+  <RZ_ShroudExcitation>Magical Shroud Excitation: the Battalion's cry forced mana through {PAWN_labelShort}'s body, and it remembered how. {PAWN_pronoun} can now learn the Flow Method at any skill.</RZ_ShroudExcitation>
 </LanguageData>
