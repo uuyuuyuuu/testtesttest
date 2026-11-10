@@ -41,4 +41,23 @@
   <RZ_Set_StartPointsDesc>How many points a Gate starts with before any mana levels (a prodigy gets 1 more).</RZ_Set_StartPointsDesc>
   <RZ_TreeForbidden>Forbidden arts</RZ_TreeForbidden>
   <RZ_GrimoireRead>{PAWN_labelShort} has read the grimoire for {1}. It can now be learned with points in {PAWN_possessive} grimoire.</RZ_GrimoireRead>
+
+  <!-- Martial arts -->
+  <RZ_TreeMartial>Martial arts</RZ_TreeMartial>
+  <RZ_GrimoireMartial>The body's arts</RZ_GrimoireMartial>
+  <RZ_MartialTier0>The Flow</RZ_MartialTier0>
+  <RZ_MartialTier1>Fa Jin</RZ_MartialTier1>
+  <RZ_MartialTier2>The palm</RZ_MartialTier2>
+  <RZ_MartialLine>Techniques of the body, not the Gate. One point for every four levels of melee.</RZ_MartialLine>
+  <RZ_MeleeLevelLabel>Melee {0}</RZ_MeleeLevelLabel>
+  <RZ_MartialPointsLeft>{0} martial points to spend</RZ_MartialPointsLeft>
+  <RZ_NeedMelee>Needs melee {0}.</RZ_NeedMelee>
+  <RZ_FlowAwakenedLearn>On the edge of death, {PAWN_labelShort}'s body felt mana flow through it on its own. {PAWN_pronoun} can now learn the Flow Method in the martial arts tree, whatever {PAWN_possessive} skill.</RZ_FlowAwakenedLearn>
+
+  <!-- Difficulty -->
+  <RZ_Set_HeaderDifficulty>Difficulty</RZ_Set_HeaderDifficulty>
+  <RZ_Set_Difficulty>Re:Zero threat difficulty: {0}</RZ_Set_Difficulty>
+  <RZ_Set_DifficultyDesc>How hard everything this mod sends at you hits your people: the Witch Cult, witchbeasts, dragons, hostile Witch Factor bearers, the Great Spirits and the undead. Their damage against your colonists, and witchbeast pack sizes, are multiplied by this.</RZ_Set_DifficultyDesc>
+  <RZ_Set_CultStrength>Witch Cult strength: {0}</RZ_Set_CultStrength>
+  <RZ_Set_CultStrengthDesc>On top of the difficulty: how large Witch Cult raids are, how many of them can cast, and how hard they hit. Each raid has only one Sin Archbishop with a real Witch Factor. Others are just lieutenants.</RZ_Set_CultStrengthDesc>
 </LanguageData>

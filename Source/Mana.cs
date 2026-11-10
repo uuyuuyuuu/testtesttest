@@ -146,7 +146,7 @@ namespace ReZeroAuthorities
             if (dormant != null) p.health.RemoveHediff(dormant);
             var g = (Hediff_Gate)HediffMaker.MakeHediff(RZ_ManaDefOf.RZ_Gate, p);
             float r = Rand.Value;
-            g.aptitude = Mathf.Max(minAptitude, r < 0.35f ? 1 : r < 0.70f ? 2 : r < 0.92f ? 3 : 4);
+            g.aptitude = Mathf.Max(minAptitude, r < 0.5f ? 1 : r < 0.82f ? 2 : r < 0.96f ? 3 : 4);
             var basics = new List<ManaElement> { ManaElement.Fire, ManaElement.Water, ManaElement.Wind, ManaElement.Earth };
             if (g.aptitude == 4 && Rand.Chance(0.1f))
                 g.elements.AddRange(new[] { ManaElement.Fire, ManaElement.Water, ManaElement.Wind, ManaElement.Earth, ManaElement.Yin, ManaElement.Yang });   // like Roswaal

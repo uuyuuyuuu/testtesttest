@@ -48,6 +48,13 @@ namespace ReZeroAuthorities
         {
             if (p.abilities == null || p.skills == null) return;
             int melee = p.skills.GetSkill(SkillDefOf.Melee)?.Level ?? 0;
+            if (Progression.Applies(p))
+            {
+                // Colonists learn them in the grimoire's martial arts tree.
+                Set(p, RZ_RoswaalDefOf.RZ_FaJin, RZMod.Settings.faJin && Progression.MartialKnown(p, RZ_RoswaalDefOf.RZ_FaJin));
+                Set(p, RZ_RoswaalDefOf.RZ_DistantPalm, RZMod.Settings.faJin && Progression.MartialKnown(p, RZ_RoswaalDefOf.RZ_DistantPalm));
+                return;
+            }
             Set(p, RZ_RoswaalDefOf.RZ_FaJin, RZMod.Settings.faJin && melee >= 14);
             Set(p, RZ_RoswaalDefOf.RZ_DistantPalm, RZMod.Settings.faJin && melee >= 17);
         }

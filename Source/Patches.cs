@@ -192,6 +192,7 @@ namespace ReZeroAuthorities
                 Arsenal.PreHit(__instance, ref dinfo);
                 RZTraits.PreHit(__instance, ref dinfo);
                 AnimeCompat.PreHit(__instance, ref dinfo);
+                Difficulty.PreHit(__instance, ref dinfo);
                 TowerInterior.PreHit(__instance, ref dinfo);
                 IFRoutes.CounterHit(__instance, ref dinfo);
                 Dragons.Hide(__instance, ref dinfo, ReinhardArts.CutsTheIntangible(dinfo));

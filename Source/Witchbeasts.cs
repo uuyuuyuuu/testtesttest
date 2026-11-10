@@ -548,6 +548,7 @@ namespace ReZeroAuthorities
             }
             var spawned = new List<Pawn>();
             int count = e.countRange.max > 0 ? e.countRange.RandomInRange : e.count;
+            if (count > 1) count = Mathf.Max(1, Mathf.RoundToInt(count * RZMod.Settings.difficulty));
             for (int i = 0; i < count + (e.leader != null ? 1 : 0); i++)
             {
                 Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(i == count ? e.leader : e.kind, null));

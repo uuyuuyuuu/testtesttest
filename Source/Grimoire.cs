@@ -126,12 +126,13 @@ namespace ReZeroAuthorities
                 y += 46f;
             }
             if (!RZMod.Settings.progression) return;
-            bool authHeader = false, magicHeader = false;
+            bool authHeader = false, magicHeader = false, martialHeader = false;
             for (int i = 0; i < trees.Count; i++)
             {
                 ProgTree t = trees[i];
-                bool auth = t.kind == TreeKind.Authority;
-                if (!auth && !magicHeader) { magicHeader = true; y = Group(r, y, "RZ_GrimoireMagic".Translate()); }
+                bool auth = t.kind == TreeKind.Authority, martial = t.kind == TreeKind.Martial;
+                if (martial && !martialHeader) { martialHeader = true; y += 8f; y = Group(r, y, "RZ_GrimoireMartial".Translate()); }
+                else if (!auth && !martial && !magicHeader) { magicHeader = true; y = Group(r, y, "RZ_GrimoireMagic".Translate()); }
                 if (auth && !authHeader) { authHeader = true; y += 8f; y = Group(r, y, "RZ_GrimoireAuthorities".Translate()); }
                 bool sel = i == tab && !loadoutPage;
                 float w = sel ? r.width + 6f : r.width - 18f;
@@ -177,6 +178,7 @@ namespace ReZeroAuthorities
             Hediff_Progress h = Progression.Of(pawn, false);
             if (h == null) return 0;
             if (t.kind == TreeKind.Authority) return h.AuthPoints(t.factor.def);
+            if (t.kind == TreeKind.Martial) return t.nodes.Any(n => !Progression.MartialKnown(pawn, n.ability)) ? h.MartialPoints : 0;
             return t.kind == TreeKind.Gate ? h.ManaPoints : 0;
         }
 
@@ -189,12 +191,19 @@ namespace ReZeroAuthorities
             string sub;
             Hediff_Gate g = ManaUtility.GateOf(pawn);
             if (tree.kind == TreeKind.Authority) sub = tree.factor.def.LabelCap + " · " + (tree.factor.Sin?.LabelCap ?? "");
+            else if (tree.kind == TreeKind.Martial) sub = "RZ_MartialLine".Translate();
             else sub = g == null ? "" : "RZ_GrimoireGateLine".Translate(ManaUtility.AptitudeKeys[Mathf.Clamp(g.aptitude, 0, 4)].Translate(), string.Join(" · ", g.elements.Select(ManaUtility.Label)), g.Capacity.ToString("0.00"), g.RegenPerDay.ToString("0.0"));
             InkLabel(new Rect(r.x, r.y + 34f, r.width * 0.6f, 40f), sub, GameFont.Small, TextAnchor.UpperLeft, new Color(0.3f, 0.22f, 0.15f));
             // Level, as a vial of ink filling up.
             Rect right = new Rect(r.x + r.width * 0.6f, r.y, r.width * 0.4f, r.height);
             int lvl, pts; float xp, need; string what;
-            if (tree.kind == TreeKind.Authority)
+            if (tree.kind == TreeKind.Martial)
+            {
+                SkillRecord sk = pawn.skills?.GetSkill(SkillDefOf.Melee);
+                lvl = sk?.Level ?? 0; xp = sk?.xpSinceLastLevel ?? 0f; need = sk?.XpRequiredForLevelUp ?? 1f; pts = h.MartialPoints;
+                what = "RZ_MeleeLevelLabel".Translate(lvl);
+            }
+            else if (tree.kind == TreeKind.Authority)
             {
                 GeneDef gd = tree.factor.def;
                 lvl = h.AuthLevel(gd); xp = h.AuthXp(gd); need = Hediff_Progress.AuthXpFor(lvl); pts = h.AuthPoints(gd);
@@ -216,8 +225,8 @@ namespace ReZeroAuthorities
             for (int k = 1; k < 7; k++) GUI.DrawTexture(new Rect(bar.x + bar.width * k / 7f, bar.yMax - 4f, 1f, 4f), GrimoireTex.White);
             GUI.color = Color.white;
             InkLabel(new Rect(right.x, bar.yMax + 2f, right.width, 20f), $"{Mathf.FloorToInt(xp)} / {Mathf.FloorToInt(need)}", GameFont.Tiny, TextAnchor.UpperRight, new Color(0.3f, 0.22f, 0.15f));
-            bool spendsMana = tree.kind != TreeKind.Authority;
-            InkLabel(new Rect(right.x, bar.yMax + 20f, right.width, 26f), (spendsMana ? "RZ_ManaPointsLeft" : "RZ_AuthPointsLeft").Translate(pts), GameFont.Small, TextAnchor.UpperRight, pts > 0 ? new Color(0.55f, 0.1f, 0.08f) : GrimoireTex.Ink);
+            string ptsKey = tree.kind == TreeKind.Authority ? "RZ_AuthPointsLeft" : tree.kind == TreeKind.Martial ? "RZ_MartialPointsLeft" : "RZ_ManaPointsLeft";
+            InkLabel(new Rect(right.x, bar.yMax + 20f, right.width, 26f), ptsKey.Translate(pts), GameFont.Small, TextAnchor.UpperRight, pts > 0 ? new Color(0.55f, 0.1f, 0.08f) : GrimoireTex.Ink);
             // A flourish under the header.
             GUI.color = new Color(1f, 1f, 1f, 0.7f);
             GUI.DrawTexture(new Rect(r.x + r.width * 0.25f, r.yMax + 2f, r.width * 0.5f, 22f), GrimoireTex.Flourish, ScaleMode.StretchToFill);

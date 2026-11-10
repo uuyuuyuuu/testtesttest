@@ -585,7 +585,9 @@ namespace ReZeroAuthorities
         public bool enemyMagic = true;
         public bool shaula = true;
         public bool mana = true;
-        public float casterChance = 0.2f;
+        public float casterChance = 0.07f;
+        public float difficulty = 1f, cultStrength = 0.65f;
+        public int settingsVersion;
         public bool manaPoisoning = true;
         public bool miasma = true;
         public float dpChance = 0.03f;
@@ -775,7 +777,16 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref enemyMagic, "enemyMagic", true);
             Scribe_Values.Look(ref shaula, "shaula", true);
             Scribe_Values.Look(ref mana, "mana", true);
-            Scribe_Values.Look(ref casterChance, "casterChance", 0.2f);
+            Scribe_Values.Look(ref casterChance, "casterChance", 0.07f);
+            Scribe_Values.Look(ref difficulty, "difficulty", 1f);
+            Scribe_Values.Look(ref cultStrength, "cultStrength", 0.65f);
+            Scribe_Values.Look(ref settingsVersion, "settingsVersion", 0);
+            // Settings saved before 0.92 kept the old, far too common Gate default: bring an untouched value down.
+            if (Scribe.mode == LoadSaveMode.LoadingVars && settingsVersion < 92)
+            {
+                if (Mathf.Abs(casterChance - 0.2f) < 0.001f) casterChance = 0.07f;
+                settingsVersion = 92;
+            }
             Scribe_Values.Look(ref manaPoisoning, "manaPoisoning", true);
             Scribe_Values.Look(ref miasma, "miasma", true);
             Scribe_Values.Look(ref dpChance, "dpChance", 0.03f);

@@ -476,7 +476,6 @@
       <manhunterOnDamageChance>0</manhunterOnDamageChance>
       <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
-      <soundMeleeHitBuilding>Pawn_Melee_Punch_HitBuilding</soundMeleeHitBuilding>
       <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
     </race>
   </ThingDef>

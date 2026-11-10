@@ -300,8 +300,8 @@ namespace ReZeroAuthorities
             if (n == Nation.None || p.RaceProps?.Humanlike != true) return;
             string role = Role(p) ?? "commoner";
             bool fighter = role != "commoner" && role != "trader";
-            float caster = role == "mage" ? 0.9f : role == "elite" || role == "noble" ? 0.45f : fighter ? 0.15f : 0.05f;
-            if (n == Nation.Gusteko) caster += 0.15f;
+            float caster = role == "mage" ? 0.9f : role == "elite" || role == "noble" ? 0.25f : fighter ? 0.04f : 0f;
+            if (n == Nation.Gusteko && (role == "mage" || role == "elite")) caster += 0.1f;
             if (RZMod.Settings.mana && Rand.Chance(caster) && ManaUtility.Eligible(p)) ManaUtility.MakeCaster(p, role == "mage" || role == "elite" ? 2 : 1);
 
             if (p.skills != null && fighter)

@@ -33,7 +33,7 @@ namespace ReZeroAuthorities
 
     public enum ManaPerk { DeepGate1, Breath1, Thrift1, DeepGate2, Breath2, QuickStudy, OdGuard, DeepGate3, Thrift2, WideGate, Unbound }
 
-    public enum TreeKind { Gate, Element, Compound, Spirit, General, Authority }
+    public enum TreeKind { Gate, Element, Compound, Spirit, General, Authority, Martial }
 
     public class ProgNode
     {
@@ -44,6 +44,7 @@ namespace ReZeroAuthorities
         public int cost;
         public bool grimoireOnly;    // Al-rank: learned from a grimoire, not with points
         public bool starter;         // comes with the Witch Factor
+        public int minMelee;         // martial arts: the melee skill it takes
         public string Label => isPerk ? ("RZ_Perk_" + perk).Translate().ToString() : ability.LabelCap.ToString();
         public string Desc => isPerk ? ("RZ_PerkDesc_" + perk).Translate().ToString() : ability.description;
         public Texture2D Icon => isPerk ? Progression.PerkIcon : ability.uiIcon;
@@ -71,9 +72,13 @@ namespace ReZeroAuthorities
         public Dictionary<GeneDef, int> authLevel = new Dictionary<GeneDef, int>();
         public Dictionary<GeneDef, float> authXp = new Dictionary<GeneDef, float>();
         public Dictionary<GeneDef, int> authSpent = new Dictionary<GeneDef, int>();
-        public bool migrated;
+        public bool migrated, martialMigrated;
+        public int martialSpent;
 
         public override bool Visible => false;
+
+        /// <summary>Martial points: one for every four levels of melee skill.</summary>
+        public int MartialPoints => Mathf.Max(0, (pawn.skills?.GetSkill(SkillDefOf.Melee) is SkillRecord s && !s.TotallyDisabled ? s.Level / 4 : 0) - martialSpent);
 
         public int StartingManaPoints => ManaUtility.GateOf(pawn) == null ? 0 : RZMod.Settings.progressionStartPoints + ((ManaUtility.GateOf(pawn)?.aptitude ?? 0) >= 4 ? 1 : 0);
         public int ManaPoints => Mathf.Max(0, StartingManaPoints + (manaLevel - 1) - manaSpent);
@@ -98,6 +103,8 @@ namespace ReZeroAuthorities
             Scribe_Collections.Look(ref authXp, "authXp", LookMode.Def, LookMode.Value, ref tmpK2, ref tmpV2);
             Scribe_Collections.Look(ref authSpent, "authSpent", LookMode.Def, LookMode.Value, ref tmpK3, ref tmpV3);
             Scribe_Values.Look(ref migrated, "migrated");
+            Scribe_Values.Look(ref martialMigrated, "martialMigrated");
+            Scribe_Values.Look(ref martialSpent, "martialSpent");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 learned ??= new List<AbilityDef>(); learned.RemoveAll(d => d == null);
@@ -143,6 +150,45 @@ namespace ReZeroAuthorities
             h.migrated = true;
             p.health.AddHediff(h);
             return h;
+        }
+
+        // ───── Martial arts: the Flow Method, Fa Jin and the Distant Palm ─────
+
+        public static IEnumerable<AbilityDef> MartialDefs()
+        {
+            if (RZ_MagicDefOf.RZ_FlowMethod != null) yield return RZ_MagicDefOf.RZ_FlowMethod;
+            if (RZ_RoswaalDefOf.RZ_FaJin != null) yield return RZ_RoswaalDefOf.RZ_FaJin;
+            if (RZ_RoswaalDefOf.RZ_DistantPalm != null) yield return RZ_RoswaalDefOf.RZ_DistantPalm;
+        }
+
+        /// <summary>Has this colonist learned this martial art? Colonists who already had one before the tree existed keep it.</summary>
+        public static bool MartialKnown(Pawn p, AbilityDef d)
+        {
+            Hediff_Progress h = Of(p, true);
+            if (h == null) return false;
+            if (!h.martialMigrated)
+            {
+                h.martialMigrated = true;
+                foreach (AbilityDef m in MartialDefs())
+                    if (p.abilities?.GetAbility(m, true) != null && !h.learned.Contains(m)) h.learned.Add(m);
+            }
+            return h.learned.Contains(d);
+        }
+
+        public static bool MartialAvailable(Pawn p) =>
+            (RZMod.Settings.flowMethod || RZMod.Settings.faJin) && p.skills?.GetSkill(SkillDefOf.Melee) is SkillRecord s && !s.TotallyDisabled;
+
+        private static ProgTree MartialTree(Pawn p)
+        {
+            var tr = new ProgTree { kind = TreeKind.Martial, label = "RZ_TreeMartial".Translate(), color = new Color(0.62f, 0.38f, 0.22f) };
+            if (RZMod.Settings.flowMethod && RZ_MagicDefOf.RZ_FlowMethod != null)
+                tr.nodes.Add(new ProgNode { ability = RZ_MagicDefOf.RZ_FlowMethod, tier = 0, cost = 1, minMelee = Mathf.Min(RZMod.Settings.flowMinMelee, 8) });
+            if (RZMod.Settings.faJin && RZ_RoswaalDefOf.RZ_FaJin != null)
+                tr.nodes.Add(new ProgNode { ability = RZ_RoswaalDefOf.RZ_FaJin, tier = 1, cost = 1, minMelee = 12 });
+            if (RZMod.Settings.faJin && RZ_RoswaalDefOf.RZ_DistantPalm != null)
+                tr.nodes.Add(new ProgNode { ability = RZ_RoswaalDefOf.RZ_DistantPalm, tier = 2, cost = 2, minMelee = 16 });
+            tr.tierLabels.AddRange(new[] { "RZ_MartialTier0".Translate().ToString(), "RZ_MartialTier1".Translate().ToString(), "RZ_MartialTier2".Translate().ToString() });
+            return tr;
         }
 
         public static bool IsStarter(Pawn p, AbilityDef def)
@@ -329,6 +375,11 @@ namespace ReZeroAuthorities
                 if (RZMod.Settings.forbiddenArts)
                     AddSpellTree(trees, p, forbidden.Where(d => gate.grimoires.Contains(d)).ToList(), TreeKind.General, "RZ_TreeForbidden".Translate(), new Color(0.45f, 0.2f, 0.3f), s => true, ranks);
             }
+            if (MartialAvailable(p))
+            {
+                ProgTree mt = MartialTree(p);
+                if (mt.nodes.Count > 0) trees.Add(mt);
+            }
             foreach (Gene_WitchFactor f in WitchFactorUtility.FactorsOf(p))
             {
                 if (f.def.abilities == null || f.def.abilities.Count == 0) continue;
@@ -393,6 +444,17 @@ namespace ReZeroAuthorities
                 return NodeState.Open;
             }
             bool has = p.abilities?.GetAbility(n.ability, true) != null;
+            if (tree.kind == TreeKind.Martial)
+            {
+                if (MartialKnown(p, n.ability)) return NodeState.Learned;
+                int melee = p.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0;
+                // A body that learned the Flow Method on the edge of death can be taught it at any skill.
+                bool awakened = n.ability == RZ_MagicDefOf.RZ_FlowMethod && RZ_MagicDefOf.RZ_FlowAwakened != null && p.health.hediffSet.HasHediff(RZ_MagicDefOf.RZ_FlowAwakened);
+                if (melee < n.minMelee && !awakened) { reason = "RZ_NeedMelee".Translate(n.minMelee); return NodeState.Locked; }
+                if (n.tier > 0 && !tree.nodes.Any(o => o.tier == n.tier - 1 && MartialKnown(p, o.ability))) { reason = "RZ_NeedPrevRank".Translate(); return NodeState.Locked; }
+                if (h.MartialPoints < n.cost) { reason = "RZ_NeedPoints".Translate(n.cost); return NodeState.Locked; }
+                return NodeState.Open;
+            }
             if (tree.kind == TreeKind.Authority)
             {
                 if (n.starter || h.learned.Contains(n.ability) || has) return NodeState.Learned;
@@ -437,6 +499,7 @@ namespace ReZeroAuthorities
             {
                 if (!h.learned.Contains(n.ability)) h.learned.Add(n.ability);
                 if (tree.kind == TreeKind.Authority) h.authSpent[tree.factor.def] = (h.authSpent.TryGetValue(tree.factor.def, out int s) ? s : 0) + n.cost;
+                else if (tree.kind == TreeKind.Martial) h.martialSpent += n.cost;
                 else h.manaSpent += n.cost;
                 granting = true;
                 try { if (p.abilities.GetAbility(n.ability, true) == null) p.abilities.GainAbility(n.ability); }
@@ -452,7 +515,7 @@ namespace ReZeroAuthorities
         {
             if (!p.IsColonistPlayerControlled || p.RaceProps?.Humanlike != true) yield break;
             bool gate = ManaUtility.GateOf(p) is Hediff_Gate g && !g.broken;
-            bool trees = Applies(p) && (gate || WitchFactorUtility.FactorsOf(p).Any());
+            bool trees = Applies(p) && (gate || WitchFactorUtility.FactorsOf(p).Any() || MartialAvailable(p));
             // Without trees to show, the book still holds the satchel: worth opening once there's a handful of abilities.
             if (!trees && (p.abilities?.abilities?.Count ?? 0) < 3) yield break;
             gizmoIcon ??= ContentFinder<Texture2D>.Get("ReZero/UI/Grimoire/GrimoireIcon");
@@ -460,7 +523,7 @@ namespace ReZeroAuthorities
             if (trees)
             {
                 Hediff_Progress h = Of(p, true);
-                pts = (gate ? h.ManaPoints : 0) + WitchFactorUtility.FactorsOf(p).Sum(f => h.AuthPoints(f.def));
+                pts = (gate ? h.ManaPoints : 0) + WitchFactorUtility.FactorsOf(p).Sum(f => h.AuthPoints(f.def)) + (MartialAvailable(p) && MartialDefs().Any(d => !MartialKnown(p, d)) ? h.MartialPoints : 0);
             }
             yield return new Command_Action
             {

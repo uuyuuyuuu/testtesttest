@@ -8,6 +8,34 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.92: Balance — rarer Gates, a martial arts tree, a gentler Witch Cult, difficulty settings
+
+**Gates are rarer:**
+- The chance that someone can cast drops from 20% to 7% by default. If you never changed that setting, it's lowered for you too.
+- Gates that do open are weaker on average: half are weak, and only 4% are prodigies (was 8%).
+- The nations' soldiers and nobles cast far less often. Only their mages are reliably casters.
+
+**A martial arts tree** in the grimoire, for anyone who fights in melee (not just mages):
+- **The Flow Method** (needs melee 8, 1 point), then **Fa Jin** (melee 12, 1 point), then **the Distant Palm** (melee 16, 2 points).
+- Martial points come from melee skill: one for every four levels.
+- Colonists no longer get them automatically from skill.
+  - Nearly dying can still awaken the Flow. Now that only lets them learn it at any skill; it doesn't grant it outright.
+  - Colonists who already had them keep them.
+  - Raiders and NPCs still get them from skill as before.
+
+**A gentler Witch Cult, and a difficulty setting:**
+- **New "Difficulty" section** at the top of the General tab:
+  - **Re:Zero threat difficulty** (25%–200%, default 100%). Scales how hard everything this mod sends at you hits your colonists (the cult, witchbeasts, dragons, hostile Witch Factor bearers, Great Spirits, the undead), plus witchbeast pack sizes.
+  - **Witch Cult strength** (25%–200%, default 65%). On top of the difficulty, scales cult raid size, how many cultists can cast, and how hard they hit.
+- **Only one Sin Archbishop per raid has a real Witch Factor.** Any others are lieutenants without an Authority. Archbishops are also half as likely to show up in a raid.
+- Far fewer cultists can cast (12–20% before strength, was 30–45%), and the Archbishop's Gate is a little weaker.
+
+**Fixes (from Mod Doctor):**
+- On 1.7, no more missing `Pawn_Melee_Punch_HitBuilding` sound or `HungerRateMultiplier` stat. They're only added when the game version has them.
+- Zarestia has a proper resistance and will range.
+- Otto's fire-stone mines are proper traps.
+- Mayonnaise can actually rot.
+
 ## v0.91.4: Every spell costs points
 
 With progression on (the default), nothing is learned for free any more:

@@ -75,3 +75,36 @@ namespace ReZeroAuthorities
         }
     }
 }
+
+namespace ReZeroAuthorities
+{
+    /// <summary>
+    /// The global difficulty: how hard the mod's own threats hit the colony. Everything the mod sends at you (the Witch
+    /// Cult, witchbeasts, dragons, hostile Witch Factor bearers, the Great Spirits and the undead) deals its damage times
+    /// this, and the cult on top of that times its own strength.
+    /// </summary>
+    public static class Difficulty
+    {
+        public static bool IsThreat(Pawn p, out bool cult)
+        {
+            cult = false;
+            if (p == null || p.Faction == Faction.OfPlayerSilentFail) return false;
+            Faction wc = WitchCultDefs.Get();
+            if (wc != null && p.Faction == wc) { cult = true; return true; }
+            if (Witchbeasts.IsBeast(p) || Dragons.Ext(p.def) != null) return true;
+            if (p.kindDef?.defName != null && p.kindDef.defName.StartsWith("RZ_")) return true;
+            return WitchFactorUtility.FactorsOf(p).Any();
+        }
+
+        public static void PreHit(Pawn victim, ref DamageInfo dinfo)
+        {
+            if (victim == null || !(dinfo.Instigator is Pawn by) || by == victim) return;
+            if (victim.Faction != Faction.OfPlayerSilentFail && victim.HostFaction != Faction.OfPlayerSilentFail) return;
+            float diff = RZMod.Settings.difficulty, cs = RZMod.Settings.cultStrength;
+            if (Mathf.Approximately(diff, 1f) && Mathf.Approximately(cs, 1f)) return;
+            if (!IsThreat(by, out bool cult)) return;
+            float f = diff * (cult ? cs : 1f);
+            if (!Mathf.Approximately(f, 1f)) dinfo.SetAmount(dinfo.Amount * f);
+        }
+    }
+}

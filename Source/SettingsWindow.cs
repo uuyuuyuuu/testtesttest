@@ -127,6 +127,9 @@ namespace ReZeroAuthorities
 
         private static void General(Listing_Standard l, RZSettings s, out float h1, out float h2)
         {
+            Section(l, "RZ_Set_HeaderDifficulty");
+            s.difficulty = Pct(l, "RZ_Set_Difficulty", s.difficulty, 0.25f, 2f);
+            s.cultStrength = Pct(l, "RZ_Set_CultStrength", s.cultStrength, 0.25f, 2f);
             Section(l, "RZ_Set_HeaderStrain");
             s.strainGainMultiplier = Pct(l, "RZ_Set_StrainGain", s.strainGainMultiplier, 0f, 3f);
             s.strainRecoveryMultiplier = Pct(l, "RZ_Set_StrainRecovery", s.strainRecoveryMultiplier, 0.1f, 5f);

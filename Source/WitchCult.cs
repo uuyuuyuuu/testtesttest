@@ -105,7 +105,7 @@ namespace ReZeroAuthorities
             {
                 new PawnGenOption { kind = Cultist, selectionWeight = 10f },
                 new PawnGenOption { kind = Zealot, selectionWeight = 6f },
-                new PawnGenOption { kind = Archbishop, selectionWeight = 0.4f },
+                new PawnGenOption { kind = Archbishop, selectionWeight = 0.2f },
             };
             Faction.pawnGroupMakers = new List<PawnGroupMaker>
             {
@@ -158,21 +158,28 @@ namespace ReZeroAuthorities
             if (parms.faction == null) return false;
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
-            parms.points = Mathf.Max(parms.points, 200f);
+            parms.points = Mathf.Max(parms.points * RZMod.Settings.cultStrength * RZMod.Settings.difficulty, 150f);
             parms.forced = true;
             parms.canTimeoutOrFlee = false;   // fanatics: they don't break and run
             if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms)) return false;
             // Archbishops who actually arrive carry a real Witch Factor. Cultists carry Conversation Mirrors.
             List<Pawn> cult = ((Map)parms.target).mapPawns.SpawnedPawnsInFaction(parms.faction).ToList();
+            // One Sin Archbishop leads a raid. Any others the points bought are only the bishop's lieutenants: no Factor.
+            bool led = false;
             foreach (Pawn p in cult)
             {
                 if (p.kindDef == WitchCultDefs.Archbishop)
                 {
-                    if (!WitchFactorUtility.FactorsOf(p).Any()) WitchCult.OnGenerated(p);
-                    if (RZMod.Settings.mana) ManaUtility.MakeCaster(p, 3);
+                    if (!led)
+                    {
+                        if (!WitchFactorUtility.FactorsOf(p).Any()) WitchCult.OnGenerated(p);
+                        if (RZMod.Settings.mana) ManaUtility.MakeCaster(p, 2);
+                        led = WitchFactorUtility.FactorsOf(p).Any();
+                    }
+                    else if (RZMod.Settings.mana && Rand.Chance(0.5f)) ManaUtility.MakeCaster(p, 1);
                 }
-                // The cult draws the gifted: far more of its people can cast than anyone else's.
-                else if (RZMod.Settings.mana && Rand.Chance(p.kindDef == WitchCultDefs.Zealot ? 0.45f : 0.3f)) ManaUtility.MakeCaster(p, 1);
+                // The cult draws the gifted: more of its people can cast than most.
+                else if (RZMod.Settings.mana && Rand.Chance((p.kindDef == WitchCultDefs.Zealot ? 0.2f : 0.12f) * Mathf.Clamp(RZMod.Settings.cultStrength, 0.25f, 2f))) ManaUtility.MakeCaster(p, 1);
                 if (p.health?.hediffSet != null && RZ_CultDefOf.RZ_CultFervour != null && !p.health.hediffSet.HasHediff(RZ_CultDefOf.RZ_CultFervour))
                     p.health.AddHediff(RZ_CultDefOf.RZ_CultFervour);
             }

@@ -195,7 +195,7 @@
       <EquipDelay>3</EquipDelay>
       <Beauty>0</Beauty>
     </statBases>
-    <equippedStatOffsets><MoveSpeed>0.25</MoveSpeed><MeleeDodgeChance>3</MeleeDodgeChance><HungerRateMultiplier>0.15</HungerRateMultiplier></equippedStatOffsets>
+    <equippedStatOffsets><MoveSpeed>0.25</MoveSpeed><MeleeDodgeChance>3</MeleeDodgeChance></equippedStatOffsets>
     <apparel>
       <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
       <wornGraphicPath>Things/ReZero/Apparel/RoyTunic/RoyTunic</wornGraphicPath>
@@ -224,7 +224,7 @@
       <EquipDelay>3</EquipDelay>
       <Beauty>2</Beauty>
     </statBases>
-    <equippedStatOffsets><GlobalLearningFactor>0.1</GlobalLearningFactor><HungerRateMultiplier>0.1</HungerRateMultiplier></equippedStatOffsets>
+    <equippedStatOffsets><GlobalLearningFactor>0.1</GlobalLearningFactor></equippedStatOffsets>
     <apparel>
       <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
       <wornGraphicPath>Things/ReZero/Apparel/RuiDress/RuiDress</wornGraphicPath>

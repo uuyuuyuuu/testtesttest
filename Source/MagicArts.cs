@@ -558,7 +558,10 @@ namespace ReZeroAuthorities
                 Pawn p = pawns[i];
                 if (p.abilities == null || p.skills == null || !p.RaceProps.Humanlike) continue;
                 SoulMarriage.Sync(p);
-                bool should = RZMod.Settings.flowMethod && ((p.skills.GetSkill(SkillDefOf.Melee)?.Level ?? 0) >= RZMod.Settings.flowMinMelee || p.health.hediffSet.HasHediff(RZ_MagicDefOf.RZ_FlowAwakened) || Cecilus.Is(p));
+                // Colonists learn it in the grimoire's martial arts tree; everyone else picks it up with skill, as before.
+                bool should = RZMod.Settings.flowMethod && (Cecilus.Is(p) || (Progression.Applies(p)
+                    ? Progression.MartialKnown(p, RZ_MagicDefOf.RZ_FlowMethod)
+                    : (p.skills.GetSkill(SkillDefOf.Melee)?.Level ?? 0) >= RZMod.Settings.flowMinMelee || p.health.hediffSet.HasHediff(RZ_MagicDefOf.RZ_FlowAwakened)));
                 bool has = p.abilities.GetAbility(RZ_MagicDefOf.RZ_FlowMethod, true) != null;
                 if (should && !has) p.abilities.GainAbility(RZ_MagicDefOf.RZ_FlowMethod);
                 else if (!should && has) p.abilities.RemoveAbility(RZ_MagicDefOf.RZ_FlowMethod);
@@ -573,6 +576,13 @@ namespace ReZeroAuthorities
             if ((p.skills.GetSkill(SkillDefOf.Melee)?.Level ?? 0) < 5 || p.health.hediffSet.HasHediff(RZ_MagicDefOf.RZ_FlowAwakened)) return;
             if (p.abilities?.GetAbility(RZ_MagicDefOf.RZ_FlowMethod, true) != null || !Rand.Chance(0.03f)) return;
             p.health.AddHediff(RZ_MagicDefOf.RZ_FlowAwakened);
+            if (Progression.Applies(p))
+            {
+                // The body felt it once. Now it can be learned, whatever the skill.
+                if (PawnUtility.ShouldSendNotificationAbout(p))
+                    Messages.Message("RZ_FlowAwakenedLearn".Translate(p.Named("PAWN")), p, MessageTypeDefOf.PositiveEvent);
+                return;
+            }
             p.abilities?.GainAbility(RZ_MagicDefOf.RZ_FlowMethod);
             if (PawnUtility.ShouldSendNotificationAbout(p))
                 Messages.Message("RZ_FlowAwakened".Translate(p.Named("PAWN")), p, MessageTypeDefOf.PositiveEvent);

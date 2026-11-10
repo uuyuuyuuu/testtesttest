@@ -183,6 +183,7 @@
       <ingestSound>Meal_Eat</ingestSound>
       <outcomeDoers><li Class="ReZeroAuthorities.IngestionOutcomeDoer_TasteOfHome" /></outcomeDoers>
     </ingestible>
+    <tickerType>Rare</tickerType>
     <comps><li Class="CompProperties_Rottable"><daysToRotStart>20</daysToRotStart><rotDestroys>true</rotDestroys></li></comps>
   </ThingDef>
 

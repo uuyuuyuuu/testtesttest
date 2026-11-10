@@ -117,7 +117,7 @@
     <costList><RZ_MagicStone>2</RZ_MagicStone></costList>
     <designationCategory>Security</designationCategory>
     <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
-    <building><isTrap>true</isTrap><isEdifice>false</isEdifice><expandHomeArea>false</expandHomeArea><ai_chillDestination>false</ai_chillDestination></building>
+    <building><isTrap>true</isTrap><expandHomeArea>false</expandHomeArea><ai_chillDestination>false</ai_chillDestination></building>
     <comps>
       <li Class="CompProperties_Explosive">
         <explosiveRadius>3.4</explosiveRadius>

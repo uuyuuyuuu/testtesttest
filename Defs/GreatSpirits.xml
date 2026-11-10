@@ -138,6 +138,8 @@
     <techHediffsChance>0</techHediffsChance>
     <skills><li><skill>Melee</skill><range>18~20</range></li></skills>
     <canBeSapper>false</canBeSapper>
+    <initialResistanceRange>40~60</initialResistanceRange>
+    <initialWillRange>8~12</initialWillRange>
   </PawnKindDef>
 
   <!-- ── Bodies ── -->
