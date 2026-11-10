@@ -513,6 +513,13 @@ namespace ReZeroAuthorities
             bool has = p.abilities.GetAbility(RZ_Arc8DefOf.RZ_ShamakSwallow, true) != null;
             if (want && !has) p.abilities.GainAbility(RZ_Arc8DefOf.RZ_ShamakSwallow);
             else if (!want && has) p.abilities.RemoveAbility(RZ_Arc8DefOf.RZ_ShamakSwallow);
+            // The Songstress sings.
+            if (RZ_SongDefOf.RZ_SongstressSong != null)
+            {
+                bool sing = RZTraits.Has(p, RZ_SongDefOf.RZ_T_Songstress), sings = p.abilities.GetAbility(RZ_SongDefOf.RZ_SongstressSong, true) != null;
+                if (sing && !sings) p.abilities.GainAbility(RZ_SongDefOf.RZ_SongstressSong);
+                else if (!sing && sings) p.abilities.RemoveAbility(RZ_SongDefOf.RZ_SongstressSong);
+            }
         }
     }
 }

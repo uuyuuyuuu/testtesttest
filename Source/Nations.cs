@@ -306,6 +306,7 @@ namespace ReZeroAuthorities
                     break;
                 case Nation.Vollachia:
                     Stock("RZ_Grimoire_Earth", new IntRange(0, 1));
+                    Stock("RZ_BlueDragonSword", new IntRange(0, 1));
                     break;
             }
             Register(c);

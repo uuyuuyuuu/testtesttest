@@ -14,7 +14,7 @@
       <operations>
         <li Class="PatchOperationAddModExtension">
           <success>Always</success>
-          <xpath>Defs/ThingDef[defName="RZ_EarthDragonDiana" or defName="RZ_EarthDragonGyrus" or defName="RZ_FlyingDragonBound" or defName="RZ_GalewindHorse"]</xpath>
+          <xpath>Defs/ThingDef[defName="RZ_EarthDragonDiana" or defName="RZ_EarthDragonGyrus" or defName="RZ_FlyingDragonBound" or defName="RZ_GalewindHorse" or defName="RZ_WaterDragon"]</xpath>
           <value><li Class="GiddyUp.Mountable" /></value>
         </li>
         <li Class="PatchOperationAddModExtension">

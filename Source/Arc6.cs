@@ -118,3 +118,53 @@ namespace ReZeroAuthorities
         }
     }
 }
+
+namespace ReZeroAuthorities
+{
+    // Arc 5, the Watergate City of Priestella: the Songstress, whose song broke through Wrath's Authority.
+
+    public class CompProperties_Song : CompProperties_AbilityEffect
+    {
+        public CompProperties_Song() => compClass = typeof(CompAbilityEffect_Song);
+    }
+
+    /// <summary>
+    /// "The Sword Demon's Love Song", or any song like it. Everyone friendly within earshot is pulled out of whatever had
+    /// hold of their heart: Wrath's shared sorrow and soul-links fall away, a breaking mind steadies, and they feel better
+    /// for it.
+    /// </summary>
+    public class CompAbilityEffect_Song : CompAbilityEffect
+    {
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            base.Apply(target, dest);
+            Pawn c = parent.pawn;
+            Map map = c.Map;
+            if (map == null) return;
+            int freed = 0;
+            foreach (Pawn o in GenRadial.RadialDistinctThingsAround(c.Position, map, 18.9f, true).OfType<Pawn>().ToList())
+            {
+                if (o.Dead || !o.RaceProps.Humanlike || o.HostileTo(c)) continue;
+                foreach (HediffDef d in new[] { RZ_WrathDefOf.RZ_Sorrow, RZ_WrathDefOf.RZ_SoulLink })
+                {
+                    Hediff h = d == null ? null : o.health.hediffSet.GetFirstHediffOfDef(d);
+                    if (h != null) { o.health.RemoveHediff(h); freed++; }
+                }
+                if (o.InMentalState && o.MentalStateDef != MentalStateDefOf.SocialFighting && Rand.Chance(0.6f)) { o.MentalState.RecoverFromState(); freed++; }
+                if (o != c && RZ_SongDefOf.RZ_HeardTheSongstress != null) o.needs?.mood?.thoughts?.memories?.TryGainMemory(RZ_SongDefOf.RZ_HeardTheSongstress, c);
+                if (o.needs?.joy != null) o.needs.joy.CurLevel = Mathf.Min(1f, o.needs.joy.CurLevel + 0.25f);
+            }
+            if (FxManager.On && map == Find.CurrentMap) FxManager.Add(map, new FxWaves { at = c.DrawPos, col = new Color(1f, 0.85f, 0.95f), radius = 18.9f, count = 4 });
+            if (freed > 0) Messages.Message("RZ_SongFreed".Translate(c.Named("PAWN"), freed), c, MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+
+    [DefOf]
+    public static class RZ_SongDefOf
+    {
+        public static TraitDef RZ_T_Songstress;
+        public static AbilityDef RZ_SongstressSong;
+        public static ThoughtDef RZ_HeardTheSongstress;
+        static RZ_SongDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_SongDefOf));
+    }
+}

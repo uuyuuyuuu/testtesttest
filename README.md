@@ -8,6 +8,20 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.97: Arc 5 — the Watergate City of Priestella
+
+I went through all of Arc 5. The Sin Archbishops (Sirius, Regulus, Capella and Gluttony's brothers), the Divine Protections of the Death God and of Triplets, the Great Rabbit, Wilhelm, Reinhard and Heinkel were already in. Missing:
+
+- **The songstress** (Liliana's trait):
+  - Can sing **the Sword Demon's Love Song**. Everyone friendly within nineteen cells is pulled free: Wrath's shared sorrow and soul-links fall away, most mental breaks end, and they get recreation and +8 mood.
+  - Liliana's song is what broke through Sirius's Authority over Priestella.
+- **Water dragons:** the third kind of lesser dragon, the gentle swimmers that pull Priestella's boats.
+  - Docile, easy to tame and train, and pack animals.
+  - Found in swamps and bogs, and sold by animal traders. They're mounts under Giddy-up.
+- **The Blue Dragon Sword:** Al's sword from Priestella.
+  - A broad, finely made single-edged Vollachian blade.
+  - Vollachian traders sometimes carry one.
+
 ## v0.96: Arc 6 — the Augria Sand Dunes
 
 I went through all of Arc 6. The Watchtower, Sand Time, the Centaur, Courtesan Bears, Hungry Horse Kings, the Gyras earth dragons, Shaula, the floors' trials and the Books of the Dead were already in. Two of the witchbeasts weren't:

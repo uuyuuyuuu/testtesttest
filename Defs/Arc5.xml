@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Arc 5: the Watergate City of Priestella ═══════════════ -->
+
+  <TraitDef>
+    <defName>RZ_T_Songstress</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>songstress</label>
+        <description>Like Liliana Masquerade, the Songstress of Priestella: when {PAWN_nameDef} sings, nothing else exists. {PAWN_possessive} voice reaches past whatever has hold of a heart; even the Sin Archbishop of Wrath's Authority couldn't keep a city from hearing it. {PAWN_nameDef} can sing to free everyone nearby from shared sorrow and breaking minds.</description>
+        <statOffsets><SocialImpact>0.2</SocialImpact></statOffsets>
+        <skillGains><Social>3</Social><Artistic>3</Artistic></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SongstressSong</defName>
+    <label>sing: the Sword Demon's Love Song</label>
+    <description>Sing, the way the Songstress sang over Priestella. Everyone friendly within nineteen cells is pulled free of what had hold of their hearts: Wrath's shared sorrow and soul-links fall away, most mental breaks end, and everyone who hears it feels better and more rested in spirit.</description>
+    <iconPath>ReZero/Abilities/Song</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Song" /></comps>
+  </AbilityDef>
+
+  <ThoughtDef>
+    <defName>RZ_HeardTheSongstress</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>heard the Songstress</label><description>For a while, there was nothing in the world but that song.</description><baseMoodEffect>8</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- Water dragons, the third kind of lesser dragon -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_WaterDragon</defName>
+    <label>water dragon</label>
+    <description>The third kind of lesser dragon, after the earth and flying dragons: a long, gentle swimmer bred to pull boats along Priestella's waterways. Domesticated water dragons are docile and easy to train, though even they can turn when something like Wrath gets into them.</description>
+    <statBases>
+      <MoveSpeed>4.4</MoveSpeed>
+      <MarketValue>800</MarketValue>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+      <Wildness>0.3</Wildness>
+      <CaravanRidingSpeedFactor>1.3</CaravanRidingSpeedFactor>
+    </statBases>
+    <tools>
+      <li><label>jaws</label><capacities><li>Bite</li></capacities><power>16</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+      <li><label>tail</label><capacities><li>Blunt</li></capacities><power>12</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>1.7</baseHealthScale>
+      <baseHungerRate>0.7</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <packAnimal>true</packAnimal>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnTameFailChance>0.02</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.05</manhunterOnDamageChance>
+      <trainability>Advanced</trainability>
+      <petness>0.5</petness>
+      <nuzzleMtbHours>40</nuzzleMtbHours>
+      <gestationPeriodDays>30</gestationPeriodDays>
+      <meatLabel>water dragon meat</meatLabel>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.3</minAge></li>
+        <li><def>AnimalAdult</def><minAge>0.8</minAge></li>
+      </lifeStageAges>
+      <wildBiomes><TemperateSwamp>0.02</TemperateSwamp><TropicalSwamp>0.02</TropicalSwamp><ColdBog>0.01</ColdBog></wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tradeTags><li>AnimalUncommon</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_WaterDragon</defName>
+    <label>water dragon</label>
+    <race>RZ_WaterDragon</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0.6</ecoSystemWeight>
+    <wildGroupSize>1~3</wildGroupSize>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><color>(110,170,215)</color><drawSize>1.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.4</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><color>(110,170,215)</color><drawSize>2.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Medium</texPath><drawSize>1.8</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/ReZero/EarthDragon/Diana</texPath><graphicClass>Graphic_Multi</graphicClass><color>(110,170,215)</color><drawSize>3.3</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>2.4</drawSize></dessicatedBodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- Al's Blue Dragon Sword -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_BlueDragonSword</defName>
+    <label>Blue Dragon Sword</label>
+    <description>A broad, single-edged Vollachian blade with a blue sheen down the flat: the sword Al carried in Priestella, the one he levelled at Capella Emerada Lugunica. Heavy enough to hack, balanced enough to parry, and plain in every way except how well it's made.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/BlueDragonSword</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>2.2</Mass><WorkToMake>18000</WorkToMake><MarketValue>1100</MarketValue></statBases>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>21</power><cooldownTime>1.9</cooldownTime><armorPenetration>0.38</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>16</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>pommel</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.6</cooldownTime></li>
+    </tools>
+    <recipeMaker IsNull="True" />
+    <smeltable>false</smeltable>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <weaponTags><li>RZ_BlueDragonSword</li></weaponTags>
+  </ThingDef>
+
+</Defs>

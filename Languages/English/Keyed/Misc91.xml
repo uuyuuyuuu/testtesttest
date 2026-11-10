@@ -125,4 +125,5 @@ Break every point within {1}.</RZ_StarCircle>
   <RZ_Req_SparkaBeastLabel>Sparka</RZ_Req_SparkaBeastLabel>
   <RZ_Req_SparkaBeast>"As is desired by His Excellency the Emperor, prove your prestige as strong citizens of the Empire!" A gladiator beast has been loosed: lion's head, a body built to run you down. Kill it.</RZ_Req_SparkaBeast>
   <RZ_ShroudExcitation>Magical Shroud Excitation: the Battalion's cry forced mana through {PAWN_labelShort}'s body, and it remembered how. {PAWN_pronoun} can now learn the Flow Method at any skill.</RZ_ShroudExcitation>
+  <RZ_SongFreed>{PAWN_labelShort}'s song reached past everything: {1} heart(s) pulled free.</RZ_SongFreed>
 </LanguageData>
