@@ -8,6 +8,40 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.93: Arc 8 — the Great Disaster in the Imperial Capital
+
+What the end of the Vollachia arc had that the mod didn't. The Great Disaster now plays out much more like the book:
+
+**Spica and Star Eating:**
+- The girl who came out of the white world can be **named Spica** by a Return by Death holder. That wakes **Star Eating**, a reborn Gluttony.
+- Touched by Star Eating, an undead loses its Escape by Death: it falls, along with every vessel holding the same soul, and never re-forms.
+- She needs her Return by Death holder beside her to aim it.
+
+**Subaru's poison capsule:**
+- A capsule kept behind a molar, crafted from herbal medicine at a crafting spot or drug lab.
+- A Return by Death holder with no blade to hand can **Start Over by biting it**: a minute of agony, then back to the checkpoint.
+- Works downed or held. The "Summoned" start comes with two.
+
+**The Empire's dead** (in the Great Disaster, 1–3 depending on threat):
+- **Eugard Vollachia, the King of Thorns:** painless. Thorns pierce the hearts of the living near him, and his blade sets what it cuts alight.
+- **Balleroy Temeglyph:** the Magic Bullet Sharpshooter, with his sharpshooter spear and deadly aim, riding back with his flying dragon **Carillon**.
+- **Rowan Segmunt:** burning his own soul for the Heavenly Sword. Fire around him, a burning blade, immune to fire.
+
+**The Giant Magic Crystal Soldier:**
+- A colossus of magic crystal wrapped in mana-woven cloth: a crystal-pillar greatsword and a long-range beam of destruction.
+- Joins the Great Disaster at 3000+ threat points (or by chance).
+
+**The five-pointed star:**
+- The Witch lays five glowing points around your colony. Break them all within 18 hours (+3 renown).
+- If it closes: every Gate on the map runs dry, half your magic stones and crystals crumble, the Witch is fed, and starlight falls on your buildings.
+
+**Al Shamak, swallowing the light:**
+- Anyone who knows Al Shamak can open it over their people.
+- For ten seconds, every shot fired at them within ten cells is swallowed and flung back at the shooter.
+
+**Settings:** an Arc 8 toggle, with sub-toggles for the colossus and the star.
+**Dev mode:** spawn the colossus, lay the star, turn a pawn into one of the Empire's dead, grant Star Eating, give capsules.
+
 ## v0.92: Balance — rarer Gates, a martial arts tree, a gentler Witch Cult, difficulty settings
 
 **Gates are rarer:**

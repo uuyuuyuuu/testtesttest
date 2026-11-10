@@ -400,6 +400,12 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_Requests", ref s.requests);
             if (s.requests) s.requestFrequency = Pct(l, "RZ_Set_RequestFrequency", s.requestFrequency, 0.25f, 4f);
             Check(l, "RZ_Set_Renown", ref s.renown);
+            Check(l, "RZ_Set_Arc8", ref s.arc8);
+            if (s.arc8)
+            {
+                Check(l, "RZ_Set_Arc8Colossus", ref s.arc8Colossus);
+                Check(l, "RZ_Set_Arc8StarCircle", ref s.arc8StarCircle);
+            }
             Check(l, "RZ_Set_Nations", ref s.nations);
             if (s.nations) Check(l, "RZ_Set_NationDrift", ref s.nationDrift);
             Check(l, "RZ_Set_AnimeCompat", ref s.animeCompat);

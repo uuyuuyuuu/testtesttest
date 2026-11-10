@@ -72,6 +72,7 @@ namespace ReZeroAuthorities
                 foreach (Gizmo g in Subaru.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in Insignia.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in TreeFall.Gizmos(__instance)) yield return g;
+                foreach (Gizmo g in Arc8.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in IceSoldiers.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in Dragonkin.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in Progression.Gizmos(__instance)) yield return g;
@@ -187,6 +188,8 @@ namespace ReZeroAuthorities
                 MiscMagic.WeakenSpell(ref dinfo);
                 Beasts4.PreHit(__instance, ref dinfo);
                 GreatSpirits.PreHit(__instance, ref dinfo, ref absorbed);
+                if (absorbed) return;
+                Arc8.PreHit(__instance, ref dinfo, ref absorbed);
                 if (absorbed) return;
                 MiscGear.PreHit(__instance, ref dinfo);
                 Arsenal.PreHit(__instance, ref dinfo);

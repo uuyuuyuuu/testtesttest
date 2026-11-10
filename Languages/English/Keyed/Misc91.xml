@@ -60,4 +60,54 @@
   <RZ_Set_DifficultyDesc>How hard everything this mod sends at you hits your people: the Witch Cult, witchbeasts, dragons, hostile Witch Factor bearers, the Great Spirits and the undead. Their damage against your colonists, and witchbeast pack sizes, are multiplied by this.</RZ_Set_DifficultyDesc>
   <RZ_Set_CultStrength>Witch Cult strength: {0}</RZ_Set_CultStrength>
   <RZ_Set_CultStrengthDesc>On top of the difficulty: how large Witch Cult raids are, how many of them can cast, and how hard they hit. Each raid has only one Sin Archbishop with a real Witch Factor. Others are just lieutenants.</RZ_Set_CultStrengthDesc>
+
+  <!-- Arc 8 -->
+  <RZ_Set_Arc8>Arc 8: the Great Disaster's dead, Spica, the capsule</RZ_Set_Arc8>
+  <RZ_Set_Arc8Desc>From the end of the Vollachia arc.
+The Great Disaster raises some of its dead as Eugard Vollachia (the King of Thorns), Balleroy Temeglyph (with his dragon Carillon) and Rowan Segmunt.
+Louis can be named Spica by a Return by Death holder, which wakes Star Eating: it ends an undead for good.
+Poison capsules let a holder Start Over with no blade.
+Anyone who knows Al Shamak can open it to swallow incoming shots and send them back.</RZ_Set_Arc8Desc>
+  <RZ_Set_Arc8Colossus>The Giant Magic Crystal Soldier can join the Great Disaster</RZ_Set_Arc8Colossus>
+  <RZ_Set_Arc8ColossusDesc>With 3000+ threat points (or a 20% chance below that), the Witch raises a colossus of magic crystal: a crystal greatsword and a beam of destruction.</RZ_Set_Arc8ColossusDesc>
+  <RZ_Set_Arc8StarCircle>The five-pointed star</RZ_Set_Arc8StarCircle>
+  <RZ_Set_Arc8StarCircleDesc>The Great Disaster lays five glowing points around your colony. Destroy them all within 18 hours, or it closes: every Gate on the map runs dry, half your magic stones and crystals crumble, the Witch is fed, and starlight falls on your buildings.</RZ_Set_Arc8StarCircleDesc>
+
+  <RZ_NameSpica>Name her: Spica</RZ_NameSpica>
+  <RZ_NameSpicaDesc>Give her a name of her own: Spica, a star. It belongs to nobody else. Something old in her wakes up with it: Star Eating, a reborn Gluttony that devours an undead's soul.</RZ_NameSpicaDesc>
+  <RZ_NameSpicaNoOne>It has to be someone with Return by Death who names her.</RZ_NameSpicaNoOne>
+  <RZ_SpicaUau>Uau!</RZ_SpicaUau>
+  <RZ_SpicaNamedLabel>Spica</RZ_SpicaNamedLabel>
+  <RZ_SpicaNamed>{NAMER_labelShort} gave her a name: Spica. Not Louis, not anyone else's. Hers.
+
+Something in her woke with it. Star Eating: with someone she trusts guiding her hand, she can touch an undead's soul and devour its way of being, so it can never Escape by Death again.</RZ_SpicaNamed>
+  <RZ_StarEatingNoGuide>Spica needs someone with Return by Death right beside her to guide her hand.</RZ_StarEatingNoGuide>
+  <RZ_StarEaten>Star Eating devoured {0}'s way of being. {1} vessel(s) fell, and won't rise again.</RZ_StarEaten>
+
+  <RZ_StartOverPoison>Start Over (poison)</RZ_StartOverPoison>
+  <RZ_StartOverPoisonDesc>Bite down on the poison capsule. It takes about a minute of agony. Return by Death sends them back to the last point Satella set. Works while downed or held.</RZ_StartOverPoisonDesc>
+  <RZ_StartOverPoisonConfirm>{PAWN_labelShort} will bite through a poison capsule.
+
+It will take about a minute, and it will be agony. Return by Death will take {PAWN_objective} back to the last checkpoint.</RZ_StartOverPoisonConfirm>
+  <RZ_CapsuleBitten>*crack*</RZ_CapsuleBitten>
+
+  <RZ_Arc8EliteLabel>The Empire's dead</RZ_Arc8EliteLabel>
+  <RZ_Arc8Elite>Among the dead the Witch called back are people the Empire remembers:
+
+{0}
+
+Undead return from death unless their soul is devoured. Spica's Star Eating ends them for good.</RZ_Arc8Elite>
+  <RZ_Arc8EliteOf_Eugard>the King of Thorns, who never felt pain. Thorns pierce the hearts of the living near him, and his blade burns.</RZ_Arc8EliteOf_Eugard>
+  <RZ_Arc8EliteOf_Balleroy>the Magic Bullet Sharpshooter, deadly from impossible range. His flying dragon, Carillon, came back with him.</RZ_Arc8EliteOf_Balleroy>
+  <RZ_Arc8EliteOf_Rowan>burning his soul for the Heavenly Sword: fire around him, and a blade that sets what it cuts alight.</RZ_Arc8EliteOf_Rowan>
+  <RZ_ColossusLabel>The Giant Magic Crystal Soldier</RZ_ColossusLabel>
+  <RZ_Colossus>The ground shakes. A colossus of magic crystal, wrapped in white cloth woven from mana, has risen at the Witch's call. It swings a pillar of crystal like a greatsword, and its crystals loose the light of destruction from far off.</RZ_Colossus>
+  <RZ_StarCircleLabel>The five-pointed star</RZ_StarCircleLabel>
+  <RZ_StarCircle>The Witch has laid a magic circle in the shape of a five-pointed star around the colony: {0} glowing points. When it closes, it will drain everything here of mana and feed it to her.
+
+Break every point within {1}.</RZ_StarCircle>
+  <RZ_StarCircleBrokenLabel>The star is broken</RZ_StarCircleBrokenLabel>
+  <RZ_StarCircleBroken>Every point of the five-pointed star is broken. The Witch's circle will not close here.</RZ_StarCircleBroken>
+  <RZ_StarCircleClosedLabel>The star closes</RZ_StarCircleClosedLabel>
+  <RZ_StarCircleClosed>The five-pointed star closed. The colony's mana poured into the Witch: every Gate here is empty and half the magic stones crumbled. And then the starlight fell.</RZ_StarCircleClosed>
 </LanguageData>

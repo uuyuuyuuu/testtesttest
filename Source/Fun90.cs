@@ -252,6 +252,7 @@ namespace ReZeroAuthorities
                     GiveRBD(a);
                     Give(a, "RZ_Apparel_SubaruCloak");
                     Give(a, "RZ_Mayonnaise", 6);
+                    Give(a, "RZ_PoisonCapsule", 2);
                     break;
                 case RZOrigin.EmiliaCamp:
                     GiveRBD(a);

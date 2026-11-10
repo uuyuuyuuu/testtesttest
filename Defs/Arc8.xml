@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Arc 8: the Great Disaster ═══════════════ -->
+
+  <!-- Spica -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_StarEating</defName>
+    <label>Star Eating</label>
+    <description>Not a punch, not a strike: Spica touches a soul and devours its way of being. An undead loses the one thing that made it hard to kill, its Escape by Death: it and every vessel holding the same soul fall for good, with no re-forming. A living soul only flinches as something of it is tasted (stunned, Od drained).\n\nShe can only aim it with someone she trusts guiding her: a Return by Death holder within a few steps.</description>
+    <iconPath>ReZero/Abilities/StarEating</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>-1</range>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_StarEating" /></comps>
+  </AbilityDef>
+
+  <!-- Al Shamak, swallowing a shot -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShamakSwallow</defName>
+    <label>Al Shamak: swallow the light</label>
+    <description>Open a bottomless void over your people, like the one that swallowed the Magic Crystal Cannon's light above the Imperial Capital. For ten seconds, every shot fired at you or an ally within ten cells is swallowed, then flung back at whoever fired it.</description>
+    <iconPath>ReZero/Spells/AlShamak</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ShamakSwallow" /></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_ShamakVoid</defName>
+    <label>Al Shamak open</label>
+    <description>A void hangs over this caster's allies, swallowing every shot fired at them and sending it back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ShamakVoid</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(150, 110, 200)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <!-- Subaru's capsule -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_PoisonCapsule</defName>
+    <label>poison capsule</label>
+    <description>A tiny packet of fast poison, small enough to keep behind a molar. Bite down and it's over in an agonizing minute. For a Return by Death holder it's a way back when there's nothing sharp to hand, and it still works if they're held down or downed (Start Over).</description>
+    <graphicData><texPath>Things/ReZero/Items/PoisonCapsule</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>12</MarketValue><Mass>0.01</Mass><MaxHitPoints>20</MaxHitPoints><Flammability>0.5</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_MakePoisonCapsule</defName>
+    <label>make poison capsules</label>
+    <description>Distill herbs into a fast poison and seal it in two tiny capsules.</description>
+    <jobString>Making poison capsules.</jobString>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workAmount>800</workAmount>
+    <workSkill>Intellectual</workSkill>
+    <ingredients><li><filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter><count>1</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>MedicineHerbal</li></thingDefs></fixedIngredientFilter>
+    <products><RZ_PoisonCapsule>2</RZ_PoisonCapsule></products>
+    <recipeUsers><li>CraftingSpot</li><li>DrugLab</li></recipeUsers>
+  </RecipeDef>
+
+  <HediffDef>
+    <defName>RZ_SuicidePoison</defName>
+    <label>poisoned</label>
+    <description>A capsule of fast poison, bitten through on purpose. It's agony, and it doesn't stop.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(130, 200, 90)</defaultLabelColor>
+    <lethalSeverity>1</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>900</severityPerDay></li></comps>
+    <stages>
+      <li><label>burning</label><painOffset>0.4</painOffset></li>
+      <li><minSeverity>0.4</minSeverity><label>convulsing</label><painOffset>0.8</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.3</offset></li><li><capacity>Breathing</capacity><offset>-0.5</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <!-- The dead the Witch called back -->
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_KingOfThorns</defName>
+    <label>King of Thorns</label>
+    <description>Eugard Vollachia, called back from death. He was born with the Curse of Thorns and has never felt pain, his own or anyone's. Thorns with no form pierce the hearts of the living near him, worse the closer they stand, and his blade carries the Yang Sword's flame.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_KingOfThorns</hediffClass>
+    <defaultLabelColor>(200, 60, 80)</defaultLabelColor>
+    <stages><li><painFactor>0</painFactor><statOffsets><MeleeHitChance>6</MeleeHitChance><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_Sharpshooter</defName>
+    <label>Magic Bullet Sharpshooter</label>
+    <description>Balleroy Temeglyph, the Empire's greatest flying dragon rider, called back from death. He bends light into a scope over his left eye and fires bullets of magic from impossible range. His beloved dragon, Carillon, came back with him.</description>
+    <defaultLabelColor>(255, 230, 140)</defaultLabelColor>
+    <stages><li><statOffsets><ShootingAccuracyPawn>20</ShootingAccuracyPawn></statOffsets><statFactors><AimingDelayFactor>0.6</AimingDelayFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_BurningSoul</defName>
+    <label>burning soul</label>
+    <description>Rowan Segmunt, called back from death and still reaching for the Heavenly Sword he never touched. He burns his own soul to move: flames around him, a blade that sets what it cuts alight, and a body that fire can't hurt. When he falls, there's nothing left but ash.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_BurningSoul</hediffClass>
+    <defaultLabelColor>(255, 140, 60)</defaultLabelColor>
+    <stages><li><statOffsets><MoveSpeed>1</MoveSpeed><MeleeHitChance>8</MeleeHitChance></statOffsets><statFactors><Flammability>0</Flammability><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <HediffDef ParentName="RZ_AuthorityHediff">
+    <defName>RZ_StarCircleFed</defName>
+    <label>fed by the star</label>
+    <description>The five-pointed star closed, and drained a whole colony's mana into the Witch.</description>
+    <defaultLabelColor>(220, 220, 255)</defaultLabelColor>
+    <stages><li><statFactors><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>0.8</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <!-- The five-pointed star -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_StarCircleAnchor</defName>
+    <label>point of the five-pointed star</label>
+    <description>One point of the magic circle the Witch Sphinx lays to drain everything around it of mana. Break all five before it closes.</description>
+    <thingClass>Building</thingClass>
+    <graphicData><texPath>Things/ReZero/Arc8/StarAnchor</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.6</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>true</useHitPoints>
+    <statBases><MaxHitPoints>450</MaxHitPoints><Flammability>0</Flammability><Beauty>-10</Beauty></statBases>
+    <building><isInert>true</isInert><claimable>false</claimable><deconstructible>false</deconstructible><ai_chillDestination>false</ai_chillDestination></building>
+    <comps><li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(200,220,255,0)</glowColor></li></comps>
+  </ThingDef>
+
+  <!-- The Giant Magic Crystal Soldier -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_CrystalColossusRace</defName>
+    <label>Giant Magic Crystal Soldier</label>
+    <description>A colossus of magic crystal, raised out of the Crystal Palace by the Witch and wrapped in white cloth woven from mana. It swings a pillar of crystal like a greatsword, and every so often its crystals loose the light of destruction. It feels nothing and doesn't bleed. Its Magic Core sits in its chest.</description>
+    <statBases>
+      <MoveSpeed>2.6</MoveSpeed>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-270</ComfyTemperatureMin>
+      <ComfyTemperatureMax>500</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <MeleeDodgeChance>0</MeleeDodgeChance>
+    </statBases>
+    <tools>
+      <li><label>crystal greatsword</label><capacities><li>Cut</li></capacities><power>48</power><cooldownTime>3.2</cooldownTime><armorPenetration>0.8</armorPenetration><linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup></li>
+      <li><label>crystal fist</label><capacities><li>Blunt</li></capacities><power>30</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.5</armorPenetration><linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup><extraMeleeDamages><li><def>Stun</def><amount>16</amount></li></extraMeleeDamages></li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <intelligence>Animal</intelligence>
+      <baseBodySize>6</baseBodySize>
+      <baseHealthScale>16</baseHealthScale>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <hasCorpse>false</hasCorpse>
+      <hasMeat>false</hasMeat>
+      <bloodDef IsNull="True" />
+      <lifeExpectancy>1000</lifeExpectancy>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <canReleaseToWild>false</canReleaseToWild>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_CrystalColossus" /></comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_CrystalColossus</defName>
+    <label>Giant Magic Crystal Soldier</label>
+    <race>RZ_CrystalColossusRace</race>
+    <combatPower>1600</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Arc8/CrystalColossus</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>6</drawSize></bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

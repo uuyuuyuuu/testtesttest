@@ -1060,6 +1060,31 @@ namespace ReZeroAuthorities
             }
         }
 
+        [DebugAction(Cat, "Arc 8: Giant Magic Crystal Soldier (hostile)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugColossus() => Arc8.SpawnColossus(Find.CurrentMap, Find.FactionManager.RandomEnemyFaction(false, false, true), null);
+
+        [DebugAction(Cat, "Arc 8: lay the five-pointed star", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugStarCircle()
+        {
+            Faction f = Find.FactionManager.RandomEnemyFaction(false, false, true);
+            Pawn witch = Find.CurrentMap.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.Faction == f) ?? Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault();
+            StarCircle.Lay(Find.CurrentMap, f, witch);
+        }
+
+        [DebugAction(Cat, "Arc 8: make this pawn an Empire's dead...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugElite(Pawn p)
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (string k in new[] { "Eugard", "Balleroy", "Rowan" }) { string kk = k; opts.Add(new FloatMenuOption(k, () => Arc8.MakeElite(p, kk, p.Faction, p.Map))); }
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
+        [DebugAction(Cat, "Arc 8: grant Star Eating", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugStarEating(Pawn p) { if (RZ_Arc8DefOf.RZ_StarEating != null) p.abilities?.GainAbility(RZ_Arc8DefOf.RZ_StarEating); }
+
+        [DebugAction(Cat, "Arc 8: give 3 poison capsules", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugCapsules(Pawn p) { Thing t = ThingMaker.MakeThing(RZ_Arc8DefOf.RZ_PoisonCapsule); t.stackCount = 3; p.inventory?.innerContainer.TryAdd(t); }
+
         [DebugAction(Cat, "Renown +10", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugRenown() => RequestsWorld.I?.Gain(10, "dev");
 

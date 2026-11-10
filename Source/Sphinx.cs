@@ -350,6 +350,8 @@ namespace ReZeroAuthorities
                 foreach (Pawn p in came.Where(p => p != copy)) Zombify(p, leader, soul);
                 came.Add(leader);
                 Find.LetterStack.ReceiveLetter("RZ_GreatDisasterLabel".Translate(), "RZ_GreatDisaster".Translate(f.Name), LetterDefOf.ThreatBig, new LookTargets(came));
+                try { Arc8.OnGreatDisaster(map, f, leader, came, parms.points); }
+                catch (System.Exception e) { Log.Error("[Re:Zero] Arc 8 additions to the Great Disaster failed: " + e); }
             }
             else
             {

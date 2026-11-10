@@ -438,6 +438,20 @@ namespace ReZeroAuthorities
             foreach (Gizmo g in AlGizmos(p)) yield return g;
             if (!RBDComponent.IsHolder(p)) yield break;
             Thing blade = Blade(p);
+            // No blade, but a poison capsule behind a molar: that works too.
+            if (blade == null && Arc8.Capsule(p) != null)
+            {
+                var pc = new Command_Action
+                {
+                    defaultLabel = "RZ_StartOverPoison".Translate(),
+                    defaultDesc = "RZ_StartOverPoisonDesc".Translate(),
+                    icon = Icon,
+                    action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("RZ_StartOverPoisonConfirm".Translate(p.Named("PAWN")), () => Arc8.BiteCapsule(p), true)),
+                };
+                if (!RBDComponent.Enabled || RBDComponent.Instance?.Active != true) pc.Disable("RZ_StartOverNoReturn".Translate());
+                yield return pc;
+                yield break;
+            }
             var cmd = new Command_Action
             {
                 defaultLabel = "RZ_StartOver".Translate(),

@@ -566,6 +566,7 @@ namespace ReZeroAuthorities
         public float requestFrequency = 1f;
         public bool rbdFinishOff = true, nations = true, nationDrift = true, animeCompat = true;
         public float rbdFinishOffChance = 1f;
+        public bool arc8 = true, arc8Colossus = true, arc8StarCircle = true;
         public int obstaclesHours = 24, obstaclesDelayHours = 8;
         public bool displacement = true;
         public float possessCooldownDays = 10f;
@@ -754,6 +755,9 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref requestFrequency, "requestFrequency", 1f);
             Scribe_Values.Look(ref rbdFinishOff, "rbdFinishOff", true);
             Scribe_Values.Look(ref rbdFinishOffChance, "rbdFinishOffChance", 1f);
+            Scribe_Values.Look(ref arc8, "arc8", true);
+            Scribe_Values.Look(ref arc8Colossus, "arc8Colossus", true);
+            Scribe_Values.Look(ref arc8StarCircle, "arc8StarCircle", true);
             Scribe_Values.Look(ref nations, "nations", true);
             Scribe_Values.Look(ref nationDrift, "nationDrift", true);
             Scribe_Values.Look(ref animeCompat, "animeCompat", true);

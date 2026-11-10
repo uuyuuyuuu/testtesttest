@@ -245,6 +245,7 @@ namespace ReZeroAuthorities
                     Personalities.Sync(p);
                     Subaru.Sync(p);
                     Insignia.Sync(p);
+                    Arc8Sync.Sync(p);
                     Arsenal.Sync(p);
                     Spirits.LesserSpirits(p);
                     IceBrand.MaybeInvent(p);
