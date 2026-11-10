@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= The Evil Eye Tribe's rarer eyes ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Bewitch</defName>
+    <label>Bewitching Eye</label>
+    <description>Melty's eye, the one the tribe locked her up for. Touch someone and ask: whoever likes you can't refuse. A friend snaps out of whatever had hold of them and thinks better of you; a prisoner's resistance crumbles; an enemy who isn't strong-willed simply leaves. Tiga's kind of insensitivity, or a Gustekan preacher's seal, keeps it out.</description>
+    <iconPath>ReZero/Spells/EvilEyeBewitch</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>726</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>-1</range>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Bewitch</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Absorb</defName>
+    <label>Absorbing Eye</label>
+    <description>Black Dog's eye, on the palm of his hand. For ten seconds, any spell that reaches you is drunk whole, and the mana in it goes into your own Gate.</description>
+    <iconPath>ReZero/Spells/EvilEyeAbsorb</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>727</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Absorb</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Pride</defName>
+    <label>Eye of Pride</label>
+    <description>Melinda's right eye. Whoever looks into it is made to confront their sins in an illusion. The more people they've killed, the longer they stand there and the more it costs them; someone with nothing on their conscience barely notices.</description>
+    <iconPath>ReZero/Spells/EvilEyePride</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>728</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Pride</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Vainglory</defName>
+    <label>Eye of Vainglory</label>
+    <description>Melinda's left eye. It shows whoever looks into it a counterfeit world, and for fifteen seconds they fight whatever they see in it, friend or foe. It only ensnares the weak-willed.</description>
+    <iconPath>ReZero/Spells/EvilEyeVainglory</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>729</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Vainglory</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Avarice</defName>
+    <label>Eye of Avarice</label>
+    <description>Salum's eyes, one on each hand. Pull the mana out of someone: up to 0.4 from a mage's Gate, straight into yours. Someone without a Gate gives up their Od instead, and staggers, worn out.</description>
+    <iconPath>ReZero/Spells/EvilEyeAvarice</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>730</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Avarice</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EvilEye_Mark</defName>
+    <label>Marking Eye</label>
+    <description>Palladio's eye, on his forehead. A sharp pain in the target's chest and an eye-shaped brand that lasts a day: while it does, you and your side always know where they are, and hit them a little harder.</description>
+    <iconPath>ReZero/Spells/EvilEyeMark</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>731</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Mark</art></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_EyeAbsorbing</defName>
+    <label>absorbing eye open</label>
+    <description>The eye on their palm is open. Spells that reach them are drunk whole.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(170, 120, 220)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ConfrontingSins</defName>
+    <label>confronting their sins</label>
+    <description>The Eye of Pride is showing them everything they've done.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 70, 80)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.15</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><label>uneasy</label><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li>
+      <li><minSeverity>0.4</minSeverity><label>haunted</label><painOffset>0.1</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.25</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>consumed by guilt</label><painOffset>0.2</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.45</offset></li><li><capacity>Moving</capacity><offset>-0.3</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_EyeMarked</defName>
+    <label>marked by an evil eye</label>
+    <description>An eye-shaped brand over the heart. Whoever put it there knows where they are, and their side hits a little harder.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_EyeMark</hediffClass>
+    <defaultLabelColor>(110, 210, 120)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.05</painOffset></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Illusion</defName>
+    <label>illusion</label>
+    <description>Whatever they're in the middle of isn't real, and it will end soon.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Illusion</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks></li></comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_Bewitched</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>asked kindly</label><description>{0} touched my arm and asked. How could I say no?</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>25</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- ================= The Beloved Children ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ShatterPebble</defName>
+    <label>break a pebble</label>
+    <description>Clarissa's technique: break a pebble from her pouch and everything around where it's thrown cracks and crumbles as if it had turned to glass. Walls and floors within five cells take heavy damage; anyone not on her side is battered and staggered.</description>
+    <iconPath>ReZero/Abilities/ShatterPebble</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Shatter</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Silence</defName>
+    <label>Silence</label>
+    <description>Reborn's power: within twenty cells and in his line of sight, no sound escapes. For fifteen seconds every enemy he can see can't speak an incantation (no spells), or call to anyone. Authorities and arts that need no voice still work.</description>
+    <iconPath>ReZero/Abilities/Silence</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Silence</art></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_Silenced</defName>
+    <label>silenced</label>
+    <description>No sound gets out. They can't speak an incantation, so no spells.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(100, 200, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Talking</capacity><setMax>0</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_Detour</defName>
+    <label>Detour</label>
+    <description>Tornel's power, held up with his Lagmite lamp: every enemy within fifteen cells loses their sense of distance and direction for twenty seconds. They keep setting off, and keep ending up somewhere else, without ever feeling that anything is wrong.</description>
+    <iconPath>ReZero/Abilities/Detour</iconPath>
+    <cooldownTicksRange>2700</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Detour</art></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_Detoured</defName>
+    <label>detoured</label>
+    <description>Their sense of distance and direction has been bent. Wherever they set off for, their feet take them somewhere else.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Detoured</hediffClass>
+    <defaultLabelColor>(120, 150, 255)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RingFinger</defName>
+    <label>Ring Finger</label>
+    <description>Bellaris's chemicals: a smell of sulfur, then a burst of fireworks-coloured explosions. Everyone not on her side within seven cells has the limiter taken off their emotions for an hour (much closer to breaking), and a few lose themselves completely and attack whoever is nearest.</description>
+    <iconPath>ReZero/Abilities/RingFinger</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>15.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>RingFinger</art></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_EmotionsAmplified</defName>
+    <label>emotions amplified</label>
+    <description>Something they breathed in took the limiter off their emotions. Every small irritation is huge.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(240, 200, 80)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MentalBreakThreshold>0.15</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_BelovedChild</defName>
+    <label>Beloved Child</label>
+    <description>One of Capella's "children", who call her Mama. They wear her mark and fear her far more than anything in front of them: they barely feel pain (Bellaris sees to that) and don't break.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 90, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.6</painFactor><statOffsets><MentalBreakThreshold>-0.2</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <IncidentDef>
+    <defName>RZ_BelovedChildrenRaid</defName>
+    <label>the Beloved Children</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_BelovedChildren</workerClass>
+    <baseChance>0.12</baseChance>
+    <minThreatPoints>800</minThreatPoints>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>40</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_SixTonguesDefectors</defName>
+    <label>White Sheep and Black Dog</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_SixTonguesDefectors</workerClass>
+    <baseChance>0.03</baseChance>
+    <earliestDay>40</earliestDay>
+    <minRefireDays>9999</minRefireDays>
+  </IncidentDef>
+
+  <!-- ================= Tiga's Divine Protection ================= -->
+
+  <TraitDef>
+    <defName>RZ_DP_Insensitivity</defName>
+    <commonality>0</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>divine protection of Insensitivity</label>
+        <description>Nothing from outside interferes with {PAWN_nameDef}'s body or mind: no bewitching, no evil eyes, no chemicals, no detours, no muskrim, and very little fear, worry, anger or grief. It also means {PAWN_pronoun} misses some of what other people feel.</description>
+        <statOffsets><PsychicSensitivity>-0.6</PsychicSensitivity><MentalBreakThreshold>-0.08</MentalBreakThreshold><SocialImpact>-0.1</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+    <modExtensions><li Class="ReZeroAuthorities.DivineProtectionExt"><tier>0</tier><unique>false</unique><burden>None</burden><ticks>false</ticks></li></modExtensions>
+  </TraitDef>
+
+  <!-- ================= Traits ================= -->
+
+  <TraitDef>
+    <defName>RZ_T_Strategist</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <label>strategist</label>
+        <description>Like Valga Cromwell or Berstetz Fondalfon, {PAWN_nameDef} isn't much of a fighter but sees a battlefield whole. When {PAWN_pronoun}'s in a fight, drafted allies within twelve cells aim, swing and react better.</description>
+        <skillGains><Intellectual>2</Intellectual><Social>1</Social><Melee>-1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_KeenHearing</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>keen hearing</label>
+        <description>Like Goz Ralfon, {PAWN_nameDef} can pick out the nuances in the wind. Nobody hidden or invisible within thirteen cells of {PAWN_objective} stays hidden.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_Poisoner</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>poisoner</label>
+        <description>Like Lamia Godwin, the Poison Princess, {PAWN_nameDef} never goes anywhere without something on {PAWN_possessive} blade. Every melee hit leaves a little toxic buildup behind.</description>
+        <skillGains><Medicine>1</Medicine></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_MiasmaResistant</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>miasma-resistant</label>
+        <description>Like Colette and Palmyra, who stood next to the Witch of Greed's true form and were fine, {PAWN_nameDef} takes in almost none of a Witch's miasma.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_Emotionless</defName>
+    <commonality>0.2</commonality>
+    <degreeDatas>
+      <li>
+        <label>"observation: required"</label>
+        <description>Like Sphinx, {PAWN_nameDef} seems to have been born with part of a heart missing. {PAWN_pronoun} understands emotions by watching other people have them, rarely breaks, and learns everything greedily, but people find {PAWN_objective} hard to warm to.</description>
+        <statOffsets><MentalBreakThreshold>-0.1</MentalBreakThreshold><SocialImpact>-0.25</SocialImpact><GlobalLearningFactor>0.15</GlobalLearningFactor></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_UnderCommand</defName>
+    <label>under good command</label>
+    <description>A strategist nearby is directing the fight.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 190, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages><li><statOffsets><ShootingAccuracyPawn>3</ShootingAccuracyPawn><MeleeHitChance>3</MeleeHitChance><MeleeDodgeChance>3</MeleeDodgeChance></statOffsets><statFactors><AimingDelayFactor>0.9</AimingDelayFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <!-- ================= The Gustekan Church ================= -->
+
+  <HediffDef>
+    <defName>RZ_SilverBlessing</defName>
+    <label>Silver Blessing</label>
+    <description>A Blessing from the Gustekan Church, the kind its Temple Knights carry: magic hits them far softer, and every other blow a little softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 215, 235)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statFactors><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors><statOffsets><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PreacherSeal</defName>
+    <label>preacher's seal</label>
+    <description>The seal an Itinerant Preacher of the Gustekan Church is given in training. Magic and curse arts barely reach them (spells do half damage), nothing gets into their head (evil eyes, dream arts, muskrim, Bellaris's chemicals), and drugs and poisons have little effect.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 215, 235)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><ToxicResistance>0.5</ToxicResistance><PsychicSensitivity>-0.3</PsychicSensitivity></statOffsets></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_SteelGloves</defName>
+    <label>steel gloves</label>
+    <description>A pair of black steel gloves, the holy tool Gustekan Itinerant Preachers fight with. They harden when mana is run through them: a wielder with a Gate spends a little on every blow and hits 40% harder, enough to smash a head in.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/SteelGloves</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.6</Mass><WorkToMake>9000</WorkToMake></statBases>
+    <equippedAngleOffset>-30</equippedAngleOffset>
+    <tools>
+      <li><label>steel fist</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>1.15</cooldownTime><armorPenetration>0.22</armorPenetration></li>
+      <li><label>knuckles</label><capacities><li>Blunt</li></capacities><power>11</power><cooldownTime>1</cooldownTime><armorPenetration>0.15</armorPenetration></li>
+    </tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>55</costStuffCount>
+  </ThingDef>
+
+  <DamageDef>
+    <defName>RZ_MuskrimDust</defName>
+    <label>muskrim pollen</label>
+    <workerClass>ReZeroAuthorities.DamageWorker_Muskrim</workerClass>
+    <externalViolence>false</externalViolence>
+    <harmsHealth>false</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>false</canInterruptJobs>
+    <defaultDamage>1</defaultDamage>
+    <explosionCellFleck>BlastExtinguisher</explosionCellFleck>
+    <explosionColorCenter>(0.95, 0.8, 0.9)</explosionColorCenter>
+    <explosionColorEdge>(0.85, 0.75, 0.95)</explosionColorEdge>
+    <soundExplosion>Explosion_Smoke</soundExplosion>
+  </DamageDef>
+
+  <HediffDef>
+    <defName>RZ_MuskrimSleep</defName>
+    <label>muskrim sleep</label>
+    <description>They breathed in muskrim pollen and fell asleep where they stood.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(230, 190, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li></capMods></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RZ_Proj_Muskrim</defName>
+    <label>muskrim pouch</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData><texPath>Things/ReZero/Items/MuskrimPowder</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <projectile>
+      <speed>12</speed>
+      <flyOverhead>true</flyOverhead>
+      <explosionRadius>3.4</explosionRadius>
+      <damageDef>RZ_MuskrimDust</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <explosionDelay>30</explosionDelay>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeapon">
+    <defName>RZ_MuskrimPowder</defName>
+    <label>muskrim pouch</label>
+    <description>A twist of cloth full of dried muskrim flower, a cheap Gustekan sleeping drug. Thrown, it bursts into a cloud of pollen: everyone within three cells falls asleep for about an hour. Itinerant Preachers, whose training makes them shrug off drugs, aren't affected, nor is anyone very resistant to toxins.</description>
+    <graphicData><texPath>Things/ReZero/Items/MuskrimPowder</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <soundInteract>Interact_Grenade</soundInteract>
+    <statBases><Mass>0.2</Mass><MarketValue>40</MarketValue><WorkToMake>1500</WorkToMake><RangedWeapon_Cooldown>2.66</RangedWeapon_Cooldown></statBases>
+    <thingCategories><li>Grenades</li></thingCategories>
+    <weaponTags><li>RZ_Muskrim</li></weaponTags>
+    <verbs>
+      <li>
+        <label>throw muskrim</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams><canTargetLocations>true</canTargetLocations></targetParams>
+        <defaultProjectile>RZ_Proj_Muskrim</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <recipeMaker>
+      <workSkill>Intellectual</workSkill>
+      <recipeUsers><li>DrugLab</li></recipeUsers>
+      <skillRequirements><Intellectual>3</Intellectual></skillRequirements>
+    </recipeMaker>
+    <costList><MedicineHerbal>1</MedicineHerbal><Cloth>4</Cloth></costList>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_WitchHuntIncident</defName>
+    <label>Witch Hunt</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_WitchHunt</workerClass>
+    <baseChance>0.25</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>45</minRefireDays>
+  </IncidentDef>
+
+  <!-- ================= The Omega Party ================= -->
+
+  <IncidentDef>
+    <defName>RZ_OmegaPartyVisit</defName>
+    <label>the Omega Party</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_OmegaParty</workerClass>
+    <baseChance>0.15</baseChance>
+    <earliestDay>10</earliestDay>
+    <minRefireDays>60</minRefireDays>
+  </IncidentDef>
+
+  <!-- ================= Weapons and arts of the Empire and the Kingdom ================= -->
+
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_LionKnightMace</defName>
+    <label>Lion Knight's mace</label>
+    <description>A giant golden mace like Goz Ralfon's, so heavy only someone of his size should swing it. Its spear-like shaft twists out of the head; slam it back in and the mace howls, a shockwave tuned to the enemy that leaves friends untouched.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/LionKnightMace</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>6.5</Mass><MaxHitPoints>300</MaxHitPoints><MarketValue>2600</MarketValue></statBases>
+    <equippedStatOffsets><MoveSpeed>-0.25</MoveSpeed></equippedStatOffsets>
+    <tools>
+      <li><label>head</label><capacities><li>Blunt</li></capacities><power>27</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.42</armorPenetration></li>
+      <li><label>shaft point</label><capacities><li>Stab</li></capacities><power>17</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+    </tools>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li Class="CompProperties_EquippableAbility"><abilityDef>RZ_LionsHowl</abilityDef></li></comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_LionsHowl</defName>
+    <label>Howl</label>
+    <description>Slam the mace's shaft into its head. The sound it makes matches the vibrations of everyone hostile within ten cells, and only them: each takes a heavy blunt blow and staggers. Allies and buildings feel nothing.</description>
+    <iconPath>ReZero/Abilities/LionsHowl</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Howl</art></li></comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_PruningShears</defName>
+    <label>pruning shears</label>
+    <description>A giant pair of shears, the weapon of Lamia Godwin's black-armoured Pruning Corps (and of Reborn, who likes the size of them). They come apart into two blades that swing like greatswords and cut through stone.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/PruningShears</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.25</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>4</Mass><WorkToMake>16000</WorkToMake></statBases>
+    <tools>
+      <li><label>blade</label><capacities><li>Cut</li></capacities><power>22</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.36</armorPenetration></li>
+      <li><label>closing jaws</label><capacities><li>Cut</li></capacities><power>26</power><cooldownTime>2.6</cooldownTime><armorPenetration>0.45</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>16</power><cooldownTime>1.9</cooldownTime><armorPenetration>0.28</armorPenetration></li>
+    </tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>110</costStuffCount>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RemendisStyle</defName>
+    <label>Remendis Style</label>
+    <description>House Remendis's aerial swordsmanship, Carol's style: for twenty-five seconds you fight in the air, changing direction mid-leap. Much harder to hit and faster on your feet, and with a melee weapon in hand you turn a quarter of the blows aimed at you aside with the blade.</description>
+    <iconPath>ReZero/Abilities/RemendisStyle</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <displayOrder>213</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>Remendis</art></li></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_RemendisFlight</defName>
+    <label>Remendis style</label>
+    <description>Fighting in the air, the way House Remendis does.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(190, 225, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MeleeDodgeChance>18</MeleeDodgeChance><MoveSpeed>0.8</MoveSpeed></statOffsets></li></stages>
+  </HediffDef>
+
+  <!-- ================= Ryuzu copies ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_RyuzuSelfDestruct</defName>
+    <label>self-destruct</label>
+    <description>Ordered to, a Ryuzu copy can blow herself up like a magic bomb: a large explosion around her. She doesn't survive it.</description>
+    <iconPath>ReZero/Abilities/RyuzuSelfDestruct</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <confirmationDialogText>She'll die. Give the order?</confirmationDialogText>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SideArt"><art>RyuzuBlast</art></li></comps>
+  </AbilityDef>
+
+</Defs>

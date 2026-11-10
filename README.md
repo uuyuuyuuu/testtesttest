@@ -8,6 +8,46 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.00: Side stories — Omega's party, Mama's children, the Six Tongues and the Gustekan Church
+
+I went through the wiki pages you sent (Ryuzu's copies, Omega, the Castle of Dreams, the Omega Party, Sphinx, Lamia, Berstetz, Moguro, Goz, Palladio, Hector, Clind, Frederica, the Six Tongues, the Beloved Children, Tiga, Salum, Melinda, Eugard, Carol, Valga, Stride and the Witch pages). A lot was already in: Ryuzu copies, Omega, Sphinx, Lamia's copies, Moguro's core, Eugard, Hector's field, Clind's lineage, Frederica's leopard, curse dolls, the Six Tongues' curse mark, the Beast Protection Bracelet, the concealment cloak, Berstetz-style fire rings and the Hubristic rings. New:
+
+- **Six rarer evil eyes.** The Evil Eye Tribe can now be born with:
+  - **Bewitchment** (Melty): a touch and a request. Friends snap out of breakdowns and like you more, prisoners' resistance falls, weak-willed enemies leave.
+  - **Magic Absorption** (Black Dog): ten seconds of drinking every spell that hits you, mana included.
+  - **Pride** (Melinda's right eye): sinners stand frozen facing their sins. The more people they've killed, the worse it is.
+  - **Vainglory** (Melinda's left eye): fifteen seconds of a counterfeit world, fighting whoever is nearest.
+  - **Avarice** (Salum): pull mana out of a Gate, or Od out of anyone.
+  - **Marking** (Palladio): a day-long brand. Your side hits the target harder.
+  - Very rarely, Melinda's pair: Pride and Vainglory both.
+- **The Beloved Children** (a big threat from day 30): Capella's "children" come together.
+  - **Dandon**, a strategist, leads them.
+  - **Clarissa** breaks pebbles that shatter walls and floors.
+  - **Reborn** has giant shears and a Silence that stops every spell in his sight.
+  - **Tornel**'s Detour keeps your people walking the wrong way.
+  - **Bellaris**'s Ring Finger: sulfur fireworks, then emotions with the limiter off.
+  - **Arbalest**, an old craftsman with a club.
+  - **Tiga**, with the new Divine Protection of **Insensitivity**: nothing gets into his head.
+  - Sometimes **Sithonia**, an imperfect curse doll.
+  - They barely feel pain and don't break.
+- **White Sheep and Black Dog**: two defectors now working for the Six Tongues ask to join, sometimes days after you beat the Children. Each has their evil eye, a curse mark and a concealment cloak.
+- **The Gustekan Church**:
+  - Gustekan knights can carry the **Silver Blessing** (magic hits them far softer).
+  - Some fighters are **Itinerant Preachers**, with a **seal** (nothing gets into their head, spells do half, drugs barely work) and **steel gloves** that hit 40% harder with mana behind them.
+  - **Muskrim pouches**, thrown sleeping powder, are made at a drug lab and sold by Gustekan traders.
+  - **Witch Hunts**: the Church names a half-elf, black-haired or Witch Factor colonist a Witch. You can hand them over to be burned, demand a Witch Trial with your best talker defending, or refuse and face the Temple Knights.
+- **The Omega Party passes through**: Omega, Colette (bracelet and all), Palmyra and Noelle visit for a day. Omega can't help teaching: colonists with a Gate gain mana experience, and your best mind gains a lot of Intellectual. She sometimes sets something on fire.
+- **Goz Ralfon's golden mace**: its **Howl** hurts only enemies within ten cells. Vollachian traders sell it, plus the Pruning Corps' **pruning shears**.
+- **Remendis Style** (Carol), a new martial-tree art at melee 12: fight in the air, much harder to hit, and parry a quarter of melee blows.
+- **Ryuzu copies** have pink hair now, as they should, and can **self-destruct** on order.
+- **New traits**:
+  - **strategist** (Valga, Berstetz): nearby drafted allies fight better.
+  - **keen hearing** (Goz): nobody hides near them.
+  - **poisoner** (Lamia).
+  - **miasma-resistant** (Colette and Palmyra).
+  - **"observation: required"** (Sphinx).
+- The whole batch has one setting ("Side stories").
+
 ## v0.99: The remaining IF routes
 
 I went through Azamuku, Ayamatsu, the Kararagi IF, Sasageru and the game routes. Ayamatsu's Pride, Kararagi's quiet life with Rem (and Rigel and Spica), Oboreru's Purge King and Pandemonium, Kasaneru, Halibel, Zarestia, Chisha's masks and the Witch of Melancholy were already in. New:

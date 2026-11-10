@@ -198,6 +198,8 @@ namespace ReZeroAuthorities
                 Difficulty.PreHit(__instance, ref dinfo);
                 Arc6.PreHit(__instance, ref dinfo);
                 IFExtras.PreHit(__instance, ref dinfo);
+                SideStories.PreHit(__instance, ref dinfo, ref absorbed);
+                if (absorbed) return;
                 TowerInterior.PreHit(__instance, ref dinfo);
                 IFRoutes.CounterHit(__instance, ref dinfo);
                 Dragons.Hide(__instance, ref dinfo, ReinhardArts.CutsTheIntangible(dinfo));

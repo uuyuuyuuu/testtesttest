@@ -107,11 +107,11 @@ namespace ReZeroAuthorities
             if (p.abilities != null)
             {
                 Gene_EvilEye eye = p.genes.GetGene(RZ_DemiDefOf.RZ_EvilEye) as Gene_EvilEye;
-                AbilityDef[] eyes = { RZ_DemiDefOf.RZ_EvilEye_Binding, RZ_DemiDefOf.RZ_EvilEye_Insight, RZ_DemiDefOf.RZ_EvilEye_Withering };
+                AbilityDef[] eyes = SideStories.Eyes;
                 for (int i = 0; i < eyes.Length; i++)
                 {
                     if (eyes[i] == null) continue;
-                    bool want = eye != null && eye.Active && eye.eye == i;
+                    bool want = eye != null && eye.Active && SideStories.EyeGives(eye.eye, i);
                     bool has = p.abilities.GetAbility(eyes[i], true) != null;
                     if (want && !has) p.abilities.GainAbility(eyes[i]);
                     else if (!want && has) p.abilities.RemoveAbility(eyes[i]);
@@ -194,7 +194,7 @@ namespace ReZeroAuthorities
         public override void PostAdd()
         {
             base.PostAdd();
-            if (eye < 0) eye = Rand.Range(0, 3);
+            if (eye < 0) eye = SideStories.RollEye();
         }
 
         public override void ExposeData()

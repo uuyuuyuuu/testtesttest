@@ -318,7 +318,7 @@ namespace ReZeroAuthorities
             {
                 HairDef hair = DefDatabase<HairDef>.AllDefsListForReading.FirstOrDefault(h => h.defName.Contains("Long"));
                 if (hair != null) r.story.hairDef = hair;
-                r.story.HairColor = new Color(0.72f, 0.88f, 0.74f);
+                r.story.HairColor = new Color(0.96f, 0.7f, 0.8f);
             }
             if (r.skills != null) foreach (SkillRecord s in r.skills.skills) { s.Level = Mathf.Min(s.Level, 4); s.passion = Passion.None; }
             r.health.AddHediff(RZ_EchidnaDefOf.RZ_RyuzuCopy);

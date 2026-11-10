@@ -159,6 +159,7 @@ namespace ReZeroAuthorities
             if (RZ_MagicDefOf.RZ_FlowMethod != null) yield return RZ_MagicDefOf.RZ_FlowMethod;
             if (RZ_RoswaalDefOf.RZ_FaJin != null) yield return RZ_RoswaalDefOf.RZ_FaJin;
             if (RZ_RoswaalDefOf.RZ_DistantPalm != null) yield return RZ_RoswaalDefOf.RZ_DistantPalm;
+            if (RZMod.Settings.sideStories && RZ_SideDefOf.RZ_RemendisStyle != null) yield return RZ_SideDefOf.RZ_RemendisStyle;
         }
 
         /// <summary>Has this colonist learned this martial art? Colonists who already had one before the tree existed keep it.</summary>
@@ -187,6 +188,8 @@ namespace ReZeroAuthorities
                 tr.nodes.Add(new ProgNode { ability = RZ_RoswaalDefOf.RZ_FaJin, tier = 1, cost = 1, minMelee = 12 });
             if (RZMod.Settings.faJin && RZ_RoswaalDefOf.RZ_DistantPalm != null)
                 tr.nodes.Add(new ProgNode { ability = RZ_RoswaalDefOf.RZ_DistantPalm, tier = 2, cost = 2, minMelee = 16 });
+            if (RZMod.Settings.sideStories && RZ_SideDefOf.RZ_RemendisStyle != null)
+                tr.nodes.Add(new ProgNode { ability = RZ_SideDefOf.RZ_RemendisStyle, tier = 1, cost = 1, minMelee = 12 });
             tr.tierLabels.AddRange(new[] { "RZ_MartialTier0".Translate().ToString(), "RZ_MartialTier1".Translate().ToString(), "RZ_MartialTier2".Translate().ToString() });
             return tr;
         }

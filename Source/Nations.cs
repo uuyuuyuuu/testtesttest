@@ -293,6 +293,8 @@ namespace ReZeroAuthorities
                 case Nation.Gusteko:
                     Stock("RZ_MagicStone", new IntRange(15, 45));
                     Stock("RZ_MagicCrystal", new IntRange(2, 6));
+                    Stock("RZ_SteelGloves", new IntRange(0, 2));
+                    Stock("RZ_MuskrimPowder", new IntRange(2, 8));
                     break;
                 case Nation.Kararagi:
                     Stock("RZ_Mayonnaise", new IntRange(0, 6));
@@ -309,6 +311,8 @@ namespace ReZeroAuthorities
                     Stock("RZ_Grimoire_Earth", new IntRange(0, 1));
                     Stock("RZ_BlueDragonSword", new IntRange(0, 1));
                     Stock("RZ_DragonBoneFlute", new IntRange(0, 1));
+                    Stock("RZ_LionKnightMace", new IntRange(0, 1));
+                    Stock("RZ_PruningShears", new IntRange(0, 2));
                     break;
             }
             Register(c);
@@ -367,6 +371,7 @@ namespace ReZeroAuthorities
             }
             // The occasional Divine Protection among the realm's knights and generals.
             if ((role == "elite" || role == "noble") && Rand.Chance(0.25f)) DivineProtections.Roll(p);
+            SideStories.NationFlavor(p, n, role, fighter);
         }
     }
 

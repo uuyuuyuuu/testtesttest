@@ -406,6 +406,7 @@ namespace ReZeroAuthorities
                 Check(l, "RZ_Set_Arc8Colossus", ref s.arc8Colossus);
                 Check(l, "RZ_Set_Arc8StarCircle", ref s.arc8StarCircle);
             }
+            Check(l, "RZ_Set_SideStories", ref s.sideStories);
             Check(l, "RZ_Set_Nations", ref s.nations);
             if (s.nations) Check(l, "RZ_Set_NationDrift", ref s.nationDrift);
             Check(l, "RZ_Set_AnimeCompat", ref s.animeCompat);

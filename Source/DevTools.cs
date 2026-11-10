@@ -1085,6 +1085,56 @@ namespace ReZeroAuthorities
         [DebugAction(Cat, "Arc 8: give 3 poison capsules", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugCapsules(Pawn p) { Thing t = ThingMaker.MakeThing(RZ_Arc8DefOf.RZ_PoisonCapsule); t.stackCount = 3; p.inventory?.innerContainer.TryAdd(t); }
 
+        [DebugAction(Cat, "Side stories: fire an event...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugSideEvent()
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (string d in new[] { "RZ_BelovedChildrenRaid", "RZ_SixTonguesDefectors", "RZ_WitchHuntIncident", "RZ_OmegaPartyVisit" })
+            {
+                string dd = d;
+                opts.Add(new FloatMenuOption(dd, () =>
+                {
+                    IncidentDef inc = DefDatabase<IncidentDef>.GetNamedSilentFail(dd);
+                    if (inc == null) return;
+                    IncidentParms parms = StorytellerUtility.DefaultParmsNow(inc.category, Find.CurrentMap);
+                    parms.forced = true;
+                    if (!inc.Worker.TryExecute(parms)) Messages.Message("Could not fire " + dd + " here.", MessageTypeDefOf.RejectInput, false);
+                }));
+            }
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
+        [DebugAction(Cat, "Side stories: give this pawn an evil eye...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugEye(Pawn p)
+        {
+            var opts = new List<FloatMenuOption>();
+            string[] names = { "Binding", "All-Seeing", "Withering", "Bewitchment", "Magic Absorption", "Pride", "Vainglory", "Avarice", "Marking", "Pride + Vainglory" };
+            for (int i = 0; i < names.Length; i++) { int ii = i; opts.Add(new FloatMenuOption(names[i], () => SideStories.GiveEye(p, ii))); }
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
+        [DebugAction(Cat, "Side stories: make this pawn a Beloved Child...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugChild(Pawn p)
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (string k in new[] { "Clarissa", "Reborn", "Tornel", "Bellaris", "Tiga", "Sithonia" })
+            {
+                string kk = k;
+                opts.Add(new FloatMenuOption(kk, () =>
+                {
+                    Pawn tmp = IncidentWorker_BelovedChildren.MakeChild(kk, p.Faction);
+                    if (tmp == null) return;
+                    foreach (Ability a in tmp.abilities?.abilities ?? new List<Ability>()) p.abilities?.GainAbility(a.def);
+                    foreach (Hediff h in tmp.health.hediffSet.hediffs.Where(h => h.def == RZ_SideDefOf.RZ_CurseDoll).ToList()) p.health.AddHediff(h.def);
+                    foreach (Trait t in tmp.story?.traits?.allTraits ?? new List<Trait>()) if (t.def == RZ_SideDefOf.RZ_DP_Insensitivity) SideStories.Trait(p, t.def);
+                    tmp.Discard(true);
+                }));
+            }
+            opts.Add(new FloatMenuOption("Temple Knight (Silver Blessing)", () => SideStories.MakeTempleKnight(p)));
+            opts.Add(new FloatMenuOption("Itinerant Preacher (seal + steel gloves)", () => SideStories.MakePreacher(p)));
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
         [DebugAction(Cat, "Renown +10", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugRenown() => RequestsWorld.I?.Gain(10, "dev");
 

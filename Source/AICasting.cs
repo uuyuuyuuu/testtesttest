@@ -24,13 +24,13 @@ namespace ReZeroAuthorities
             "RZ_BlackFlames", "RZ_Judgment", "RZ_MassJudgment", "RZ_ShadowTendrils", "RZ_ShadowHeart", "RZ_DevouringShadow",
             "RZ_RewriteBuried", "RZ_CompressCrush", "RZ_Feat_UltimatePalm", "RZ_Devour", "RZ_Transfigure", "RZ_Curse_Thorns",
             "RZ_DPA_Coerce", "RZ_YangThrow", "RZ_FiendSlash", "RZ_StarBeam", "RZ_StoppedWind", "RZ_StoppedEarth", "RZ_SendFlying", "RZ_UnseenFist", "RZ_UnseenChop", "RZ_UnseenSlam", "RZ_UnseenBarrage", "RZ_JoinedHands", "RZ_ThrowFireLagmite", "RZ_Jiwald", "RZ_ElJiwald", "RZ_AlJiwald", "RZ_Lightning", "RZ_UlGora", "RZ_AlClauzeria", "RZ_OlShamak", "RZ_RingFireball", "RZ_InfiniteHellsSnipe", "RZ_HellsSnipeArt", "RZ_AlClarista",
-            "RZ_DK_WindStrike", "RZ_DK_ThunderKick", "RZ_ArmFlurry", "RZ_HurlHatchet", "RZ_Grapple", "RZ_ThreadIaido", "RZ_DPA_Paralyze", "RZ_RoaringWave", "RZ_EvilEye_Binding", "RZ_EvilEye_Withering", "RZ_CentaurJavelin", "RZ_DPA_EarthBurst", "RZ_DA_Breath", "RZ_DA_RuptureSpace", "RZ_DA_WingBlades",
+            "RZ_DK_WindStrike", "RZ_DK_ThunderKick", "RZ_ArmFlurry", "RZ_HurlHatchet", "RZ_Grapple", "RZ_ThreadIaido", "RZ_DPA_Paralyze", "RZ_RoaringWave", "RZ_EvilEye_Binding", "RZ_EvilEye_Withering", "RZ_EvilEye_Bewitch", "RZ_EvilEye_Pride", "RZ_EvilEye_Vainglory", "RZ_EvilEye_Avarice", "RZ_EvilEye_Mark", "RZ_ShatterPebble", "RZ_RingFinger", "RZ_CentaurJavelin", "RZ_DPA_EarthBurst", "RZ_DA_Breath", "RZ_DA_RuptureSpace", "RZ_DA_WingBlades",
         };
         private static readonly string[] Downed = { "RZ_EatName", "RZ_EatMemories", "RZ_TenCommandments" };
         private static readonly string[] SelfFight =
         {
             "RZ_LionsHeart", "RZ_HeartOfWrath", "RZ_BeastLimbs", "RZ_DragonForm", "RZ_ShadowVeil", "RZ_HectorField",
-            "RZ_FaithfulShield", "RZ_DPA_Conceal", "RZ_SecondShift", "RZ_Curse_KillingWeave", "RZ_HandCocoon", "RZ_ManifestHands", "RZ_MentalContamination", "RZ_FlowMethod", "RZ_MultiBarrier", "RZ_AlCranvel", "RZ_Cloning", "RZ_Afterimage", "RZ_SpatialDistortion", "RZ_Feat_BloodOni", "RZ_FacelessVeil", "RZ_Heartstop", "RZ_WrathSprint", "RZ_Misperceive", "RZ_BattleForm", "RZ_DK_LightningMantle", "RZ_DPA_EarthShield", "RZ_WindShroudArt", "RZ_BeastArms",
+            "RZ_FaithfulShield", "RZ_DPA_Conceal", "RZ_SecondShift", "RZ_Curse_KillingWeave", "RZ_HandCocoon", "RZ_ManifestHands", "RZ_MentalContamination", "RZ_FlowMethod", "RZ_MultiBarrier", "RZ_AlCranvel", "RZ_Cloning", "RZ_Afterimage", "RZ_SpatialDistortion", "RZ_Feat_BloodOni", "RZ_FacelessVeil", "RZ_Heartstop", "RZ_WrathSprint", "RZ_Misperceive", "RZ_BattleForm", "RZ_DK_LightningMantle", "RZ_DPA_EarthShield", "RZ_WindShroudArt", "RZ_BeastArms", "RZ_EvilEye_Absorb", "RZ_Silence", "RZ_Detour", "RZ_LionsHowl", "RZ_RemendisStyle",
         };
         private static readonly string[] SelfHurt = { "RZ_Regenerate", "RZ_MendingQuake" };
         private static readonly string[] Heals = { "RZ_WaterHealing", "RZ_YangHealing", "RZ_UlYangHealing", "RZ_AlYang" };

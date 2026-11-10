@@ -218,7 +218,7 @@ namespace ReZeroAuthorities
                     for (int k = 0; k < worn.Count && robe == null; k++) robe = worn[k].TryGetComp<CompRecognitionRobe>();
                     if (robe != null || HalfElf.Obscured(p)) UpdateRobe(p, robe);
                 }
-                if (now % 250 == 17) { Puck.Update(p); Spirits.UpdateSphere(p); ReinhardArts.Track(p); ReinhardArts.Senses(p); Cecilus.Update(p); MiscMagic.Track(p); Dragonkin.Track(p); Demihumans.Track(p); Arsenal.Track(p); }
+                if (now % 250 == 17) { Puck.Update(p); Spirits.UpdateSphere(p); ReinhardArts.Track(p); ReinhardArts.Senses(p); Cecilus.Update(p); MiscMagic.Track(p); Dragonkin.Track(p); Demihumans.Track(p); Arsenal.Track(p); SideStories.Track(p); }
                 if (now % 600 == 17)
                 {
                     IceBrand.Sync(p);
@@ -246,6 +246,7 @@ namespace ReZeroAuthorities
                     Subaru.Sync(p);
                     Insignia.Sync(p);
                     Arc8Sync.Sync(p);
+                    SideStories.Sync(p);
                     Arsenal.Sync(p);
                     Spirits.LesserSpirits(p);
                     IceBrand.MaybeInvent(p);

@@ -56,7 +56,7 @@
     <defName>RZ_EvilEye</defName>
     <label>evil eye</label>
     <labelShortAdj>evil-eyed</labelShortAdj><geneClass>ReZeroAuthorities.Gene_EvilEye</geneClass>
-    <description>The Evil Eye Tribe: an extra eye somewhere on the body, or a strange pair in place of ordinary ones, with a power people mistake for a Divine Protection. Each eye does its own thing, fixed at birth: some bind whoever they look at, some see everything hidden, some wither. Vollachia's nobles hunted the tribe nearly out for refusing to serve.</description>
+    <description>The Evil Eye Tribe: an extra eye somewhere on the body, or a strange pair in place of ordinary ones, with a power people mistake for a Divine Protection. Each eye does its own thing, fixed at birth: some bind whoever they look at, some see everything hidden, some wither. Rarer ones bewitch at a touch (Melty), drink spells (Black Dog), make sinners face their sins or show a counterfeit world (Melinda had one of each), pull out mana (Salum), or brand a target (Palladio). Vollachia's nobles hunted the tribe nearly out for refusing to serve.</description>
     <iconPath>ReZero/Genes/EvilEye</iconPath>
     <displayCategory>RZ_Lineage</displayCategory>
     <displayOrderInCategory>44</displayOrderInCategory>

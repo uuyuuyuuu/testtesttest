@@ -26,6 +26,7 @@ namespace ReZeroAuthorities
             if (p?.health?.hediffSet == null || p.Dead || !p.RaceProps.IsFlesh) return 0f;
             if (RBDComponent.IsHolder(p)) return 0f;
             if (Witchbeasts.IsBeast(p)) return 0f;
+            if (SideStories.Has(p, RZ_SideDefOf.RZ_T_MiasmaResistant)) return 0.1f;
             if (WitchFactorUtility.FactorsOf(p).Any() || (RZ_CultDefOf.RZ_CultFervour != null && p.health.hediffSet.HasHediff(RZ_CultDefOf.RZ_CultFervour)))
                 return 0.25f;
             return 1f;

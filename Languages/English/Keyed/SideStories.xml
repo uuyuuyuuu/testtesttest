@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RZ_Set_SideStories>Side stories: the Beloved Children, Six Tongues, the Gustekan Church, the Omega Party, rarer evil eyes</RZ_Set_SideStories>
+  <RZ_Set_SideStoriesDesc>Capella's Beloved Children raid, White Sheep and Black Dog defect, Gusteko hunts Witches and fields Temple Knights and Itinerant Preachers, the Omega Party passes through, and the Evil Eye Tribe can be born with Bewitchment, Magic Absorption, Pride, Vainglory, Avarice or a marking eye. Also adds Carol's Remendis Style to the martial tree.</RZ_Set_SideStoriesDesc>
+
+  <RZ_EyeDrank>spell drunk</RZ_EyeDrank>
+  <RZ_BewitchPrisoner>can't say no</RZ_BewitchPrisoner>
+  <RZ_BewitchGo>"please go"</RZ_BewitchGo>
+  <RZ_BewitchFriend>"please?"</RZ_BewitchFriend>
+  <RZ_FacingSins>confronting their sins</RZ_FacingSins>
+  <RZ_Counterfeit>a counterfeit world</RZ_Counterfeit>
+  <RZ_Deflected>turned aside</RZ_Deflected>
+  <RZ_SilencedReason>Silenced: no incantation can get out.</RZ_SilencedReason>
+
+  <RZ_BelovedChildrenLabel>The Beloved Children</RZ_BelovedChildrenLabel>
+  <RZ_BelovedChildren>A handful of people who don't look like they belong together are coming, all wearing the same mark. They're Capella Emerada Lugunica's "children", who call the Sin Archbishop of Lust Mama and are far more afraid of her than of anything you can do to them.\n\n{0}\n\nThey barely feel pain and they won't break. Reborn's silence stops spells; Tiga's Divine Protection means nothing gets into his head.</RZ_BelovedChildren>
+  <RZ_Child_Dandon>keeps the others in line (strategist)</RZ_Child_Dandon>
+  <RZ_Child_Clarissa>breaks pebbles, and the ground and walls shatter with them</RZ_Child_Clarissa>
+  <RZ_Child_Reborn>giant shears; silences everything he can see (no spells)</RZ_Child_Reborn>
+  <RZ_Child_Tornel>Detour: you never quite get where you're going</RZ_Child_Tornel>
+  <RZ_Child_Bellaris>Ring Finger: sulfur explosions and emotions with the limiter off</RZ_Child_Bellaris>
+  <RZ_Child_Arbalest>an old craftsman with a club</RZ_Child_Arbalest>
+  <RZ_Child_Tiga>an Executor with a curved sword and the Divine Protection of Insensitivity</RZ_Child_Tiga>
+  <RZ_Child_Sithonia>an imperfect curse doll: she regenerates and gets back up</RZ_Child_Sithonia>
+
+  <RZ_DefectorsLabel>Two of Mama's children</RZ_DefectorsLabel>
+  <RZ_DefectorsText>A pair turn up at the edge of the colony in cloaks that make their faces hard to keep hold of: a nervous young woman with indigo hair who calls herself White Sheep, and a tall, sneering man with a mask who calls himself Black Dog.\n\nThey used to be Beloved Children. When Capella panicked they ran, and they've been working for the Six Tongues, the Kingdom's secret service, ever since. Both bear its curse mark. Neither of them remembers the other properly: Gluttony ate something from each of them.\n\nWhite Sheep has the Evil Eye of Bewitchment (a touch and a request, and people can't say no; she hates using it). Black Dog's eye on his palm drinks spells. They'd like somewhere to stay where Mama won't look.</RZ_DefectorsText>
+  <RZ_DefectorsAccept>Take them in.</RZ_DefectorsAccept>
+  <RZ_DefectorsRefuse>Send them away.</RZ_DefectorsRefuse>
+  <RZ_DefectorsArriveLabel>White Sheep and Black Dog</RZ_DefectorsArriveLabel>
+  <RZ_DefectorsArrive>White Sheep and Black Dog have joined the colony. Black Dog has already insulted three people. White Sheep has apologised for him four times.</RZ_DefectorsArrive>
+
+  <RZ_WitchHuntLabel>Witch Hunt</RZ_WitchHuntLabel>
+  <RZ_WitchHuntText>An Itinerant Preacher of the Gustekan Church has come with a letter sealed by {1}. It names {PAWN_nameDef} a Witch: the look of {PAWN_objective}, the colour of {PAWN_possessive} hair, the things people say {PAWN_pronoun} can do. The Church demands {PAWN_objective} be handed over for judgment.\n\nGusteko doesn't hold Witch Trials often, and almost nobody is ever acquitted at one. But you could insist on one.</RZ_WitchHuntText>
+  <RZ_WitchHuntHand>Hand {PAWN_nameDef} over (+25 goodwill; {PAWN_pronoun} will be burned)</RZ_WitchHuntHand>
+  <RZ_WitchHuntTrial>Demand a Witch Trial, with {ADVOCATE_nameDef} speaking in defence ({1} chance of acquittal)</RZ_WitchHuntTrial>
+  <RZ_WitchHuntRefuse>Refuse (−45 goodwill; they may come anyway)</RZ_WitchHuntRefuse>
+  <RZ_WitchHuntBurnedLabel>Burned as a Witch</RZ_WitchHuntBurnedLabel>
+  <RZ_WitchHuntBurned>{PAWN_nameDef} was taken to Gusteko and burned as a Witch.</RZ_WitchHuntBurned>
+  <RZ_WitchHuntAcquittedLabel>Acquitted</RZ_WitchHuntAcquittedLabel>
+  <RZ_WitchHuntAcquitted>{ADVOCATE_nameDef} argued until the town hall ran out of answers. {PAWN_nameDef} was declared not to be a Witch, which almost never happens.</RZ_WitchHuntAcquitted>
+  <RZ_WitchHuntConvictedLabel>Convicted</RZ_WitchHuntConvictedLabel>
+  <RZ_WitchHuntConvicted>The trial went the way Witch Trials go. {PAWN_nameDef} was found to be a Witch, and the colony that sheltered {PAWN_objective} is now a heretic's colony. If the Church has turned hostile, Temple Knights will come.</RZ_WitchHuntConvicted>
+
+  <RZ_OmegaPartyLabel>The Omega Party</RZ_OmegaPartyLabel>
+  <RZ_OmegaParty>A small, odd party travelling with {0} has stopped by: a half-elf girl with pink hair going grey who calls herself Omega and talks like someone four hundred years old, a cheerful girl called Colette with a bracelet she never takes off, her blunt friend Palmyra, and Noelle, a former Itinerant Preacher in black steel gloves.\n\nOmega couldn't help correcting how your people use magic. {1} colonists with a Gate learned something from her, and {2} spent an afternoon arguing with her and came away much the wiser.\n\nShe is, in fact, the Witch of Greed. She'd rather you didn't mention it.</RZ_OmegaParty>
+  <RZ_OmegaPartyFire>Also, she was cold, so she lit a fire. Somewhere she shouldn't have.</RZ_OmegaPartyFire>
+</LanguageData>
