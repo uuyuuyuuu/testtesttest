@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Arc 4: the Bowel Hunter comes to the mansion ═══════════════ -->
+
+  <HediffDef>
+    <defName>RZ_HunterLives</defName>
+    <label>stock of lives</label>
+    <description>A stock of lives. Wounds that would kill anyone else close up, and she gets back up, until the stock runs out.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HunterLives</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(190, 40, 60)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.6</painFactor></li></stages>
+  </HediffDef>
+
+  <IncidentDef>
+    <defName>RZ_BowelHunter</defName>
+    <label>the Bowel Hunter</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_BowelHunter</workerClass>
+    <baseChance>0.15</baseChance>
+    <minThreatPoints>500</minThreatPoints>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>45</minRefireDays>
+  </IncidentDef>
+
+</Defs>

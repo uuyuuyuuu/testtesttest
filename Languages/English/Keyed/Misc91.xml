@@ -126,4 +126,10 @@ Break every point within {1}.</RZ_StarCircle>
   <RZ_Req_SparkaBeast>"As is desired by His Excellency the Emperor, prove your prestige as strong citizens of the Empire!" A gladiator beast has been loosed: lion's head, a body built to run you down. Kill it.</RZ_Req_SparkaBeast>
   <RZ_ShroudExcitation>Magical Shroud Excitation: the Battalion's cry forced mana through {PAWN_labelShort}'s body, and it remembered how. {PAWN_pronoun} can now learn the Flow Method at any skill.</RZ_ShroudExcitation>
   <RZ_SongFreed>{PAWN_labelShort}'s song reached past everything: {1} heart(s) pulled free.</RZ_SongFreed>
+  <RZ_LivesLeft>{0} left</RZ_LivesLeft>
+  <RZ_HunterRises>gets back up ({0} lives left)</RZ_HunterRises>
+  <RZ_BowelHunterLabel>The Bowel Hunter</RZ_BowelHunterLabel>
+  <RZ_BowelHunter>{ELSA_nameFull} has come, a black-haired assassin with a kukri, a keen nose and a cloak warded against magic. Someone has hired her to get in your way. She has {1} lives in stock: wounds that would kill anyone else close up, and she gets back up, until the stock runs out.
+
+With her come {2} witchbeasts, led by a girl who can command them.</RZ_BowelHunter>
 </LanguageData>

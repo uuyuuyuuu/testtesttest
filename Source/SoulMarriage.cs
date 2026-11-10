@@ -390,6 +390,8 @@ namespace ReZeroAuthorities
             if (SpiritKnight.Sealed(__instance)) return false;
             // A clone doesn't die: it comes apart.
             if (Undead.InterceptDeath(__instance)) return false;
+            // The Bowel Hunter's stock of lives.
+            if ((dinfo.HasValue || exactCulprit != null) && Arc4.TryRegenerate(__instance)) return false;
             if (Halibel.IsClone(__instance)) { Pawn k = __instance; WitchFactorComponent.Instance?.Defer(() => Halibel.Vanish(k)); return false; }
             // Inside Al's Domain, death resets time for him: any death with a cause (a blow, a wound, an illness, a failing
             // heart). Only a bare forced kill, with no cause at all, gets through.

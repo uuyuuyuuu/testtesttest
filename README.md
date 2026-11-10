@@ -8,6 +8,15 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.98: Arc 4 — the Sanctuary and the mansion
+
+I went through all of Arc 4. The Sanctuary and its trials, Ryuzu's copies, the Witches, Echidna, Beatrice's Door Crossing, the Great Rabbit, the rock pigs, Frederica, and Elsa's blades, cloak and keen nose were already in. What was missing was the attack on the mansion itself:
+
+- **The Bowel Hunter** (a big threat from day 25):
+  - **Elsa Granhiert** comes for the colony with her kukri, her keen nose and her magic-warded cloak.
+  - She has a **stock of lives** (2–5, by threat): fatal wounds close up and she gets back up, until the stock runs out.
+  - With her come a pack of witchbeasts (a guiltylowe, wolgarms, black-winged mice). With Biotech, Meili Portroute, the girl who commands them, comes too.
+
 ## v0.97: Arc 5 — the Watergate City of Priestella
 
 I went through all of Arc 5. The Sin Archbishops (Sirius, Regulus, Capella and Gluttony's brothers), the Divine Protections of the Death God and of Triplets, the Great Rabbit, Wilhelm, Reinhard and Heinkel were already in. Missing:
