@@ -198,6 +198,9 @@ namespace ReZeroAuthorities
                 Difficulty.PreHit(__instance, ref dinfo);
                 Arc6.PreHit(__instance, ref dinfo);
                 IFExtras.PreHit(__instance, ref dinfo);
+                Lugunica.PreHit(__instance, ref dinfo);
+                Pooka.PreHit(__instance, ref dinfo, ref absorbed);
+                if (absorbed) return;
                 SideStories.PreHit(__instance, ref dinfo, ref absorbed);
                 if (absorbed) return;
                 TowerInterior.PreHit(__instance, ref dinfo);
@@ -339,6 +342,8 @@ namespace ReZeroAuthorities
             Run("Personalities", () => Personalities.OnKill(p, dinfo));
             Run("Requests", () => RequestsWorld.OnKill(p, dinfo));
             Run("Traits90", () => RZTraits.OnKill(p, dinfo));
+            Run("Lugunica", () => Lugunica.OnKill(p, dinfo));
+            Run("Persona2", () => Personalities2.OnKill(p, dinfo));
             Run("Nations", () => NationsComponent.OnKill(p, dinfo));
             Run("AnimeCompat", () => AnimeCompat.OnKill(p, dinfo));
         }

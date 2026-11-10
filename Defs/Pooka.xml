@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="RZ_DemiBeastBase">
+    <defName>RZ_PookaRace</defName>
+    <label>Pooka</label>
+    <description>A Great Spirit of fire in the shape of a small squirrel, with a blue scarf and a yellow flower on its head. In a fight it grows to five metres. Fire doesn't hurt it: it eats fire, magic fire included, mends on it, and spits it back at whoever threw it.</description>
+    <statBases>
+      <MoveSpeed>5.2</MoveSpeed>
+      <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+      <ComfyTemperatureMax>500</ComfyTemperatureMax>
+      <ArmorRating_Heat>2</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tools>
+      <li><label>burning claws</label><capacities><li>Scratch</li></capacities><power>10</power><cooldownTime>1.4</cooldownTime><extraMeleeDamages><li><def>Flame</def><amount>5</amount></li></extraMeleeDamages></li>
+      <li><label>burning teeth</label><capacities><li>Bite</li></capacities><power>12</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup><extraMeleeDamages><li><def>Flame</def><amount>5</amount></li></extraMeleeDamages></li>
+    </tools>
+    <race>
+      <thinkTreeMain>Animal</thinkTreeMain>
+      <baseBodySize>0.35</baseBodySize>
+      <baseHealthScale>3</baseHealthScale>
+      <trainability>Advanced</trainability>
+      <petness>1</petness>
+      <bloodDef IsNull="True" />
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Pooka</defName>
+    <label>Pooka</label>
+    <race>RZ_PookaRace</race>
+    <combatPower>500</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages><li><bodyGraphicData><texPath>Things/ReZero/GreatSpirits/Pooka</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>0.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+
+  <HediffDef ParentName="RZ_GreatSpiritBodyBase">
+    <defName>RZ_PookaBody</defName>
+    <label>Great Spirit of fire</label>
+    <description>Pooka, a Great Spirit of fire. Fire feeds it. The name in brackets is its contractor.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_PookaBody</hediffClass>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PookaGreatForm</defName>
+    <label>five-metre form</label>
+    <description>Grown to its full size for a fight.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Beastform</hediffClass>
+    <defaultLabelColor>(255, 160, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>huge burning paws</label><capacities><li>Blunt</li></capacities><power>26</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.4</armorPenetration><extraMeleeDamages><li><def>Flame</def><amount>10</amount></li></extraMeleeDamages></li><li><label>huge fangs</label><capacities><li>Bite</li></capacities><power>30</power><cooldownTime>2</cooldownTime><armorPenetration>0.5</armorPenetration></li></tools></li></comps>
+    <stages><li><statFactors><IncomingDamageFactor>0.5</IncomingDamageFactor></statFactors><statOffsets><MoveSpeed>1.5</MoveSpeed></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.BeastformExt"><kinds><li>RZ_Pooka</li></kinds><scale>4.5</scale><color>(1, 1, 1, 1)</color><berserkChance>0</berserkChance></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_PookaContract</defName>
+    <label>Pooka's contract</label>
+    <description>Contracted to Pooka, a Great Spirit of fire. Fire does much less to them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 160, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><ArmorRating_Heat>0.4</ArmorRating_Heat></statOffsets></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Shamshir</defName>
+    <label>shamshir</label>
+    <description>A sharply curved sword. Tiga Rauleon fights with one, spinning like a top and aiming for the limbs.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Shamshir</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>1.6</Mass><WorkToMake>12000</WorkToMake></statBases>
+    <tools>
+      <li><label>curved edge</label><capacities><li>Cut</li></capacities><power>19</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>14</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+    </tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_TigaAndPookaIncident</defName>
+    <label>Tiga Rauleon and Pooka</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_TigaAndPooka</workerClass>
+    <baseChance>0.08</baseChance>
+    <earliestDay>45</earliestDay>
+    <minRefireDays>9999</minRefireDays>
+  </IncidentDef>
+
+</Defs>

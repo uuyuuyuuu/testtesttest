@@ -1089,7 +1089,7 @@ namespace ReZeroAuthorities
         private static void DebugSideEvent()
         {
             var opts = new List<FloatMenuOption>();
-            foreach (string d in new[] { "RZ_BelovedChildrenRaid", "RZ_SixTonguesDefectors", "RZ_WitchHuntIncident", "RZ_OmegaPartyVisit" })
+            foreach (string d in new[] { "RZ_BelovedChildrenRaid", "RZ_SixTonguesDefectors", "RZ_WitchHuntIncident", "RZ_OmegaPartyVisit", "RZ_DragonInsigniaIncident", "RZ_DragonProphecyIncident", "RZ_SacramentIncident", "RZ_ReplacementDollIncident", "RZ_SixTonguesBirdIncident", "RZ_TigaAndPookaIncident" })
             {
                 string dd = d;
                 opts.Add(new FloatMenuOption(dd, () =>
@@ -1103,6 +1103,15 @@ namespace ReZeroAuthorities
             }
             Find.WindowStack.Add(RZDevTools.DevMenu(opts));
         }
+
+        [DebugAction(Cat, "Kugelschreiber: make the castle appear", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugKugel() { if (!(KugelWorld.I?.Appear(true) ?? false)) Messages.Message("No tile found.", MessageTypeDefOf.RejectInput, false); }
+
+        [DebugAction(Cat, "Royal Selection: +20% deeds", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugDeeds() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w) w.deeds = Mathf.Min(0.5f, w.deeds + 0.2f); }
+
+        [DebugAction(Cat, "Royal Selection: hold the Dragon Ceremony now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugCeremony() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w && w.Active) w.ceremony = Find.TickManager.TicksGame; }
 
         [DebugAction(Cat, "Side stories: give this pawn an evil eye...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugEye(Pawn p)

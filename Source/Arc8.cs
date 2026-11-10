@@ -135,6 +135,7 @@ namespace ReZeroAuthorities
                         Skill(p, SkillDefOf.Melee, 17);
                         Equip(p, "MeleeWeapon_LongSword");
                         p.health.AddHediff(RZ_Arc8DefOf.RZ_KingOfThorns);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_KingOfThorns);
                         break;
                     case "Balleroy":
                         p.Name = new NameTriple("Balleroy", "Balleroy", "Temeglyph");
@@ -165,6 +166,7 @@ namespace ReZeroAuthorities
                         Skill(p, SkillDefOf.Melee, 14);
                         Skill(p, SkillDefOf.Intellectual, 16);
                         p.health.AddHediff(RZ_Arc8DefOf.RZ_LamiaInsight);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_PoisonPrincess);
                         break;
                     default:
                         p.Name = new NameTriple("Rowan", "Rowan", "Segmunt");

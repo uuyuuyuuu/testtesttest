@@ -55,6 +55,7 @@ namespace ReZeroAuthorities
                 fixedBiologicalAge: 28f, mustBeCapableOfViolence: true, forceGenerateNewPawn: true,
                 forcedXenotype: ModsConfig.BiotechActive ? XenotypeDefOf.Baseliner : null));
             v.Name = new NameTriple("Vague", "Vague", "Adgard");
+            SideStories.Trait(v, RZ_Persona2DefOf.RZ_P_SixSeconds);
             SkillRecord melee = v.skills?.GetSkill(SkillDefOf.Melee);
             if (melee != null) melee.Level = 20;
             if (RZ_IFExtraDefOf.RZ_CursedSwordAion != null && v.equipment != null)

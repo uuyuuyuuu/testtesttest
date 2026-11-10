@@ -387,17 +387,6 @@
     </degreeDatas>
   </TraitDef>
 
-  <TraitDef>
-    <defName>RZ_T_Emotionless</defName>
-    <commonality>0.2</commonality>
-    <degreeDatas>
-      <li>
-        <label>"observation: required"</label>
-        <description>Like Sphinx, {PAWN_nameDef} seems to have been born with part of a heart missing. {PAWN_pronoun} understands emotions by watching other people have them, rarely breaks, and learns everything greedily, but people find {PAWN_objective} hard to warm to.</description>
-        <statOffsets><MentalBreakThreshold>-0.1</MentalBreakThreshold><SocialImpact>-0.25</SocialImpact><GlobalLearningFactor>0.15</GlobalLearningFactor></statOffsets>
-      </li>
-    </degreeDatas>
-  </TraitDef>
 
   <HediffDef>
     <defName>RZ_UnderCommand</defName>

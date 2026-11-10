@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RZ_Set_RoyalSelection>The Dragon Kingdom: Royal Selection, color titles, prophecies, sacraments, Replacement Dolls</RZ_Set_RoyalSelection>
+  <RZ_Set_RoyalSelectionDesc>Needs the Four Great Nations. A Dragon Insignia can shine for one of your people, making them a Royal Selection candidate; Lugunica names its best mages with colors; the Dragon History Stone forewarns you of raids; the Divine Dragon Church heals; Replacement Dolls hide among envoys.</RZ_Set_RoyalSelectionDesc>
+  <RZ_Set_Kugelschreiber>Kugelschreiber: the floating castle</RZ_Set_Kugelschreiber>
+  <RZ_Set_KugelschreiberDesc>From about day 45, Echidna's floating castle may be spotted in the sky (sooner with sharp-sensed colonists, or anyone who has seen it before). Claim it, live aboard it and steer it across the world.</RZ_Set_KugelschreiberDesc>
+
+  <RZ_Yes>yes</RZ_Yes>
+  <RZ_No>no</RZ_No>
+  <RZ_NoProject>nothing (no research project selected)</RZ_NoProject>
+
+  <!-- Color titles -->
+  <RZ_Color_Blue>the Blue</RZ_Color_Blue>
+  <RZ_Color_Red>the Red</RZ_Color_Red>
+  <RZ_Color_Green>the Green</RZ_Color_Green>
+  <RZ_Color_Yellow>the Yellow</RZ_Color_Yellow>
+  <RZ_Color_Black>the Black</RZ_Color_Black>
+  <RZ_Color_White>the White</RZ_Color_White>
+  <RZ_ColorTitleLabel>A color title: {0}</RZ_ColorTitleLabel>
+  <RZ_ColorTitleText>The Kingdom of Lugunica has heard how {PAWN_nameDef} handles {2} magic, and names {PAWN_objective} {1}: the best {2} mage in the land. There is only ever one.</RZ_ColorTitleText>
+
+  <!-- The Royal Selection -->
+  <RZ_InsigniaTitle>A Dragon Insignia</RZ_InsigniaTitle>
+  <RZ_InsigniaText>An envoy from {1} came through with a Dragon Insignia, passing it from hand to hand as the Council of Wise Men has been doing all over the Kingdom. In everyone else's hand the jewel stayed dark. In {PAWN_nameDef}'s, it shone red.\n\nThat makes {PAWN_objective} a candidate in the Royal Selection: one of the people who might become Lugunica's next monarch and renew the covenant with the Divine Dragon.\n\nThe Dragon Ceremony is in three years. Until then the Kingdom's nobles will back {PAWN_objective} or not depending on your standing with them, your renown, and what you're seen to do (Sin Archbishops and great witchbeasts brought down count for a great deal). The Witch Cult will try to kill {PAWN_objective}. {PAWN_pronoun} mustn't lose the insignia.</RZ_InsigniaText>
+  <RZ_InsigniaAccept>{PAWN_nameDef} will stand.</RZ_InsigniaAccept>
+  <RZ_InsigniaDecline>Decline. Send the insignia back.</RZ_InsigniaDecline>
+  <RZ_ChooseKnightTitle>A knight</RZ_ChooseKnightTitle>
+  <RZ_ChooseKnight>Every candidate needs a knight. Who will swear to {PAWN_nameDef}? Near their candidate, a knight fights better; with the candidate down, they stop holding back.</RZ_ChooseKnight>
+  <RZ_NoKnightYet>Nobody, for now.</RZ_NoKnightYet>
+  <RZ_KnightSwornLabel>A knight sworn</RZ_KnightSwornLabel>
+  <RZ_KnightSworn>{KNIGHT_nameDef} has sworn to be {PAWN_nameDef}'s knight.</RZ_KnightSworn>
+  <RZ_MaidenBrackets>support {0}, ceremony in {1}</RZ_MaidenBrackets>
+  <RZ_BackingLabel>Noble backing</RZ_BackingLabel>
+  <RZ_Backing>Some of the Kingdom's nobles have decided to back {PAWN_nameDef} in the Royal Selection, and have sent {1} silver to show they mean it.\n\nCurrent support: {2}.</RZ_Backing>
+  <RZ_BackingCold>The Kingdom's nobles are keeping their distance from {PAWN_nameDef} (support {1}).</RZ_BackingCold>
+  <RZ_AssassinationLabel>They're coming for the candidate</RZ_AssassinationLabel>
+  <RZ_Assassination>Word has reached you that someone means to make sure {PAWN_nameDef} never reaches the Dragon Ceremony. They'll be here within a few hours.</RZ_Assassination>
+  <RZ_CrownedLabel>The Dragon Ceremony: crowned</RZ_CrownedLabel>
+  <RZ_Crowned>Three years on, the Dragon Ceremony has chosen. {PAWN_nameDef} is the forty-second monarch of the Dragon Kingdom of Lugunica, and the covenant with the Divine Dragon is renewed.\n\nThe Kingdom is now your ally for good. It has sent silver and a vial of the Dragon's blood, and will send tribute every fifteen days. (Final support: {1}.)</RZ_Crowned>
+  <RZ_NotCrownedLabel>The Dragon Ceremony: another candidate</RZ_NotCrownedLabel>
+  <RZ_NotCrowned>The Dragon Ceremony chose another candidate. {PAWN_nameDef} didn't have enough of the Kingdom behind {PAWN_objective} (final support: {1}; it needed 60%). The Kingdom still thinks better of you for the attempt.</RZ_NotCrowned>
+  <RZ_CandidacyEndedLabel>The candidacy has ended</RZ_CandidacyEndedLabel>
+  <RZ_CandidacyEndedDeath>{0} can no longer stand in the Royal Selection.</RZ_CandidacyEndedDeath>
+  <RZ_CandidacyEndedInsignia>{0}'s Dragon Insignia was destroyed, and with it the candidacy.</RZ_CandidacyEndedInsignia>
+  <RZ_TributeArrives>Tribute from the Kingdom has arrived.</RZ_TributeArrives>
+
+  <!-- The Dragon History Stone, the Church, Replacement Dolls, the Six Tongues -->
+  <RZ_ProphecyLabel>The Dragon History Stone</RZ_ProphecyLabel>
+  <RZ_Prophecy>The Council of Wise Men passes on something the Dragon History Stone foretold: {0} will attack you in about {1} hours.\n\nThe Kingdom has always used the stone to suppress whatever it foresees. Now you can too.</RZ_Prophecy>
+  <RZ_SacramentLabel>The Saintess's sacraments</RZ_SacramentLabel>
+  <RZ_Sacrament>Filore of the Divine Dragon Church has come with a pair of church guards. She heard there were people here she could help, and she couldn't leave them be. Her sacraments draw on the Dragon's blood:\n\n{0}\n\nThe healed are left dragon-touched: something in one eye has changed shape for good. The Church didn't ask for anything.</RZ_Sacrament>
+  <RZ_EnvoyVisitLabel>A Kingdom envoy</RZ_EnvoyVisitLabel>
+  <RZ_EnvoyVisit>A small party from {0} is visiting. Lately the Kingdom's people haven't always been who they seem.</RZ_EnvoyVisit>
+  <RZ_DollExposedLabel>A Replacement Doll</RZ_DollExposedLabel>
+  <RZ_DollExposed>{1} saw it: {PAWN_nameDef} isn't who {PAWN_pronoun} claims to be. One of Capella's Replacement Dolls, wearing someone else's face. Found out, it's dropped the act.\n\nThe Kingdom will be grateful you caught it.</RZ_DollExposed>
+  <RZ_DollUnnoticedLabel>Something taken</RZ_DollUnnoticedLabel>
+  <RZ_DollUnnoticed>One of the Kingdom's envoys wasn't who they claimed to be, and nobody noticed. It slipped away with {0} silver, and with what it learned about you. Mama's children will know where to find you now.</RZ_DollUnnoticed>
+  <RZ_BirdLabel>A Six Tongues bird</RZ_BirdLabel>
+  <RZ_Bird>One of the Six Tongues' avian carriers has landed with a letter. Its seal answers to a curse mark: someone bearing the Six Tongues' mark can open it safely. Anyone else will find it burns.</RZ_Bird>
+  <RZ_LetterBurned>The letter burned up in {PAWN_nameDef}'s hands. The seal didn't recognise {PAWN_objective}.</RZ_LetterBurned>
+  <RZ_IntelLabel>Six Tongues intelligence</RZ_IntelLabel>
+  <RZ_IntelRaid>The letter is a warning: {0} are moving against you, and will arrive in about {1} hours.</RZ_IntelRaid>
+  <RZ_IntelPay>The letter is a thank-you from the Director for {PAWN_nameDef}'s past work, and the location of a drop. It's arriving now.</RZ_IntelPay>
+
+  <!-- Valga -->
+  <RZ_BoneGrow>The magic circle on the bone wakes, and {PAWN_nameDef} grows to a giant's size.</RZ_BoneGrow>
+
+  <!-- Kugelschreiber -->
+  <RZ_KugelSeenLabel>Something in the sky</RZ_KugelSeenLabel>
+  <RZ_KugelSeen>One of your people looked up and, for once, didn't immediately forget what they'd seen: a castle floating in the sky, not far away. Kugelschreiber, Beatrice's childhood home and the Witch of Greed's castle.\n\nA cognitive disruption hangs over it, which is why nobody normally notices it. It drifts: if no one climbs up to it in the next twenty days, it'll be lost again.\n\nSend a caravan to climb the cloud stair. Someone clever enough (Intellectual 6 or more, a Gate helps) can attune to the black sphere inside, claim the castle, and steer it.</RZ_KugelSeen>
+  <RZ_KugelDrifted>Kugelschreiber drifted out of sight. Nobody can quite remember where it was.</RZ_KugelDrifted>
+  <RZ_KugelDrifting>Drifting away in {0}</RZ_KugelDrifting>
+  <RZ_KugelClimb>Climb up to Kugelschreiber</RZ_KugelClimb>
+  <RZ_KugelClimbing>climbing to Kugelschreiber</RZ_KugelClimbing>
+  <RZ_KugelArriveLabel>Kugelschreiber</RZ_KugelArriveLabel>
+  <RZ_KugelArrive>The cloud stair holds. At the top: the Witch of Greed's castle, a library of books nobody has read for four hundred years, a laboratory of crystals, and a black sphere in a room with an ancient map.\n\nYou may not be the first ones here.</RZ_KugelArrive>
+  <RZ_SphereAttune>Attune to the sphere</RZ_SphereAttune>
+  <RZ_SphereAttuneDesc>Claim the castle: whoever stands by the sphere and understands it makes it answer to them. Kugelschreiber becomes a home of yours, and can be steered.</RZ_SphereAttuneDesc>
+  <RZ_SphereNeedsOperator>Someone clever enough (Intellectual 6+, a Gate helps) has to stand beside the sphere.</RZ_SphereNeedsOperator>
+  <RZ_SphereEnemies>Not with enemies in the castle.</RZ_SphereEnemies>
+  <RZ_KugelClaimedLabel>Kugelschreiber claimed</RZ_KugelClaimedLabel>
+  <RZ_KugelClaimed>{PAWN_nameDef} laid a hand on the black sphere and felt it listen. Kugelschreiber is yours: a home that flies.\n\nWith someone at the sphere, you can steer it anywhere in range (further and faster the cleverer the operator). Its cognitive disruption can be left on, so most raiders and visitors can't find it, or turned off. Land it beside a friendly settlement and they'll come up to trade; beside a hostile one, and they may come up to fight.</RZ_KugelClaimed>
+  <RZ_SphereSteer>Steer the castle</RZ_SphereSteer>
+  <RZ_SphereSteerDesc>Lay a hand on the sphere and mean somewhere: choose a tile within {0} tiles. The castle and everything on it go there.</RZ_SphereSteerDesc>
+  <RZ_SphereGoHere>Go here</RZ_SphereGoHere>
+  <RZ_SphereCantGo>Out of reach, occupied, or nowhere to settle</RZ_SphereCantGo>
+  <RZ_SphereFlying>Already in flight.</RZ_SphereFlying>
+  <RZ_SphereHide>Cognitive disruption</RZ_SphereHide>
+  <RZ_SphereHideDesc>While on, most raiders and visitors simply can't find the castle (and some traders can't either).</RZ_SphereHideDesc>
+  <RZ_KugelDeparts>Kugelschreiber is moving. It will arrive in {0}.</RZ_KugelDeparts>
+  <RZ_KugelInFlight>In flight, arriving in {0}</RZ_KugelInFlight>
+  <RZ_KugelHidden>Cognitive disruption: on</RZ_KugelHidden>
+  <RZ_KugelVisible>Cognitive disruption: off</RZ_KugelVisible>
+  <RZ_KugelLandedLabel>Kugelschreiber has arrived</RZ_KugelLandedLabel>
+  <RZ_KugelLanded>The castle has settled over {0}.</RZ_KugelLanded>
+  <RZ_KugelDockedFriendly>\n\nIt's close to {0}, whose people have noticed. Traders will climb up in a few hours.</RZ_KugelDockedFriendly>
+  <RZ_KugelDockedHostile>\n\nIt's close to {0}, whose people have noticed, and they're hostile. Expect them within half a day. (With the cognitive disruption on, they might not have.)</RZ_KugelDockedHostile>
+  <RZ_ImprintMade>A crystal now holds the exact structure of {0}'s Od.</RZ_ImprintMade>
+  <RZ_ImprintInspect>Od of: {0}. Size: {1}. Had a Gate: {2}. Studies left: {3}.</RZ_ImprintInspect>
+  <RZ_ImprintStudied>{PAWN_nameDef} studied the Od imprint of {1}: {3} research toward {2}. {4} caster(s) learned something from its Gate.</RZ_ImprintStudied>
+  <RZ_TomeRead>{PAWN_nameDef} read a Witch-era tome before it fell apart. It added a great deal toward {1}.</RZ_TomeRead>
+
+  <!-- Pooka and Tiga -->
+  <RZ_PookaEats>*munch*</RZ_PookaEats>
+  <RZ_TigaTitle>Tiga Rauleon</RZ_TigaTitle>
+  <RZ_TigaFriendlyText>A man in a violet suit and a wide-brimmed hat has stopped at the edge of the colony, a curved sword at his hip and a small squirrel with a blue scarf on his shoulder. He's Tiga Rauleon, an Executor, and he was sent here for something else entirely.\n\nHe's looking at {MELTY_nameDef}, and can't say why. He's been missing something irreplaceable for a long time, something he can't remember, and standing here it's almost quiet.\n\nThe squirrel is Pooka, a Great Spirit of fire.</RZ_TigaFriendlyText>
+  <RZ_TigaAccept>Ask him to stay.</RZ_TigaAccept>
+  <RZ_TigaRefuse>Send him on his way.</RZ_TigaRefuse>
+  <RZ_TigaJoinsLabel>Tiga and Pooka</RZ_TigaJoinsLabel>
+  <RZ_TigaJoins>Tiga Rauleon has joined the colony to stay near {MELTY_nameDef}, and Pooka has bonded to him. Pooka grows to five metres when it fights, eats fire (and mends on it), and spits it back.</RZ_TigaJoins>
+  <RZ_TigaJoinsDog>Tiga Rauleon has joined the colony to stay near {MELTY_nameDef}. And Pooka went straight to {1}, sniffed him, and sat on his foot: there's a contract between them that neither of them remembers making. Pooka grows to five metres when it fights, eats fire (and mends on it), and spits it back.</RZ_TigaJoinsDog>
+  <RZ_TigaHostileLabel>An Executor</RZ_TigaHostileLabel>
+  <RZ_TigaHostile>Tiga Rauleon, one of Mama's Executors, has come for you with a curved sword and a Great Spirit of fire. Pooka grows to five metres in a fight, and fire only feeds it.\n\nHe has the Divine Protection of Insensitivity: nothing gets into his head.</RZ_TigaHostile>
+
+  <!-- Personalities -->
+  <RZ_SixSeconds>six seconds</RZ_SixSeconds>
+  <RZ_WolfOut>Wolf's turn</RZ_WolfOut>
+  <RZ_ILoveYou_0>"I love you."</RZ_ILoveYou_0>
+  <RZ_ILoveYou_1>"I love you, I love you, I love you."</RZ_ILoveYou_1>
+  <RZ_ILoveYou_2>"Love you..."</RZ_ILoveYou_2>
+  <RZ_Sorry_0>"Sorry!"</RZ_Sorry_0>
+  <RZ_Sorry_1>"S-sorry, I didn't mean..."</RZ_Sorry_1>
+  <RZ_Sorry_2>"Sorry for talking."</RZ_Sorry_2>
+  <RZ_Mask_0>(laughing mask)</RZ_Mask_0>
+  <RZ_Mask_1>(crying mask)</RZ_Mask_1>
+  <RZ_Mask_2>(X-eyed mask)</RZ_Mask_2>
+  <RZ_Mask_3>*throat-slash gesture*</RZ_Mask_3>
+  <RZ_Hypothetically_0>"Hypothetically speaking..."</RZ_Hypothetically_0>
+  <RZ_Hypothetically_1>"Respect your elders."</RZ_Hypothetically_1>
+  <RZ_Hypothetically_2>"Now, suppose..."</RZ_Hypothetically_2>
+  <RZ_OmegaOops>{PAWN_nameDef} was cold. Something is now on fire.</RZ_OmegaOops>
+</LanguageData>

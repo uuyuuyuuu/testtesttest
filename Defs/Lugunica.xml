@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= The Royal Selection ================= -->
+
+  <HediffDef>
+    <defName>RZ_DragonMaiden</defName>
+    <label>Royal Selection candidate</label>
+    <description>A Dragon Insignia shone in their hand: they are a candidate to become the next monarch of Lugunica and renew the covenant with the Divine Dragon. The number in brackets is the Kingdom's support for them, and how long until the Dragon Ceremony.\n\nSupport comes from the Kingdom's goodwill, your renown, the Sin Archbishops and great witchbeasts you've brought down, and deeds the Kingdom hears about. They mustn't lose their insignia, and they mustn't die.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonMaiden</hediffClass>
+    <defaultLabelColor>(230, 190, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.1</SocialImpact><NegotiationAbility>0.05</NegotiationAbility></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CandidateKnight</defName>
+    <label>sworn knight</label>
+    <description>Sworn as a Royal Selection candidate's knight. Near them, they fight like it; with their candidate down and enemies about, nothing holds them back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_CandidateKnight</hediffClass>
+    <defaultLabelColor>(200, 210, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_KnightsVow</defName>
+    <label>beside their candidate</label>
+    <description>Their candidate is close by.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 210, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages><li><statOffsets><MeleeHitChance>4</MeleeHitChance><MeleeDodgeChance>4</MeleeDodgeChance><ShootingAccuracyPawn>3</ShootingAccuracyPawn><PainShockThreshold>0.1</PainShockThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Monarch</defName>
+    <label>monarch of Lugunica</label>
+    <description>Crowned at the Dragon Ceremony: the forty-second monarch of the Dragon Kingdom of Lugunica, who renewed the covenant with the Divine Dragon. The Kingdom sends tribute.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(250, 210, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.3</SocialImpact><NegotiationAbility>0.2</NegotiationAbility><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ColorTitle</defName>
+    <label>color title</label>
+    <description>The Kingdom of Lugunica names its best mage of each element with a color: Blue for water, Red for fire, Green for wind, Yellow for earth, Black for yin and White for yang. There is only ever one of each, and one person can hold several (Roswaal holds three).</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ColorTitle</hediffClass>
+    <defaultLabelColor>(160, 200, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.1</SocialImpact></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_DragonTouched</defName>
+    <label>dragon-touched</label>
+    <description>Healed by the Divine Dragon Church's sacraments, which run on the Dragon's blood. Something in one eye has changed shape, and stays that way.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 170, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><PainShockThreshold>0.05</PainShockThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_RoyalGuard</defName>
+    <label>Royal Guard</label>
+    <description>A knight of Lugunica's Royal Guard, in the white cape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(235, 235, 245)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeHitChance>3</MeleeHitChance><MeleeDodgeChance>3</MeleeDodgeChance><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_KnightRank</defName>
+    <label>Kingdom knight</label>
+    <description>A knight of Lugunica, in a red or black cape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 120, 110)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeHitChance>1.5</MeleeHitChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ReplacementDoll</defName>
+    <label>Replacement Doll</label>
+    <description>Not who they appear to be: one of Capella's dolls wearing someone else's face.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ReplacementDoll</hediffClass>
+    <defaultLabelColor>(220, 90, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_DragonInsignia</defName>
+    <label>Dragon Insignia</label>
+    <description>A Royal Selection insignia: a dragon-shaped badge holding a Dragon Jewel, which shines red in the hand of someone the Dragon History Stone would accept as monarch. Its candidate must keep it safe: if it's destroyed, so is the candidacy.</description>
+    <graphicData><texPath>Things/ReZero/Items/DragonInsignia</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>2500</MarketValue><Mass>0.2</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_DragonInsigniaIncident</defName>
+    <label>a Dragon Insignia</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_DragonInsignia</workerClass>
+    <baseChance>0.35</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_DragonProphecyIncident</defName>
+    <label>the Dragon History Stone</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_DragonProphecy</workerClass>
+    <baseChance>0.2</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>20</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_SacramentIncident</defName>
+    <label>the Saintess's sacraments</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_Sacrament</workerClass>
+    <baseChance>0.15</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_ReplacementDollIncident</defName>
+    <label>a Kingdom envoy</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_ReplacementDoll</workerClass>
+    <baseChance>0.15</baseChance>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>30</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_SixTonguesBirdIncident</defName>
+    <label>a Six Tongues bird</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_SixTonguesBird</workerClass>
+    <baseChance>0.3</baseChance>
+    <earliestDay>10</earliestDay>
+    <minRefireDays>12</minRefireDays>
+  </IncidentDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_SixTonguesLetter</defName>
+    <label>Six Tongues letter</label>
+    <description>A letter carried by one of the Six Tongues' avian carriers. Its seal answers to a particular curse mark: opened by someone who bears one, it gives up its intelligence; opened by anyone else, it burns up in their hands.</description>
+    <graphicData><texPath>Things/ReZero/Items/SixTonguesLetter</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.6</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>50</MarketValue><Mass>0.05</Mass><MaxHitPoints>20</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeability>None</tradeability>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Open the letter</useLabel></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_SixTonguesLetter</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Valga ================= -->
+
+  <TraitDef>
+    <defName>RZ_T_ProtectionSlayer</defName>
+    <commonality>0.1</commonality>
+    <degreeDatas>
+      <li>
+        <label>protection-slayer</label>
+        <description>Like Valga Cromwell, the man who has killed more holders of Divine Protections than anyone alive, {PAWN_nameDef} works out what someone's protection does by trial and error, and goes around it. {PAWN_pronoun} does 30% more damage to anyone with a Divine Protection.</description>
+        <skillGains><Intellectual>2</Intellectual></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_AncestralBone</defName>
+    <label>giant's ancestral bone</label>
+    <description>A bone from one of the giants of old, engraved with a magic circle in the Sacrament of the Immortal King's script, the way Sphinx prepared Valga Cromwell's. Used, the circle draws the ancestor's size into whoever holds it: for half a day they stand about twice their height, hit nearly twice as hard and shrug off blows, at the cost of speed and an ache afterwards. A giant gets a whole day, and grows larger. The bone crumbles.</description>
+    <graphicData><texPath>Things/ReZero/Items/AncestralBone</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases><MarketValue>1400</MarketValue><Mass>2</Mass><MaxHitPoints>120</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Wake the magic circle</useLabel></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_AncestralBone</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_AncestralGiant</defName>
+    <label>giant's size</label>
+    <description>A giant ancestor's size, drawn out of a bone by a magic circle. Several times their own height.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_AncestralGiant</hediffClass>
+    <defaultLabelColor>(220, 110, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.6</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><MeleeDamageFactor>1.8</MeleeDamageFactor><IncomingDamageFactor>0.6</IncomingDamageFactor><MoveSpeed>0.85</MoveSpeed></statFactors><statOffsets><MeleeHitChance>2</MeleeHitChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_GiantAche</defName>
+    <label>shrunk back</label>
+    <description>Back to their own size after being a giant, and every bone aches for it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 140, 120)</defaultLabelColor>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.15</painOffset><capMods><li><capacity>Moving</capacity><offset>-0.2</offset></li><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_NightBanisher</defName>
+    <label>night-banishing stone</label>
+    <description>A magic stone of the kind the Kingdom's Night Banishers are built around. Crushed, it overwrites the look of the battlefield: for six hours, the night over this place is day. Valga used one to fight Al.</description>
+    <graphicData><texPath>Things/ReZero/Items/NightBanisher</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>350</MarketValue><Mass>0.3</Mass><MaxHitPoints>60</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Crush the stone</useLabel></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_NightBanisher</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <GameConditionDef>
+    <defName>RZ_NightBanished</defName>
+    <conditionClass>ReZeroAuthorities.GameCondition_NightBanished</conditionClass>
+    <label>night banished</label>
+    <description>A night-banishing stone has overwritten the night here: it looks and lights like day.</description>
+    <canBePermanent>false</canBePermanent>
+  </GameConditionDef>
+
+</Defs>

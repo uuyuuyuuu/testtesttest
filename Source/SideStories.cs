@@ -30,7 +30,7 @@ namespace ReZeroAuthorities
         public static HediffDef RZ_EyeAbsorbing, RZ_ConfrontingSins, RZ_EyeMarked, RZ_Silenced, RZ_Detoured, RZ_EmotionsAmplified, RZ_Illusion;
         public static HediffDef RZ_SilverBlessing, RZ_PreacherSeal, RZ_CurseDoll, RZ_BelovedChild, RZ_UnderCommand, RZ_MuskrimSleep, RZ_RemendisFlight;
         public static ThoughtDef RZ_Bewitched;
-        public static TraitDef RZ_DP_Insensitivity, RZ_T_Strategist, RZ_T_KeenHearing, RZ_T_Poisoner, RZ_T_MiasmaResistant, RZ_T_Emotionless;
+        public static TraitDef RZ_DP_Insensitivity, RZ_T_Strategist, RZ_T_KeenHearing, RZ_T_Poisoner, RZ_T_MiasmaResistant;
         public static ThingDef RZ_SteelGloves, RZ_LionKnightMace, RZ_PruningShears, RZ_MuskrimPowder;
         public static IncidentDef RZ_SixTonguesDefectors;
         static RZ_SideDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_SideDefOf));
@@ -123,7 +123,7 @@ namespace ReZeroAuthorities
                 if (victim.Spawned) MoteMaker.ThrowText(victim.DrawPos, victim.Map, "RZ_Deflected".Translate(), Color.white, 1.4f);
                 return;
             }
-            if (Has(by, RZ_SideDefOf.RZ_T_Poisoner) && victim.RaceProps.IsFlesh && !Warded(victim))
+            if ((Has(by, RZ_SideDefOf.RZ_T_Poisoner) || Has(by, RZ_Persona2DefOf.RZ_P_PoisonPrincess)) && victim.RaceProps.IsFlesh && !Warded(victim))
                 HealthUtility.AdjustSeverity(victim, HediffDefOf.ToxicBuildup, 0.04f);
             // A preacher's steel gloves harden when mana runs through them.
             if (dinfo.Weapon == RZ_SideDefOf.RZ_SteelGloves && Mana(by) is Need_Mana nm && nm.CurLevel >= 0.03f)
@@ -174,6 +174,7 @@ namespace ReZeroAuthorities
                 if ((role == "elite" || role == "noble") && Rand.Chance(0.45f)) MakeTempleKnight(p);
                 else if (Rand.Chance(0.12f)) MakePreacher(p);
             }
+            else if (n == Nation.Lugunica) Lugunica.NationFlavor(p, role, fighter);
             else if (n == Nation.Vollachia && role == "elite" && p.equipment != null)
             {
                 if (Rand.Chance(0.08f)) Equip(p, RZ_SideDefOf.RZ_LionKnightMace);
@@ -287,6 +288,7 @@ namespace ReZeroAuthorities
                 case SideArt.Bewitch:
                 {
                     // Melty: a touch, a request, and someone who likes her can't say no.
+                    Personalities2.UsedEye(c);
                     if (SideStories.Warded(t)) { SideStories.Resisted(t); break; }
                     if (t.IsPrisonerOfColony && t.guest != null)
                     {
@@ -318,6 +320,7 @@ namespace ReZeroAuthorities
                 case SideArt.Pride:
                 {
                     // Melinda's right eye: an iniquitous soul has to face what it did. Someone who never killed barely notices.
+                    if (Lugunica.Expose(t, c)) break;
                     if (!Rand.Chance(SideStories.TakeChance(t))) { SideStories.Resisted(t); break; }
                     float kills = t.records?.GetValue(RecordDefOf.KillsHumanlikes) ?? 0f;
                     float sev = Mathf.Clamp(0.15f + kills * 0.05f, 0.15f, 1f);
@@ -354,6 +357,7 @@ namespace ReZeroAuthorities
                 case SideArt.Mark:
                 {
                     // Palladio's eye: a sharp pain in the chest, and an eye-shaped brand that tells him where they are.
+                    Lugunica.Expose(t, c);
                     if (SideStories.Warded(t)) { SideStories.Resisted(t); break; }
                     Hediff old = t.health.hediffSet.GetFirstHediffOfDef(RZ_SideDefOf.RZ_EyeMarked);
                     if (old != null) t.health.RemoveHediff(old);
@@ -575,6 +579,7 @@ namespace ReZeroAuthorities
                     case "Dandon":
                         p = SideStories.Generate(elite, f, Gender.Male, 38f);
                         SideStories.Trait(p, RZ_SideDefOf.RZ_T_Strategist);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_MamasChild);
                         SideStories.Skill(p, SkillDefOf.Melee, 0, 12);
                         SideStories.Hair(p, new Color(0.2f, 0.17f, 0.14f));
                         break;
@@ -582,6 +587,7 @@ namespace ReZeroAuthorities
                         p = SideStories.Generate(elite, f, Gender.Female, 27f);
                         SideStories.Hair(p, new Color(0.12f, 0.3f, 0.2f));
                         p.abilities?.GainAbility(RZ_SideDefOf.RZ_ShatterPebble);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_MamasChild);
                         break;
                     case "Reborn":
                         p = SideStories.Generate(elite, f, Gender.Male, 17f);
@@ -589,35 +595,41 @@ namespace ReZeroAuthorities
                         SideStories.Skill(p, SkillDefOf.Melee, 0, 16);
                         SideStories.Equip(p, RZ_SideDefOf.RZ_PruningShears);
                         p.abilities?.GainAbility(RZ_SideDefOf.RZ_Silence);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_HatesNoise);
                         break;
                     case "Tornel":
                         p = SideStories.Generate(elite, f, Gender.Male, 14f);
                         SideStories.Hair(p, new Color(0.5f, 0.3f, 0.15f));
                         p.abilities?.GainAbility(RZ_SideDefOf.RZ_Detour);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_Apologetic);
                         break;
                     case "Bellaris":
                         p = SideStories.Generate(elite, f, Gender.Female, 30f);
                         SideStories.Hair(p, new Color(0.2f, 0.1f, 0.25f));
                         p.abilities?.GainAbility(RZ_SideDefOf.RZ_RingFinger);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_LoveEverywhere);
                         break;
                     case "Arbalest":
                         p = SideStories.Generate(elite, f, Gender.Male, 64f);
                         SideStories.Hair(p, new Color(0.62f, 0.62f, 0.6f));
                         SideStories.Skill(p, SkillDefOf.Melee, 0, 11);
                         SideStories.Skill(p, SkillDefOf.Crafting, 0, 17);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_RespectYourElders);
                         SideStories.Equip(p, DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Club"));
                         break;
                     case "Tiga":
                         p = SideStories.Generate(elite, f, Gender.Male, 24f);
                         SideStories.Hair(p, new Color(0.45f, 0.95f, 0.4f));
                         SideStories.Skill(p, SkillDefOf.Melee, 0, 15);
-                        SideStories.Equip(p, DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_LongSword"));
+                        SideStories.Equip(p, RZ_PookaDefOf.RZ_Shamshir);
                         SideStories.Trait(p, RZ_SideDefOf.RZ_DP_Insensitivity);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_Searching);
                         break;
                     default: // Sithonia
                         p = SideStories.Generate(elite, f, Gender.Female, 20f);
                         SideStories.Hair(p, new Color(0.7f, 0.05f, 0.08f));
                         p.health.AddHediff(RZ_SideDefOf.RZ_CurseDoll);
+                        SideStories.Trait(p, RZ_Persona2DefOf.RZ_P_LostSister);
                         break;
                 }
             }
@@ -651,12 +663,14 @@ namespace ReZeroAuthorities
             sheep.Name = new NameTriple("Melty", "White Sheep", "Pristis");
             SideStories.Hair(sheep, new Color(0.25f, 0.22f, 0.55f));
             SideStories.GiveEye(sheep, 3);
+            SideStories.Trait(sheep, RZ_Persona2DefOf.RZ_P_Timid);
             came.Add(sheep);
             Pawn dog = SideStories.Generate(PawnKindDefOf.Colonist, Faction.OfPlayer, Gender.Male, 22f);
             dog.Name = new NameSingle("Black Dog");
             SideStories.Hair(dog, new Color(0.6f, 0.45f, 0.2f));
             SideStories.Skill(dog, SkillDefOf.Melee, 0, 11);
             SideStories.GiveEye(dog, 4);
+            SideStories.Trait(dog, RZ_Persona2DefOf.RZ_P_SneeringClown);
             came.Add(dog);
             ThingDef cloak = DefDatabase<ThingDef>.GetNamedSilentFail("RZ_ConcealmentCloak");
             HediffDef mark = DefDatabase<HediffDef>.GetNamedSilentFail("RZ_CurseMark");
@@ -778,19 +792,23 @@ namespace ReZeroAuthorities
             SideStories.Hair(omega, new Color(0.78f, 0.72f, 0.76f));   // pink going grey, on its way to white
             if (RZ_EchidnaDefOf.RZ_RyuzuCopy != null) omega.health.AddHediff(RZ_EchidnaDefOf.RZ_RyuzuCopy);
             SideStories.Skill(omega, SkillDefOf.Intellectual, 0, 20);
+            SideStories.Trait(omega, RZ_Persona2DefOf.RZ_P_WanderingWitch);
             if (omega.genes != null && ModsConfig.BiotechActive && RZ_IceDefOf.RZ_HalfElf != null && !omega.genes.HasActiveGene(RZ_IceDefOf.RZ_HalfElf)) omega.genes.AddGene(RZ_IceDefOf.RZ_HalfElf, true);
             Pawn colette = Make("Colette", 13f, false);
             SideStories.Hair(colette, new Color(0.55f, 0.35f, 0.2f));
             SideStories.Trait(colette, RZ_SideDefOf.RZ_T_MiasmaResistant);
+            SideStories.Trait(colette, RZ_Persona2DefOf.RZ_P_Accepting);
             ThingDef bracelet = DefDatabase<ThingDef>.GetNamedSilentFail("RZ_BeastBracelet");
             if (bracelet != null && colette.apparel != null) try { colette.apparel.Wear((Apparel)ThingMaker.MakeThing(bracelet, GenStuff.DefaultStuffFor(bracelet)), false); } catch { }
             Pawn palmyra = Make("Palmyra", 15f, true);
             SideStories.Hair(palmyra, new Color(0.85f, 0.7f, 0.35f));
             SideStories.Trait(palmyra, RZ_SideDefOf.RZ_T_MiasmaResistant);
+            SideStories.Trait(palmyra, RZ_Persona2DefOf.RZ_P_Protector);
             Pawn noelle = Make("Noelle", 21f, true);
             SideStories.Hair(noelle, new Color(0.9f, 0.9f, 0.92f));
             SideStories.MakePreacher(noelle);
             SideStories.Skill(noelle, SkillDefOf.Melee, 0, 14);
+            SideStories.Trait(noelle, RZ_Persona2DefOf.RZ_P_Vengeful);
 
             if (!RCellFinder.TryFindRandomSpotJustOutsideColony(omega, out IntVec3 chill)) chill = map.Center;
             LordMaker.MakeNewLord(f, new LordJob_VisitColony(f, chill, GenDate.TicksPerDay), map, party);

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <WorldObjectDef>
+    <defName>RZ_Kugelschreiber</defName>
+    <label>Kugelschreiber Castle</label>
+    <description>Echidna's castle, where Beatrice grew up, floating in the sky. A black sphere in a room with an ancient map moves it wherever the person touching it means it to go. A cognitive disruption hangs over it: most people simply can't keep it in mind, unless they know it already or have exceptional senses.\n\nClimb up to it with a caravan. Someone clever enough (or with a Gate) can attune to the sphere and claim the castle as a home that flies.</description>
+    <worldObjectClass>ReZeroAuthorities.WorldObject_Kugelschreiber</worldObjectClass>
+    <texture>World/ReZero/Kugelschreiber</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/ReZero/KugelschreiberExpanding</expandingIconTexture>
+    <expandingIconPriority>85</expandingIconPriority>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <canHaveFaction>true</canHaveFaction>
+    <canBePlayerHome>true</canBePlayerHome>
+  </WorldObjectDef>
+
+  <GenStepDef>
+    <defName>RZ_KugelGen</defName>
+    <order>10</order>
+    <genStep Class="ReZeroAuthorities.GenStep_Kugelschreiber" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>RZ_KugelMap</defName>
+    <genSteps><li>RZ_KugelGen</li></genSteps>
+  </MapGeneratorDef>
+
+  <TerrainDef>
+    <defName>RZ_SkyVoid</defName>
+    <label>open sky</label>
+    <description>Nothing but cloud and a very long drop.</description>
+    <texturePath>Terrain/ReZero/SkyVoid</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>390</renderPrecedence>
+    <passability>Impassable</passability>
+    <changeable>false</changeable>
+    <fertility>0</fertility>
+    <statBases><Beauty>3</Beauty></statBases>
+  </TerrainDef>
+
+  <TerrainDef>
+    <defName>RZ_SkyPath</defName>
+    <label>cloud stair</label>
+    <description>A path of something cloud-like that bears weight. The only way on or off the castle.</description>
+    <texturePath>Terrain/ReZero/SkyPath</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>391</renderPrecedence>
+    <pathCost>2</pathCost>
+    <changeable>false</changeable>
+    <fertility>0</fertility>
+    <affordances><li>Light</li></affordances>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RZ_TowerTerrainBase">
+    <defName>RZ_CastleFloor</defName>
+    <label>castle flagstone</label>
+    <description>Black and white flagstones, the floor of the Witch of Greed's castle.</description>
+    <texturePath>Terrain/ReZero/CastleFloor</texturePath>
+  </TerrainDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_BlackSphere</defName>
+    <label>black sphere</label>
+    <description>A black sphere on a stand, cold to the touch. Whoever lays a hand on it and means to go somewhere moves the whole castle there. It has to be attuned once, by someone clever enough to understand it.</description>
+    <thingClass>ReZeroAuthorities.Building_BlackSphere</thingClass>
+    <graphicData><texPath>Things/ReZero/Kugel/BlackSphere</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <statBases><Beauty>15</Beauty><WorkToBuild>1</WorkToBuild></statBases>
+    <building><isInert>true</isInert><claimable>false</claimable></building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_AncientMap</defName>
+    <label>ancient map</label>
+    <description>A map of the world as it was before the Great Calamity, laid out on a table. Some of the countries on it no longer exist.</description>
+    <graphicData><texPath>Things/ReZero/Kugel/AncientMap</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,2)</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <statBases><Beauty>20</Beauty><MaxHitPoints>400</MaxHitPoints><WorkToBuild>1</WorkToBuild></statBases>
+    <building><isInert>true</isInert></building>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_OdCrystal</defName>
+    <label>Od-preserving crystal</label>
+    <description>One of the crystals from Echidna's laboratory. Pressed to a fresh body, it keeps the exact structure of that creature's Od: organs, bones and Gate laid out so that someone can study them. It does not preserve the person, and it brings nothing back. Use it on a corpse to make an Od imprint.</description>
+    <graphicData><texPath>Things/ReZero/Items/OdCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>600</MarketValue><Mass>0.3</Mass><MaxHitPoints>80</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Preserve a creature's Od</useLabel></li>
+      <li Class="CompProperties_Targetable"><compClass>CompTargetable_SingleCorpse</compClass></li>
+      <li><compClass>ReZeroAuthorities.CompTargetEffect_OdImprint</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_OdImprint</defName>
+    <label>Od imprint</label>
+    <description>A crystal holding the exact structure of a dead creature's Od. Studied, it teaches anatomy and the workings of Od and Gates, and adds to whatever you're researching; a creature that had a Gate teaches every caster something too. Three studies and there's nothing left to learn from it.</description>
+    <graphicData><texPath>Things/ReZero/Items/OdImprint</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>900</MarketValue><Mass>0.3</Mass><MaxHitPoints>80</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li><compClass>ReZeroAuthorities.CompOdImprint</compClass></li>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the imprint</useLabel><useDuration>1200</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_StudyImprint</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_WitchEraTome</defName>
+    <label>Witch-era tome</label>
+    <description>A book from Echidna's library, written before the Witch Cult started burning such things. Reading it adds a great deal to whatever you're researching, and sharpens the reader. Four hundred years old: it falls apart once read.</description>
+    <graphicData><texPath>Things/ReZero/Items/WitchEraTome</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>700</MarketValue><Mass>1</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Read the tome</useLabel><useDuration>2500</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_WitchTome</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -322,6 +322,7 @@ namespace ReZeroAuthorities
             }
             if (r.skills != null) foreach (SkillRecord s in r.skills.skills) { s.Level = Mathf.Min(s.Level, 4); s.passion = Passion.None; }
             r.health.AddHediff(RZ_EchidnaDefOf.RZ_RyuzuCopy);
+            if (RZMod.Settings.characterTraits && r.story?.traits != null && RZ_Persona2DefOf.RZ_P_DiligentCopy != null && !r.story.traits.HasTrait(RZ_Persona2DefOf.RZ_P_DiligentCopy)) r.story.traits.GainTrait(new Trait(RZ_Persona2DefOf.RZ_P_DiligentCopy));
             PawnCopy.Spawn(r, c.Position, map, c);
             if (FxManager.On) FxManager.Add(map, new FxSigil { at = r.DrawPos, col = new Color(0.72f, 0.95f, 0.78f), radius = 1f, life = 1.4f });
             Find.LetterStack.ReceiveLetter("RZ_RyuzuLabel".Translate(), "RZ_Ryuzu".Translate(c.Named("PAWN"), r.Named("COPY")), LetterDefOf.PositiveEvent, r);

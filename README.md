@@ -8,6 +8,55 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.01: Valga, the Dragon Kingdom, Kugelschreiber, Pooka and Tiga
+
+- **Valga Cromwell**:
+  - **Giant's ancestral bone**: a magic circle makes whoever uses it a giant for half a day, drawn about twice their size, hitting nearly twice as hard and much harder to hurt. A giant demi-human gets a whole day.
+  - **Night-banishing stone**: six hours of daylight at night.
+  - **Protection-slayer** trait: +30% damage against anyone with a Divine Protection.
+  - Lugunican traders sell the bone and the stone.
+- **The Dragon Kingdom of Lugunica** (needs the Four Great Nations):
+  - **The Royal Selection**: a Dragon Insignia shines in one of your people's hands. They become a candidate and you choose a knight, who fights better beside them.
+  - Support (shown on the candidate) comes from Lugunica's goodwill, your renown, and the Archbishops and great witchbeasts you've killed. Nobles send silver every 15 days if support is high enough. The Witch Cult or the Beloved Children try to kill the candidate.
+  - Losing the insignia ends the candidacy. After three years, the Dragon Ceremony crowns the candidate at 60% support: permanent alliance, the Dragon's blood, and tribute every 15 days.
+  - **Color titles**: master an element (2500 practice) and the Kingdom names you its Blue, Red, Green, Yellow, Black or White. Only one holder of each.
+  - **The Dragon History Stone**: the Council warns you of a raid a day or so before it comes.
+  - **The Saintess's sacraments**: Filore of the Divine Dragon Church visits and heals up to three colonists' worst lasting conditions, plus curses and eaten names. They're left dragon-touched.
+  - **Replacement Dolls**: one envoy in a visiting party is an impostor.
+    - It's caught if someone with Wind Reading, Evaluation, First Sight, Insensitivity, a preacher's seal or the All-Seeing Eye is around, or Melty or Black Dog. A Social 12+ talker has an even chance. The Pride or Marking eye exposes it too.
+    - If nobody catches it, it steals silver and Mama's children come within days.
+  - **Six Tongues letters**: an avian carrier brings a letter. Opened by someone with a curse mark, it's either a raid warning or a supply drop. Anyone else gets burned.
+  - Lugunican knights wear red or black capes; elites are Royal Guard in white. Marcos Gildark sometimes appears.
+- **Kugelschreiber, the floating castle** (from about day 45):
+  - Its cognitive disruption hides it. A colonist with sharp senses (keen hearing, Far Sight, the All-Seeing Eye, bionic eyes), or anyone who's seen it before (Black Dog, White Sheep, Beatrice, Omega), makes it far likelier to be spotted.
+  - Climb the cloud stair with a caravan: a castle on a floating rock with a library, a laboratory, bedrooms, and sometimes Beloved Children who got there first.
+  - Someone with Intellectual 6+ (a Gate helps) attunes to the black sphere and claims it as a home.
+  - **Steer it**: pick a tile in range (wider and faster the cleverer the operator), and the castle flies there with everything on it.
+  - **Cognitive disruption** toggle: while on, most raids and visitors can't find it.
+  - **Docking**: land beside a friendly settlement and traders climb up; beside a hostile one with the disruption off, and they may attack.
+  - **Od-preserving crystals**: press one to a corpse to keep its Od's structure. It brings nothing back. Studying the imprint (three times) gives research and Medicine and Intellectual experience; a Gate-bearer's imprint teaches every caster something.
+  - **Witch-era tomes** give a large chunk of research.
+- **Pooka and Tiga Rauleon** (from day 45, once):
+  - If White Sheep is with you, Tiga stops by unable to say why, and can join with Pooka.
+  - Pooka, a Great Spirit of fire, bonds to Black Dog if he's there (their forgotten contract), otherwise to Tiga.
+  - Pooka is a small squirrel that grows to five metres in a fight. It eats fire, magic fire included, mends on it and spits it back. Its contractor takes much less fire damage.
+  - If White Sheep isn't with you, Tiga comes as an enemy Executor with Pooka.
+  - Tiga fights with a **shamshir** and has the Divine Protection of Insensitivity.
+- **35 new personalities**, for everyone from the pages you sent who didn't have one, plus Serena, Satella and Filore. Highlights:
+  - Serena: **scorching**.
+  - Satella: **two hearts**, "I love you".
+  - Ryuzu copies: **diligent copy**, given automatically to new copies.
+  - Omega: **wandering witch**, starts fires.
+  - Goz: **lion knight**, nearby allies fight better.
+  - Vague: **six seconds**, a burst at the start of every fight; hates spirit contractors.
+  - Salum/Wolf: **two souls**, alternating days.
+  - Eugard: **king of thorns**, wrathful for a day when a loved one dies.
+  - Reborn: **hates noise**.
+  - Valga: **hate breeds hate**.
+  - Stride: **destruction wish**.
+  - The named characters spawned by events get theirs automatically.
+  - My v1.00 "observation: required" trait duplicated Sphinx's existing personality, so it's gone.
+
 ## v1.00: Side stories — Omega's party, Mama's children, the Six Tongues and the Gustekan Church
 
 I went through the wiki pages you sent (Ryuzu's copies, Omega, the Castle of Dreams, the Omega Party, Sphinx, Lamia, Berstetz, Moguro, Goz, Palladio, Hector, Clind, Frederica, the Six Tongues, the Beloved Children, Tiga, Salum, Melinda, Eugard, Carol, Valga, Stride and the Witch pages). A lot was already in: Ryuzu copies, Omega, Sphinx, Lamia's copies, Moguro's core, Eugard, Hector's field, Clind's lineage, Frederica's leopard, curse dolls, the Six Tongues' curse mark, the Beast Protection Bracelet, the concealment cloak, Berstetz-style fire rings and the Hubristic rings. New:
