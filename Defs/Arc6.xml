@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ Arc 6: the Augria Sand Dunes ═══════════════ -->
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_SandEarthworm</defName>
+    <label>sand earthworm</label>
+    <description>A witchbeast that lurks beneath sandy soil. The ones people talk about are as thick as a man's arm; the ones in the Augria Sand Dunes are big enough to swallow a dragon carriage. Under the sand it can't be seen and almost nothing reaches it. It bursts up beneath whatever it has chosen, bites, and sinks again.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <MarketValue>600</MarketValue>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>65</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>maw</label><capacities><li>Bite</li></capacities><power>24</power><cooldownTime>2.4</cooldownTime><armorPenetration>0.4</armorPenetration><linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup></li>
+      <li><label>coils</label><capacities><li>Blunt</li></capacities><power>16</power><cooldownTime>2</cooldownTime><extraMeleeDamages><li><def>Stun</def><amount>10</amount></li></extraMeleeDamages></li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <baseBodySize>4</baseBodySize>
+      <baseHealthScale>5</baseHealthScale>
+      <baseHungerRate>0.6</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <predator>true</predator>
+      <maxPreyBodySize>3</maxPreyBodySize>
+      <lifeExpectancy>40</lifeExpectancy>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>earthworm meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes><Desert>0.008</Desert><ExtremeDesert>0.01</ExtremeDesert></wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SandEarthworm" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_SandEarthworm</defName>
+    <label>sand earthworm</label>
+    <race>RZ_SandEarthworm</race>
+    <combatPower>320</combatPower>
+    <ecoSystemWeight>0.5</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>1</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/SandEarthworm</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>4.2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/ReZero/Dessicated/Large</texPath><drawSize>3</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_FeatheredMole</defName>
+    <label>feathered mole</label>
+    <description>A small witchbeast with bird feathers sprouting from its body and most of its head grown into a horn. They fly in flocks, fold their feathers, and drop horn-first onto their prey like thrown spears, then have to pick themselves up. Meili used them as her artillery.</description>
+    <statBases>
+      <MoveSpeed>6.5</MoveSpeed>
+      <MarketValue>40</MarketValue>
+      <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <MeleeDodgeChance>0.2</MeleeDodgeChance>
+      <Wildness>1</Wildness>
+    </statBases>
+    <tools>
+      <li><label>horn</label><capacities><li>Stab</li></capacities><power>9</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.3</armorPenetration><linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup></li>
+      <li><label>claws</label><capacities><li>Scratch</li></capacities><power>5</power><cooldownTime>1.2</cooldownTime></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.3</baseBodySize>
+      <baseHealthScale>0.45</baseHealthScale>
+      <baseHungerRate>0.4</baseHungerRate>
+      <foodType>OmnivoreAnimal</foodType>
+      <herdAnimal>true</herdAnimal>
+      <lifeExpectancy>8</lifeExpectancy>
+      <manhunterOnDamageChance>0.6</manhunterOnDamageChance>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <meatLabel>mole meat</meatLabel>
+      <lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+      <wildBiomes><Desert>0.03</Desert><AridShrubland>0.03</AridShrubland></wildBiomes>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <comps><li Class="ReZeroAuthorities.CompProperties_FeatheredMole" /></comps>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastExtension" /></modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_FeatheredMole</defName>
+    <label>feathered mole</label>
+    <race>RZ_FeatheredMole</race>
+    <combatPower>45</combatPower>
+    <ecoSystemWeight>0.3</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <wildGroupSize>4~8</wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>Things/ReZero/Witchbeast/FeatheredMole</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.1</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath><drawSize>1</drawSize></dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <IncidentDef>
+    <defName>RZ_SandEarthwormArrives</defName>
+    <label>sand earthworm</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.12</baseChance>
+    <minThreatPoints>300</minThreatPoints>
+    <earliestDay>12</earliestDay>
+    <minRefireDays>20</minRefireDays>
+    <letterLabel>Sand earthworm</letterLabel>
+    <letterText>Something enormous is moving under the ground. A sand earthworm: it can't be seen while it's buried, and almost nothing gets through to it there. It bursts up beneath whoever it has chosen, bites, and sinks again. Hit it hard while it's above ground.</letterText>
+    <letterDef>ThreatSmall</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_SandEarthworm</kind></li></modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_FeatheredMoleFlock</defName>
+    <label>feathered moles</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_GreatWitchbeast</workerClass>
+    <baseChance>0.2</baseChance>
+    <minThreatPoints>150</minThreatPoints>
+    <earliestDay>8</earliestDay>
+    <minRefireDays>10</minRefireDays>
+    <letterLabel>Feathered moles</letterLabel>
+    <letterText>A flock of feathered moles is circling overhead: small witchbeasts with horns for heads that fold their feathers and drop on their prey like spears.</letterText>
+    <letterDef>ThreatSmall</letterDef>
+    <modExtensions><li Class="ReZeroAuthorities.WitchbeastIncident"><kind>RZ_FeatheredMole</kind><countRange>5~9</countRange><leader>RZ_FeatheredMole</leader></li></modExtensions>
+  </IncidentDef>
+
+</Defs>

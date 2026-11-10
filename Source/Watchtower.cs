@@ -224,6 +224,15 @@ namespace ReZeroAuthorities
                     GenSpawn.Spawn(b, at, map);
                     if (RZ_TowerDefOf.RZ_FlowerMimicry != null) b.health.AddHediff(RZ_TowerDefOf.RZ_FlowerMimicry);
                 }
+            // Sand Earthworms lurk under the open dunes.
+            PawnKindDef worm = DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_SandEarthworm");
+            if (worm != null)
+                for (int i = 0; i < Rand.RangeInclusive(1, 2); i++)
+                {
+                    IntVec3 at = CellFinder.RandomClosewalkCellNear(new IntVec3(Rand.Range(15, DunesZones.EastX - 15), 0, Rand.Range(20, DunesZones.WallZ0 - 20)), map, 6);
+                    if (!at.InBounds(map) || TowerLayout.Inside(at)) continue;
+                    GenSpawn.Spawn(PawnGenerator.GeneratePawn(worm, null), at, map);
+                }
             PawnKindDef horse = DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_HungryHorseKing");
             if (horse != null)
                 for (int i = 0; i < Rand.RangeInclusive(1, 2); i++)

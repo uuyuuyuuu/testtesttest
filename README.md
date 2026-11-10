@@ -8,6 +8,19 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.96: Arc 6 — the Augria Sand Dunes
+
+I went through all of Arc 6. The Watchtower, Sand Time, the Centaur, Courtesan Bears, Hungry Horse Kings, the Gyras earth dragons, Shaula, the floors' trials and the Books of the Dead were already in. Two of the witchbeasts weren't:
+
+- **Sand earthworm:**
+  - A colossal witchbeast that lurks under the sand. While buried it's invisible and takes a quarter of the damage.
+  - It bursts up beneath its chosen prey, bites and stuns, fights above ground for a few seconds, then sinks again. Hit it hard while it's up.
+  - Lives in deserts and the Augria dunes, and comes as a threat on its own.
+- **Feathered moles:**
+  - Small horn-headed witchbeasts with feathers that fly in flocks.
+  - They dive onto their prey from up to fourteen cells away like thrown spears, then need a moment to pick themselves up.
+  - Found in deserts and arid shrubland, and arrive as flocks.
+
 ## v0.95: Arc 7 — the Land of Wolves
 
 I went through all of Arc 7. Most of it was already in the mod: Yorna and the Crimson Lapis Castle, Natsumi Schwartz, Chisha, Cecilus, Olbart, Groovy's curse tools, Medium's Divine Protection of Morale, Otto's Soul of Language, Garfiel's Earth Spirits, Madelyn's flying dragons, Ginunhive, and the Pleiades Battalion's cry. What wasn't:
