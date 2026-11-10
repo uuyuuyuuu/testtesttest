@@ -296,6 +296,7 @@ namespace ReZeroAuthorities
                     break;
                 case Nation.Kararagi:
                     Stock("RZ_Mayonnaise", new IntRange(0, 6));
+                    Stock("RZ_TartarSauce", new IntRange(0, 6));
                     Stock("RZ_MagicStone", new IntRange(5, 15));
                     Stock("RZ_Grimoire_Fire", new IntRange(0, 1));
                     Stock("RZ_Grimoire_Wind", new IntRange(0, 1));
@@ -307,6 +308,7 @@ namespace ReZeroAuthorities
                 case Nation.Vollachia:
                     Stock("RZ_Grimoire_Earth", new IntRange(0, 1));
                     Stock("RZ_BlueDragonSword", new IntRange(0, 1));
+                    Stock("RZ_DragonBoneFlute", new IntRange(0, 1));
                     break;
             }
             Register(c);

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ═══════════════ From the remaining IF routes ═══════════════ -->
+
+  <!-- Sasageru: the Mad Prince -->
+  <HediffDef>
+    <defName>RZ_SpiritHumanBody</defName>
+    <label>Spirit-Human</label>
+    <description>Half spirit, half human, and nearly impossible to kill: his heart doesn't beat, so pain barely reaches him, and wounds that should end him close up again, for a while. The Divine Protection of Fortitude, which normally only works at the brink of death, never switches off in a body like this.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HunterLives</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(170, 200, 255)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.2</painFactor><statFactors><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_CursedSwordAion</defName>
+    <label>Cursed Sword Aion</label>
+    <description>A pair of swords with blades of light: one of the world's great magic swords, ranked alongside the Dragon Sword and the Yang Sword. It drinks its wielder's mana and grows sharp in proportion. Every blow on someone bound to spirits cuts at the contract itself (a chance to sever one each hit) and hurts them half again as much. The Mad Prince, who hates spirits more than anything, carries it.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/CursedSwordAion</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.15</drawSize></graphicData>
+    <techLevel>Archotech</techLevel>
+    <recipeMaker IsNull="True" />
+    <smeltable>false</smeltable>
+    <statBases><Mass>2</Mass><MarketValue>5000</MarketValue><DeteriorationRate>0</DeteriorationRate><Flammability>0</Flammability></statBases>
+    <tools>
+      <li><label>right blade</label><capacities><li>Cut</li></capacities><power>27</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.7</armorPenetration></li>
+      <li><label>left blade</label><capacities><li>Cut</li></capacities><power>24</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.7</armorPenetration></li>
+    </tools>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <weaponTags><li>RZ_CursedSwordAion</li></weaponTags>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>RZ_MadPrinceArrives</defName>
+    <label>the Mad Prince</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_MadPrince</workerClass>
+    <baseChance>0.06</baseChance>
+    <minThreatPoints>2000</minThreatPoints>
+    <earliestDay>80</earliestDay>
+    <minRefireDays>80</minRefireDays>
+  </IncidentDef>
+
+  <!-- Azamuku: Madelyn's dragon bone flute -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_DragonBoneFlute</defName>
+    <label>dragon bone flute</label>
+    <description>A flute carved from dragon bone, the kind Madelyn Eschart gives to people she's decided she likes. Blow it, and one of the flying dragons she commands comes down out of the sky to whoever played it, and stays theirs: tame, trained, and bonded. It only works once.</description>
+    <graphicData><texPath>Things/ReZero/Items/DragonBoneFlute</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>1800</MarketValue><Mass>0.2</Mass><MaxHitPoints>60</MaxHitPoints></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Blow the dragon bone flute</useLabel></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_BoneFlute</compClass></li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- Otto's route: the next product after mayonnaise -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_TartarSauce</defName>
+    <label>tartar sauce</label>
+    <description>Mayonnaise with chopped pickles and onion folded in: the second product Natsuki Subaru and Otto Suwen sold out of their stall under the Hoshin Company's protection, once mayonnaise had made half the capital into addicts.</description>
+    <graphicData><texPath>Things/ReZero/Items/TartarSauce</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.75</drawSize></graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases><MarketValue>9</MarketValue><Mass>0.1</Mass><Nutrition>0.15</Nutrition><DeteriorationRate>2</DeteriorationRate><MaxHitPoints>40</MaxHitPoints></statBases>
+    <thingCategories><li>Foods</li></thingCategories>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <tickerType>Rare</tickerType>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers><li Class="ReZeroAuthorities.IngestionOutcomeDoer_TasteOfHome" /></outcomeDoers>
+    </ingestible>
+    <comps><li Class="CompProperties_Rottable"><daysToRotStart>15</daysToRotStart><rotDestroys>true</rotDestroys></li></comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_MakeTartarSauce</defName>
+    <label>make tartar sauce</label>
+    <description>Fold chopped vegetables into mayonnaise.</description>
+    <jobString>Making tartar sauce.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>500</workAmount>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>RZ_Mayonnaise</li></thingDefs></filter><count>3</count></li>
+      <li><filter><categories><li>PlantFoodRaw</li></categories></filter><count>0.25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_Mayonnaise</li></thingDefs><categories><li>PlantFoodRaw</li></categories></fixedIngredientFilter>
+    <products><RZ_TartarSauce>3</RZ_TartarSauce></products>
+    <recipeUsers><li>FueledStove</li><li>ElectricStove</li></recipeUsers>
+    <skillRequirements><Cooking>4</Cooking></skillRequirements>
+  </RecipeDef>
+
+</Defs>

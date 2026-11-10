@@ -132,4 +132,11 @@ Break every point within {1}.</RZ_StarCircle>
   <RZ_BowelHunter>{ELSA_nameFull} has come, a black-haired assassin with a kukri, a keen nose and a cloak warded against magic. Someone has hired her to get in your way. She has {1} lives in stock: wounds that would kill anyone else close up, and she gets back up, until the stock runs out.
 
 With her come {2} witchbeasts, led by a girl who can command them.</RZ_BowelHunter>
+  <RZ_AionSevered>contract severed: {0}</RZ_AionSevered>
+  <RZ_MadPrinceLabel>The Mad Prince</RZ_MadPrinceLabel>
+  <RZ_MadPrince>{PRINCE_nameFull}, the "Mad Prince", has come. He is a Spirit-Human: half spirit, his heart doesn't beat, and wounds that should kill him close up ({1} times before they stop). He holds the Divine Protection of Usurpation and the protections he has torn out of others: Adaptation, Isolation, Repetition, Fortitude. In his hands is the Cursed Sword Aion, which cuts spirit contracts.
+
+He's courteous to the end, unless spirits are involved. Then nothing else matters to him.</RZ_MadPrince>
+  <RZ_BoneFluteLabel>A dragon answers</RZ_BoneFluteLabel>
+  <RZ_BoneFlute>{PAWN_labelShort} blew the dragon bone flute, and one of Madelyn's flying dragons came down out of the sky. It's theirs now: tame, trained, and bonded.</RZ_BoneFlute>
 </LanguageData>

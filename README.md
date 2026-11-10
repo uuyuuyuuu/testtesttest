@@ -8,6 +8,17 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v0.99: The remaining IF routes
+
+I went through Azamuku, Ayamatsu, the Kararagi IF, Sasageru and the game routes. Ayamatsu's Pride, Kararagi's quiet life with Rem (and Rigel and Spica), Oboreru's Purge King and Pandemonium, Kasaneru, Halibel, Zarestia, Chisha's masks and the Witch of Melancholy were already in. New:
+
+- **The Mad Prince, Vague Adgard** (Sasageru). A rare big threat from day 80, at 2000+ threat points:
+  - A Spirit-Human: half spirit, nearly immortal, barely feels pain, and gets back up from fatal wounds 2–6 times.
+  - Holds the Divine Protection of Usurpation, plus Adaptation, Isolation, Repetition and Fortitude.
+  - Wields the **Cursed Sword Aion**, twin blades of light. Against spirit contractors it hits half again as hard, and each hit has a chance to sever one of their spirit contracts. The sword stays behind if you beat him.
+- **Madelyn's dragon bone flute** (Azamuku): blow it once and a flying dragon comes down to the player, tame, trained and bonded to them. Vollachian traders sometimes carry one.
+- **Tartar sauce** (Otto's route): the product after mayonnaise. Fold vegetables into mayonnaise at a stove. Kararagi traders sell it too.
+
 ## v0.98: Arc 4 — the Sanctuary and the mansion
 
 I went through all of Arc 4. The Sanctuary and its trials, Ryuzu's copies, the Witches, Echidna, Beatrice's Door Crossing, the Great Rabbit, the rock pigs, Frederica, and Elsa's blades, cloak and keen nose were already in. What was missing was the attack on the mansion itself:
