@@ -30,8 +30,8 @@ namespace ReZeroAuthorities
     {
         public static bool Prefix(FiringIncident fi, bool queued, ref bool __result)
         {
-            if (queued || !Bloodlines.On || fi?.def == null || fi.def.category != IncidentCategoryDefOf.ThreatBig || !(fi.parms?.target is Map map) || !map.IsPlayerHome) return true;
-            Pawn royal = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(Bloodlines.Royal);
+            if (queued || fi?.def == null || fi.def.category != IncidentCategoryDefOf.ThreatBig || !(fi.parms?.target is Map map) || !map.IsPlayerHome) return true;
+            Pawn royal = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => Bloodlines.On && Bloodlines.Royal(p) || Personalities3.Intuitive(p));
             if (royal == null || !Rand.Chance(0.3f)) return true;
             int hours = Rand.Range(6, 14);
             Find.Storyteller.incidentQueue.Add(fi.def, Find.TickManager.TicksGame + hours * GenDate.TicksPerHour, fi.parms, GenDate.TicksPerDay);

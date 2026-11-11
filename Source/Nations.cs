@@ -307,6 +307,7 @@ namespace ReZeroAuthorities
                     Stock("RZ_Grimoire_Wind", new IntRange(0, 1));
                     Stock("RZ_Daisukiyaki", new IntRange(2, 8));
                     Stock("RZ_Sai", new IntRange(0, 2));
+                    Stock("RZ_GateOrgan", new IntRange(0, 1));   // in Kararagi, anything is for sale
                     break;
                 case Nation.Lugunica:
                     Stock("RZ_Grimoire_Water", new IntRange(0, 1));

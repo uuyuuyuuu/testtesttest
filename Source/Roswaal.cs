@@ -210,6 +210,8 @@ namespace ReZeroAuthorities
                 {
                     // The stronger the target, the more fuel it gives the spell.
                     Hediff_Gate tg = ManaUtility.GateOf(p);
+                    // It even shatters a dragon's halo (Al and Ezzo's Sextet against Volcanica).
+                    if (Dragons.HideOf(p) is Hediff_DragonHide hide) { hide.halo = 0f; hide.scales *= 0.5f; }
                     float fuel = 50f + 30f * Mathf.Sqrt(p.BodySize) + (tg != null ? tg.aptitude * 15f : 0f) + (WitchFactorUtility.FactorsOf(p).Any() ? 40f : 0f) + (DivineProtections.AnyDP(p) ? 20f : 0f);
                     MagicArts.PiercingAuthority = true;
                     try

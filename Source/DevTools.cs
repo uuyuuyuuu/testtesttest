@@ -1222,6 +1222,48 @@ namespace ReZeroAuthorities
             Find.WindowStack.Add(RZDevTools.DevMenu(opts));
         }
 
+        [DebugAction(Cat, "Legacies: a true spirit takes human form beside this pawn...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugPrincess(Pawn p)
+        {
+            if (ManaUtility.GateOf(p) == null) ManaUtility.MakeCaster(p, 3);
+            Hediff_Gate g = ManaUtility.GateOf(p);
+            if (g == null) return;
+            var opts = new List<FloatMenuOption>();
+            foreach (ManaElement e in new[] { ManaElement.Fire, ManaElement.Water, ManaElement.Wind, ManaElement.Earth, ManaElement.Yin, ManaElement.Yang })
+            {
+                ManaElement ee = e;
+                opts.Add(new FloatMenuOption(ManaUtility.Label(ee), () =>
+                {
+                    if (!g.fullSpirits.Contains(ee)) g.fullSpirits.Add(ee);
+                    g.spiritBond = Mathf.Max(g.spiritBond, SpiritPrincesses.BondDays);
+                    SpiritPrincesses.Sync(p);
+                    SpiritPrincesses.Manifest(p, ee);
+                }));
+            }
+            Find.WindowStack.Add(RZDevTools.DevMenu(opts));
+        }
+
+        [DebugAction(Cat, "Legacies: Ezzo Cadner comes for a title", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugEzzo() => FireSpirit("RZ_EzzoChallenge");
+
+        [DebugAction(Cat, "Legacies: Libre Fermi's corpse attacks", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugLibre() => FireSpirit("RZ_LibreCorpse");
+
+        [DebugAction(Cat, "Legacies: spawn a Gate organ", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugGateOrgan() => GenPlace.TryPlaceThing(ThingMaker.MakeThing(RZ_OrganDefOf.RZ_GateOrgan), UI.MouseCell(), Find.CurrentMap, ThingPlaceMode.Near);
+
+        [DebugAction(Cat, "Legacies: cut out this pawn's Gate (no surgery)", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugExtractGate(Pawn p)
+        {
+            Hediff_Gate g = ManaUtility.GateOf(p);
+            if (g == null) return;
+            Thing organ = ThingMaker.MakeThing(RZ_OrganDefOf.RZ_GateOrgan);
+            organ.TryGetComp<CompGateOrgan>()?.CopyFrom(g, p);
+            GateOrgans.Strip(p, g);
+            p.health.AddHediff(RZ_OrganDefOf.RZ_GateExtracted);
+            GenPlace.TryPlaceThing(organ, p.Position, p.Map, ThingPlaceMode.Near);
+        }
+
         [DebugAction(Cat, "Renown +10", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugRenown() => RequestsWorld.I?.Gain(10, "dev");
 

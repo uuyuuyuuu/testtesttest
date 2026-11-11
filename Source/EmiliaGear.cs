@@ -251,6 +251,8 @@ namespace ReZeroAuthorities
                     Bloodlines.Sync(p);
                     Arc9Sync.Sync(p);
                     GospelSync.Sync(p);
+                    SpiritPrincesses.Sync(p);
+                    Legacy.Sync(p);
                     Personalities2.Sync(p);
                     Arsenal.Sync(p);
                     Spirits.LesserSpirits(p);

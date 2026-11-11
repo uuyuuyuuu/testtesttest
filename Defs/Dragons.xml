@@ -268,7 +268,7 @@
         <age>400</age>
         <texPath>Things/ReZero/Dragon/Mezoreia</texPath><drawSize>7.5</drawSize><hover>true</hover><lift>0.55</lift>
         <breath>(0.92, 0.97, 1, 1)</breath><breathDamage>55</breathDamage><breathWidth>1.2</breathWidth><breathRange>30</breathRange>
-        <arts><li>Breath</li><li>Heavens</li><li>Gale</li><li>TailSweep</li><li>BreathVolley</li></arts>
+        <arts><li>Breath</li><li>Heavens</li><li>Gale</li><li>TailSweep</li><li>BreathVolley</li><li>CloudFunnel</li></arts>
       </li>
     </modExtensions>
   </ThingDef>
@@ -677,6 +677,26 @@
       <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
     </verbProperties>
     <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>BreathVolley</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_CloudFunnel</defName>
+    <label>Cloud Funnel</label>
+    <description>Pull every cloud in the sky into one funnel of thunder over a spot. It takes ten seconds to gather, and if you're hurt or stunned while it does, it comes apart; if it holds, sixteen bolts of lightning come down around the spot.</description>
+    <iconPath>ReZero/Spells/DragonCloudFunnel</iconPath>
+    <cooldownTicksRange>40000</cooldownTicksRange>
+    <displayOrder>614</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>CloudFunnel</art><power>1</power></li></comps>
   </AbilityDef>
 
   <AbilityDef ParentName="RZ_AbilityBase">

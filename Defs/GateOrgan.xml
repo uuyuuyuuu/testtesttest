@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_GateOrgan</defName>
+    <label>Gate</label>
+    <description>A Gate, taken out of someone: the organ that lets Od and mana flow between a body and the world. Put into someone else, it gives them its aptitude, its elements and its quirks, though none of its old owner's practice, since technique stays with the mind. Sometimes the new body rejects it, and the Gate tears.\n\nThe better the Gate, the more it sells for. Taking one out of anyone is organ harvesting, and people treat it that way.</description>
+    <graphicData><texPath>Things/ReZero/Items/GateOrgan</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>200</MarketValue><Mass>0.4</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>0.5</Flammability><DeteriorationRate>4</DeteriorationRate></statBases>
+    <thingCategories><li>BodyPartsNatural</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps><li><compClass>ReZeroAuthorities.CompGateOrgan</compClass></li></comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_GateExtracted</defName>
+    <label>Gate removed</label>
+    <description>Their Gate was cut out. Od has no door to pass through any more: no magic, no spirits, and a constant faint wrongness, like a held breath.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 140, 170)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <RecipeDef>
+    <defName>RZ_ExtractGate</defName>
+    <label>extract Gate</label>
+    <description>Cut out this person's Gate, to sell or to put into someone else. They'll never use magic again.</description>
+    <workerClass>ReZeroAuthorities.Recipe_ExtractGate</workerClass>
+    <jobString>Extracting Gate.</jobString>
+    <workAmount>3500</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>16</workSkillLearnFactor>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <surgerySuccessChanceFactor>0.85</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+    <isViolation>true</isViolation>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>8</Medicine></skillRequirements>
+    <ingredients><li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li></ingredients>
+    <fixedIngredientFilter><categories><li>Medicine</li></categories></fixedIngredientFilter>
+    <recipeUsers><li>Human</li></recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>RZ_InstallGate</defName>
+    <label>install Gate</label>
+    <description>Put a Gate into someone who has none (or only a dormant one). They gain its aptitude, elements and quirks; their own practice starts from nothing.</description>
+    <workerClass>ReZeroAuthorities.Recipe_InstallGate</workerClass>
+    <jobString>Installing Gate.</jobString>
+    <workAmount>4500</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>16</workSkillLearnFactor>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <surgerySuccessChanceFactor>0.85</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.05</deathOnFailedSurgeryChance>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>10</Medicine></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>RZ_GateOrgan</li></thingDefs></filter><count>1</count></li>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RZ_GateOrgan</li></thingDefs><categories><li>Medicine</li></categories></fixedIngredientFilter>
+    <recipeUsers><li>Human</li></recipeUsers>
+  </RecipeDef>
+
+</Defs>

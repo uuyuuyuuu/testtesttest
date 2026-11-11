@@ -102,7 +102,8 @@ namespace ReZeroAuthorities
                     return true;
                 }
             }
-            if (magic && Excess(victim)) dinfo.SetAmount(dinfo.Amount * 0.15f);
+            // Ezzo's trick: a spell whose composition is rewritten mid-cast slips past the Excess Mana Circulation.
+            if (magic && Excess(victim) && !Legacy.Rewriting(dinfo.Instigator as Pawn)) dinfo.SetAmount(dinfo.Amount * 0.15f);
             return false;
         }
 

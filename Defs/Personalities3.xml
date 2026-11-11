@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <TraitDef>
+    <defName>RZ_P_CraftPride</defName>
+    <commonality>0.12</commonality>
+    <degreeDatas>
+      <li>
+        <label>pride of the craft</label>
+        <description>Like Ezzo Cadner: a dwarf mage with all the pride in the world in {PAWN_possessive} craft, who can't stand laziness or complacency, least of all in {PAWN_objective}self. {PAWN_nameDef} loves to show off a new technique, jumps to conclusions, hates injustice, and teaches anyone who wants to learn, for nothing.</description>
+        <statOffsets><GlobalLearningFactor>0.12</GlobalLearningFactor><ResearchSpeed>0.1</ResearchSpeed></statOffsets>
+        <skillGains><Intellectual>2</Intellectual></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_CrimsonSakura</defName>
+    <commonality>0.06</commonality>
+    <degreeDatas>
+      <li>
+        <label>crimson sakura</label>
+        <description>Like Yae Tenzen: a prodigy who never knew fear, frivolous on purpose, impossible to pin down, and never quite serious about anything: friends, targets, or {PAWN_possessive} own death. Nothing rattles {PAWN_nameDef}. Almost nothing.</description>
+        <statOffsets><MeleeDodgeChance>6</MeleeDodgeChance><MentalBreakThreshold>-0.08</MentalBreakThreshold><SocialImpact>-0.05</SocialImpact></statOffsets>
+        <skillGains><Melee>1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_MoralHeart</defName>
+    <commonality>0.08</commonality>
+    <degreeDatas>
+      <li>
+        <label>moral heart</label>
+        <description>Like Libre Fermi: a hero to {PAWN_possessive} people, who fights because someone has to carry their anger, not out of hate. {PAWN_nameDef} admires any warrior who can make {PAWN_objective} bleed, gives the defeated a clean end, and can't stand the dead being used.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><SocialImpact>0.08</SocialImpact></statOffsets>
+        <skillGains><Melee>1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_LionsIntuition</defName>
+    <commonality>0.06</commonality>
+    <degreeDatas>
+      <li>
+        <label>lion's intuition</label>
+        <description>Like Fourier Lugunica: cheerful, earnest, a little too sure of {PAWN_objective}self, and gifted with the Lion Kings' intuition. {PAWN_nameDef} gets bad feelings, and they come true: sometimes {PAWN_pronoun} senses a raid coming before it does.</description>
+        <statOffsets><SocialImpact>0.1</SocialImpact></statOffsets>
+        <skillGains><Social>1</Social></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_SwordDemon</defName>
+    <commonality>0.06</commonality>
+    <degreeDatas>
+      <li>
+        <label>sword demon</label>
+        <description>Like Wilhelm van Astrea: a sword was all {PAWN_pronoun} had, until there was someone to swing it for. {PAWN_nameDef} trains every day of {PAWN_possessive} life and fights best for the one {PAWN_pronoun} loves.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><PainShockThreshold>0.08</PainShockThreshold></statOffsets>
+        <skillGains><Melee>2</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_FlowerLover</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>loves flowers</label>
+        <description>Like Theresia van Astrea: gentle, fond of flowers, and never happy with a sword in {PAWN_possessive} hand, however good {PAWN_pronoun} is with one. Flowers around the colony make {PAWN_nameDef} glad.</description>
+        <statOffsets><SocialImpact>0.05</SocialImpact></statOffsets>
+        <skillGains><Plants>2</Plants></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Shieldbearer</defName>
+    <commonality>0.15</commonality>
+    <degreeDatas>
+      <li>
+        <label>shieldbearer</label>
+        <description>Like Grimm Fauzen: the one at the front with the shield, a steady friend, and someone who holds the line with no voice left to shout with. {PAWN_nameDef} stays on {PAWN_possessive} feet when others would fall.</description>
+        <statOffsets><PainShockThreshold>0.15</PainShockThreshold><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_OldDreamer</defName>
+    <commonality>0.08</commonality>
+    <degreeDatas>
+      <li>
+        <label>old dreamer</label>
+        <description>Like Olbart Dunkelkenn: an old shinobi who giggles, plays tricks, and is still, somehow, the most dangerous person in the room. {PAWN_nameDef} believes a shinobi's weakness is having nothing to hold dear, and dreams accordingly.</description>
+        <statOffsets><MeleeDodgeChance>8</MeleeDodgeChance><SocialImpact>0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_CloudDaughter</defName>
+    <commonality>0.06</commonality>
+    <degreeDatas>
+      <li>
+        <label>cloud's daughter</label>
+        <description>Like Madelyn Eschart: proud, childish, quick to anger, and loyal past all reason to the one {PAWN_pronoun} loves. {PAWN_nameDef} looks down on most people, and her dragon is never far.</description>
+        <statOffsets><PainShockThreshold>0.1</PainShockThreshold><SocialImpact>-0.1</SocialImpact></statOffsets>
+        <skillGains><Melee>1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_FangBrother</defName>
+    <commonality>0.12</commonality>
+    <degreeDatas>
+      <li>
+        <label>the fang's big brother</label>
+        <description>Like Ricardo Welkin: loud, laughing, and the big brother of everyone in the band, the little ones most of all. {PAWN_nameDef} talks big and protects bigger.</description>
+        <statOffsets><SocialImpact>0.08</SocialImpact><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets>
+        <skillGains><Melee>1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_BowelHunter</defName>
+    <commonality>0.04</commonality>
+    <degreeDatas>
+      <li>
+        <label>bowel hunter</label>
+        <description>Like Elsa Granhiert: elegant, polite, and in love with the warmth of what's inside people. Every kill leaves {PAWN_nameDef} glowing.</description>
+        <statOffsets><MeleeHitChance>4</MeleeHitChance><SocialImpact>-0.1</SocialImpact></statOffsets>
+        <skillGains><Melee>1</Melee></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Epicure</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>epicure</label>
+        <description>Like Roy Alphard and his siblings: never full, always looking for the next flavour, and very particular about what it should taste like. {PAWN_nameDef} eats more, and is always a little hungry.</description>
+        <statOffsets><EatingSpeed>0.25</EatingSpeed><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+        <skillGains><Cooking>1</Cooking></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Diligence</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>diligence</label>
+        <description>Like Petelgeuse Romanée-Conti: love must be repaid with diligence, and sloth is the only sin. {PAWN_nameDef} works furiously, and {PAWN_possessive} brain trembles with how much there is to do.</description>
+        <statOffsets><WorkSpeedGlobal>0.15</WorkSpeedGlobal><MentalBreakThreshold>0.06</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Fervour</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>fervour</label>
+        <description>Like Sirius Romanée-Conti: everything is love, and love must be shared. {PAWN_nameDef}'s feelings spill onto everyone around {PAWN_objective}, and {PAWN_pronoun} never stops talking about the one {PAWN_pronoun} loves.</description>
+        <statOffsets><SocialImpact>0.2</SocialImpact><MentalBreakThreshold>0.05</MentalBreakThreshold></statOffsets>
+        <skillGains><Social>1</Social></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_WrathfulHealer</defName>
+    <commonality>0.06</commonality>
+    <degreeDatas>
+      <li>
+        <label>wrathful healer</label>
+        <description>Like Minerva: furious at every wound {PAWN_pronoun} sees, and determined to heal it, whatever it costs elsewhere. Hurt people around {PAWN_nameDef} make {PAWN_objective} angry.</description>
+        <statOffsets><MedicalTendQuality>0.15</MedicalTendQuality><MedicalTendSpeed>0.15</MedicalTendSpeed></statOffsets>
+        <skillGains><Medicine>2</Medicine></skillGains>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Languid</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>languid</label>
+        <description>Like Sekhmet: the laziest person alive and the most sensible, who can't be bothered to lift a finger, and is terrifying when she does. {PAWN_nameDef} works slowly, and nothing fazes {PAWN_objective}.</description>
+        <statOffsets><WorkSpeedGlobal>-0.25</WorkSpeedGlobal><PainShockThreshold>0.3</PainShockThreshold><MentalBreakThreshold>-0.15</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_Ravenous</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>ravenous</label>
+        <description>Like Daphne: everything is food, and every living thing deserves a fair chance at eating everything else. {PAWN_nameDef} will eat anything, and it rarely makes {PAWN_objective} sick.</description>
+        <statOffsets><FoodPoisonChanceFixedHuman>-0.02</FoodPoisonChanceFixedHuman><EatingSpeed>0.3</EatingSpeed></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_ChildJudge</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>child judge</label>
+        <description>Like Typhon: a child's sense of justice, the executioner's kind. {PAWN_nameDef} can't stand anyone with a guilty conscience, and says so.</description>
+        <statOffsets><MeleeHitChance>3</MeleeHitChance><SocialImpact>-0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_FacelessBride</defName>
+    <commonality>0.05</commonality>
+    <degreeDatas>
+      <li>
+        <label>faceless bride</label>
+        <description>Like Carmilla: timid, gentle, uninterested in love, and loved by everyone who sees {PAWN_objective} whether {PAWN_pronoun} likes it or not.</description>
+        <statOffsets><SocialImpact>0.15</SocialImpact><PawnBeauty>1</PawnBeauty><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_P_TwinSense</defName>
+    <commonality>0.1</commonality>
+    <degreeDatas>
+      <li>
+        <label>twin</label>
+        <description>Like Flam and Grassis Remendis: one of a pair who finish each other's sentences and feel each other from miles away. {PAWN_nameDef} is at {PAWN_possessive} best with a sibling around.</description>
+        <statOffsets><SocialImpact>0.05</SocialImpact></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Teach</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Unlearned</workerClass>
+    <requiredTraits><li>RZ_P_CraftPride</li></requiredTraits>
+    <stages><li><label>someone to teach</label><description>There are people here who'd learn, if someone taught them.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Desecration</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_UndeadNear</workerClass>
+    <requiredTraits><li>RZ_P_MoralHeart</li><li>RZ_P_FlowerLover</li></requiredTraits>
+    <stages><li><label>the dead made puppets</label><description>Someone is using the dead. It's an obscenity.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Flowers</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Flowers</workerClass>
+    <requiredTraits><li>RZ_P_FlowerLover</li></requiredTraits>
+    <stages><li><label>flowers</label><description>There are flowers here.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Wounds</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_WoundedAround</workerClass>
+    <requiredTraits><li>RZ_P_WrathfulHealer</li></requiredTraits>
+    <stages><li><label>people are hurt</label><description>They're hurt. Somebody needs to fix it, NOW.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Twin</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_SiblingHere</workerClass>
+    <requiredTraits><li>RZ_P_TwinSense</li></requiredTraits>
+    <stages><li><label>my sibling's here</label><description>They're here. Everything's easier.</description><baseMoodEffect>6</baseMoodEffect></li><li><label>my sibling's away</label><description>No sibling here. It's too quiet in my head.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Reason</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Dearest</workerClass>
+    <requiredTraits><li>RZ_P_SwordDemon</li><li>RZ_P_CloudDaughter</li><li>RZ_P_Fervour</li></requiredTraits>
+    <stages><li><label>my reason</label><description>The one I'd swing a sword for is here.</description><baseMoodEffect>6</baseMoodEffect></li><li><label>they're away</label><description>They're somewhere else.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Trembles</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Always</workerClass>
+    <requiredTraits><li>RZ_P_Diligence</li></requiredTraits>
+    <stages><li><label>my brain trembles</label><description>So much to do! Diligence!</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_NeverFull</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Always</workerClass>
+    <requiredTraits><li>RZ_P_Epicure</li><li>RZ_P_Ravenous</li></requiredTraits>
+    <stages><li><label>never full</label><description>Still hungry. Always hungry.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_LittleOnes</defName>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Youth</workerClass>
+    <requiredTraits><li>RZ_P_FangBrother</li><li>RZ_P_CraftPride</li></requiredTraits>
+    <stages><li><label>little ones about</label><description>There are kids here to look after.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Sinner</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Sinner</workerClass>
+    <requiredTraits><li>RZ_P_ChildJudge</li></requiredTraits>
+    <stages><li><label>guilty</label><baseOpinionOffset>-15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Captivated</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_Captivating</workerClass>
+    <stages><li><label>so lovely</label><baseOpinionOffset>12</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_PT3_Warmth</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>4</stackLimit>
+    <stages><li><label>so warm</label><description>The warmth of what was inside them. Lovely.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

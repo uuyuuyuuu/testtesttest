@@ -512,7 +512,7 @@
   <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_OlShamak</defName>
     <label>Ol Shamak</label>
-    <description>A forbidden art made for fighting the bearers of Witch Factors. Cast on one, it closes them in a black orb for a day: they can't move, their Gate stops, no Authority answers, and nothing outside can reach in. On anyone else it only binds them for a few seconds. (Forbidden art: only from a forbidden grimoire)</description>
+    <description>A forbidden art made for fighting the bearers of Witch Factors. It closes a person in a small black orb that can be carried anywhere; inside, no time passes. Around a Witch Factor or Authority bearer (and anyone right beside them) the orb is unbreakable: only someone who knows Ol Shamak, or the Dragon Sword Reid, can open it. Anyone else's orb breaks easily. (Forbidden art: only from a forbidden grimoire)</description>
     <iconPath>ReZero/Spells/OlShamak</iconPath>
     <cooldownTicksRange>120000</cooldownTicksRange>
     <displayOrder>200</displayOrder>

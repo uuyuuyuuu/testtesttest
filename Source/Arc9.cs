@@ -124,6 +124,8 @@ namespace ReZeroAuthorities
         {
             why = null;
             if (!strong) return true;
+            // With whoever cast it dead, nothing holds the seal shut any more.
+            if (sealer != null && (sealer.Dead || sealer.Destroyed)) return true;
             IEnumerable<Pawn> ours = map?.mapPawns.SpawnedPawnsInFaction(f) ?? Enumerable.Empty<Pawn>();
             if (ours.Any(p => p.abilities?.GetAbility(DefDatabase<AbilityDef>.GetNamedSilentFail("RZ_OlShamak"), true) != null)) return true;
             if (ours.Any(p => EnchantedSwords.Wielded(p)?.Kind == SwordKind.Reid)) return true;
@@ -131,10 +133,12 @@ namespace ReZeroAuthorities
             return false;
         }
 
+        protected virtual bool Breakable => true;
+
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo g in base.GetGizmos()) yield return g;
-            if (!Spawned || inner.Count == 0) yield break;
+            if (!Spawned || inner.Count == 0 || !Breakable) yield break;
             var cmd = new Command_Action
             {
                 defaultLabel = "RZ_OrbShatter".Translate(),
@@ -147,7 +151,7 @@ namespace ReZeroAuthorities
         }
 
         /// <summary>Break it and let them out where it lies (or into the caravan carrying it).</summary>
-        public void Release(bool destroy)
+        public virtual void Release(bool destroy)
         {
             Map map = MapHeld;
             IntVec3 at = PositionHeld;

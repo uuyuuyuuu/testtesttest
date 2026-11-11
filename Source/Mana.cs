@@ -105,7 +105,8 @@ namespace ReZeroAuthorities
         }
 
         public static bool HasRolled(Pawn p) =>
-            p.health?.hediffSet != null && (p.health.hediffSet.HasHediff(RZ_ManaDefOf.RZ_Gate) || p.health.hediffSet.HasHediff(RZ_ManaDefOf.RZ_GateDormant));
+            p.health?.hediffSet != null && (p.health.hediffSet.HasHediff(RZ_ManaDefOf.RZ_Gate) || p.health.hediffSet.HasHediff(RZ_ManaDefOf.RZ_GateDormant)
+                || RZ_OrganDefOf.RZ_GateExtracted != null && p.health.hediffSet.HasHediff(RZ_OrganDefOf.RZ_GateExtracted));
 
         public static float FactionFactor(Faction f)
         {

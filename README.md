@@ -8,6 +8,57 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.04: Farsale's blood, spirit princesses, Ezzo, Libre, Gate organs
+
+- **Farsale's blood**:
+  - Volcanica sees anyone of royal blood as Farsale. Its breath and claws pass them by, even when Al or anyone else has filled its husk.
+  - If someone hurts a royal within sight of it, the Divine Dragon turns on them.
+- **Spirits in human form** (the Six Spirit Princesses):
+  - After 45 days with a true spirit, its contractor can let it step out of its crystal as a girl. She has her element's colour in her hair, her spirit name and her contractor's family name.
+  - She holds that one element as deep as a Gate goes, and she never ages.
+  - If her contractor dies, she lives on as a great spirit.
+- **Personalities**: 20 more traits for the people named so far:
+  - Ezzo's craft pride, Yae's crimson sakura, Libre's moral heart and Fourier's lion's intuition (it warns of raids, like royal blood).
+  - Wilhelm, Theresia, Grimm, Olbart, Madelyn and Ricardo.
+  - Elsa, Roy, Petelgeuse, Sirius, Minerva, Sekhmet, Daphne, Typhon and Carmilla.
+  - Flam and Grassis.
+- **Ezzo Cadner** comes looking for your best mage and a colour title:
+  - Beat him and he can join (six elements, a dwarf, proud of his craft), or leave you his unpublished notes so every mage here learns.
+  - New magic:
+    - **Composition Rewriting**: magic thrown at you becomes mana. It even gets past Reinhard's Excess Mana Circulation.
+    - **Silencing Magic**.
+    - **Cognitive-disruption masks**: whoever wears one can't be recognized or have their name eaten.
+  - **The White Fox's Nest**: a meteor that shuts up to two people in a trial. They come out tested, for better or worse. While a trial runs, whoever holds the Nest can't cast without letting them go.
+  - **Al Sextet** now shatters a dragon's halo and halves its scales.
+- **Al's arsenal**:
+  - **Al Karum** (Yin): a gravity point that drags enemies in and crushes them. There's a grimoire for it.
+  - **Magia Railgun**: whoever has filled a dragon's husk can fire a blade of its scale along a rail of purple lightning (40 cells, through everything).
+- **Grimm's tower shield**:
+  - Reflects half the ranged magic that hits it back at the caster, and blocks some arrows and shots.
+  - Made at the smithy.
+- **Libre Fermi**:
+  - Sphinx's puppet, with a poisoned twin blade, at the head of a war band. His snake body regenerates.
+  - Beat him down far enough and the man himself comes back long enough to turn on the people he came with. Then he's ash, and his sword is yours.
+- **Mezoreia's thundercloud funnel**:
+  - Ten seconds of gathering, then sixteen bolts.
+  - Hurt it badly, stun it or down it first, and the storm scatters.
+- **Gate organs**:
+  - A surgeon can cut out someone's Gate and put it into someone else, who gets its aptitude, elements and quirks (not the old owner's practice). Sometimes the body rejects it a little; elves rarely do.
+  - Gates are worth a great deal, more the deeper they are. Kararagi traders sometimes have one.
+  - Taking one counts as organ harvesting, with everything that comes with that.
+- **Fixes and smoothing**:
+  - The Witch Cult's gospel never asks you to kill or capture people of a nation you're at peace with. Lust and Gluttony may ask for a Gate instead.
+  - A strong Ol Shamak orb can be opened once whoever sealed it is dead.
+  - Time with true spirits now counts toward the spirit bond. Before, it stopped once spirits bloomed, so some contracts could never grow further.
+  - The Magia Railgun check runs once every ten seconds instead of once per colonist.
+  - Removed two duplicate spell definitions (El Shiha, Al Sextet).
+- **Dev tools**:
+  - A spirit taking human form.
+  - Ezzo's challenge.
+  - Libre's attack.
+  - Spawning a Gate organ.
+  - Cutting out a Gate without surgery.
+
 ## v1.03: Ol Shamak orbs, Arc 9, joining the Witch Cult, becoming a Witch
 
 - **Fixes**:

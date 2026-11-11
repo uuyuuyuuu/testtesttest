@@ -152,6 +152,13 @@ namespace ReZeroAuthorities
                 y = Line(r, y, i0.Text, GameFont.Small, Ink) + 4f;
                 y = Line(r, y, "RZ_Gospel_InstBy".Translate(by?.HolderLabel ?? "?", Days(i0.deadline).ToString("0")), GameFont.Tiny, Faint);
                 if (i0.need > 1) y = Line(r, y, "RZ_Gospel_Progress".Translate(i0.have, i0.need), GameFont.Tiny, Violet);
+                if (i0.kind == InstructionKind.OfferGate)
+                {
+                    bool can = RZ_OrganDefOf.RZ_GateOrgan != null && Thrones.Have(RZ_OrganDefOf.RZ_GateOrgan) >= 1;
+                    if (Stamp(new Rect(r.center.x - 100f, y + 8f, 200f, 36f), "RZ_Gospel_GiveGate".Translate(), can, can ? null : "RZ_Gospel_NoGate".Translate().ToString()))
+                        if (w.OfferGate()) SoundDefOf.ExecuteTrade.PlayOneShotOnCamera();
+                    y += 48f;
+                }
                 if (i0.kind == InstructionKind.Tithe)
                 {
                     bool can = Thrones.Have() >= i0.silver;

@@ -47,8 +47,9 @@ namespace ReZeroAuthorities
                     Find.LetterStack.ReceiveLetter("RZ_SpiritsForgetLabel".Translate(), "RZ_SpiritsForget".Translate(p.Named("PAWN")), LetterDefOf.NegativeEvent, p);
                 return;
             }
+            // Time together counts for true spirits as well (it's what lets one take human form).
+            if (g.spirits.Count >= 3 || g.fullSpirits.Count > 0) g.spiritBond += 1f / 24f;
             if (g.bloomed || !RZMod.Settings.spiritBloom) return;
-            if (g.spirits.Count >= 3) g.spiritBond += 1f / 24f;
             // A severed contract renewed in full: the quasi-spirits come back as true spirits.
             bool renewed = g.formerSpirits >= 3 && !nameless && g.spirits.Count >= g.formerSpirits;
             // Or simply a very long time together, all six of them.

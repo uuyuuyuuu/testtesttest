@@ -161,6 +161,9 @@ namespace ReZeroAuthorities
             try
             {
                 CECompat.ScaleArmorPenetration(ref dinfo);
+                // Volcanica sees Farsale in the royal line, and will not hurt them, whoever is driving it.
+                if (Farsale.Spares(__instance, dinfo)) { absorbed = true; return; }
+                Farsale.Guard(__instance, dinfo);
                 // An Enchanted Sword goes first: Reid, drawn, cuts what can't be cut, so nothing below gets a say.
                 // Roswaal's black gloves can stop even a holy sword's edge.
                 if (Roswaal.GlovesCatch(__instance, dinfo)) { absorbed = true; return; }
@@ -190,6 +193,8 @@ namespace ReZeroAuthorities
                 GreatSpirits.PreHit(__instance, ref dinfo, ref absorbed);
                 if (absorbed) return;
                 Arc8.PreHit(__instance, ref dinfo, ref absorbed);
+                if (absorbed) return;
+                Legacy.PreHit(__instance, ref dinfo, ref absorbed);
                 if (absorbed) return;
                 MiscGear.PreHit(__instance, ref dinfo);
                 Arsenal.PreHit(__instance, ref dinfo);
@@ -346,6 +351,7 @@ namespace ReZeroAuthorities
             Run("Bloodlines", () => Bloodlines.OnKill(p));
             Run("Thrones", () => Thrones.OnKill(p, dinfo));
             Run("Persona2", () => Personalities2.OnKill(p, dinfo));
+            Run("Persona3", () => Personalities3.OnKill(p, dinfo));
             Run("Nations", () => NationsComponent.OnKill(p, dinfo));
             Run("AnimeCompat", () => AnimeCompat.OnKill(p, dinfo));
         }

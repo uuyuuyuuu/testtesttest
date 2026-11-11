@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Farsale's blood -->
+  <RZ_Farsale>Farsale...</RZ_Farsale>
+  <RZ_FarsaleGuard>Not Farsale.</RZ_FarsaleGuard>
+
+  <!-- Spirits in human form -->
+  <RZ_PrincessLabel>A spirit takes human form</RZ_PrincessLabel>
+  <RZ_Princess>The {2} spirit that has stayed so long at {PAWN_nameDef}'s side has stepped out of its crystal as a girl, with the colour of her element in her hair.\n\nShe calls herself {1}, and takes her contractor's family name as her own, the way Julius Juukulius's quasi-spirits did when they became the Six Spirit Princesses.\n\nShe doesn't age, and she carries her element the way only a spirit can.</RZ_Princess>
+  <RZ_PrincessNotYet>The spirits haven't been with them long enough to take human form ({0} of {1} days).</RZ_PrincessNotYet>
+  <RZ_PrincessNone>Every true spirit they hold has already taken human form.</RZ_PrincessNone>
+  <RZ_PrincessGreatLabel>A great spirit</RZ_PrincessGreatLabel>
+  <RZ_PrincessGreat>{1} is gone. {PAWN_nameDef} lives on without {1}: not a contracted spirit any more, but a great spirit in her own right.</RZ_PrincessGreat>
+
+  <!-- Ezzo Cadner -->
+  <RZ_EzzoTitle>Ezzo Cadner</RZ_EzzoTitle>
+  <RZ_EzzoWon>A small, sharp-eyed man with a fox mask pushed up on his head arrives at the gate and asks, very politely, for the colony's best mage. He is Ezzo Cadner, a prodigy who holds all six elements, and he would like a colour title. To get one, he has to beat the people who already have one.\n\nHe and {PAWN_nameDef} go at it for most of an afternoon: spell against spell, then spell against rewritten spell. In the end it's Ezzo on his back in the dirt, laughing.\n\n"Again. Not today, but again. May I stay a while? Or, if you'd rather, take these: my notes. Nobody else has read them."</RZ_EzzoWon>
+  <RZ_EzzoLost>A small, sharp-eyed man with a fox mask pushed up on his head arrives at the gate and asks, very politely, for the colony's best mage. He is Ezzo Cadner, a prodigy who holds all six elements, and he would like a colour title. To get one, he has to beat the people who already have one.\n\n{PAWN_nameDef} lasts longer than he expected. Then Ezzo rewrites the composition of the last spell in mid-air and it comes apart in {PAWN_possessive} hands.\n\n"Good. Not good enough. Come and find me when you are."</RZ_EzzoLost>
+  <RZ_EzzoInvite>"Stay. We could use a mage like you."</RZ_EzzoInvite>
+  <RZ_EzzoTheories>"Leave us the notes." (Every mage here learns from them.)</RZ_EzzoTheories>
+  <RZ_EzzoBye>He bows and is gone.</RZ_EzzoBye>
+  <RZ_EzzoJoinedLabel>Ezzo Cadner joins</RZ_EzzoJoinedLabel>
+  <RZ_EzzoJoined>Ezzo Cadner moves in, along with a crate of half-finished masks, three notebooks of unpublished theory and a small meteor he calls the White Fox's Nest.\n\nHe holds all six elements. He is proud of his craft, prickly about being underestimated, and kinder than he lets on.</RZ_EzzoJoined>
+  <RZ_FoxNestTaken>{PAWN_nameDef} has shut {1} away in the White Fox's Nest. A trial runs inside; until it ends, {PAWN_nameDef} can't cast a spell without letting them go.</RZ_FoxNestTaken>
+  <RZ_RailgunNoDragon>Needs a dragon whose husk they have filled, close by.</RZ_RailgunNoDragon>
+  <RZ_Silenced>silenced</RZ_Silenced>
+
+  <!-- Grimm's shield -->
+  <RZ_ShieldReflect>reflected</RZ_ShieldReflect>
+  <RZ_ShieldBlock>blocked</RZ_ShieldBlock>
+
+  <!-- Libre Fermi -->
+  <RZ_LibreLabel>Libre Fermi</RZ_LibreLabel>
+  <RZ_Libre>A snake man with a twin-bladed sword walks at the front of a war band. His eyes are empty. It's Libre Fermi, who wanted reconciliation between people and demi-humans, and who died for it; someone has put his corpse back on its feet.\n\nHis body knits itself back together, and his blades are poisoned. Beat him down far enough and something of him may come back.</RZ_Libre>
+  <RZ_LibreReturnsLabel>Libre comes back</RZ_LibreReturnsLabel>
+  <RZ_LibreReturns>Beaten down, Libre Fermi stops. For a moment, the man himself is looking out of his eyes.\n\nHe turns his blades on the people he came with. He won't last long.</RZ_LibreReturns>
+  <RZ_LibreAsh>Libre Fermi falls apart into ash. His sword is left behind.</RZ_LibreAsh>
+
+  <!-- Mezoreia's thundercloud funnel -->
+  <RZ_CloudFunnelGathers>{0} is gathering a thundercloud funnel. Break its concentration (hurt it badly, stun it, or bring it down) before the storm comes down.</RZ_CloudFunnelGathers>
+  <RZ_CloudFunnelBroken>{0} loses its hold on the thundercloud, and the funnel scatters.</RZ_CloudFunnelBroken>
+
+  <!-- Gate organs -->
+  <RZ_GateOrganInspect>Aptitude: {0}. Elements: {1}.</RZ_GateOrganInspect>
+  <RZ_GateOrganQuirks>Quirks: {0}</RZ_GateOrganQuirks>
+  <RZ_GateOrganFrom>Taken from {0}.</RZ_GateOrganFrom>
+  <RZ_GateInstalled>{PAWN_nameDef} has a Gate now. Mana runs through {PAWN_objective}.</RZ_GateInstalled>
+  <RZ_GateRejected>{PAWN_nameDef}'s body doesn't take well to someone else's Gate: it's damaged, and will need time to heal.</RZ_GateRejected>
+  <RZ_Gospel_Inst_OfferGate>Offer the cult a Gate cut from someone.</RZ_Gospel_Inst_OfferGate>
+  <RZ_Gospel_GiveGate>Hand over a Gate</RZ_Gospel_GiveGate>
+  <RZ_Gospel_NoGate>There's no Gate organ in storage.</RZ_Gospel_NoGate>
+
+</LanguageData>

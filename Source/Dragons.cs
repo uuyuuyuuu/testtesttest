@@ -60,7 +60,7 @@ namespace ReZeroAuthorities
         static RZ_DragonKindDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_DragonKindDefOf));
     }
 
-    public enum DragonArt { Breath, MistBreath, Shockwave, WingBlades, Purify, RuptureSpace, Heavens, Gale, TailSweep, EarthFists, BreathVolley }
+    public enum DragonArt { Breath, MistBreath, Shockwave, WingBlades, Purify, RuptureSpace, Heavens, Gale, TailSweep, EarthFists, BreathVolley, CloudFunnel }
 
     /// <summary>On a dragon race: what kind of dragon it is and what it can do.</summary>
     public class DragonExt : DefModExtension
@@ -557,6 +557,7 @@ namespace ReZeroAuthorities
                 case DragonArt.TailSweep: return 600;
                 case DragonArt.EarthFists: return 2000;
                 case DragonArt.BreathVolley: return 1500;
+                case DragonArt.CloudFunnel: return 40000;
                 default: return 900;
             }
         }
@@ -574,6 +575,7 @@ namespace ReZeroAuthorities
                 case DragonArt.WingBlades: return dist <= 9f;
                 case DragonArt.Gale: return dist <= 5f;
                 case DragonArt.TailSweep: return dist <= 3.5f;
+                case DragonArt.CloudFunnel: return map.mapPawns.AllPawnsSpawned.Count(p => d.HostileTo(p) && !p.Downed && p.Position.InHorDistOf(foe.Position, 10f)) >= 5;
                 case DragonArt.EarthFists: return dist <= 18f;
                 case DragonArt.BreathVolley: return dist >= 4f && map.mapPawns.AllPawnsSpawned.Count(p => d.HostileTo(p) && !p.Downed && p.Position.InHorDistOf(d.Position, 25f)) >= 2;
                 case DragonArt.RuptureSpace: return dist <= 22f;
@@ -602,6 +604,7 @@ namespace ReZeroAuthorities
                 case DragonArt.Heavens: Storm(c); break;
                 case DragonArt.Gale: Gale(c, t.Cell); break;
                 case DragonArt.TailSweep: TailSweep(c, power); break;
+                case DragonArt.CloudFunnel: CloudFunnel(c, t.Cell, power); break;
                 case DragonArt.EarthFists: EarthFists(c, t.Cell, power); break;
                 case DragonArt.BreathVolley:
                     // Mezoreia's way: not one great breath but several weaker ones, one after another, at whoever's about.
@@ -702,6 +705,39 @@ namespace ReZeroAuthorities
             FxManager.Add(map, new FxWaves { at = v, col = new Color(0.95f, 0.95f, 1f), radius = 7f, count = 3 });
             FxManager.Add(map, new FxMist { at = v, radius = 4f, col = new Color(0.9f, 0.9f, 0.92f, 0.55f), puffs = 18 });
             FxManager.Shake(4f);
+        }
+
+        /// <summary>
+        /// Mezoreia's last resort: every cloud in the sky pulled into one funnel of thunder over a spot. It takes ten seconds
+        /// to gather; hurt the dragon badly enough in that time, or stun it, and the funnel comes apart.
+        /// </summary>
+        public static void CloudFunnel(Pawn c, IntVec3 at, float power)
+        {
+            Map map = c.Map;
+            float healthAt = c.health.summaryHealth.SummaryHealthPercent;
+            Messages.Message("RZ_CloudFunnelGathers".Translate(c.LabelShortCap), new TargetInfo(at, map), MessageTypeDefOf.ThreatBig, false);
+            if (FxManager.On) FxManager.Add(map, new FxWaves { at = at.ToVector3Shifted(), col = new Color(0.6f, 0.62f, 0.75f), radius = 11f, count = 6 });
+            WitchFactorComponent.Instance?.After(600, () =>
+            {
+                if (!Find.Maps.Contains(map) || c.Dead || !c.Spawned || c.Downed || c.stances?.stunner?.Stunned == true
+                    || c.health.summaryHealth.SummaryHealthPercent < healthAt - 0.1f)
+                {
+                    Messages.Message("RZ_CloudFunnelBroken".Translate(c.LabelShortCap), new TargetInfo(at, map), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                for (int k = 0; k < 16; k++)
+                {
+                    IntVec3 cell = k < 4 ? at : CellFinder.RandomClosewalkCellNear(at, map, 9);
+                    WitchFactorComponent.Instance?.After(k * 8, () =>
+                    {
+                        if (!Find.Maps.Contains(map)) return;
+                        map.weatherManager.eventHandler.AddEvent(new WeatherEvent_LightningStrike(map, cell));
+                        foreach (Pawn p in GenRadial.RadialDistinctThingsAround(cell, map, 2.2f, true).OfType<Pawn>().ToList())
+                            if (p != c && !p.Dead && p.HostileTo(c)) p.TakeDamage(new DamageInfo(DamageDefOf.Burn, 30f * power, 0.5f, -1f, c));
+                    });
+                }
+                FxManager.Shake(6f);
+            });
         }
 
         /// <summary>One swing of the tail: everything around the dragon is smashed and thrown down, and the ground splits.</summary>

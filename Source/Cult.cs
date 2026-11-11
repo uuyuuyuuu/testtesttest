@@ -26,7 +26,7 @@ namespace ReZeroAuthorities
         static RZ_GospelDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_GospelDefOf));
     }
 
-    public enum InstructionKind { Tithe, Slay, Sacrifice, HuntBlessed, Capture, BearFactor }
+    public enum InstructionKind { Tithe, Slay, Sacrifice, HuntBlessed, Capture, BearFactor, OfferGate }
 
     public class Instruction : IExposable
     {
@@ -236,8 +236,8 @@ namespace ReZeroAuthorities
         private static readonly Dictionary<string, InstructionKind[]> Tastes = new Dictionary<string, InstructionKind[]>
         {
             { "RZ_Greed", new[] { InstructionKind.Tithe, InstructionKind.Tithe, InstructionKind.Capture } },
-            { "RZ_Gluttony", new[] { InstructionKind.HuntBlessed, InstructionKind.Slay, InstructionKind.Capture } },
-            { "RZ_Lust", new[] { InstructionKind.Sacrifice, InstructionKind.Capture, InstructionKind.Tithe } },
+            { "RZ_Gluttony", new[] { InstructionKind.HuntBlessed, InstructionKind.Slay, InstructionKind.OfferGate } },
+            { "RZ_Lust", new[] { InstructionKind.Sacrifice, InstructionKind.Capture, InstructionKind.OfferGate } },
             { "RZ_Wrath", new[] { InstructionKind.Slay, InstructionKind.Slay, InstructionKind.Sacrifice } },
             { "RZ_Sloth", new[] { InstructionKind.Slay, InstructionKind.Capture, InstructionKind.BearFactor } },
             { "RZ_Pride", new[] { InstructionKind.HuntBlessed, InstructionKind.BearFactor, InstructionKind.Slay } },
@@ -248,12 +248,14 @@ namespace ReZeroAuthorities
             CultSeat by = Patron != null && !Patron.Vacant ? Patron : seats.Where(s => !s.Vacant).RandomElementWithFallback();
             InstructionKind kind = by != null && Tastes.TryGetValue(by.sin, out var ks) ? ks.RandomElement() : InstructionKind.Tithe;
             var inst = new Instruction { kind = kind, seat = by?.sin, deadline = now + 20 * Thrones.Day };
-            FactionDef enemy = new[] { Nation.Lugunica, Nation.Gusteko, Nation.Kararagi, Nation.Vollachia }.Select(NationDefs.Get).Where(f => f != null).Select(f => f.def).RandomElementWithFallback();
+            // Only ever someone the colony is actually fighting: nobody can be told to kill a nation it's at peace with.
+            FactionDef enemy = Find.FactionManager.AllFactionsVisible.Where(f => f.HostileTo(Faction.OfPlayer) && f.def.humanlikeFaction && f != Cult && !f.def.hidden)
+                .OrderByDescending(f => NationDefs.Of(f) != Nation.None).ThenBy(_ => Rand.Value).Select(f => f.def).FirstOrDefault();
             switch (kind)
             {
                 case InstructionKind.Tithe: inst.silver = Rand.Range(3, 9) * 100; break;
-                case InstructionKind.Slay: inst.need = Rand.RangeInclusive(3, 7); inst.faction = enemy?.defName; if (enemy == null) inst.kind = InstructionKind.Sacrifice; break;
-                case InstructionKind.Capture: inst.faction = enemy?.defName; if (enemy == null) inst.kind = InstructionKind.Sacrifice; break;
+                case InstructionKind.Slay: inst.need = Rand.RangeInclusive(3, 7); inst.faction = enemy?.defName; if (enemy == null) { inst.kind = InstructionKind.Tithe; inst.silver = Rand.Range(3, 9) * 100; } break;
+                case InstructionKind.Capture: inst.faction = enemy?.defName; if (enemy == null) { inst.kind = InstructionKind.Tithe; inst.silver = Rand.Range(3, 9) * 100; } break;
             }
             current = inst;
             nextInstruction = now + 5 * Thrones.Day;
@@ -271,6 +273,14 @@ namespace ReZeroAuthorities
                     if (Find.Maps.Where(m => m.IsPlayerHome).SelectMany(m => m.mapPawns.PrisonersOfColonySpawned).Any(p => p.Faction?.def == i.FactionDef)) i.have = i.need;
                     break;
             }
+        }
+
+        public bool OfferGate()
+        {
+            if (current?.kind != InstructionKind.OfferGate || RZ_OrganDefOf.RZ_GateOrgan == null || !Thrones.Pay(1, RZ_OrganDefOf.RZ_GateOrgan)) return false;
+            current.have = current.need;
+            Complete();
+            return true;
         }
 
         public bool PayTithe()

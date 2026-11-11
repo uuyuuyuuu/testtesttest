@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>RZ_SpiritPrincess</defName>
+    <label>spirit in human form</label>
+    <description>A contracted spirit that grew enough to step out of its crystal in human shape, and took its contractor's family name, as Julius Juukulius's six quasi-spirits did. She doesn't age, sickness barely touches her, she hardly needs to eat, and she carries her element the way only a spirit can. If her contractor dies, she lives on as a great spirit.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SpiritPrincess</hediffClass>
+    <defaultLabelColor>(180, 230, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>spirit</label><hungerRateFactor>0.3</hungerRateFactor><statOffsets><ImmunityGainSpeed>1</ImmunityGainSpeed><ToxicResistance>0.5</ToxicResistance><PsychicSensitivity>0.3</PsychicSensitivity></statOffsets></li>
+      <li><minSeverity>0.99</minSeverity><label>great spirit</label><hungerRateFactor>0.1</hungerRateFactor><painFactor>0.6</painFactor><statOffsets><ImmunityGainSpeed>2</ImmunityGainSpeed><ToxicResistance>0.8</ToxicResistance><PsychicSensitivity>0.5</PsychicSensitivity><MentalBreakThreshold>-0.08</MentalBreakThreshold></statOffsets><statFactors><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpiritHumanForm</defName>
+    <label>a spirit takes human form</label>
+    <description>Let one of your true spirits step out of its crystal in human shape, as Julius's six spirits did: a girl with her element's colour in her hair, your family name, and her element's magic. A spirit has to have been with you for 45 days among three or more of its kind first. She joins you, and the contract stays.</description>
+    <iconPath>ReZero/Spells/SpiritHumanForm</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence><targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SpiritHumanForm" /></comps>
+  </AbilityDef>
+
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SilencingMagic</defName>
+    <label>silencing magic</label>
+    <description>Raise someone's voice so high nobody can hear it, themselves included: without an incantation they can't cast a spell for twenty seconds. A trick of yang magic.</description>
+    <iconPath>ReZero/Spells/SilencingMagic</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>13.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>20</xp></li><li Class="ReZeroAuthorities.CompProperties_LegacySpell"><spell>Silence</spell></li></comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>2</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_CompositionRewrite</defName>
+    <label>magic composition rewriting</label>
+    <description>Ezzo's technique: for fifteen seconds, any spell that hits you is taken apart mid-flight and drunk through your Gate as mana instead. Your own spells, rewritten as you cast them, slip past an Excess Mana Circulation. Any caster gifted enough can learn it.</description>
+    <iconPath>ReZero/Spells/CompositionRewrite</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence><targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.3</mana><xp>20</xp></li><li Class="ReZeroAuthorities.CompProperties_LegacySpell"><spell>Rewrite</spell></li></comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>2</tier><spirit>false</spirit><anyElement>true</anyElement><minAptitude>3</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AlKarum</defName>
+    <label>Al Karum</label>
+    <description>Al's forbidden yin art: gravity gathered to a single point. Every enemy within six cells is dragged into it over a second and crushed. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/AlKarum</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Spell"><mana>1.2</mana><xp>20</xp></li><li Class="ReZeroAuthorities.CompProperties_LegacySpell"><spell>AlKarum</spell><radius>5.9</radius><damage>45</damage></li></comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yin</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MagiaRailgun</defName>
+    <label>Magia Railgun</label>
+    <description>With the dragon you filled from a Book of the Dead: it molds one of its scales into a blade, the two of you raise a rail of purple lightning, and it's fired. Everything hostile in a line forty cells long is cut through, armour and walls included. The dragon has to be within thirty cells.</description>
+    <iconPath>ReZero/Spells/MagiaRailgun</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>39.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_MagiaRailgun" /></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_MagicRewriting</defName>
+    <label>rewriting</label>
+    <description>Ready to take any spell apart mid-flight and drink it as mana; their own spells slip past an Excess Mana Circulation.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 240, 190)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_NestKeeper</defName>
+    <label>keeping the nest</label>
+    <description>A trial is running in the White Fox's Nest. Casting any spell lets everyone inside out early.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(240, 240, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>10000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_Grimoire_AlKarum</defName>
+    <label>forbidden grimoire: Al Karum</label>
+    <description>A book whose pages bend toward its spine. It teaches Al Karum, the forbidden art of gathering gravity to one point. A yin caster of real talent (Gifted or better) can learn it.</description>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_AlKarum</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>8000</MarketValue><Mass>1</Mass><Flammability>1</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_AlKarum</spell></li>
+    </comps>
+  </ThingDef>
+
+  <!-- Ezzo's things -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_WhiteFoxNest</defName>
+    <label>White Fox's Nest</label>
+    <description>A meteor shaped like a little fox curled up in a den. Turned on someone (and anyone right beside them, two at most), it pulls them inside into trials built from its owner's magic. Nobody can die in there. Four hours later they come out, having passed (and learned a great deal) or failed. While a trial runs, its owner can't cast anything, or everyone inside goes free early. Ezzo once caught Rem and a Subaru dressed as Roswaal in it.</description>
+    <graphicData><texPath>Things/ReZero/Items/WhiteFoxNest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>3500</MarketValue><Mass>0.6</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Open the Nest on someone</useLabel><useDuration>60</useDuration></li>
+      <li Class="CompProperties_Targetable"><compClass>CompTargetable_SinglePawn</compClass></li>
+      <li><compClass>ReZeroAuthorities.CompTargetEffect_FoxNest</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_FoxNestTrial</defName>
+    <label>a trial in the White Fox's Nest</label>
+    <description>Someone is inside the White Fox's Nest, being tested. They'll come out in a few hours, passed or failed.</description>
+    <thingClass>ReZeroAuthorities.FoxNestTrial</thingClass>
+    <graphicData><texPath>Things/ReZero/Items/WhiteFoxNest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases><MarketValue>0</MarketValue><Mass>0.6</Mass><Flammability>0</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_DisruptionMask</defName>
+    <label>mask of cognitive disruption</label>
+    <description>A plain mask with a cognitive disruption woven into it, the way Ezzo made one for Reinhard so he could fight as the "Masked Knight Veltol". People can't put a name to whoever wears it: not even a Gluttony Archbishop can eat a name it can't recognise.</description>
+    <graphicData><texPath>Things/ReZero/Apparel/DisruptionMask</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><MaxHitPoints>80</MaxHitPoints><Mass>0.3</Mass><Flammability>0.4</Flammability><MarketValue>1200</MarketValue><EquipDelay>1</EquipDelay></statBases>
+    <equippedStatOffsets><SocialImpact>-0.1</SocialImpact></equippedStatOffsets>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Eyes</li></bodyPartGroups>
+      <layers><li>Overhead</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+  </ThingDef>
+
+  <!-- the Zergev Squadron -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>RZ_TowerShield</defName>
+    <label>Zergev tower shield</label>
+    <description>A tall shield of the kind the Zergev Squadron carried in the Demi-Human War, worn slung across the back and brought round to the front. Grimm Fauzen turned Sphinx's Al Jiwald back with one, burning through the ceiling instead of his friends. Half of all spells cast from range at the bearer are turned back on whoever cast them, and some arrows and bullets glance off it. (It isn't drawn on the wearer.)</description>
+    <graphicData><texPath>Things/ReZero/Apparel/TowerShield</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <costList><Steel>80</Steel><WoodLog>40</WoodLog></costList>
+    <recipeMaker><researchPrerequisite>Smithing</researchPrerequisite><workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill><effectWorking>Smith</effectWorking><soundWorking>Recipe_Smith</soundWorking><recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers><unfinishedThingDef>UnfinishedApparel</unfinishedThingDef><skillRequirements><Crafting>6</Crafting></skillRequirements></recipeMaker>
+    <statBases><MaxHitPoints>300</MaxHitPoints><Mass>7</Mass><Flammability>0.3</Flammability><WorkToMake>14000</WorkToMake><EquipDelay>2</EquipDelay></statBases>
+    <equippedStatOffsets><MoveSpeed>-0.25</MoveSpeed></equippedStatOffsets>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <apparel>
+      <bodyPartGroups><li>Torso</li></bodyPartGroups>
+      <layers><li>Belt</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <tags><li>MedievalMilitary</li></tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- Libre Fermi -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_TwinBlade</defName>
+    <label>twin-bladed sword</label>
+    <description>A sword with a blade at each end of the hilt, the weapon Libre Fermi fought the Zergev Squadron with. Tricky and fierce: hard to defend against from either side.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/TwinBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>2.8</Mass><WorkToMake>16000</WorkToMake></statBases>
+    <equippedStatOffsets><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
+    <tools>
+      <li><label>upper blade</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.4</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>lower blade</label><capacities><li>Cut</li></capacities><power>18</power><cooldownTime>1.3</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+    </tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>120</costStuffCount>
+    <recipeMaker><researchPrerequisite>LongBlades</researchPrerequisite><skillRequirements><Crafting>8</Crafting></skillRequirements></recipeMaker>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_LibreCorpse</defName>
+    <label>Sphinx's puppet</label>
+    <description>The corpse of Libre Fermi, raised by the Sacrament of the Immortal King. A snake person's body regenerates, and the blade poisons. Somewhere inside, the soul is still trying to get back.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_LibreCorpse</hediffClass>
+    <defaultLabelColor>(130, 170, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.2</painFactor></li></stages>
+  </HediffDef>
+
+  <IncidentDef>
+    <defName>RZ_LibreCorpse</defName>
+    <label>Libre Fermi's corpse</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_LibreCorpse</workerClass>
+    <baseChance>0.05</baseChance>
+    <earliestDay>50</earliestDay>
+    <minRefireDays>400</minRefireDays>
+    <pointsScaleable>true</pointsScaleable>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RZ_EzzoChallenge</defName>
+    <label>Ezzo Cadner</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_EzzoChallenge</workerClass>
+    <baseChance>0.06</baseChance>
+    <earliestDay>35</earliestDay>
+    <minRefireDays>9999</minRefireDays>
+  </IncidentDef>
+
+  <ThoughtDef>
+    <defName>RZ_NestPassed</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>passed the Nest's trial</label><description>Whatever that was, I passed it, and I learned more in a few hours than in a season.</description><baseMoodEffect>6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_NestFailed</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>failed a trial</label><description>I was tested, and I came up short.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>
