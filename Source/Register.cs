@@ -408,7 +408,7 @@ namespace ReZeroAuthorities
             if (HolyKingdomWorld.Church == null) return;
             y = Coffers(r, y) + 4f;
             y = Service(r, y, "RZ_Reg_BindSpirit", HolyKingdomWorld.SpiritCost, p =>
-                ManaUtility.GateOf(p) is Hediff_Gate g ? g.elements.Any(e => !g.spirits.Contains(e)) ? null : "RZ_Church_NoRoom" : "RZ_Church_NoGate", HolyKingdomWorld.BindSpirit);
+                ManaUtility.GateOf(p) is Hediff_Gate g ? !g.SpiritUser ? "RZ_Church_NoAffinity" : g.elements.Any(e => !g.spirits.Contains(e)) ? null : "RZ_Church_NoRoom" : "RZ_Church_NoGate", HolyKingdomWorld.BindSpirit);
             y = Service(r, y, "RZ_Reg_LearnCurses", HolyKingdomWorld.CurseCost, p => Curses.IsArtist(p) ? "RZ_Church_Already" : null, HolyKingdomWorld.TeachCurses);
             y = Service(r, y, "RZ_Reg_ChurchSeal", HolyKingdomWorld.SealCost, p => p.health.hediffSet.HasHediff(RZ_SideDefOf.RZ_PreacherSeal) ? "RZ_Church_Already" : null, HolyKingdomWorld.Seal);
             if (!HolyKingdomWorld.Welcome) Line(r, y + 4f, "RZ_Church_Closed".Translate(), GameFont.Tiny, Crimson, TextAnchor.UpperCenter);

@@ -54,7 +54,7 @@ namespace ReZeroAuthorities
                              : mine.Count(p => p.kindDef == RZ_IceDefOf.RZ_IceBust) < busts ? RZ_IceDefOf.RZ_IceBust : null;
             if (kind == null) return;
             Pawn s = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, caster.Faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
-            s.Name = null;
+            s.Name = new NameSingle(s.kindDef.label, true);   // a numbered name, not none: other mods read it
             GenSpawn.Spawn(s, at, map, Rot4.South);
             Hediff_IceBody body = BodyOf(s) ?? (Hediff_IceBody)s.health.AddHediff(RZ_IceDefOf.RZ_IceBody);
             body.caster = caster;

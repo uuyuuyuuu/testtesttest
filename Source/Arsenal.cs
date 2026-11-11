@@ -473,7 +473,7 @@ namespace ReZeroAuthorities
                         Vector3 rel = FxMath.Flat(p.DrawPos - from);
                         float s = Vector3.Dot(rel, dir);
                         if (s < 0f || s > 10.9f || (rel - dir * s).magnitude > 1.3f) continue;
-                        p.TakeDamage(new DamageInfo(DamageDefOf.Cut, 26f, 0.6f, -1f, c));
+                        Arc9.Cut(c, p, 26f);
                     }
                     if (FxManager.On)
                         for (int k = -2; k <= 2; k++)
@@ -573,7 +573,7 @@ namespace ReZeroAuthorities
             {
                 IntVec3 at = CellFinder.RandomClosewalkCellNear(user.Position, map, 4);
                 Pawn g = PawnGenerator.GeneratePawn(new PawnGenerationRequest(RZ_ArsenalDefOf.RZ_Golem, user.Faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
-                g.Name = null;
+                g.Name = new NameSingle(g.kindDef.label, true);   // a numbered name, not none: other mods read it
                 GenSpawn.Spawn(g, at, map);
                 var body = (Hediff_GolemBody)(g.health.hediffSet.GetFirstHediff<Hediff_GolemBody>() ?? g.health.AddHediff(RZ_ArsenalDefOf.RZ_GolemBody));
                 body.caster = user;

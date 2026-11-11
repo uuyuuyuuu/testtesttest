@@ -47,9 +47,15 @@ namespace ReZeroAuthorities
         {
             if (p.abilities == null) return;
             int r = RZMod.Settings.shinobi ? Rank(p) : 0;
+            // Thread arts also come from mastering Yae's rings, shinobi or not.
+            bool threads = Arc9.ThreadMaster(p);
+            string[] thread = { "RZ_SteelThread", "RZ_ThreadIaido", "RZ_ThreadStep" };
             Set(p, Genin, r >= 1);
-            Set(p, Chunin, r >= 2);
-            Set(p, Jonin, r >= 3);
+            Set(p, Chunin.Except(thread).ToArray(), r >= 2);
+            Set(p, Jonin.Except(thread).ToArray(), r >= 3);
+            Set(p, new[] { "RZ_SteelThread" }, r >= 2 || threads);
+            Set(p, new[] { "RZ_ThreadIaido", "RZ_ThreadStep" }, r >= 3 || threads);
+            Set(p, Arc9.NewThreadArts, threads);
             bool inf = RZMod.Settings.shinobi && p.story?.traits?.HasTrait(RZ_ShinobiDefOf.RZ_InfantilizationArt) == true;
             Set(p, new[] { "RZ_Infantilization", "RZ_RestoreAge" }, inf);
         }
@@ -377,7 +383,7 @@ namespace ReZeroAuthorities
                 Vector3 v = FxMath.Flat(p.DrawPos - a);
                 float along = Vector3.Dot(v, dir);
                 if (along < 0f || along > len + 0.5f || (v - dir * along).magnitude > 0.7f) continue;
-                p.TakeDamage(new DamageInfo(DamageDefOf.Cut, 10f, 0.6f, -1f, c));
+                Arc9.Cut(c, p, 10f);
                 if (!p.Dead) p.stances?.stunner?.StunFor(180, c, true, true, false);
             }
             if (FxManager.On) FxManager.Add(map, new FxBeam { from = a, to = b, col = new Color(0.85f, 0.88f, 0.95f), width = 0.06f, life = 0.8f, impact = false });

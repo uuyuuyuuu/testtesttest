@@ -224,6 +224,7 @@ namespace ReZeroAuthorities
             Section(l, "RZ_Set_HeaderMana");
             Check(l, "RZ_Set_Mana", ref s.mana);
             s.casterChance = Pct(l, "RZ_Set_CasterChance", s.casterChance, 0f, 1f, 0.01f);
+            s.spiritUserChance = Pct(l, "RZ_Set_SpiritUserChance", s.spiritUserChance, 0f, 1f, 0.01f);
             s.manaRegenMultiplier = Pct(l, "RZ_Set_ManaRegen", s.manaRegenMultiplier, 0.1f, 5f);
             s.spellCostMultiplier = Pct(l, "RZ_Set_SpellCost", s.spellCostMultiplier, 0.1f, 3f);
             s.spellDamageMultiplier = Pct(l, "RZ_Set_SpellDamage", s.spellDamageMultiplier, 0.1f, 3f);
@@ -413,6 +414,8 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_Bloodlines", ref s.bloodlines);
             if (blood != s.bloodlines) Thrones.ApplyCommonality();
             Check(l, "RZ_Set_ImperialSelection", ref s.imperialSelection);
+            Check(l, "RZ_Set_OlShamakOrbs", ref s.olShamakOrbs);
+            Check(l, "RZ_Set_CultMembership", ref s.cultMembership);
             Check(l, "RZ_Set_GustekoExp", ref s.gusteko);
             Check(l, "RZ_Set_KararagiExp", ref s.kararagi);
             Check(l, "RZ_Set_VollachiaExp", ref s.vollachia);

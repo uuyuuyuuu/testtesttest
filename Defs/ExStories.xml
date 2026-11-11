@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SpeakToDragon</defName>
+    <label>speak to the Divine Dragon</label>
+    <description>Speak to Volcanica in the voice of Farsale's blood. Even as a husk of instinct it answers the royal line: it calms, and for three days it stands with you as if you were the Lion King himself. Volcanica has to be here, and not driven by someone else.</description>
+    <iconPath>ReZero/Spells/SpeakToDragon</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SpeakToDragon" /></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_DragonsFavor</defName>
+    <label>Farsale's covenant</label>
+    <description>Answering the royal blood, the way it once answered the Lion King. For a few days the Divine Dragon stands with them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DragonsFavor</hediffClass>
+    <defaultLabelColor>(160, 220, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_CrossedBlueLightning</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>crossed swords with the Blue Lightning</label><description>Cecilus Segmunt. I've never seen anyone move like that. I'm not alone at the top any more, if I ever was.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <IncidentDef>
+    <defName>RZ_CecilusVisit</defName>
+    <label>a swordsman without the paperwork</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>ReZeroAuthorities.IncidentWorker_CecilusVisit</workerClass>
+    <baseChance>0.06</baseChance>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>120</minRefireDays>
+  </IncidentDef>
+
+  <!-- The Iron Fang's mounts -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>RZ_Liger</defName>
+    <label>Liger</label>
+    <description>A wolf-like beast from Kararagi, much larger and stronger than any wolf: big enough to ride. Ligers aren't as strong as earth dragons, but they're quicker and last longer over distance, and they'd usually win a fight with one. They're territorial and hard to raise, and rare outside Kararagi; the Iron Fang rides them.</description>
+    <statBases>
+      <MoveSpeed>6.4</MoveSpeed>
+      <MarketValue>650</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <CaravanRidingSpeedFactor>1.7</CaravanRidingSpeedFactor>
+      <Wildness>0.6</Wildness>
+    </statBases>
+    <tools>
+      <li><label>left claw</label><capacities><li>Scratch</li></capacities><power>13</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup></li>
+      <li><label>right claw</label><capacities><li>Scratch</li></capacities><power>13</power><cooldownTime>1.6</cooldownTime><linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup></li>
+      <li><label>teeth</label><capacities><li>Bite</li></capacities><power>18</power><cooldownTime>2</cooldownTime><linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup></li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <baseBodySize>1.8</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <baseHungerRate>0.8</baseHungerRate>
+      <foodType>CarnivoreAnimal</foodType>
+      <leatherDef>Leather_Wolf</leatherDef>
+      <gestationPeriodDays>30</gestationPeriodDays>
+      <trainability>Advanced</trainability>
+      <packAnimal>true</packAnimal>
+      <predator>true</predator>
+      <manhunterOnTameFailChance>0.12</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.15</manhunterOnDamageChance>
+      <lifeExpectancy>20</lifeExpectancy>
+      <lifeStageAges>
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.4</minAge></li>
+        <li><def>AnimalAdult</def><minAge>1</minAge></li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+    </race>
+    <tradeTags><li>AnimalUncommon</li></tradeTags>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>RZ_Liger</defName>
+    <label>Liger</label>
+    <race>RZ_Liger</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0.6</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Warg/Warg</texPath><graphicClass>Graphic_Multi</graphicClass><color>(205,170,115)</color><drawSize>1.4</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedMedium</texPath><drawSize>1.4</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Warg/Warg</texPath><graphicClass>Graphic_Multi</graphicClass><color>(205,170,115)</color><drawSize>2</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedMedium</texPath><drawSize>2</drawSize></dessicatedBodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Warg/Warg</texPath><graphicClass>Graphic_Multi</graphicClass><color>(205,170,115)</color><drawSize>2.6</drawSize></bodyGraphicData>
+        <dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedLarge</texPath><drawSize>2.6</drawSize></dessicatedBodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

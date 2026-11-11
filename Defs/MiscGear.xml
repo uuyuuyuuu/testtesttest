@@ -174,7 +174,7 @@
     <graphicData><texPath>Things/ReZero/Items/SonicCrystal</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
     <stackLimit>5</stackLimit>
     <statBases><MarketValue>900</MarketValue><Mass>0.1</Mass><MaxHitPoints>50</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate><WorkToMake>3000</WorkToMake></statBases>
-    <thingCategories><li>BodyPartsArtificial</li></thingCategories>
+    <thingCategories><li>BodyPartsProsthetic</li></thingCategories>
     <isTechHediff>true</isTechHediff>
     <tradeTags><li>ExoticMisc</li></tradeTags>
     <costList><RZ_MagicCrystal>1</RZ_MagicCrystal></costList>

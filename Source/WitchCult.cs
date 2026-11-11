@@ -138,7 +138,7 @@ namespace ReZeroAuthorities
     public class IncidentWorker_WitchCultRaid : IncidentWorker
     {
         protected override bool CanFireNowSub(IncidentParms parms) =>
-            RZMod.Settings.witchCult && parms.target is Map && WitchCultDefs.Get() != null;
+            RZMod.Settings.witchCult && parms.target is Map && WitchCultDefs.Get() != null && !CultWorld.Protected;
 
         public override float ChanceFactorNow(IIncidentTarget target)
         {

@@ -173,6 +173,7 @@ namespace ReZeroAuthorities
         public static void OnKill(Pawn victim, DamageInfo? dinfo)
         {
             ImperialSelectionWorld.I?.Notify_Killed(victim, dinfo);
+            CultWorld.I?.Notify_Killed(victim, dinfo);
             if (RZMod.Settings.vollachia && victim?.health?.hediffSet?.HasHediff(RZ_ThroneDefOf.RZ_DivineGeneral) == true && dinfo?.Instigator is Pawn k && k.Faction == Faction.OfPlayer)
             {
                 // Vollachia respects whoever beats one of the Nine.
@@ -199,9 +200,9 @@ namespace ReZeroAuthorities
             get
             {
                 int pg = page;
-                yield return new DiaOption("RZ_Reg_Open".Translate())
+                yield return new DiaOption((pg == 4 ? "RZ_Gospel_Open" : "RZ_Reg_Open").Translate())
                 {
-                    action = () => { Find.WindowStack.Add(new Dialog_Register(pg)); Find.LetterStack.RemoveLetter(this); },
+                    action = () => { Find.WindowStack.Add(pg == 4 ? (Window)new Dialog_Gospel() : new Dialog_Register(pg)); Find.LetterStack.RemoveLetter(this); },
                     resolveTree = true
                 };
                 if (lookTargets.IsValid()) yield return Option_JumpToLocation;
@@ -677,6 +678,18 @@ namespace ReZeroAuthorities
                 p.health.AddHediff(h);
                 came.Add(p);
             }
+            // They ride Ligers: big wolf-like mounts, faster and hardier than earth dragons over distance.
+            PawnKindDef liger = DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_Liger");
+            if (liger != null)
+                for (int i = 0; i < 2; i++)
+                {
+                    Pawn l = PawnGenerator.GeneratePawn(new PawnGenerationRequest(liger, Faction.OfPlayer, forceGenerateNewPawn: true));
+                    Thrones.Join(l, map);
+                    var lh = (Hediff_HiredBlade)HediffMaker.MakeHediff(RZ_ThroneDefOf.RZ_HiredBlade, l);
+                    lh.until = contractEnds;
+                    lh.employer = League;
+                    l.health.AddHediff(lh);
+                }
             if (came.Count > 0)
                 Find.LetterStack.ReceiveLetter("RZ_Hire_ArrivedLabel".Translate(), "RZ_Hire_Arrived".Translate(HireDays, string.Join(", ", came.Select(p => p.LabelShort))), LetterDefOf.PositiveEvent, new LookTargets(came));
         }
@@ -837,7 +850,7 @@ namespace ReZeroAuthorities
         public static void BindSpirit(Pawn p)
         {
             Hediff_Gate g = ManaUtility.GateOf(p);
-            if (g == null || !Thrones.Pay(SpiritCost)) return;
+            if (g == null || !g.SpiritUser || !Thrones.Pay(SpiritCost)) return;
             var free = g.elements.Where(e => !g.spirits.Contains(e)).ToList();
             if (free.Count == 0) return;
             g.spirits.Add(free.RandomElement());

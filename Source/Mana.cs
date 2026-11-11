@@ -194,6 +194,24 @@ namespace ReZeroAuthorities
         public bool Has(GateQuirk q) => quirks.Contains(q);
         public bool SpiritFriend => Has(GateQuirk.SpiritTouched) || DivineProtections.Has(pawn, RZ_DPDefOf.RZ_DP_GatheringSpirits);
 
+        /// <summary>
+        /// Whether spirits will deal with this person at all. Most casters never manage a contract: spirit arts take an
+        /// affinity few people have. Elves and half-elves usually do, Gustekans more often than most, and anyone the spirits
+        /// already answer (a contract, a spirit-touched Gate, the Protection of Gathering Spirits) obviously does. Read from the
+        /// pawn itself, so it never changes and needs nothing saved.
+        /// </summary>
+        public bool SpiritUser
+        {
+            get
+            {
+                if (spirits.Count > 0 || fullSpirits.Count > 0 || formerSpirits > 0 || SpiritFriend) return true;
+                float chance = RZMod.Settings.spiritUserChance;
+                if (HalfElf.Is(pawn) || Demihumans.Has(pawn, RZ_DemiDefOf.RZ_Elf)) chance = Mathf.Max(chance, 0.75f);
+                else if (NationDefs.Of(pawn) == Nation.Gusteko) chance = Mathf.Max(chance, chance * 3f);
+                return Rand.ValueSeeded(pawn.thingIDNumber ^ 0x5B1A7) < chance;
+            }
+        }
+
         public Need_Mana Need => pawn.needs?.TryGetNeed<Need_Mana>();
         public float Mana => Need?.CurLevel ?? 0f;
         public float Capacity => broken ? 0f : ManaUtility.CapacityFor(aptitude) * (1f - 0.5f * damage) * (1f + 0.08f * spirits.Count)

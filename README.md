@@ -8,6 +8,59 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.03: Ol Shamak orbs, Arc 9, joining the Witch Cult, becoming a Witch
+
+- **Fixes**:
+  - **Duplicate definitions**: the "multiple defs named RZ_NightBanisher / RZ_DragonInsignia / RZ_DragonMaiden" errors are gone. The build now checks for duplicates.
+  - **"BodyPartsArtificial"**: the sonic magic crystal pointed at a category that doesn't exist. It's a prosthetic now.
+  - **Alpha Memes crash on a summon's death**: ice soldiers, spirits, golems and demi-beasts were spawned with no name at all, which breaks mods that read names. They get ordinary numbered names now.
+  - **The Great Nations are medieval for real**:
+    - No sandbag-and-turret perimeters around their towns, and no siege camps.
+    - No shield belts, flak, rifles or other modern kit on their people; a gun becomes a bow, anything else a blade.
+  - **Far fewer spirit users**:
+    - Only casters with spirit affinity can seek a spirit contract: about 1 in 8 by default, nearly every elf and half-elf, three times as many Gustekans, and anyone a spirit already answers.
+    - There's a setting for it.
+- **Ol Shamak makes orbs**:
+  - Whoever it seals becomes a small black orb: carried, stored, caravanned, or stolen by raiders. Inside, no time passes.
+  - On a Witch Factor or Authority bearer, anyone right beside them is taken in too.
+  - Such an orb can't be broken by force: only someone who knows Ol Shamak, or a stroke of the Dragon Sword Reid, opens it. Anyone else's orb breaks easily.
+  - Long seals leave people weak, up to bedridden.
+- **Arc 9**:
+  - **Steel thread rings** (Vollachian traders): each ring carried strengthens thread arts, up to 21.
+    - Practising with them (Melee 8+) can teach the full Steel Thread Technique: thread web (cut and hold everyone in an area), threads from every side (strike someone out of sight), thread suture (sew bleeding wounds shut) and burning threads.
+    - Shinobi learn fastest. Al's Domain helps: loop after loop.
+  - **The poison packet**: a Domain holder can bite down inside their Domain and go straight back to the Matrix.
+  - **Fill the husk**: read a carried Book of the Dead to a dragonhusk and it fills with that person's mind, joining whoever read it (Al and Volcanica).
+  - **A change of names**: someone with Social 10+ can take a colonist into their family. Od Lagna takes the new true name, and Gluttony can't eat it for about two months (the Leyte adoption).
+- **The Witch Cult, from inside**:
+  - **Joining**: a Gospel may find someone in the colony (much sooner if they carry a Witch Factor). Keep it and the cult's raids stop.
+  - **The Gospel**: a black book with its own look, opened by whoever carries it. It writes instructions:
+    - offer a tithe, kill people of a nation, put a prisoner to death, kill a Divine Protection holder, take a prisoner, or let a Witch Factor find a home.
+    - Keeping them raises devotion and brings gifts; failing them lowers it.
+    - Every deed risks exposure, and the nations think worse of you.
+  - **Politics**: six Archbishop seats (one of them Pride's, empty).
+    - Your patron Archbishop decides what kind of instructions you get, and you can switch patrons.
+    - Archbishops quarrel and make you pick a side; slight one badly and they send people.
+    - Pandora sometimes wants something.
+    - Kill an Archbishop and their seat is empty until someone new takes it.
+  - **Claim a seat**: a colonist carrying that sin's Witch Factor, with devotion 50+, becomes a Sin Archbishop. The cult's faithful come to follow them.
+  - **Leaving**: nobody leaves. Leave, or fall below zero devotion, and you're an apostate; the Fingers come first.
+  - **Become a Witch**: any Witch Factor bearer, cult or not, can become a Witch (or Warlock) of their sin.
+    - The factor becomes truly theirs, at Echidna's price: their capacity for love, and every romance they had.
+    - Miasma leaks from them (they can hold it in).
+    - The cult reveres them and leaves the colony alone; the nations do not.
+- **Dragons**:
+  - **New arts**: Volcanica gains its tail and fists of stone; Mezoreia gains its tail and a volley of weaker breaths. Dragonkin get all three while wearing a husk.
+  - **The inverse scale**: a blow up close can find the scar under the jaw. It ignores scales and halo, and the dragon goes mad trying to kill whoever touched it. Dragonkin find it more often.
+  - **Farsale's blood**: someone of royal blood can speak to Volcanica. It calms, and stands with them for three days, as it did with Felt.
+- **The royal line and the side stories**:
+  - **Looks**: most royal-blood people have the family's golden hair.
+  - **The Lion King's intuition**: a royal-blood colonist sometimes feels a raid coming. It arrives hours later, with a warning.
+  - **Filore**, Saintess of the Divine Dragon Church, joins the Royal Selection as its sixth candidate a year in.
+  - **Cecilus Segmunt** crosses the border without the paperwork, looking for a proxy match with your best fighter. Nobody dies; almost nobody wins; everybody learns.
+  - **The Iron Fang** ride Ligers now: two come with every hire.
+- New settings for Ol Shamak orbs, cult membership and spirit affinity. Dev tools for the cult, orbs and threads.
+
 ## v1.02: Royal and imperial blood, the selections, Gusteko, Kararagi and Vollachia
 
 - **Bloodlines** (two rare traits):

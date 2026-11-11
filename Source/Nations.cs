@@ -189,6 +189,7 @@ namespace ReZeroAuthorities
                 f.pawnSingular = info.pawn;
                 f.pawnsPlural = info.pawns;
                 f.techLevel = info.tribal ? TechLevel.Neolithic : TechLevel.Medieval;
+                f.canSiege = false;   // nobody here digs sandbag forts and mortar pits
                 f.categoryTag = "RZ_GreatNation";
                 f.colorSpectrum = new List<Color> { info.c1, info.c2 };
                 if (ContentFinder<Texture2D>.Get(info.iconPath, false) != null) f.factionIconPath = info.iconPath;
@@ -319,6 +320,7 @@ namespace ReZeroAuthorities
                     Stock("RZ_DragonBoneFlute", new IntRange(0, 1));
                     Stock("RZ_LionKnightMace", new IntRange(0, 1));
                     Stock("RZ_PruningShears", new IntRange(0, 2));
+                    Stock("RZ_ThreadRing", new IntRange(0, 5));   // from the shinobi village
                     break;
             }
             Register(c);
@@ -327,11 +329,62 @@ namespace ReZeroAuthorities
 
         // ───────────── people ─────────────
 
+        /// <summary>
+        /// A medieval world's people don't carry shield belts, flak vests or rifles, whatever another mod's tags let the
+        /// generator hand them. Anything past medieval comes off; plain industrial clothing (shirts, trousers, dusters) stays.
+        /// Ranged guns are swapped for a bow, other modern weapons for a blade. The mod's own named gear is left alone.
+        /// </summary>
+        public static void Medievalize(Pawn p)
+        {
+            try
+            {
+                if (p.apparel != null)
+                    foreach (Apparel a in p.apparel.WornApparel.ToList())
+                        if (TooModern(a.def)) p.apparel.Remove(a);
+                if (p.inventory != null)
+                    foreach (Thing t in p.inventory.innerContainer.ToList())
+                        if ((t.def.IsWeapon || t.def.IsApparel) && TooModern(t.def)) t.Destroy();
+                ThingWithComps w = p.equipment?.Primary;
+                if (w != null && TooModern(w.def))
+                {
+                    bool ranged = w.def.IsRangedWeapon;
+                    p.equipment.DestroyAllEquipment();
+                    ThingDef rep = ranged ? Replacement(rangedTags) : null;
+                    rep ??= Replacement(meleeTags);
+                    if (rep != null) p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(rep, GenStuff.RandomStuffFor(rep)));
+                }
+            }
+            catch (System.Exception e) { Log.ErrorOnce("[Re:Zero] Medievalising a nation's pawn: " + e.Message, 0x52CA9); }
+        }
+
+        private static readonly Dictionary<ThingDef, bool> modern = new Dictionary<ThingDef, bool>();
+
+        public static bool TooModern(ThingDef d)
+        {
+            if (d == null || d.defName.StartsWith("RZ_")) return false;
+            if (modern.TryGetValue(d, out bool m)) return m;
+            m = d.techLevel >= TechLevel.Spacer
+                || d.comps != null && d.comps.Any(c => c.compClass != null && (c.compClass.Name.Contains("Shield") || c.compClass.Name.Contains("Reloadable") && d.IsApparel))
+                || d.techLevel == TechLevel.Industrial && (d.IsWeapon
+                    || d.IsApparel && (d.apparel?.tags == null || !d.apparel.tags.Contains("IndustrialBasic") || d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) > 0.25f));
+            modern[d] = m;
+            return m;
+        }
+
+        private static ThingDef Replacement(List<string> tags)
+        {
+            if (tags == null) return null;
+            return DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.IsWeapon && d.weaponTags != null && !d.defName.StartsWith("RZ_")
+                    && d.techLevel <= TechLevel.Medieval && d.techLevel != TechLevel.Undefined && d.weaponTags.Any(tags.Contains) && d.tradeability != Tradeability.None)
+                .RandomElementWithFallback();
+        }
+
         /// <summary>Who a nation's people are, beyond their gear: casters, spirit contracts, divine protections, temperament.</summary>
         public static void Flavor(Pawn p)
         {
             Nation n = Of(p);
             if (n == Nation.None || p.RaceProps?.Humanlike != true) return;
+            Medievalize(p);
             string role = Role(p) ?? "commoner";
             bool fighter = role != "commoner" && role != "trader" || n == Nation.Shudraq && role != "trader";
             float caster = role == "mage" ? 0.9f : role == "elite" || role == "noble" ? 0.25f : fighter ? 0.04f : 0f;
@@ -368,7 +421,7 @@ namespace ReZeroAuthorities
             if (n == Nation.Gusteko && Rand.Chance(role == "mage" || role == "elite" ? 0.6f : 0.15f))
             {
                 Hediff_Gate g = ManaUtility.GateOf(p);
-                if (g != null && g.elements.Count > 0)
+                if (g != null && g.elements.Count > 0 && g.SpiritUser)
                 {
                     ManaElement e = g.elements.RandomElement();
                     if (!g.spirits.Contains(e)) g.spirits.Add(e);
@@ -379,6 +432,19 @@ namespace ReZeroAuthorities
             if ((role == "elite" || role == "noble") && Rand.Chance(0.25f)) DivineProtections.Roll(p);
             Bloodlines.Roll(p, n, role);
             SideStories.NationFlavor(p, n, role, fighter);
+        }
+    }
+
+    /// <summary>Medieval towns are walled with timber and stone, not sandbags and turrets.</summary>
+    [HarmonyPatch(typeof(RimWorld.BaseGen.SymbolResolver_Settlement), nameof(RimWorld.BaseGen.SymbolResolver_Settlement.Resolve))]
+    public static class Patch_NationSettlementDefense
+    {
+        public static void Prefix(ref RimWorld.BaseGen.ResolveParams rp)
+        {
+            if (NationDefs.Of(rp.faction) == Nation.None) return;
+            rp.edgeDefenseWidth = 0;
+            rp.edgeDefenseTurretsCount = 0;
+            rp.edgeDefenseMortarsCount = 0;
         }
     }
 

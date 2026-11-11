@@ -247,6 +247,13 @@ namespace ReZeroAuthorities
         private void News(int now)
         {
             nextNews = now + Rand.Range(14, 22) * GenDate.TicksPerDay;
+            // A year in, the Divine Dragon Church's Saintess is revealed as a sixth candidate.
+            if (Seat("Filore") == null && ceremony > 0 && ceremony - now < 2 * GenDate.TicksPerYear)
+            {
+                rivals.Add(new Contender { key = "Filore", standing = 0.3f });
+                Thrones.Letter("RZ_RS_FiloreLabel".Translate(), "RZ_RS_Filore".Translate(), 0);
+                return;
+            }
             RequestsWorld r = RequestsWorld.I;
             foreach (Contender c in rivals.Where(x => !x.fallen))
             {
@@ -259,6 +266,8 @@ namespace ReZeroAuthorities
             Contender up = rivals.Where(x => !x.fallen).RandomElementWithFallback();
             if (up != null) Messages.Message(("RZ_RS_News" + Rand.RangeInclusive(1, 4)).Translate(up.Name), MessageTypeDefOf.NeutralEvent, false);
         }
+
+        private Contender Seat(string key) => rivals.FirstOrDefault(r => r.key == key);
 
         public void Back(Contender c, int silver)
         {
@@ -310,6 +319,7 @@ namespace ReZeroAuthorities
                 case "Priscilla": yield return D("Gold", 70); yield return D("RZ_MagicStone", 15); break;
                 case "Emilia": yield return D("RZ_MagicCrystal", 6); yield return D("RZ_Grimoire_Water"); break;
                 case "Felt": yield return D("Silver", 500); break;
+                case "Filore": yield return D("MedicineIndustrial", 20); yield return D("RZ_DragonsBlood"); break;
             }
         }
 

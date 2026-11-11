@@ -246,7 +246,7 @@
         <age>1200</age>
         <texPath>Things/ReZero/Dragon/Volcanica</texPath><drawSize>7</drawSize>
         <breath>(0.7, 0.85, 1, 1)</breath><breathDamage>80</breathDamage><breathWidth>1.5</breathWidth><breathRange>34</breathRange>
-        <arts><li>Breath</li><li>MistBreath</li><li>Shockwave</li><li>WingBlades</li><li>Purify</li><li>RuptureSpace</li></arts>
+        <arts><li>Breath</li><li>MistBreath</li><li>Shockwave</li><li>WingBlades</li><li>Purify</li><li>RuptureSpace</li><li>TailSweep</li><li>EarthFists</li></arts>
       </li>
     </modExtensions>
   </ThingDef>
@@ -268,7 +268,7 @@
         <age>400</age>
         <texPath>Things/ReZero/Dragon/Mezoreia</texPath><drawSize>7.5</drawSize><hover>true</hover><lift>0.55</lift>
         <breath>(0.92, 0.97, 1, 1)</breath><breathDamage>55</breathDamage><breathWidth>1.2</breathWidth><breathRange>30</breathRange>
-        <arts><li>Breath</li><li>Heavens</li><li>Gale</li></arts>
+        <arts><li>Breath</li><li>Heavens</li><li>Gale</li><li>TailSweep</li><li>BreathVolley</li></arts>
       </li>
     </modExtensions>
   </ThingDef>
@@ -617,6 +617,66 @@
       <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
     </verbProperties>
     <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>WingBlades</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_TailSweep</defName>
+    <label>Tail Sweep</label>
+    <description>One swing of the tail: everyone hostile within four cells is smashed and thrown down.</description>
+    <iconPath>ReZero/Spells/DragonTailSweep</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayOrder>611</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>3.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>TailSweep</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_EarthFists</defName>
+    <label>Fists of Stone</label>
+    <description>Raise three gigantic fists of stone and bring them down around a spot, one after another.</description>
+    <iconPath>ReZero/Spells/DragonEarthFists</iconPath>
+    <cooldownTicksRange>2000</cooldownTicksRange>
+    <displayOrder>612</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>EarthFists</art><power>1</power></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DA_BreathVolley</defName>
+    <label>Breath Volley</label>
+    <description>Not one great breath but three weaker ones in quick succession, each at a different enemy (the Cloud Dragon's way).</description>
+    <iconPath>ReZero/Spells/DragonBreathVolley</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>613</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DragonArt"><art>BreathVolley</art><power>1</power></li></comps>
   </AbilityDef>
 
   <AbilityDef ParentName="RZ_AbilityBase">

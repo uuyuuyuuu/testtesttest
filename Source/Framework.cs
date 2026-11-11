@@ -567,6 +567,7 @@ namespace ReZeroAuthorities
         public bool rbdFinishOff = true, nations = true, nationDrift = true, animeCompat = true;
         public float rbdFinishOffChance = 1f;
         public bool arc8 = true, arc8Colossus = true, arc8StarCircle = true, sideStories = true, royalSelection = true, kugelschreiber = true;
+        public bool olShamakOrbs = true, cultMembership = true;
         public bool bloodlines = true, imperialSelection = true, gusteko = true, kararagi = true, vollachia = true;
         public int obstaclesHours = 24, obstaclesDelayHours = 8;
         public bool displacement = true;
@@ -588,6 +589,7 @@ namespace ReZeroAuthorities
         public bool shaula = true;
         public bool mana = true;
         public float casterChance = 0.07f;
+        public float spiritUserChance = 0.12f;
         public float difficulty = 1f, cultStrength = 0.65f;
         public int settingsVersion;
         public bool manaPoisoning = true;
@@ -763,6 +765,8 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref royalSelection, "royalSelection", true);
             Scribe_Values.Look(ref kugelschreiber, "kugelschreiber", true);
             Scribe_Values.Look(ref bloodlines, "bloodlines", true);
+            Scribe_Values.Look(ref olShamakOrbs, "olShamakOrbs", true);
+            Scribe_Values.Look(ref cultMembership, "cultMembership", true);
             Scribe_Values.Look(ref imperialSelection, "imperialSelection", true);
             Scribe_Values.Look(ref gusteko, "gustekoExp", true);
             Scribe_Values.Look(ref kararagi, "kararagiExp", true);
@@ -791,6 +795,7 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref shaula, "shaula", true);
             Scribe_Values.Look(ref mana, "mana", true);
             Scribe_Values.Look(ref casterChance, "casterChance", 0.07f);
+            Scribe_Values.Look(ref spiritUserChance, "spiritUserChance", 0.12f);
             Scribe_Values.Look(ref difficulty, "difficulty", 1f);
             Scribe_Values.Look(ref cultStrength, "cultStrength", 0.65f);
             Scribe_Values.Look(ref settingsVersion, "settingsVersion", 0);

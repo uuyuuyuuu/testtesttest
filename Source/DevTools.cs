@@ -1113,6 +1113,36 @@ namespace ReZeroAuthorities
         [DebugAction(Cat, "Royal Selection: hold the Dragon Ceremony now", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugCeremony() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w && w.announced && !w.over) w.ceremony = Find.TickManager.TicksGame; }
 
+        [DebugAction(Cat, "Witch Cult: offer the colony a Gospel now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugGospelOffer() => CultWorld.I?.Offer();
+
+        [DebugAction(Cat, "Witch Cult: open the Gospel", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugGospel() => Find.WindowStack.Add(new Dialog_Gospel());
+
+        [DebugAction(Cat, "Witch Cult: +20 devotion", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugDevotion() { if (CultWorld.I is CultWorld w) w.devotion = Mathf.Min(100f, w.devotion + 20f); }
+
+        [DebugAction(Cat, "Witch Cult: new instruction now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugInstruction() { if (CultWorld.I is CultWorld w && w.member) { w.current = null; w.nextInstruction = Find.TickManager.TicksGame; } }
+
+        [DebugAction(Cat, "Witch Cult: cult politics now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugPolitics() { if (CultWorld.I is CultWorld w && w.member) w.nextPolitics = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Witch Cult: make this pawn a Witch", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugWitch(Pawn p) { if (Witches.CanAscend(p, out string why)) Witches.Ascend(p); else Messages.Message(why.Translate(), MessageTypeDefOf.RejectInput, false); }
+
+        [DebugAction(Cat, "Arc 9: seal this pawn in an Ol Shamak orb", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugOrb(Pawn p) => Arc9.Seal(null, p);
+
+        [DebugAction(Cat, "Arc 9: teach the Steel Thread Technique (+21 rings)", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugThreads(Pawn p)
+        {
+            if (!Arc9.ThreadMaster(p)) p.health.AddHediff(RZ_Arc9DefOf.RZ_ThreadTechnique);
+            Thing r = ThingMaker.MakeThing(RZ_Arc9DefOf.RZ_ThreadRing); r.stackCount = 21;
+            p.inventory?.innerContainer.TryAdd(r);
+            Shinobi.Sync(p);
+        }
+
         [DebugAction(Cat, "Thrones: open the Register of Thrones", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugRegister() => Find.WindowStack.Add(new Dialog_Register(0));
 

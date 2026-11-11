@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Ol Shamak ================= -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_OlShamakOrb</defName>
+    <label>Ol Shamak orb</label>
+    <description>A sphere of perfect black, small enough for a pocket, with people inside it. Ol Shamak closes around its target and anyone right beside them, and what's left is this: no hunger, no ageing, no time passing for them at all.\n\nAn orb around someone without a Witch Factor or an Authority breaks easily. One around a bearer can't be broken by any force: only someone who knows Ol Shamak can open it, or a stroke of the Dragon Sword Reid can cut it. Whoever comes out after a long seal is weak for a long time after.</description>
+    <thingClass>ReZeroAuthorities.OlShamakOrb</thingClass>
+    <graphicData><texPath>Things/ReZero/Items/OlShamakOrb</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.75</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <statBases><MarketValue>0</MarketValue><Mass>0.5</Mass><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeability>None</tradeability>
+    <destroyable>false</destroyable>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_SealAftermath</defName>
+    <label>after the seal</label>
+    <description>Out of a long seal in Ol Shamak. The body forgot how to be a body: weak, slow, and foggy, for a long while. The longer the seal, the longer it takes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 110, 200)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.025</severityPerDay></li></comps>
+    <stages>
+      <li><label>stiff</label><capMods><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.3</minSeverity><label>weak</label><capMods><li><capacity>Moving</capacity><offset>-0.3</offset></li><li><capacity>Manipulation</capacity><offset>-0.2</offset></li><li><capacity>Consciousness</capacity><offset>-0.1</offset></li></capMods></li>
+      <li><minSeverity>0.7</minSeverity><label>bedridden</label><capMods><li><capacity>Moving</capacity><setMax>0.2</setMax></li><li><capacity>Manipulation</capacity><offset>-0.4</offset></li><li><capacity>Consciousness</capacity><offset>-0.25</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= Yae's steel threads ================= -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_ThreadRing</defName>
+    <label>steel thread ring</label>
+    <description>A ring with a spool of steel wire inside it, one of Groovy Gumlet's killing armaments. With enough control a single ring's thread cuts flesh and bone, holds a person in the air, or binds a fallen tree. Yae Tenzen wore twenty-one: one on every finger and toe, and one on her tongue.\n\nCarried, each ring strengthens a thread user's arts, up to twenty-one. Practising with them (Melee 8 or more) may teach the whole Steel Thread Technique: shinobi learn it fastest, and Al managed one ring only after loop upon loop. Failing cuts the fingers.</description>
+    <graphicData><texPath>Things/ReZero/Items/ThreadRing</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.55</drawSize></graphicData>
+    <stackLimit>21</stackLimit>
+    <statBases><MarketValue>180</MarketValue><Mass>0.02</Mass><MaxHitPoints>60</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Practise with the thread rings</useLabel><useDuration>3000</useDuration></li>
+      <li Class="CompProperties_UseEffect"><compClass>ReZeroAuthorities.CompUseEffect_StudyThreads</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_ThreadTechnique</defName>
+    <label>Steel Thread Technique</label>
+    <description>Mastered the shinobi's steel thread technique: binding, cutting from every side at once, sewing wounds shut, standing on air, and burning threads. Every thread ring carried makes the threads stronger, up to twenty-one.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(210, 220, 240)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><MeleeDodgeChance>4</MeleeDodgeChance></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_ThreadsAblaze</defName>
+    <label>burning threads</label>
+    <description>A kiss to the rings, and every thread burns: the threads' cuts also burn, and cold can't stiffen them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 140, 70)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1500</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><ComfyTemperatureMin>-20</ComfyTemperatureMin></statOffsets></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadWeb</defName>
+    <label>thread web</label>
+    <description>String threads through everything around a spot: every enemy in it is cut and held in place. The more thread rings you carry, the wider the web and the longer it holds.</description>
+    <iconPath>ReZero/Spells/ThreadWeb</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ThreadArt"><art>Web</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadAmbush</defName>
+    <label>threads from every side</label>
+    <description>Send threads around walls and corners and strike someone from every direction at once, three cuts. They don't have to be in sight.</description>
+    <iconPath>ReZero/Spells/ThreadAmbush</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.3</warmupTime>
+      <range>17.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ThreadArt"><art>Ambush</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadSuture</defName>
+    <label>thread suture</label>
+    <description>Sew someone's bleeding wounds shut with the finest threads (your own, or an ally's within reach). The more rings, the better the stitching.</description>
+    <iconPath>ReZero/Spells/ThreadSuture</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ThreadArt"><art>Suture</art></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ThreadIgnite</defName>
+    <label>burning threads</label>
+    <description>Kiss the rings and set every thread alight for a while: thread arts also burn what they cut, and cold can't stiffen them.</description>
+    <iconPath>ReZero/Spells/ThreadIgnite</iconPath>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_ThreadArt"><art>Ignite</art></li></comps>
+  </AbilityDef>
+
+  <!-- ================= Al ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_PoisonPacket</defName>
+    <label>crush the poison packet</label>
+    <description>Bite down on the packet of poison kept in the mouth for exactly this. Inside your Domain, it's a death that sends you straight back to the Matrix: a way to start a loop over whenever you like. Outside a Domain it does nothing (you wouldn't).</description>
+    <iconPath>ReZero/Spells/PoisonPacket</iconPath>
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_PoisonPacket" /></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FillHusk</defName>
+    <label>fill the husk</label>
+    <description>Read the Book of the Dead you carry to a dragonhusk. The empty dragon fills with that person: their memories, their way of thinking, their loyalties. It joins you, and the book is gone into it. (Aldebaran did it to Volcanica atop the Pleiades Watchtower.)</description>
+    <iconPath>ReZero/Spells/FillHusk</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>4</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_FillHusk" /></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_HuskOverwritten</defName>
+    <label>filled with another mind</label>
+    <description>A dragonhusk filled from a Book of the Dead. It thinks as the dead person thought, speaks as they spoke, and is loyal to whoever read it the book, though a little of the old dragon (its likes, its grudges) lingers.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HuskOverwritten</hediffClass>
+    <defaultLabelColor>(220, 190, 130)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <!-- ================= a change of names ================= -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_AdoptName</defName>
+    <label>take into the family</label>
+    <description>A makeshift adoption: someone of your own faction takes your family name, and Od Lagna takes it as their true name. Until it's known (about two months), a Gluttony Archbishop trying to eat their name grasps at nothing and chokes on it. (Petra's whole army became Leytes this way.)</description>
+    <iconPath>ReZero/Spells/AdoptName</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>false</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_AdoptName" /></comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_NewName</defName>
+    <label>a new true name</label>
+    <description>Adopted into another family, so the name Od Lagna holds for them has changed. Gluttony can't eat a name it doesn't know.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 190, 160)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>3600000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+</Defs>

@@ -60,7 +60,7 @@ namespace ReZeroAuthorities
         static RZ_DragonKindDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_DragonKindDefOf));
     }
 
-    public enum DragonArt { Breath, MistBreath, Shockwave, WingBlades, Purify, RuptureSpace, Heavens, Gale }
+    public enum DragonArt { Breath, MistBreath, Shockwave, WingBlades, Purify, RuptureSpace, Heavens, Gale, TailSweep, EarthFists, BreathVolley }
 
     /// <summary>On a dragon race: what kind of dragon it is and what it can do.</summary>
     public class DragonExt : DefModExtension
@@ -113,6 +113,20 @@ namespace ReZeroAuthorities
             if (cutsAnything)
             {
                 if (victim.Spawned && Rand.Chance(0.4f)) MoteMaker.ThrowText(victim.DrawPos, victim.Map, "RZ_CutThrough".Translate(), Heart, 1.8f);
+                return;
+            }
+            // The inverse scale: the white scar under the jaw where Reid once cut. A blow up close can find it, and then
+            // nothing protects the dragon, and it goes mad trying to kill whoever touched it.
+            if (Ext(victim.def)?.trueDragon == true && dinfo.Instigator is Pawn att && att.Position.InHorDistOf(victim.Position, 3f) && !dinfo.Def.isRanged
+                && Rand.Chance(Dragonkin.Is(att) ? 0.2f : 0.06f))
+            {
+                dinfo.SetIgnoreArmor(true);
+                dinfo.SetAmount(dinfo.Amount * 2f);
+                if (victim.Spawned)
+                {
+                    MoteMaker.ThrowText(victim.DrawPos, victim.Map, "RZ_InverseScale".Translate(), Heart, 3f);
+                    if (!victim.InMentalState) victim.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.Berserk, null, true);
+                }
                 return;
             }
             h.OnHit(ref dinfo);
@@ -540,6 +554,9 @@ namespace ReZeroAuthorities
                 case DragonArt.Purify: return 4000;
                 case DragonArt.RuptureSpace: return 1500;
                 case DragonArt.Heavens: return 8000;
+                case DragonArt.TailSweep: return 600;
+                case DragonArt.EarthFists: return 2000;
+                case DragonArt.BreathVolley: return 1500;
                 default: return 900;
             }
         }
@@ -556,6 +573,9 @@ namespace ReZeroAuthorities
                 case DragonArt.Shockwave: return dist <= 20f && GenRadial.RadialDistinctThingsAround(foe.Position, map, 4f, true).OfType<Pawn>().Count(p => d.HostileTo(p)) >= 3;
                 case DragonArt.WingBlades: return dist <= 9f;
                 case DragonArt.Gale: return dist <= 5f;
+                case DragonArt.TailSweep: return dist <= 3.5f;
+                case DragonArt.EarthFists: return dist <= 18f;
+                case DragonArt.BreathVolley: return dist >= 4f && map.mapPawns.AllPawnsSpawned.Count(p => d.HostileTo(p) && !p.Downed && p.Position.InHorDistOf(d.Position, 25f)) >= 2;
                 case DragonArt.RuptureSpace: return dist <= 22f;
                 case DragonArt.Heavens: return map.mapPawns.AllPawnsSpawned.Count(p => d.HostileTo(p) && !p.Downed && p.Position.InHorDistOf(d.Position, 30f)) >= 3;
                 case DragonArt.Purify:
@@ -581,6 +601,20 @@ namespace ReZeroAuthorities
                 case DragonArt.RuptureSpace: Rupture(c, t.Cell, power); break;
                 case DragonArt.Heavens: Storm(c); break;
                 case DragonArt.Gale: Gale(c, t.Cell); break;
+                case DragonArt.TailSweep: TailSweep(c, power); break;
+                case DragonArt.EarthFists: EarthFists(c, t.Cell, power); break;
+                case DragonArt.BreathVolley:
+                    // Mezoreia's way: not one great breath but several weaker ones, one after another, at whoever's about.
+                    var foes = c.Map.mapPawns.AllPawnsSpawned.Where(p => c.HostileTo(p) && !p.Downed && p.Position.InHorDistOf(c.Position, 25f)).InRandomOrder().Take(3).ToList();
+                    if (foes.Count == 0) foes.Add(t.Pawn);
+                    for (int k = 0; k < foes.Count; k++)
+                    {
+                        Pawn f = foes[k];
+                        if (f == null) continue;
+                        IntVec3 cell = f.Position;
+                        WitchFactorComponent.Instance?.After(k * 20 + 1, () => { if (c.Spawned && !c.Dead) Breath(c, cell, e.breath, e.breathDamage * 0.45f * power, e.breathWidth * 0.6f, e.breathRange); });
+                    }
+                    break;
             }
         }
 
@@ -668,6 +702,40 @@ namespace ReZeroAuthorities
             FxManager.Add(map, new FxWaves { at = v, col = new Color(0.95f, 0.95f, 1f), radius = 7f, count = 3 });
             FxManager.Add(map, new FxMist { at = v, radius = 4f, col = new Color(0.9f, 0.9f, 0.92f, 0.55f), puffs = 18 });
             FxManager.Shake(4f);
+        }
+
+        /// <summary>One swing of the tail: everything around the dragon is smashed and thrown down, and the ground splits.</summary>
+        public static void TailSweep(Pawn c, float power)
+        {
+            Map map = c.Map;
+            foreach (Pawn p in GenRadial.RadialDistinctThingsAround(c.Position, map, 3.9f, true).OfType<Pawn>().ToList())
+            {
+                if (p == c || p.Dead || !(p.HostileTo(c) || p.Faction == null && c.InAggroMentalState)) continue;
+                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 34f * power, 0.4f, -1f, c));
+                if (!p.Dead) p.stances?.stunner?.StunFor(150, c, true, true, false);
+            }
+            if (!FxManager.On) return;
+            FxManager.Add(map, new FxWaves { at = c.DrawPos, col = new Color(0.75f, 0.68f, 0.55f), radius = 4.5f, count = 2 });
+            FxManager.Shake(2.5f);
+        }
+
+        /// <summary>Volcanica raises gigantic fists of stone and brings them down where it wants.</summary>
+        public static void EarthFists(Pawn c, IntVec3 at, float power)
+        {
+            Map map = c.Map;
+            for (int k = 0; k < 3; k++)
+            {
+                IntVec3 cell = k == 0 ? at : CellFinder.RandomClosewalkCellNear(at, map, 3);
+                WitchFactorComponent.Instance?.After(k * 25 + 10, () =>
+                {
+                    if (!Find.Maps.Contains(map)) return;
+                    foreach (Pawn p in GenRadial.RadialDistinctThingsAround(cell, map, 1.9f, true).OfType<Pawn>().ToList())
+                        if (p != c && !p.Dead && (p.HostileTo(c) || p.Faction == null && c.InAggroMentalState))
+                            p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 40f * power, 0.5f, -1f, c));
+                    if (FxManager.On) FxManager.Add(map, new FxBurst { at = cell.ToVector3Shifted(), col = new Color(0.62f, 0.55f, 0.45f), radius = 1.8f, sparks = 14 });
+                    FxManager.Shake(2f);
+                });
+            }
         }
 
         /// <summary>A beat of the wings and blades of wind go out in a fan.</summary>

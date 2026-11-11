@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- settings -->
+  <RZ_Set_SpiritUserChance>Chance a caster has spirit affinity</RZ_Set_SpiritUserChance>
+  <RZ_Set_SpiritUserChanceDesc>Only casters with spirit affinity can seek spirit contracts. Elves and half-elves nearly always have it, Gustekans three times as often as most, and anyone a spirit already answers always has it.</RZ_Set_SpiritUserChanceDesc>
+  <RZ_Set_OlShamakOrbs>Ol Shamak seals people into carryable orbs</RZ_Set_OlShamakOrbs>
+  <RZ_Set_OlShamakOrbsDesc>Instead of a day-long seal, Ol Shamak turns the people it catches into a black orb that can be carried, stored, caravanned or stolen. An orb around a Witch Factor or Authority bearer can only be opened by someone who knows Ol Shamak or with the Dragon Sword Reid.</RZ_Set_OlShamakOrbsDesc>
+  <RZ_Set_CultMembership>The colony can join the Witch Cult</RZ_Set_CultMembership>
+  <RZ_Set_CultMembershipDesc>A Gospel may find someone in the colony. Take it, and the cult stops raiding you; follow its instructions, take sides in its Archbishops' quarrels, claim an empty seat, and perhaps become a Witch.</RZ_Set_CultMembershipDesc>
+
+  <!-- spirits -->
+  <RZ_Church_NoAffinity>spirits won't deal with them</RZ_Church_NoAffinity>
+
+  <!-- Ol Shamak orbs -->
+  <RZ_OrbSealed>{0} cast Ol Shamak, and the black light closed around {1} like a chrysalis and kept closing, until there was nothing there but a small black orb. Without a Witch Factor to hold it shut, it would break easily.</RZ_OrbSealed>
+  <RZ_OrbSealedStrong>{0} cast Ol Shamak on a bearer of a Witch Factor or an Authority, and the orb closed perfectly black around {1}. Nothing can break it by force: only someone who knows the art can open it, or a stroke of the Dragon Sword Reid.\n\nInside, no time passes. Someone could carry them anywhere.</RZ_OrbSealedStrong>
+  <RZ_OrbStrongInspect>Holds: {0} (sealed {1}). Unbreakable by force.</RZ_OrbStrongInspect>
+  <RZ_OrbWeakInspect>Holds: {0} (sealed {1}). Fragile.</RZ_OrbWeakInspect>
+  <RZ_OrbShatter>Break the orb</RZ_OrbShatter>
+  <RZ_OrbShatterDesc>Break it and let whoever is inside out, right here. Whoever comes out after a long seal will be weak for a long time.</RZ_OrbShatterDesc>
+  <RZ_OrbShatterStrongDesc>Open the orb and let whoever is inside out, right here. It needs someone here who knows Ol Shamak (or a stroke of the Dragon Sword Reid). Whoever comes out after a long seal will be weak for a long time.</RZ_OrbShatterStrongDesc>
+  <RZ_OrbTooStrong>Nobody here can open it: it needs someone who knows Ol Shamak, or the Dragon Sword Reid.</RZ_OrbTooStrong>
+  <RZ_OrbShattered>The orb comes apart, and whoever was inside falls out.</RZ_OrbShattered>
+
+  <!-- steel threads -->
+  <RZ_ThreadsKnown>Already knows the technique</RZ_ThreadsKnown>
+  <RZ_ThreadsNeedMelee>Needs Melee 8 or more</RZ_ThreadsNeedMelee>
+  <RZ_ThreadsNoRings>Carry at least one steel thread ring.</RZ_ThreadsNoRings>
+  <RZ_ThreadsLearnedLabel>The Steel Thread Technique</RZ_ThreadsLearnedLabel>
+  <RZ_ThreadsLearned>After hours with the rings, the threads finally go where {PAWN_nameDef} means them to. {PAWN_pronoun} has learned the Steel Thread Technique: thread arts that bind, strike from every side, sew wounds shut and burn. Every ring {PAWN_pronoun} carries (up to twenty-one, like Yae) makes them stronger.</RZ_ThreadsLearned>
+  <RZ_ThreadsFailed>The thread got away from {PAWN_nameDef} and bit into {PAWN_possessive} fingers.</RZ_ThreadsFailed>
+
+  <!-- Al -->
+  <RZ_PacketNoDomain>Only inside your own Domain.</RZ_PacketNoDomain>
+  <RZ_PacketCrushed>crunch</RZ_PacketCrushed>
+  <RZ_HuskNeedBook>Carry a Book of the Dead with a name in it.</RZ_HuskNeedBook>
+  <RZ_HuskInvalid>Only a true dragon's husk that nobody else is driving.</RZ_HuskInvalid>
+  <RZ_HuskFilledLabel>A dragonhusk filled</RZ_HuskFilledLabel>
+  <RZ_HuskFilled>{PAWN_nameDef} read the Book of {2} aloud to {1}, and the empty dragon filled with what was in it. It thinks as {2} thought now, and it's loyal to whoever read it the book, though something of the old dragon lingers: what it liked, and what it hated.</RZ_HuskFilled>
+
+  <!-- names -->
+  <RZ_AdoptInvalid>Only someone of your own faction with a family name, and you need one too.</RZ_AdoptInvalid>
+  <RZ_Adopted>{PAWN_nameDef} is a {1} now, as far as Od Lagna is concerned. Gluttony can't eat a name it doesn't know.</RZ_Adopted>
+
+  <!-- dragons -->
+  <RZ_InverseScale>the inverse scale!</RZ_InverseScale>
+  <RZ_SpeakDragonInvalid>Only Volcanica, here, and not driven by someone else.</RZ_SpeakDragonInvalid>
+  <RZ_SpeakDragonLabel>The Divine Dragon answers</RZ_SpeakDragonLabel>
+  <RZ_SpeakDragon>{PAWN_nameDef} spoke to {1}, and something in the husk heard Farsale's blood in {PAWN_possessive} voice. The Divine Dragon lowered its head. For three days it will stand with {PAWN_objective}, as it stood with the Lion King.</RZ_SpeakDragon>
+
+  <!-- the Lion King's intuition -->
+  <RZ_LionIntuitionLabel>A bad feeling</RZ_LionIntuitionLabel>
+  <RZ_LionIntuition>{PAWN_nameDef} has a bad feeling about today, the kind the Lion Kings of old were known for. Something hostile is coming, in about {1} hours. (It's a feeling, not a prophecy, but the royal line's feelings have a way of coming true.)</RZ_LionIntuition>
+
+  <!-- Filore -->
+  <RZ_RS_FiloreLabel>A sixth candidate</RZ_RS_FiloreLabel>
+  <RZ_RS_Filore>The Divine Dragon Church's Saintess, Filore, came to the castle to offer the Church's sacraments, and the Dragon Insignia shone in her hand. She is the Royal Selection's sixth candidate. She means to tear down the wall between the church and the castle, so that nothing like the Royal Plague happens again.</RZ_RS_Filore>
+  <RZ_Cand_Filore>Filore</RZ_Cand_Filore>
+  <RZ_Cand_Filore_Desc>The Divine Dragon Church's Saintess, with the royal family's golden hair and crimson eyes. Heinkel Astrea is her knight.</RZ_Cand_Filore_Desc>
+  <RZ_Cand_Filore_Gift>the Church's medicine and a vial of Dragon's Blood</RZ_Cand_Filore_Gift>
+
+  <!-- Cecilus -->
+  <RZ_CecilusTitle>Someone without the paperwork</RZ_CecilusTitle>
+  <RZ_CecilusVisit>A young man in a blue kimono, zori and two swords is chatting with a merchant at the edge of the colony as if he'd always lived here. He's Cecilus Segmunt, First of Vollachia's Nine Divine Generals, and he crossed the border at a run without filling out a single form.\n\nHe says he's looking for someone worth crossing swords with, and he's heard about {PAWN_nameDef}.</RZ_CecilusVisit>
+  <RZ_CecilusDuel>Arrange a proxy match with {PAWN_nameDef} (nobody dies, he promises).</RZ_CecilusDuel>
+  <RZ_CecilusReport>Report him to the Royal Guard.</RZ_CecilusReport>
+  <RZ_CecilusReported>The Royal Guard came, and Cecilus left with them, waving. Lugunica appreciates it.</RZ_CecilusReported>
+  <RZ_CecilusIgnore>Pretend you never saw him.</RZ_CecilusIgnore>
+  <RZ_CecilusDuelLabel>A match with the Blue Lightning</RZ_CecilusDuelLabel>
+  <RZ_CecilusWon>Impossible, but it happened: {PAWN_nameDef} held off Cecilus Segmunt, and he went home covered in small cuts and laughing, saying he'd found someone else at the top. Chisha Gold turned up an hour later, looking for him, and sighed. The Empire has heard about it.</RZ_CecilusWon>
+  <RZ_CecilusLost>{PAWN_nameDef} lasted longer than most against Cecilus Segmunt, which isn't saying much. {PAWN_pronoun} came away cut all over and better for it: you learn more from losing to the Blue Lightning than from beating anyone else. Chisha Gold turned up an hour later, looking for him, and sighed.</RZ_CecilusLost>
+
+  <!-- the Gospel -->
+  <RZ_Gospel_OfferTitle>A Gospel</RZ_Gospel_OfferTitle>
+  <RZ_Gospel_OfferText>There is a black book among {PAWN_nameDef}'s things that nobody put there. Its pages are blank, until {PAWN_pronoun} opens it, and then a line writes itself: {PAWN_possessive} name, and that {PAWN_pronoun} has been chosen.\n\nIt's a Gospel. The Witch Cult carries them; their instructions come from its pages. Keep it, and the colony is the cult's: its raids will stop, its Archbishops will know the colony's name, and the Gospel will start telling the colony what to do. Every other nation will want the colony gone if they find out.</RZ_Gospel_OfferText>
+  <RZ_Gospel_Accept>Keep the Gospel.</RZ_Gospel_Accept>
+  <RZ_Gospel_Burn>Burn it.</RZ_Gospel_Burn>
+  <RZ_Gospel_Burned>{PAWN_nameDef} burned the Gospel. The ashes smelled of nothing at all.</RZ_Gospel_Burned>
+  <RZ_Gospel_JoinedLabel>The colony keeps a Gospel</RZ_Gospel_JoinedLabel>
+  <RZ_Gospel_Joined>{PAWN_nameDef} keeps the Gospel, and the colony belongs to the Witch Cult now. Its raids will leave the colony alone. The colony answers, for now, to {1}.\n\nOpen the Gospel (whoever carries it can) to read its instructions, see the Archbishops' seats, and more. Follow the instructions and devotion rises; ignore them and it falls, and the cult doesn't let apostates go.</RZ_Gospel_Joined>
+  <RZ_Gospel_ApostateLabel>Apostate</RZ_Gospel_ApostateLabel>
+  <RZ_Gospel_CastOut>The Gospel's pages have turned black. The cult has decided the colony is apostate: its raids will come again, and the Fingers come first.</RZ_Gospel_CastOut>
+  <RZ_Gospel_Left>The colony has turned its back on the Gospel. The cult doesn't let anyone leave: its raids will come again, and the Fingers come first.</RZ_Gospel_Left>
+  <RZ_Gospel_Open>Open the Gospel</RZ_Gospel_Open>
+  <RZ_Gospel_OpenDesc>Read the colony's Gospel: the current instruction, the colony's devotion, the Sin Archbishops' seats, and whoever in the colony could become a Witch.</RZ_Gospel_OpenDesc>
+  <RZ_Gospel_Title>Gospel</RZ_Gospel_Title>
+  <RZ_Gospel_Of>written for {0}</RZ_Gospel_Of>
+  <RZ_Gospel_NotYours>These pages say nothing to you.</RZ_Gospel_NotYours>
+  <RZ_Gospel_PagesBlack>The pages have turned black.</RZ_Gospel_PagesBlack>
+  <RZ_Gospel_Devotion>Devotion: {0}</RZ_Gospel_Devotion>
+  <RZ_Gospel_DevotionTip>Following the Gospel's instructions raises it; failing them lowers it, and below nothing the colony is cast out. Claiming an empty seat needs 50.</RZ_Gospel_DevotionTip>
+  <RZ_Gospel_PatronIs>The colony answers to {0}, Archbishop of {1}.</RZ_Gospel_PatronIs>
+  <RZ_Gospel_Written>What is written</RZ_Gospel_Written>
+  <RZ_Gospel_Blank>The pages are blank for now (about {0} days).</RZ_Gospel_Blank>
+  <RZ_Gospel_InstBy>From {0}. {1} days left.</RZ_Gospel_InstBy>
+  <RZ_Gospel_Progress>{0} of {1} done.</RZ_Gospel_Progress>
+  <RZ_Gospel_PayTithe>Offer the tithe ({0})</RZ_Gospel_PayTithe>
+  <RZ_Gospel_Record>Instructions kept: {0}. Failed: {1}.</RZ_Gospel_Record>
+  <RZ_Gospel_Leave>Turn your back on it</RZ_Gospel_Leave>
+  <RZ_Gospel_LeaveConfirm>Leave the Witch Cult? Nobody leaves the cult: it will count the colony apostate, its raids will come again, and the Fingers will come first.</RZ_Gospel_LeaveConfirm>
+  <RZ_Gospel_Inst_Tithe>Offer {2} silver to the cult.</RZ_Gospel_Inst_Tithe>
+  <RZ_Gospel_Inst_Slay>Kill {0} of the people of {1}.</RZ_Gospel_Inst_Slay>
+  <RZ_Gospel_Inst_Sacrifice>Put a prisoner to death.</RZ_Gospel_Inst_Sacrifice>
+  <RZ_Gospel_Inst_HuntBlessed>Kill someone who carries a Divine Protection.</RZ_Gospel_Inst_HuntBlessed>
+  <RZ_Gospel_Inst_Capture>Take one of the people of {1} prisoner.</RZ_Gospel_Inst_Capture>
+  <RZ_Gospel_Inst_BearFactor>Let a Witch Factor find a home among you.</RZ_Gospel_Inst_BearFactor>
+  <RZ_Gospel_NewInstLabel>The Gospel writes</RZ_Gospel_NewInstLabel>
+  <RZ_Gospel_NewInst>New lines in the Gospel, in {0}'s hand:\n\n{1}\n\nTwenty days.</RZ_Gospel_NewInst>
+  <RZ_Gospel_Kept>The Gospel's instruction is kept. Devotion: {0}. Something was left for the colony.</RZ_Gospel_Kept>
+  <RZ_Gospel_Failed>The Gospel's instruction went unkept. Devotion: {0}.</RZ_Gospel_Failed>
+  <RZ_Gospel_ExposedLabel>Rumours of a Gospel</RZ_Gospel_ExposedLabel>
+  <RZ_Gospel_Exposed>Word has got around that the colony keeps a Gospel. Lugunica and Gusteko think much worse of the colony, and Kararagi a little worse.</RZ_Gospel_Exposed>
+  <RZ_Gospel_Seats>The seats</RZ_Gospel_Seats>
+  <RZ_Gospel_SeatsHidden>The seats are written only for the faithful.</RZ_Gospel_SeatsHidden>
+  <RZ_Gospel_Vacant>empty</RZ_Gospel_Vacant>
+  <RZ_Gospel_Empty>an empty seat</RZ_Gospel_Empty>
+  <RZ_Gospel_YourSeat>the colony's own</RZ_Gospel_YourSeat>
+  <RZ_Gospel_Favor>favour {0}</RZ_Gospel_Favor>
+  <RZ_Gospel_Patron>the colony's patron</RZ_Gospel_Patron>
+  <RZ_Gospel_Claim>Claim the seat</RZ_Gospel_Claim>
+  <RZ_Gospel_MakePatron>Answer to them</RZ_Gospel_MakePatron>
+  <RZ_Gospel_MakePatronTip>Answer to this Archbishop instead: their instructions are of a different kind. Costs 10 devotion.</RZ_Gospel_MakePatronTip>
+  <RZ_Gospel_NotMember>the colony isn't of the cult</RZ_Gospel_NotMember>
+  <RZ_Gospel_SeatTaken>someone holds it</RZ_Gospel_SeatTaken>
+  <RZ_Gospel_NoBearer>nobody in the colony carries that Witch Factor</RZ_Gospel_NoBearer>
+  <RZ_Gospel_NotDevoted>devotion below 50</RZ_Gospel_NotDevoted>
+  <RZ_Gospel_SeatFilled>{0} has taken the Witch Cult's empty seat of {1}.</RZ_Gospel_SeatFilled>
+  <RZ_Gospel_SeatOpenLabel>An empty seat</RZ_Gospel_SeatOpenLabel>
+  <RZ_Gospel_SeatOpen>The Witch Cult's seat of {0} is empty, and {PAWN_nameDef} carries that Witch Factor. With enough devotion, the colony could claim it for {PAWN_objective} (open the Gospel).</RZ_Gospel_SeatOpen>
+  <RZ_Gospel_ClaimedLabel>A Sin Archbishop of the colony's own</RZ_Gospel_ClaimedLabel>
+  <RZ_Gospel_Claimed>{PAWN_nameDef} has taken the seat of {1}: Sin Archbishop of {1}. The cult's people will follow {PAWN_objective}, and now and then some of them will come to the colony. Lugunica and Gusteko know now, and want {PAWN_objective} dead.</RZ_Gospel_Claimed>
+  <RZ_Gospel_Followers>Some of the Witch Cult's faithful have come to follow {PAWN_nameDef}.</RZ_Gospel_Followers>
+  <RZ_Gospel_QuarrelTitle>The Archbishops quarrel</RZ_Gospel_QuarrelTitle>
+  <RZ_Gospel_Quarrel>Two lines appear in the Gospel at once, in two different hands, each about the other.\n\n{0}, Archbishop of {1}, and {2}, Archbishop of {3}, are at odds, and each expects the colony to say whose side it's on. Whoever it doesn't pick will remember. Slight one badly enough and they'll send people to make the point.</RZ_Gospel_Quarrel>
+  <RZ_Gospel_Side>Side with {0}.</RZ_Gospel_Side>
+  <RZ_Gospel_Neither>Say nothing to either.</RZ_Gospel_Neither>
+  <RZ_Gospel_TrialLabel>An Archbishop's displeasure</RZ_Gospel_TrialLabel>
+  <RZ_Gospel_Trial>{0} took the colony's choice badly, and has sent people to remind it whom it serves.</RZ_Gospel_Trial>
+  <RZ_Gospel_PandoraTitle>The Witch of Vainglory</RZ_Gospel_PandoraTitle>
+  <RZ_Gospel_Pandora>A line in a hand nobody in the cult would dare imitate: Pandora's. She answers to nobody, not the Archbishops and not the Gospel, and she would like the colony to do something for her. The page doesn't say what. It says the colony will understand when the time comes.</RZ_Gospel_Pandora>
+  <RZ_Gospel_PandoraYes>Agree.</RZ_Gospel_PandoraYes>
+  <RZ_Gospel_PandoraNo>Don't answer.</RZ_Gospel_PandoraNo>
+  <RZ_Gospel_Witches>Witches</RZ_Gospel_Witches>
+  <RZ_Gospel_NoBearers>Nobody in the colony carries a Witch Factor.</RZ_Gospel_NoBearers>
+
+  <!-- becoming a Witch -->
+  <RZ_Witch_Become>Become a Witch</RZ_Witch_Become>
+  <RZ_Witch_Already>already a Witch</RZ_Witch_Already>
+  <RZ_Witch_NoFactor>no Witch Factor to make their own</RZ_Witch_NoFactor>
+  <RZ_Witch_Confirm>Make {PAWN_nameDef} a Witch?\n\nThe Witch Factor becomes wholly {PAWN_possessive}: its Authority stops costing {PAWN_objective} for being someone else's. The price is the one Echidna paid for Greed: {PAWN_possessive} capacity for love. Every romance {PAWN_pronoun} has ends, now.\n\nMiasma will leak from {PAWN_objective} (anyone nearby who isn't hardened to it slowly loses their mind) unless {PAWN_pronoun} holds it in. The Witch Cult will revere {PAWN_objective} and leave the colony alone. Lugunica, Gusteko and Kararagi will think much worse of the colony.</RZ_Witch_Confirm>
+  <RZ_Witch_AscendedLabel>A Witch</RZ_Witch_AscendedLabel>
+  <RZ_Witch_Ascended>{PAWN_nameDef} is {1}.\n\nThe Witch Factor is {PAWN_possessive} own now, paid for with love, and the air around {PAWN_objective} has changed: miasma, as every Witch has. It's the first time in four hundred years the world has had a new Witch, and it's already afraid.</RZ_Witch_Ascended>
+  <RZ_Witch_TitleFemale>Witch of {0}</RZ_Witch_TitleFemale>
+  <RZ_Witch_TitleMale>Warlock of {0}</RZ_Witch_TitleMale>
+  <RZ_Witch_Suppress>Hold in the miasma</RZ_Witch_Suppress>
+  <RZ_Witch_SuppressDesc>Hold the miasma in so that nobody nearby breathes it.</RZ_Witch_SuppressDesc>
+
+</LanguageData>

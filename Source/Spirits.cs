@@ -53,7 +53,7 @@ namespace ReZeroAuthorities
         {
             if (kind == null) return null;
             Pawn s = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
-            s.Name = null;
+            s.Name = new NameSingle(s.kindDef.label, true);   // a numbered name, not none: other mods read it
             GenSpawn.Spawn(s, at, map, Rot4.South);
             Hediff_SpiritBody b = BodyOf(s) ?? (Hediff_SpiritBody)s.health.AddHediff(RZ_SpiritsDefOf.RZ_SpiritBody);
             b.element = e;
@@ -178,7 +178,7 @@ namespace ReZeroAuthorities
             if (p.abilities == null) return;
             Hediff_Gate g = ManaUtility.GateOf(p);
             bool on = RZMod.Settings.wildSpirits && g != null && !g.broken;
-            Set(p, RZ_SpiritsDefOf.RZ_SeekContract, on);
+            Set(p, RZ_SpiritsDefOf.RZ_SeekContract, on && g.SpiritUser);
             Set(p, RZ_SpiritsDefOf.RZ_ManifestSpirit, on && (g.fullSpirits.Count > 0 || (g.bloomed && g.spirits.Count > 0)));
         }
 

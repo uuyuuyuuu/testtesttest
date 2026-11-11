@@ -71,7 +71,12 @@ namespace ReZeroAuthorities
             if (!On || p?.story?.traits == null || p.DevelopmentalStage.Juvenile()) return;
             float royal = n == Nation.Lugunica ? role == "noble" ? 0.06f : role == "elite" ? 0.02f : 0f : 0f;
             float imperial = n == Nation.Vollachia ? role == "noble" ? 0.05f : role == "elite" ? 0.03f : 0f : 0f;
-            if (Rand.Chance(royal)) SideStories.Trait(p, RZ_BloodDefOf.RZ_T_RoyalBlood);
+            if (Rand.Chance(royal))
+            {
+                SideStories.Trait(p, RZ_BloodDefOf.RZ_T_RoyalBlood);
+                // The line's mark: golden hair, as every generation of the royal family has had.
+                if (Rand.Chance(0.8f)) SideStories.Hair(p, new Color(0.95f, 0.82f, 0.38f));
+            }
             else if (Rand.Chance(imperial)) { SideStories.Trait(p, RZ_BloodDefOf.RZ_T_ImperialBlood); Recount(); }
         }
 
@@ -83,6 +88,15 @@ namespace ReZeroAuthorities
             bool should = On && Imperial(p);
             if (should && h == null) { p.health.AddHediff(RZ_BloodDefOf.RZ_YangHeir); Recount(); }
             else if (!should && h != null) p.health.RemoveHediff(h);
+            // Farsale's blood: the Divine Dragon still answers it.
+            AbilityDef speak = RZ_ExDefOf.RZ_SpeakToDragon;
+            if (speak != null && p.abilities != null)
+            {
+                bool want = On && Royal(p) && p.IsColonist;
+                bool has = p.abilities.GetAbility(speak, true) != null;
+                if (want && !has) p.abilities.GainAbility(speak);
+                else if (!want && has) p.abilities.RemoveAbility(speak);
+            }
         }
 
         public static void OnKill(Pawn victim)

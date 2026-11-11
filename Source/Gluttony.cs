@@ -272,6 +272,7 @@ namespace ReZeroAuthorities
         public static bool Renamed(Pawn p)
         {
             if (p?.relations == null || !(p.Name is NameTriple n) || (GluttonyComponent.Instance?.revealedNames.Contains(p.thingIDNumber) ?? false)) return false;
+            if (Arc9.NewName(p)) return true;   // a change of names: a makeshift adoption that Od Lagna honours
             Pawn spouse = p.relations.DirectRelations.FirstOrDefault(r => r.def == PawnRelationDefOf.Spouse)?.otherPawn;
             if (!(spouse?.Name is NameTriple sn) || sn.Last != n.Last) return false;
             Pawn parent = p.GetFather() ?? p.GetMother();

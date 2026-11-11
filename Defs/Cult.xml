@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_Gospel</defName>
+    <label>Gospel</label>
+    <description>A black book, the kind every member of the Witch Cult carries. Its pages write themselves: instructions, deadlines, and now and then a line from one of the Sin Archbishops. This one is the colony's.\n\nWhoever carries it can open it (so can anyone who selects it where it lies).</description>
+    <graphicData><texPath>Things/ReZero/Items/Gospel</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases><MarketValue>0</MarketValue><Mass>0.6</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability><DeteriorationRate>0</DeteriorationRate></statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <tradeability>None</tradeability>
+    <comps><li><compClass>ReZeroAuthorities.CompGospel</compClass></li></comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RZ_GospelBearer</defName>
+    <label>carries the Gospel</label>
+    <description>Carries the colony's Gospel, and can open it.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_GospelBearer</hediffClass>
+    <defaultLabelColor>(150, 100, 180)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_SinArchbishopTitle</defName>
+    <label>Sin Archbishop</label>
+    <description>Holds a seat among the Witch Cult's Sin Archbishops. The cult's people follow them (a few come to the colony now and then), and the rest of the world wants them dead.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_SinArchbishop</hediffClass>
+    <defaultLabelColor>(160, 90, 200)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.2</SocialImpact><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_Witch</defName>
+    <label>Witch</label>
+    <description>Has become a Witch, as the Witches of Sin were: the Witch Factor wholly theirs at last (its Authority no longer costs them anything for being someone else's), paid for the way Echidna paid, with their capacity for love. Miasma leaks from them: anyone nearby who isn't hardened to it starts losing their mind, unless the Witch holds it in. The Witch Cult reveres them and leaves the colony alone. The rest of the world remembers what Witches did.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_Witch</hediffClass>
+    <defaultLabelColor>(180, 110, 230)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.6</painFactor><statOffsets><PsychicSensitivity>0.4</PsychicSensitivity><MentalBreakThreshold>-0.1</MentalBreakThreshold><SocialImpact>0.25</SocialImpact></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_GaveUpLove</defName>
+    <durationDays>60</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>gave up love</label><description>I gave it up to make this power mine. I can remember loving people. I can't remember how.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

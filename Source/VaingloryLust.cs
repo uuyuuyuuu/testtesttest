@@ -287,7 +287,7 @@ namespace ReZeroAuthorities
                     PawnKindDef kind = DemiBeasts.Random();
                     if (kind == null) break;
                     Pawn b = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, c.Faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
-                    b.Name = null;
+                    b.Name = new NameSingle(b.kindDef.label, true);   // a numbered name, not none: other mods read it
                     GenSpawn.Spawn(b, at, map);
                     var body = (Hediff_DemiBeast)(b.health.hediffSet.GetFirstHediffOfDef(RZ_VainLustDefOf.RZ_DemiBeastBody) ?? b.health.AddHediff(RZ_VainLustDefOf.RZ_DemiBeastBody));
                     body.caster = c;

@@ -411,6 +411,8 @@ namespace ReZeroAuthorities
         {
             Pawn v = target.Pawn, c = parent.pawn;
             if (v == null || v.Dead) return;
+            // A person becomes an orb anyone can pick up and carry off; an orb around a Witch Factor is unbreakable.
+            if (RZMod.Settings.olShamakOrbs && (v.RaceProps.Humanlike || Arc9.Bearer(v)) && Arc9.Seal(c, v) != null) return;
             if (WitchFactorUtility.FactorsOf(v).Any())
             {
                 Hediff h = HediffMaker.MakeHediff(RZ_MagicDefOf.RZ_OlShamakSeal, v);
