@@ -250,8 +250,7 @@ namespace ReZeroAuthorities
                 {
                     ChooseColonist(Colonists, p => p.MapHeld?.IsPlayerHome == true ? null : "RZ_Reg_NotHome", p => Bloodlines.Royal(p) ? "RZ_Reg_RoyalBloodNote".Translate().ToString() : null, p =>
                     {
-                        Thing ins = ThingMaker.MakeThing(RZ_LugDefOf.RZ_DragonInsignia);
-                        GenPlace.TryPlaceThing(ins, p.Position, p.Map, ThingPlaceMode.Near);
+                        Thing ins = Lugunica.GiveInsignia(p);
                         w.Begin(p, ins);
                         Find.WindowStack.Add(new Dialog_NodeTree(IncidentWorker_DragonInsignia.KnightNode(p, p.Map), true, false, "RZ_ChooseKnightTitle".Translate()));
                     });

@@ -309,7 +309,7 @@ namespace ReZeroAuthorities
                     break;
                 case Nation.Lugunica:
                     Stock("RZ_Grimoire_Water", new IntRange(0, 1));
-                    Stock("RZ_NightBanisher", new IntRange(0, 2));
+                    Stock("RZ_NightBanishingStone", new IntRange(0, 2));
                     Stock("RZ_AncestralBone", new IntRange(0, 1));
                     Stock("RZ_MagicStone", new IntRange(5, 12));
                     break;

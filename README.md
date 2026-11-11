@@ -44,6 +44,9 @@ Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can a
   - **Hire the Iron Fang**: three mercenaries (mostly beast-folk) for 30 days at 1200 silver. They go home when the contract ends.
   - **Daisukiyaki** (a fine meal, cooked at a stove) and **sais**; Kararagi traders carry both.
 - Settings toggle each part separately. Dev tools can start each selection, force its events, and grant the bloodlines.
+- **Fixes**:
+  - v1.01's night-banishing stone shared its internal name with the older Night Banisher ammunition, so only one of them existed. They're separate items again.
+  - The Dragon Insignia and the candidate status were each defined twice (v0.86 and v1.01), and the older insignia code stripped the Royal Selection candidate's status within seconds. Each is now one definition. The candidate keeps their status, and gets the insignia in their inventory instead of on the ground.
 
 ## v1.01: Valga, the Dragon Kingdom, Kugelschreiber, Pooka and Tiga
 

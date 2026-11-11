@@ -25,7 +25,7 @@ namespace ReZeroAuthorities
     {
         public static HediffDef RZ_DragonMaiden, RZ_CandidateKnight, RZ_KnightsVow, RZ_Monarch, RZ_ColorTitle, RZ_DragonTouched, RZ_RoyalGuard, RZ_KnightRank,
             RZ_AncestralGiant, RZ_GiantAche, RZ_ReplacementDoll;
-        public static ThingDef RZ_DragonInsignia, RZ_NightBanisher, RZ_AncestralBone, RZ_SixTonguesLetter;
+        public static ThingDef RZ_DragonInsignia, RZ_NightBanishingStone, RZ_AncestralBone, RZ_SixTonguesLetter;
         public static GameConditionDef RZ_NightBanished;
         public static TraitDef RZ_T_ProtectionSlayer;
         static RZ_LugDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_LugDefOf));
@@ -52,6 +52,14 @@ namespace ReZeroAuthorities
         public static Thing Silver(int n) { Thing t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = n; return t; }
 
         public static Map HomeOf(Pawn p) => p?.MapHeld ?? Find.AnyPlayerHomeMap;
+
+        /// <summary>The insignia goes into the candidate's own keeping (on the ground beside them only if they can't carry it).</summary>
+        public static Thing GiveInsignia(Pawn p)
+        {
+            Thing ins = ThingMaker.MakeThing(RZ_LugDefOf.RZ_DragonInsignia);
+            if (p.inventory?.innerContainer.TryAdd(ins) != true && p.MapHeld != null) GenPlace.TryPlaceThing(ins, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
+            return ins;
+        }
 
         // ───── Hooks ─────
 
@@ -430,7 +438,7 @@ namespace ReZeroAuthorities
             get
             {
                 RoyalSelectionWorld w = RoyalSelectionWorld.I;
-                if (w == null || !w.Active) return null;
+                if (w == null || !w.Active || w.candidate != pawn) return null;
                 return "RZ_MaidenBrackets".Translate(w.Support.ToStringPercent(), (w.ceremony - Find.TickManager.TicksGame).ToStringTicksToPeriod());
             }
         }
@@ -481,8 +489,7 @@ namespace ReZeroAuthorities
             {
                 action = () =>
                 {
-                    Thing ins = ThingMaker.MakeThing(RZ_LugDefOf.RZ_DragonInsignia);
-                    GenPlace.TryPlaceThing(ins, chosen.Position, map, ThingPlaceMode.Near);
+                    Thing ins = Lugunica.GiveInsignia(chosen);
                     w.Begin(chosen, ins);
                     Find.WindowStack.Add(new Dialog_NodeTree(KnightNode(chosen, map), true, false, "RZ_ChooseKnightTitle".Translate()));
                 },

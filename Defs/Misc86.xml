@@ -2,27 +2,6 @@
 <Defs>
 
   <!-- ═══════════════ The Dragon Insignia ═══════════════ -->
-  <ThingDef ParentName="ResourceBase">
-    <defName>RZ_DragonInsignia</defName>
-    <label>Dragon Insignia</label>
-    <description>A golden badge in the shape of a dragon's spread wings, set with a great clear jewel: one of the five insignia of Lugunica's Royal Selection. The jewel lights up only in the hand of someone fit to be a Dragon Maiden, the Kingdom's next ruler. In anyone else's, it's just a very expensive piece of gold.\n\nCarried by someone it chooses, it makes them a candidate: people listen to them, and if a Blight Dragon ever comes, they can call on the Divine Dragon's ancient covenant.</description>
-    <graphicData><texPath>Things/ReZero/Items/DragonInsignia</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
-    <stackLimit>1</stackLimit>
-    <statBases><MarketValue>3000</MarketValue><Mass>0.2</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
-    <thingCategories><li>ItemsMisc</li></thingCategories>
-    <tradeTags><li>ExoticMisc</li></tradeTags>
-  </ThingDef>
-
-  <HediffDef>
-    <defName>RZ_DragonMaiden</defName>
-    <label>Royal Selection candidate</label>
-    <description>The Dragon Insignia's jewel shines in their hand: one of the people fit to be the next ruler of the Dragon Kingdom. They carry themselves differently for it, and people notice. If a Blight Dragon comes, they can call on the covenant.</description>
-    <hediffClass>HediffWithComps</hediffClass>
-    <defaultLabelColor>(1, 0.88, 0.5)</defaultLabelColor>
-    <isBad>false</isBad>
-    <stages><li><statOffsets><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.1</NegotiationAbility><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets></li></stages>
-  </HediffDef>
-
   <HediffDef>
     <defName>RZ_InsigniaThief</defName>
     <label>after the Insignia</label>

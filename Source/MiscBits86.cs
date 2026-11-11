@@ -36,6 +36,7 @@ namespace ReZeroAuthorities
         public static bool Worthy(Pawn p)
         {
             if (p?.story == null || !p.RaceProps.Humanlike) return false;
+            if (Bloodlines.Royal(p) || RoyalSelectionWorld.I?.candidate == p) return true;   // the jewel knows the royal line, and a recognised candidate
             if (HalfElf.Is(p) && HalfElf.SilverHaired(p)) return true;
             foreach (TraitDef t in new[] { RZ_PersonaDefOf.RZ_P_SlumSurvivor, RZ_PersonaDefOf.RZ_P_Upright, RZ_PersonaDefOf.RZ_P_MerchantsGreed, RZ_PersonaDefOf.RZ_P_SunProud })
                 if (Personalities.Has(p, t)) return true;
@@ -49,7 +50,9 @@ namespace ReZeroAuthorities
         public static void Sync(Pawn p)
         {
             if (RZ_BitsDefOf.RZ_DragonMaiden == null) return;
-            bool carry = Carries(p), worthy = carry && Worthy(p);
+            // The colony's Royal Selection candidate stays a candidate while the insignia exists, wherever it is.
+            RoyalSelectionWorld rs = RoyalSelectionWorld.I;
+            bool carry = Carries(p), worthy = carry && Worthy(p) || rs != null && rs.Active && rs.candidate == p;
             Hediff h = p.health.hediffSet.GetFirstHediffOfDef(RZ_BitsDefOf.RZ_DragonMaiden);
             if (worthy && h == null)
             {

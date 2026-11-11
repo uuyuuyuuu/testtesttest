@@ -160,17 +160,6 @@
     <everCurableByItem>false</everCurableByItem>
   </HediffDef>
 
-  <HediffDef>
-    <defName>RZ_HolyKing</defName>
-    <label>Holy King of Gusteko</label>
-    <description>Chosen by Odglass, the Sacred Beast, as the Holy King of Gusteko. She doesn't care about race, blood or birth, only the spirits. The Church rules in the Holy King's name and sends a tithe of magic stones; spirits gather around them, and the cold doesn't touch them.</description>
-    <hediffClass>HediffWithComps</hediffClass>
-    <defaultLabelColor>(205, 225, 245)</defaultLabelColor>
-    <isBad>false</isBad>
-    <everCurableByItem>false</everCurableByItem>
-    <stages><li><statOffsets><ComfyTemperatureMin>-25</ComfyTemperatureMin><SocialImpact>0.2</SocialImpact><PsychicSensitivity>0.2</PsychicSensitivity></statOffsets></li></stages>
-  </HediffDef>
-
   <!-- ================= Kararagi ================= -->
 
   <HediffDef>
@@ -227,21 +216,5 @@
     <skillRequirements><Cooking>6</Cooking></skillRequirements>
   </RecipeDef>
 
-  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
-    <defName>RZ_Sai</defName>
-    <label>sai</label>
-    <description>A pronged short truncheon, common in Kararagi. Light and quick; the prongs catch blades as well as they stab.</description>
-    <graphicData><texPath>Things/ReZero/Weapons/Sai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.85</drawSize></graphicData>
-    <techLevel>Medieval</techLevel>
-    <statBases><Mass>0.7</Mass><WorkToMake>7000</WorkToMake></statBases>
-    <equippedStatOffsets><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
-    <tools>
-      <li><label>prong</label><capacities><li>Stab</li></capacities><power>13</power><cooldownTime>1.2</cooldownTime><armorPenetration>0.2</armorPenetration></li>
-      <li><label>pommel</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.4</cooldownTime></li>
-    </tools>
-    <stuffCategories><li>Metallic</li></stuffCategories>
-    <costStuffCount>35</costStuffCount>
-    <recipeMaker><researchPrerequisite>Smithing</researchPrerequisite><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
-  </ThingDef>
 
 </Defs>

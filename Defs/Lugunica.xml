@@ -6,12 +6,12 @@
   <HediffDef>
     <defName>RZ_DragonMaiden</defName>
     <label>Royal Selection candidate</label>
-    <description>A Dragon Insignia shone in their hand: they are a candidate to become the next monarch of Lugunica and renew the covenant with the Divine Dragon. The number in brackets is the Kingdom's support for them, and how long until the Dragon Ceremony.\n\nSupport comes from the Kingdom's goodwill, your renown, the Sin Archbishops and great witchbeasts you've brought down, and deeds the Kingdom hears about. They mustn't lose their insignia, and they mustn't die.</description>
+    <description>The Dragon Insignia's jewel shines in their hand: one of the people fit to be the next ruler of the Dragon Kingdom and renew the covenant with the Divine Dragon. They carry themselves differently for it, and people notice. If a Blight Dragon comes, they can call on the covenant.\n\nIf they're the colony's Royal Selection candidate, the brackets show the Kingdom's support for them and how long until the Dragon Ceremony. Support comes from the Kingdom's goodwill, your renown, the Sin Archbishops and great witchbeasts you've brought down, deeds the Kingdom hears about, and royal blood. They mustn't lose their insignia, and they mustn't die.</description>
     <hediffClass>ReZeroAuthorities.Hediff_DragonMaiden</hediffClass>
     <defaultLabelColor>(230, 190, 90)</defaultLabelColor>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
-    <stages><li><statOffsets><SocialImpact>0.1</SocialImpact><NegotiationAbility>0.05</NegotiationAbility></statOffsets></li></stages>
+    <stages><li><statOffsets><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.1</NegotiationAbility><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets></li></stages>
   </HediffDef>
 
   <HediffDef>
@@ -101,12 +101,12 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RZ_DragonInsignia</defName>
     <label>Dragon Insignia</label>
-    <description>A Royal Selection insignia: a dragon-shaped badge holding a Dragon Jewel, which shines red in the hand of someone the Dragon History Stone would accept as monarch. Its candidate must keep it safe: if it's destroyed, so is the candidacy.</description>
+    <description>A golden badge in the shape of a dragon's spread wings, set with a Dragon Jewel: one of the insignia of Lugunica's Royal Selection. The jewel lights up only in the hand of someone fit to be a Dragon Maiden, the Kingdom's next ruler; in anyone else's, it's just a very expensive piece of gold.\n\nCarried by someone it chooses, it makes them a candidate: people listen to them, and if a Blight Dragon ever comes, they can call on the Divine Dragon's ancient covenant. A Royal Selection candidate must keep theirs safe: if it's destroyed, so is the candidacy.</description>
     <graphicData><texPath>Things/ReZero/Items/DragonInsignia</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
     <stackLimit>1</stackLimit>
-    <statBases><MarketValue>2500</MarketValue><Mass>0.2</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
+    <statBases><MarketValue>3000</MarketValue><Mass>0.2</Mass><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability></statBases>
     <thingCategories><li>ItemsMisc</li></thingCategories>
-    <tradeability>None</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
   </ThingDef>
 
   <IncidentDef>
@@ -235,7 +235,7 @@
   </HediffDef>
 
   <ThingDef ParentName="ResourceBase">
-    <defName>RZ_NightBanisher</defName>
+    <defName>RZ_NightBanishingStone</defName>
     <label>night-banishing stone</label>
     <description>A magic stone of the kind the Kingdom's Night Banishers are built around. Crushed, it overwrites the look of the battlefield: for six hours, the night over this place is day. Valga used one to fight Al.</description>
     <graphicData><texPath>Things/ReZero/Items/NightBanisher</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.7</drawSize></graphicData>
