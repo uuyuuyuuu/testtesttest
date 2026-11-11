@@ -349,12 +349,13 @@ A horn can be cut off. Then the power is locked away behind "shackles", the urge
   <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
     <defName>RZ_Morningstar</defName>
     <label>morningstar</label>
-    <description>A huge spiked iron ball on a long chain, the kind Rem swings around with ease. Only someone with an oni's strength handles it lightly: anyone else is slowed by its weight. The chain helps turn aside blows.</description>
-    <graphicData><texPath>Things/ReZero/Weapons/Morningstar</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
+    <description>A huge spiked iron ball on a long chain, the kind Rem swings around with ease: tearing limbs off, or smashing heads to paste. Only someone with an oni's strength (or a giant's, or a dragonkin's, or a master's) handles it lightly; anyone else is slowed by its weight. The chain helps turn aside blows.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Morningstar</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.5</drawSize></graphicData>
     <techLevel>Medieval</techLevel>
     <costList><Steel>120</Steel></costList>
     <statBases><WorkToMake>16000</WorkToMake><Mass>12</Mass><MaxHitPoints>260</MaxHitPoints></statBases>
-    <equippedStatOffsets><MoveSpeed>-0.4</MoveSpeed><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
+    <equippedStatOffsets><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
+    <modExtensions><li Class="ReZeroAuthorities.RZ_WeaponTraits"><heavyMoveSpeed>-0.4</heavyMoveSpeed></li></modExtensions>
     <recipeMaker><skillRequirements><Crafting>6</Crafting></skillRequirements></recipeMaker>
     <tools>
       <li><label>spiked ball</label><capacities><li>Blunt</li></capacities><power>32</power><cooldownTime>3.1</cooldownTime><armorPenetration>0.45</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>16</amount></li></extraMeleeDamages></li>

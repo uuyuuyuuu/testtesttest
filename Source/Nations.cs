@@ -318,6 +318,8 @@ namespace ReZeroAuthorities
                 case Nation.Vollachia:
                     Stock("RZ_Grimoire_Earth", new IntRange(0, 1));
                     Stock("RZ_BlueDragonSword", new IntRange(0, 1));
+                    Stock("RZ_Liuyedao", new IntRange(1, 3));
+                    Stock("RZ_LamiaFan", new IntRange(0, 1));
                     Stock("RZ_DragonBoneFlute", new IntRange(0, 1));
                     Stock("RZ_LionKnightMace", new IntRange(0, 1));
                     Stock("RZ_PruningShears", new IntRange(0, 2));

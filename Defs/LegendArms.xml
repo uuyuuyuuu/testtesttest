@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Al's liuyedao: a plain willow-leaf saber that chips with every blow, faster in hands too strong for it. -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Liuyedao</defName>
+    <label>liuyedao</label>
+    <description>A willow-leaf saber with a red cloth knotted at the pommel, the plain blade Al carried before anything finer. It's light and quick, and it isn't made for anyone truly strong: every blow chips it, three times as fast in a master swordsman's hands (Cecilus Segmunt broke one in a single exchange with Arakiya), and when it's spent it crumbles. Al could always make himself another out of the ground with earth magic.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Liuyedao</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.15</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <costList><Steel>45</Steel></costList>
+    <statBases><WorkToMake>9000</WorkToMake><Mass>1.3</Mass><MaxHitPoints>90</MaxHitPoints></statBases>
+    <recipeMaker><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+    <weaponTags><li>RZ_Liuyedao</li><li>MedievalMeleeBasic</li></weaponTags>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>18</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.28</armorPenetration></li>
+      <li><label>point</label><capacities><li>Stab</li></capacities><power>14</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.22</armorPenetration></li>
+    </tools>
+    <modExtensions><li Class="ReZeroAuthorities.RZ_WeaponTraits"><wearPerHit>1</wearPerHit></li></modExtensions>
+  </ThingDef>
+
+  <!-- Priscilla's fan, taken from Lamia: a fan in any hand, a blade in a hand with the imperial blood. -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_LamiaFan</defName>
+    <label>Lamia's fan</label>
+    <description>A crimson folding fan with gilt ribs and a trim of black feathers. Priscilla Barielle took it from her sister Lamia Godwin in the Rite of Selection, and in her hands it severed flesh as easily as a sword. In anyone else's, it's a fan with a sharp edge, and a fine thing to hold court behind. In a hand with Vollachian imperial (or Lugunican royal) blood, every cut goes much deeper.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/LamiaFan</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.9</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.4</Mass><MaxHitPoints>140</MaxHitPoints><MarketValue>1800</MarketValue><Beauty>6</Beauty></statBases>
+    <equippedStatOffsets><SocialImpact>0.1</SocialImpact><MeleeDodgeChance>3</MeleeDodgeChance></equippedStatOffsets>
+    <recipeMaker IsNull="True" />
+    <smeltable>false</smeltable>
+    <tradeability>Sellable</tradeability>
+    <tradeTags><li>ExoticMisc</li></tradeTags>
+    <weaponTags><li>RZ_LamiaFan</li></weaponTags>
+    <tools>
+      <li><label>edge</label><capacities><li>Cut</li></capacities><power>13</power><cooldownTime>1.25</cooldownTime><armorPenetration>0.25</armorPenetration></li>
+      <li><label>ribs</label><capacities><li>Blunt</li></capacities><power>6</power><cooldownTime>1.1</cooldownTime></li>
+    </tools>
+    <modExtensions><li Class="ReZeroAuthorities.RZ_WeaponTraits"><bloodBonus>12</bloodBonus></li></modExtensions>
+  </ThingDef>
+
+  <!-- Old Man Rom's club: a giant swings it with one hand; it goes through wood like it isn't there. -->
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt_Quality">
+    <defName>RZ_RomClub</defName>
+    <label>spiked club</label>
+    <description>A great club of dense wood studded with iron spikes, banded in red, its grip bound in cloth. Old Man Rom swung one around one-handed at the Loot House, and it crushed wood like kindling. Anyone who isn't a giant (or an oni, or something just as strong) is slowed by its weight. It breaks down doors and walls, and anything wooden most of all.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/RomClub</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <costList><WoodLog>80</WoodLog><Steel>20</Steel></costList>
+    <statBases><WorkToMake>7000</WorkToMake><Mass>6</Mass><MaxHitPoints>200</MaxHitPoints></statBases>
+    <recipeMaker><skillRequirements><Crafting>3</Crafting></skillRequirements></recipeMaker>
+    <weaponTags><li>RZ_RomClub</li><li>MedievalMeleeBasic</li></weaponTags>
+    <tools>
+      <li><label>spiked head</label><capacities><li>Blunt</li></capacities><power>23</power><cooldownTime>2.5</cooldownTime><armorPenetration>0.3</armorPenetration></li>
+      <li><label>handle</label><capacities><li>Poke</li></capacities><power>9</power><cooldownTime>1.8</cooldownTime></li>
+    </tools>
+    <modExtensions><li Class="ReZeroAuthorities.RZ_WeaponTraits"><heavyMoveSpeed>-0.2</heavyMoveSpeed><buildingFactor>1.8</buildingFactor><woodFactor>3</woodFactor></li></modExtensions>
+  </ThingDef>
+
+  <!-- Al's earth magic, forging a blade out of the ground -->
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EarthLiuyedao</defName>
+    <label>Earthen Liuyedao</label>
+    <description>Draw iron out of the ground and press it into a liuyedao: into your empty hand, or at your feet. It's an ordinary blade, which is exactly why it's worth knowing how to make: a mage who fights with a sword never has to go without one. (Earth magic, El rank)</description>
+    <iconPath>ReZero/Spells/EarthLiuyedao</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <displayOrder>119</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>0.4</mana><xp>14</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_ConjureWeapon"><thing>RZ_Liuyedao</thing></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>1</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>1</minAptitude></li>
+    </modExtensions>
+  </AbilityDef>
+
+</Defs>

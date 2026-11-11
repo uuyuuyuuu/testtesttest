@@ -41,6 +41,11 @@
   <RZ_CloudFunnelGathers>{0} is gathering a thundercloud funnel. Break its concentration (hurt it badly, stun it, or bring it down) before the storm comes down.</RZ_CloudFunnelGathers>
   <RZ_CloudFunnelBroken>{0} loses its hold on the thundercloud, and the funnel scatters.</RZ_CloudFunnelBroken>
 
+  <!-- Weapons -->
+  <RZ_HeavyWeapon>Weight of {0}</RZ_HeavyWeapon>
+  <RZ_HeavyWeaponStrong>Strong enough that {0} weighs nothing</RZ_HeavyWeaponStrong>
+  <RZ_WeaponCrumbles>{PAWN_nameDef}'s {1} has taken all it can, and crumbles.</RZ_WeaponCrumbles>
+
   <!-- Gate organs -->
   <RZ_GateOrganInspect>Aptitude: {0}. Elements: {1}.</RZ_GateOrganInspect>
   <RZ_GateOrganQuirks>Quirks: {0}</RZ_GateOrganQuirks>

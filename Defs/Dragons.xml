@@ -475,9 +475,9 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>RZ_FlyingWingedBlade</defName>
     <label>Flying Winged Blade</label>
-    <description>A huge folded blade shaped like a pair of wings, thrown like a boomerang: it wheels out, cuts, and comes back to the hand. Heavy enough that even Emilia couldn't throw it properly; anyone without a dragonkin's strength fumbles most throws. Up close, it's a great cleaver.</description>
+    <description>A huge blade folded shut like a pair of wings. Thrown, it opens and wheels out like a boomerang: it wheels out, cuts, and comes back to the hand. Heavy enough that even Emilia couldn't throw it properly; anyone without a dragonkin's strength fumbles most throws. Up close, it's a great cleaver.</description>
     <techLevel>Medieval</techLevel>
-    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.1</drawSize></graphicData>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.2</drawSize></graphicData>
     <soundInteract>Stone_Drop</soundInteract>
     <thingCategories><li>WeaponsRanged</li></thingCategories>
     <weaponTags><li>RZ_WingedBlade</li></weaponTags>
@@ -526,7 +526,7 @@
     <defName>RZ_Proj_WingedBlade</defName>
     <label>flying winged blade</label>
     <thingClass>ReZeroAuthorities.Projectile_WingedBlade</thingClass>
-    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade_Open</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
     <projectile><damageDef>Cut</damageDef><damageAmountBase>32</damageAmountBase><armorPenetrationBase>0.45</armorPenetrationBase><speed>30</speed><stoppingPower>2</stoppingPower><spinRate>40</spinRate></projectile>
   </ThingDef>
 
@@ -534,7 +534,7 @@
     <defName>RZ_Proj_WingedBladeReturn</defName>
     <label>returning winged blade</label>
     <thingClass>ReZeroAuthorities.Projectile_WingedReturn</thingClass>
-    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.3</drawSize></graphicData>
+    <graphicData><texPath>Things/ReZero/Weapons/FlyingWingedBlade_Open</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.4</drawSize></graphicData>
     <projectile><damageDef>Cut</damageDef><damageAmountBase>0</damageAmountBase><speed>34</speed><spinRate>40</spinRate></projectile>
   </ThingDef>
 

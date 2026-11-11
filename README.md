@@ -8,6 +8,27 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.06: Legendary arms, and new race emblems
+
+- **New sprites** for the Flying Winged Blade and Rem's Morningstar. The Winged Blade is folded shut when carried and spreads its wings when thrown.
+- **New weapons**, each with a reason to exist:
+  - **Liuyedao**: Al's plain willow-leaf saber. Light, quick and cheap, but it chips with every blow (three times as fast in a master swordsman's hands, as when Cecilus broke one) and crumbles when it's spent. Craftable, and stocked in Vollachia.
+  - **Earthen Liuyedao**: a new El-rank earth spell. Forge a liuyedao out of the ground, into your empty hand or at your feet, the way Al does. A mage who fights with a sword never has to go without one.
+  - **Lamia's fan**: Priscilla's fan, taken from her sister. A sharp-edged fan in anyone's hand, but in a hand with Vollachian imperial or Lugunican royal blood, every cut goes much deeper. It also lends its holder some presence. Rarely found with Vollachian traders.
+  - **Spiked club**: Old Man Rom's. A giant swings it one-handed. It wrecks doors and walls, and anything wooden three times over. Craftable.
+- **Heavy weapons work as described**:
+  - The Morningstar and the spiked club slow whoever isn't strong enough for them. Oni, giants, dragonkin and master fighters (Melee 16+) carry them as if they weighed nothing.
+  - Before, the Morningstar slowed everyone, oni included.
+- **Race and demi-human icons redrawn** (the round face with a coloured cap): each race is now an emblem of what defines it, shaded properly.
+  - An oni's ringed horn.
+  - An elf's ear with a leaf earring.
+  - A dwarf's anvil and hammer.
+  - A giant's fist, with a person beside it for scale.
+  - A dragonkin's slit eye among scales.
+  - The cyclops's single eye, the Evil Eye's violet stare, the Glow People's radiant crystal, the Weaponkin's blade-arm.
+  - The beastfolk's paw, the leopard's rosettes, tiger claws, the wolf, the bat, the lizard, the snake, the mole's digging claw, the centaur's horseshoe and spear.
+  - The oni horn abilities (Manifest, Lend, Shackles) and Beastify to match.
+
 ## v1.05: Sound and spectacle
 
 Taking lessons from how the best-looking RimWorld mods build their moves: every effect plays in beats, each beat has a sound, and each element looks and sounds like itself.
