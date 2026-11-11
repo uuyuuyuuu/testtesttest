@@ -628,6 +628,8 @@
   <RZ_SentFlying>{PAWN_labelShort} was sent flying, free of every rule of the world, and went straight off the edge of it.</RZ_SentFlying>
   <RZ_BreathTrapSprung>{PAWN_labelShort} walked into a breath whose time had stopped.</RZ_BreathTrapSprung>
   <RZ_Set_FxLevel>Visual effects</RZ_Set_FxLevel>
+  <RZ_Set_Sfx>Sound effects</RZ_Set_Sfx>
+  <RZ_Set_SfxDesc>The mod's own sounds: a spell's charge as the caster winds up, its release, and its impact on the frame the burst appears. Also roars, heartbeats, chimes and the like at moments in the story. They follow the game's sound volume.</RZ_Set_SfxDesc>
   <RZ_Fx_2>Full</RZ_Fx_2>
   <RZ_Fx_1>Lighter (no smoke or drifting motes)</RZ_Fx_1>
   <RZ_Fx_0>Off (simple flecks)</RZ_Fx_0>

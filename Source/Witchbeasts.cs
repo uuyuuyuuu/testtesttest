@@ -557,6 +557,8 @@ namespace ReZeroAuthorities
                 spawned.Add(p);
             }
             CompGreatRabbit.RabbitLetterSent.Remove(map.uniqueID);
+            RZSfx.Play("Miasma", map, entry.ToVector3Shifted());
+            RZSfx.Play("Roar", map, entry.ToVector3Shifted(), 0.5f, 0.8f);
             SendStandardLetter(parms, new LookTargets(spawned));
             return true;
         }

@@ -996,6 +996,7 @@ namespace ReZeroAuthorities
             if (d == null) return false;
             IntVec3 at = CellFinder.RandomClosewalkCellNear(edge, map, 8);
             Dragons.Arrive(d, map, at);
+            RZSfx.Play("Roar", map, at.ToVector3Shifted(), 0.4f);
             CompDragon comp = d.TryGetComp<CompDragon>();
             bool orphan = DragonWorld.Of?.orphaned.Contains(race) == true;
             if (Hostile)

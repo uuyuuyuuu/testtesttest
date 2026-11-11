@@ -318,6 +318,8 @@ namespace ReZeroAuthorities
             Hediff_Gate g = ManaUtility.GateOf(mage);
             float chance = Mathf.Clamp(0.15f + 0.12f * g.aptitude + 0.02f * mage.skills.GetSkill(SkillDefOf.Intellectual).Level, 0.1f, 0.9f);
             bool won = Rand.Chance(chance);
+            RZSfx.Play("Clash", map, mage.DrawPos);
+            RZSfx.Play("HitLight", map, mage.DrawPos, 0.35f, 0.7f);
             var node = new DiaNode((won ? "RZ_EzzoWon" : "RZ_EzzoLost").Translate(mage.Named("PAWN")));
             if (won)
             {
@@ -421,6 +423,7 @@ namespace ReZeroAuthorities
                 ashAt = Find.TickManager.TicksGame + 1800;
                 pawn.SetFaction(Faction.OfPlayer);
                 pawn.mindState?.mentalStateHandler?.Reset();
+                RZSfx.Play("Heartbeat", pawn.Map, pawn.DrawPos);
                 Find.LetterStack.ReceiveLetter("RZ_LibreReturnsLabel".Translate(), "RZ_LibreReturns".Translate(), LetterDefOf.NeutralEvent, pawn);
             }
             if (returned && Find.TickManager.TicksGame >= ashAt)
@@ -430,6 +433,7 @@ namespace ReZeroAuthorities
                 ThingWithComps blade = pawn.equipment?.Primary;
                 if (blade != null) { pawn.equipment.Remove(blade); GenPlace.TryPlaceThing(blade, at, map, ThingPlaceMode.Near); }
                 FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Ash, 4);
+                RZSfx.Play("Curse", map, pawn.DrawPos);
                 Messages.Message("RZ_LibreAsh".Translate(), new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent, false);
                 pawn.Destroy(DestroyMode.Vanish);
             }

@@ -23,6 +23,7 @@ namespace ReZeroAuthorities
         public static bool Spares(Pawn victim, DamageInfo dinfo)
         {
             if (!Bloodlines.On || !(dinfo.Instigator is Pawn att) || !Bloodlines.Royal(victim) || !IsVolcanica(att)) return false;
+            if (victim.Spawned) RZSfx.Play("Shield", victim.Map, victim.DrawPos, 0f, 0.6f);
             if (victim.Spawned && Rand.Chance(0.25f)) MoteMaker.ThrowText(victim.DrawPos, victim.Map, "RZ_Farsale".Translate(), new Color(0.65f, 0.88f, 1f), 3f);
             return true;
         }
@@ -143,7 +144,8 @@ namespace ReZeroAuthorities
             s.health.AddHediff(h);
             IntVec3 at = CellFinder.StandableCellNear(contractor.PositionHeld, map, 2f);
             GenSpawn.Spawn(s, at.IsValid ? at : contractor.PositionHeld, map);
-            if (FxManager.On) FxManager.Add(map, new FxBurst { at = s.DrawPos, col = Hair(e), radius = 1.6f, sparks = 22 });
+            RZSfx.Play("Spirit", map, s.DrawPos);
+            if (FxManager.On) FxManager.Add(map, new FxBurst { at = s.DrawPos, col = Hair(e), radius = 1.6f, sparks = 22, silent = true });
             Find.LetterStack.ReceiveLetter("RZ_PrincessLabel".Translate(), "RZ_Princess".Translate(contractor.Named("PAWN"), s.Name.ToStringFull, ManaUtility.Label(e)), LetterDefOf.PositiveEvent, s);
             return s;
         }

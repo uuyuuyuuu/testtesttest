@@ -92,6 +92,7 @@ namespace ReZeroAuthorities
             organ.TryGetComp<CompGateOrgan>()?.CopyFrom(g, pawn);
             GateOrgans.Strip(pawn, g);
             pawn.health.AddHediff(RZ_OrganDefOf.RZ_GateExtracted);
+            if (pawn.Spawned) RZSfx.Play("Flesh", pawn.Map, pawn.DrawPos);
             if (pawn.MapHeld != null) GenPlace.TryPlaceThing(organ, pawn.PositionHeld, pawn.MapHeld, ThingPlaceMode.Near);
             if (billDoer != null)
             {
@@ -130,6 +131,7 @@ namespace ReZeroAuthorities
                 Messages.Message("RZ_GateRejected".Translate(pawn.Named("PAWN")), pawn, MessageTypeDefOf.NegativeEvent, false);
             }
             pawn.health.AddHediff(g);
+            if (pawn.Spawned) RZSfx.Play("Heal", pawn.Map, pawn.DrawPos);
             if (billDoer != null) TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
             if (PawnUtility.ShouldSendNotificationAbout(pawn))
                 Messages.Message("RZ_GateInstalled".Translate(pawn.Named("PAWN")), pawn, MessageTypeDefOf.PositiveEvent, false);

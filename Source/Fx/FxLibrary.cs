@@ -63,31 +63,169 @@ namespace ReZeroAuthorities
         public Color col = Color.white;
         public Color smoke = new Color(0.2f, 0.18f, 0.18f, 0.5f);
         public int sparks = 10;
+        private int kind = -1;   // what the burst is made of, read from its colour once
 
-        public FxBurst() { life = 0.6f; }
+        public FxBurst() { life = 0.9f; }
 
+        // A burst in three beats: a hot flash in the first instant, the blast (shockwave, streaks, the element's own
+        // debris), then what's left hanging in the air. Each element leaves something different behind: fire throws
+        // embers upward, earth throws stone and cracks the ground, ice shatters, water splashes, darkness bleeds smoke,
+        // light glitters, wind leaves nothing at all.
         public override void Draw(FxDraw d, float age)
         {
+            if (kind < 0) kind = Kind(col);
             Vector3 c = at.Pos(map);
-            float t = age / life, o = FxMath.OutCubic(t);
-            d.Sprite(FxMats.Glow, FxMath.A(Color.Lerp(col, Color.white, 0.5f), (1f - t) * (1f - t)), c, radius * 1.6f, 0f, 0.003f);
-            d.Sprite(FxMats.Glow, FxMath.A(col, (1f - t) * 0.6f), c, radius * 3f, 0f, d.Ground);
-            d.Sprite(FxMats.Ring, FxMath.A(col, (1f - t) * 0.85f), c, radius * (0.4f + 2.4f * o), 0f, 0.002f);
+            float t = age / life, o = FxMath.OutCubic(Mathf.Min(1f, age / 0.45f)), fade = 1f - t;
+            Color hot = Color.Lerp(col, Color.white, 0.6f);
+            float spin = FxMath.Range(seed, 1, 0f, 360f);
+            // 1. the flash: sharp and very short
+            float fl = 1f - Mathf.Clamp01(age / 0.14f);
+            if (fl > 0f)
+            {
+                d.Sprite(FxMats.Flash, FxMath.A(hot, fl), c, radius * (1.6f + 1.4f * (1f - fl)), spin, 0.004f);
+                d.Sprite(FxMats.Glow, FxMath.A(Color.white, fl * 0.8f), c, radius * 1.3f, 0f, 0.0045f);
+            }
+            // 2. the blast
+            d.Sprite(FxMats.Glow, FxMath.A(hot, fade * fade * 0.9f), c, radius * 1.5f, 0f, 0.003f);
+            d.Sprite(FxMats.Glow, FxMath.A(col, fade * 0.5f), c, radius * 3.2f, 0f, d.Ground);
+            float sw = FxMath.OutCubic(Mathf.Min(1f, age / 0.35f));
+            d.Sprite(FxMats.Shock, FxMath.A(col, (1f - sw) * 0.9f), c, radius * (0.5f + 3f * sw), spin, 0.002f);
             for (int k = 0; k < sparks; k++)
             {
                 float ang = FxMath.Range(seed, k, 0f, 360f);
-                float dist = radius * FxMath.Range(seed, k + 40, 0.6f, 1.6f) * o;
-                float len = radius * 0.6f * (1f - t) + 0.05f;
+                float dist = radius * FxMath.Range(seed, k + 40, 0.6f, 1.7f) * o;
+                float len = radius * 0.7f * (1f - t) + 0.05f;
                 Vector3 dir = FxMath.Dir(ang);
-                d.Quad(FxMats.Streak, FxMath.A(Color.Lerp(col, Color.white, 0.4f), 1f - t), c + dir * dist, 0.07f * radius + 0.03f, len, ang, 0.003f);
+                d.Quad(FxMats.Streak, FxMath.A(hot, 1f - t * 1.3f), c + dir * dist, 0.07f * radius + 0.03f, len, ang, 0.003f);
             }
             if (d.Light) return;
-            for (int k = 0; k < 6; k++)
+            switch (kind)
             {
-                float ang = FxMath.Range(seed, k + 90, 0f, 360f);
-                d.Sprite(FxMats.Puff, FxMath.A(smoke, (1f - t) * 0.6f), c + FxMath.Dir(ang) * radius * 0.7f * o + Vector3.forward * age * 0.6f,
-                    radius * (0.6f + 0.6f * t), ang + age * 50f, 0.001f);
+                case 0: Embers(d, c, age, t); break;
+                case 1: Stones(d, c, age, t, new Color(0.45f, 0.38f, 0.3f), true); break;
+                case 2: Stones(d, c, age, t, Color.Lerp(col, Color.white, 0.5f), false); break;
+                case 3: Splash(d, c, age, t); break;
+                case 5: Twinkles(d, c, age, t); break;
             }
+            // 3. what hangs in the air
+            int puffs = kind == 4 ? 0 : 5;
+            Color sm = kind == 6 ? new Color(0.08f, 0.04f, 0.1f, 0.75f) : smoke;
+            for (int k = 0; k < (kind == 6 ? 8 : puffs); k++)
+            {
+                float ang = FxMath.Range(seed, k + 90, 0f, 360f), r0 = FxMath.Range(seed, k + 95, 0.3f, 0.9f);
+                float a = Mathf.Clamp01(age / 0.12f) * (1f - FxMath.InCubic(t));
+                Vector3 p = c + FxMath.Dir(ang) * radius * r0 * o + Vector3.forward * age * (kind == 0 ? 0.9f : 0.4f);
+                d.Sprite(FxMats.Smoke[k % 3], FxMath.A(sm, a * sm.a * 1.3f), p, radius * (0.7f + 0.8f * o), ang + age * 25f * (k % 2 == 0 ? 1 : -1), 0.001f);
+            }
+        }
+
+        private void Embers(FxDraw d, Vector3 c, float age, float t)
+        {
+            for (int k = 0; k < 10; k++)
+            {
+                float ang = FxMath.Range(seed, k + 200, 0f, 360f), sp = FxMath.Range(seed, k + 210, 0.8f, 2.2f) * radius;
+                Vector3 p = c + FxMath.Dir(ang) * sp * FxMath.OutCubic(t) + Vector3.forward * (age * age * 1.6f);
+                float a = (1f - t) * (0.6f + 0.4f * Mathf.Sin(age * 30f + k));
+                d.Sprite2(FxMats.Ember, FxMath.A(new Color(1f, 0.78f, 0.4f), a), p, 0.16f, 0.36f, 0f, 0.0035f);
+            }
+        }
+
+        private void Stones(FxDraw d, Vector3 c, float age, float t, Color stone, bool cracks)
+        {
+            if (cracks) d.Sprite(FxMats.Crack, FxMath.A(new Color(0.1f, 0.08f, 0.06f), 0.85f * (1f - FxMath.InCubic(t))), c, radius * 2.6f, FxMath.Range(seed, 3, 0f, 360f), d.Ground + 0.0008f);
+            for (int k = 0; k < 9; k++)
+            {
+                float ang = FxMath.Range(seed, k + 300, 0f, 360f), sp = FxMath.Range(seed, k + 310, 1f, 2.4f) * radius;
+                float u = Mathf.Min(1f, age / 0.6f);
+                Vector3 p = c + FxMath.Dir(ang) * sp * FxMath.OutCubic(u) + Vector3.forward * (Mathf.Sin(u * Mathf.PI) * radius * 0.6f);
+                float sz = radius * FxMath.Range(seed, k + 320, 0.28f, 0.5f);
+                d.Sprite(FxMats.Shard[k % 3], FxMath.A(stone, 1f - FxMath.InCubic(t)), p, sz, ang + age * 400f * (k % 2 == 0 ? 1 : -1), 0.0032f);
+            }
+        }
+
+        private void Splash(FxDraw d, Vector3 c, float age, float t)
+        {
+            float u = FxMath.OutCubic(Mathf.Min(1f, age / 0.3f));
+            d.Sprite(FxMats.Splat, FxMath.A(Color.Lerp(col, Color.white, 0.3f), 0.5f * (1f - t)), c, radius * (0.8f + 1.6f * u), FxMath.Range(seed, 4, 0f, 360f), d.Ground + 0.0008f);
+            for (int k = 0; k < 8; k++)
+            {
+                float ang = FxMath.Range(seed, k + 400, 0f, 360f);
+                float v = Mathf.Min(1f, age / 0.5f);
+                Vector3 p = c + FxMath.Dir(ang) * radius * 1.6f * v + Vector3.forward * Mathf.Sin(v * Mathf.PI) * radius * 0.5f;
+                d.Sprite(FxMats.Glow, FxMath.A(Color.Lerp(col, Color.white, 0.5f), 1f - t), p, 0.16f, 0f, 0.0034f);
+            }
+        }
+
+        private void Twinkles(FxDraw d, Vector3 c, float age, float t)
+        {
+            for (int k = 0; k < 10; k++)
+            {
+                float ang = FxMath.Range(seed, k + 500, 0f, 360f), r = FxMath.Range(seed, k + 510, 0.5f, 1.8f) * radius;
+                float tw = FxMath.Pulse(age, FxMath.Range(seed, k + 520, 0.05f, 0.45f), FxMath.Range(seed, k + 530, 0.5f, 0.85f));
+                d.Sprite(FxMats.Spark, FxMath.A(Color.Lerp(col, Color.white, 0.7f), tw), c + FxMath.Dir(ang) * r, radius * 0.85f * (0.6f + 0.4f * tw), age * 90f, 0.0036f);
+            }
+        }
+
+        /// <summary>0 fire, 1 earth, 2 ice, 3 water, 4 wind, 5 light, 6 dark.</summary>
+        public static int Kind(Color c)
+        {
+            switch (RZSfx.Element(c))
+            {
+                case "Fire": return 0;
+                case "Earth": return 1;
+                case "Ice": return 2;
+                case "Water": return 3;
+                case "Wind": return 4;
+                case "Light": return 5;
+                default: return 6;
+            }
+        }
+    }
+
+    /// <summary>A caster gathering power while they wind up: motes drawn in, a ring at their feet, a brightening core.</summary>
+    public class FxCharge : FxEffect
+    {
+        public Pawn pawn;
+        public Stance stance;
+        public Color col = Color.white;
+
+        public override bool Done => pawn == null || !pawn.Spawned || pawn.Map != map || pawn.stances?.curStance != stance;
+
+        public static Color Tint(string element)
+        {
+            switch (element)
+            {
+                case "Fire": return new Color(1f, 0.5f, 0.2f);
+                case "Water": return new Color(0.35f, 0.6f, 1f);
+                case "Wind": return new Color(0.45f, 0.95f, 0.55f);
+                case "Earth": return new Color(0.85f, 0.65f, 0.3f);
+                case "Dark": return new Color(0.6f, 0.3f, 0.85f);
+                case "Ice": return new Color(0.7f, 0.9f, 1f);
+                case "Lightning": return new Color(0.75f, 0.7f, 1f);
+                default: return new Color(1f, 0.95f, 0.7f);
+            }
+        }
+
+        public override void Draw(FxDraw d, float age)
+        {
+            Vector3 c = pawn.DrawPos;
+            float g = Mathf.Clamp01(age / Mathf.Max(0.2f, life - 0.2f));
+            float r = 1.1f;
+            d.Sprite(FxMats.Ring, FxMath.A(col, 0.5f * g), c, r * 2f * (1.15f - 0.15f * g), age * 40f, d.Ground + 0.0006f);
+            d.Band(FxMats.Runes, FxMath.A(col, 0.55f * g), c, r * 0.85f, 0.18f, age * 0.25f, 40, 5f, d.Ground + 0.0007f);
+            d.Sprite(FxMats.Glow, FxMath.A(col, 0.35f * g), c, r * 2.4f, 0f, d.Ground);
+            // motes spiralling in, a fresh one every so often
+            for (int k = 0; k < 10; k++)
+            {
+                float period = 0.6f, ph = (age + FxMath.Range(seed, k, 0f, period)) / period;
+                float u = ph - Mathf.Floor(ph);
+                float ang = FxMath.Range(seed, k + 20 + (int)ph * 31, 0f, 360f) + u * 120f;
+                Vector3 p = c + FxMath.Dir(ang) * (1.6f * (1f - u * u)) + Vector3.forward * 0.15f;
+                d.Sprite(FxMats.Glow, FxMath.A(Color.Lerp(col, Color.white, 0.4f), Mathf.Sin(u * Mathf.PI) * (0.4f + 0.6f * g)), p, 0.16f, 0f, 0.0034f);
+            }
+            float pulse = 0.85f + 0.15f * Mathf.Sin(age * 18f);
+            d.Sprite(FxMats.Glow, FxMath.A(Color.Lerp(col, Color.white, 0.5f), 0.9f * g * pulse), c + Vector3.forward * 0.15f, 0.35f + 0.45f * g, 0f, 0.0036f);
+            if (g > 0.6f) d.Sprite(FxMats.Spark, FxMath.A(Color.white, (g - 0.6f) * 2.2f * pulse), c + Vector3.forward * 0.15f, 0.9f * g, age * 60f, 0.0037f);
         }
     }
 
@@ -137,7 +275,7 @@ namespace ReZeroAuthorities
             if (reach >= 1f)
             {
                 d.Sprite(FxMats.Glow, FxMath.A(Color.Lerp(col, Color.white, 0.4f), env), b, width * 4f, 0f, 0.003f);
-                if (impact && !hit) { hit = true; FxManager.Add(map, new FxBurst { at = to, col = col, radius = 0.4f + width }); }
+                if (impact && !hit) { hit = true; FxManager.Add(map, new FxBurst { at = to, col = col, radius = 0.4f + width, silent = jagged > 0f || chain }); }
             }
         }
     }
@@ -228,8 +366,22 @@ namespace ReZeroAuthorities
                 float ph = (age - k * 0.18f) / (life - (count - 1) * 0.18f);
                 if (ph <= 0f || ph >= 1f) continue;
                 float r = radius * 2f * FxMath.OutCubic(ph);
-                d.Sprite(shade ? FxMats.RingShade : FxMats.Ring, FxMath.A(col, (1f - ph) * 0.9f), c, r, 0f, d.Ground + 0.001f + k * 0.0002f);
+                float turn = FxMath.Range(seed, k, 0f, 360f);
+                // The leading wave is a broken, uneven front; the ones behind it are clean echoes.
+                Material m = shade ? FxMats.RingShade : k == 0 ? FxMats.Shock : FxMats.Ring;
+                d.Sprite(m, FxMath.A(col, (1f - ph) * (k == 0 ? 1f : 0.75f)), c, r, turn, d.Ground + 0.001f + k * 0.0002f);
+                if (k != 0 || d.Light || shade) continue;
+                // dust kicked up where the front passes
+                int puffs = Mathf.Clamp(Mathf.RoundToInt(radius * 2f), 6, 16);
+                for (int j = 0; j < puffs; j++)
+                {
+                    float ang = j * 360f / puffs + FxMath.Range(seed, j + 60, -10f, 10f);
+                    Vector3 p = c + FxMath.Dir(ang) * r * 0.48f;
+                    d.Sprite(FxMats.Smoke[j % 3], FxMath.A(new Color(0.55f, 0.5f, 0.44f, 0.5f), (1f - ph) * 0.45f), p, 0.6f + radius * 0.12f * ph, ang + age * 30f, d.Ground + 0.0012f);
+                }
             }
+            float flash = 1f - Mathf.Clamp01(age / 0.15f);
+            if (flash > 0f) d.Sprite(FxMats.Flash, FxMath.A(Color.Lerp(col, Color.white, 0.6f), flash * (shade ? 0.4f : 0.9f)), c, 1.2f + radius * 0.25f, FxMath.Range(seed, 9, 0f, 360f), 0.0025f);
             d.Sprite(FxMats.Glow, FxMath.A(col, 0.5f * (1f - age / life)), c, 1.5f, 0f, 0.002f);
         }
     }

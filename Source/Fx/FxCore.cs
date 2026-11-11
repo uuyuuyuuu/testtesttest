@@ -15,6 +15,9 @@ namespace ReZeroAuthorities
     public static class FxMats
     {
         public static readonly Material Shade, ShadeHard, Ink, GlowStrip, InkGlow, Glow, Puff, PuffGlow, Ring, RingShade, Streak, StreakShade, Runes;
+        // The particle set: a hot flash, a twinkle, smoke clumps, shards, a broken shockwave, a splash, ground cracks, an ember.
+        public static readonly Material Flash, Spark, Shock, Splat, Crack, Ember;
+        public static readonly Material[] Smoke, Shard;
 
         static FxMats()
         {
@@ -31,6 +34,14 @@ namespace ReZeroAuthorities
             Streak = Make("Streak", ShaderDatabase.MoteGlow);
             StreakShade = Make("Streak", ShaderDatabase.Transparent);
             Runes = Make("Runes", ShaderDatabase.MoteGlow, true);
+            Flash = Make("Flash", ShaderDatabase.MoteGlow);
+            Spark = Make("Spark", ShaderDatabase.MoteGlow);
+            Shock = Make("Shock", ShaderDatabase.MoteGlow);
+            Splat = Make("Splat", ShaderDatabase.Transparent);
+            Crack = Make("Crack", ShaderDatabase.Transparent);
+            Ember = Make("Ember", ShaderDatabase.MoteGlow);
+            Smoke = new[] { Make("Smoke0", ShaderDatabase.Transparent), Make("Smoke1", ShaderDatabase.Transparent), Make("Smoke2", ShaderDatabase.Transparent) };
+            Shard = new[] { Make("Shard0", ShaderDatabase.Transparent), Make("Shard1", ShaderDatabase.Transparent), Make("Shard2", ShaderDatabase.Transparent) };
         }
 
         private static Material Make(string tex, Shader shader, bool repeat = false)
@@ -287,6 +298,7 @@ namespace ReZeroAuthorities
     public abstract class FxEffect
     {
         public float born, life = 1f, delay;
+        public bool silent;   // no sound of its own (the caller plays one, or it's only decoration)
         public Map map;
         public int seed;
         public virtual bool Done => false;
@@ -310,7 +322,9 @@ namespace ReZeroAuthorities
 
         public static T Add<T>(Map map, T e) where T : FxEffect
         {
-            if (map == null || !On || e == null) return e;
+            if (map == null || e == null) return e;
+            try { FxAudio.OnAdd(map, e); } catch (System.Exception ex) { Log.ErrorOnce("[Re:Zero] Effect sound failed: " + ex.Message, 0x52A74); }
+            if (!On) return e;
             FxManager m = Of(map);
             if (m == null) return e;
             e.born = m.clock + e.delay;

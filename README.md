@@ -8,6 +8,31 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.05: Sound and spectacle
+
+Taking lessons from how the best-looking RimWorld mods build their moves: every effect plays in beats, each beat has a sound, and each element looks and sounds like itself.
+
+- **Sound for everything**:
+  - 46 new sound effects made for the mod, three takes of each so repeats don't grate: charges, releases and impacts for fire, water, wind, earth, darkness, light, ice and lightning; thunder, explosions, shockwaves, sword swishes, clashes, punches, dashes; and the Unseen Hands, Gluttony's bite, heartbeats, the time-stop, spirit chimes, healing, barriers, dragon roars and breath, curses, flesh, miasma and shattering.
+  - Every ability in the mod now has a sound, worked out from what it is. While a spell winds up, its element's charge builds; as it goes off, it releases; and the moment its burst, pillar or shockwave appears, the impact plays on that same frame.
+  - Abilities that already had their own sound (Lion's Heart, Shaula's snipes, the Star Beam, Gluttony eating a name) keep it.
+  - Story moments have sound too:
+    - a dragon descending roars; a great witchbeast arrives in a wave of miasma;
+    - a spirit stepping into human form chimes; Ezzo's duel rings;
+    - Libre's heartbeat as he comes back, and the curse as he turns to ash;
+    - Farsale's protection hums as it turns a blow aside;
+    - a Gate going in or coming out.
+  - There's a setting to turn the mod's sounds off.
+- **Effects**:
+  - **Winding up**: while a caster charges a spell, light gathers around them in their element's colour: motes drawn in, a turning ring of runes at their feet, a core that brightens until it flares.
+  - **Every burst** (hundreds of moves use it) is rebuilt in three beats:
+    - a sharp, hot flash;
+    - a broken shockwave and streaks;
+    - then what the element leaves behind. Fire throws embers upward, earth cracks the ground and throws stone, ice shatters, water splashes, darkness bleeds black smoke, light glitters, and wind leaves nothing at all.
+  - **Shockwaves** have a ragged leading front, kick up dust where they pass, and start with a flash.
+  - New particle art behind all of it: flashes, twinkles, three kinds of smoke, three kinds of shard, a broken shock ring, a splash, ground cracks and embers.
+- **Icons**: the dark haze and drop shadow around every spell and ability icon are gone, so they sit crisp on the button.
+
 ## v1.04: Farsale's blood, spirit princesses, Ezzo, Libre, Gate organs
 
 - **Farsale's blood**:
