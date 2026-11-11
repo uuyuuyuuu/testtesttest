@@ -8,6 +8,28 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.09: The forbidden Ol rank, what Gluttony leaves behind, a tidier satchel
+
+- **Five new forbidden spells**, one for each element that didn't have an Ol art. Each comes only from its own forbidden grimoire (found the same ways as Ol Shamak's), needs a gifted Gate (aptitude 3+), and burns the caster's Od.
+  - **Ol Goa** (fire), the second sun: it forms over the target and swells for three seconds (time to run), then falls. Everything near where it lands burns.
+  - **Ol Huma** (water), the deep sea: a sphere of water swallows every enemy inside and holds them, unable to breathe, for ten seconds. Then it bursts and puts out every fire around.
+  - **Ol Fura** (wind), heaven's cut: one stroke of wind forty-five cells long. It cuts flesh, fells trees, splits walls and throws people aside. It hits friend and foe alike.
+  - **Ol Dona** (earth), the mountain grave: the ground heaves, whoever is at its heart is crushed and stunned, and a ring of living rock rises to wall them in.
+  - **Ol Jiwald** (yang), the endless dawn: a pillar of light for six seconds. Friends inside are healed and cleansed of miasma; enemies burn, and the undead, witchbeasts and Witch Factor bearers burn three times as hard.
+- **What Gluttony leaves behind**:
+  - **Memories carry feelings.** A memory eaten carries who that person loved. Every Gluttony bearer (the siblings share one library) feels some of that love too, shown as "someone else's feelings" in the social tab: Rui falling for Subaru through Rem's memories.
+  - **Discarded memories can show themselves.** When memories that loved someone are thrown away, the person they loved most may see them, once (nobody else does). "Stand up! You're my hero!" It gives a mood boost, steadies them against pain for a day, and gets them back up if they're down.
+  - **A Name eaten leaves a hole** in everyone who was close to that person, as deep as they were close:
+    - It shows as "a gap", "an ache" or "a hollow", with a mood penalty to match, and it closes slowly as the mind rewires itself.
+    - Seeing the forgotten person brings on a splitting headache, and those who were closest drop to their knees (Ram and the silver-haired girl).
+  - **The gap fills with whoever is left.** Their regard for the person they're next-closest to swells ("everything to me"), as Ram's devotion to Roswaal did once Rem was gone.
+  - **When the Name returns**, the hole closes, and in its place comes shame at having forgotten and lived on, worse the closer they were ("how heartless...").
+  - **Subaru (and Al) are strange to Gluttony**:
+    - **Name**: his can't be eaten.
+    - **Memories**: they can be (Rui did), but he's oddly calm about it and they come back by themselves after a few days, as if from a copy.
+    - **Remembering**: those from another world go on remembering the people others forget.
+- **Setting**: whether other mods' abilities show in the Grimoire's satchel. Off: the satchel only manages this mod's abilities, and others stay on the command bar as usual.
+
 ## v1.08: Cor Leonis, the Castle of Dreams, Sphinx's pocket dimension
 
 - **Cor Leonis is a switch**:

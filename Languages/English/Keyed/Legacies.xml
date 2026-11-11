@@ -44,6 +44,21 @@
   <!-- Watchtower -->
   <RZ_ElectraPassAgain>{PAWN_nameDef} makes Reid yield too, and comes away with his lesson.</RZ_ElectraPassAgain>
 
+  <!-- Gluttony: what a meal leaves behind -->
+  <RZ_StandUpLine>"Stand up, {PAWN_labelShort}!"</RZ_StandUpLine>
+  <RZ_StandUpLabel>Someone only they can see</RZ_StandUpLabel>
+  <RZ_StandUp>The memories of {1} have been thrown away, and for a moment {1} is standing beside {PAWN_nameDef}: the person who loved {PAWN_objective}, wearing the shape of the memories that loved {PAWN_objective}.
+
+Nobody else sees anyone there.
+
+"Stand up! Stand up, {PAWN_labelShort}! You're my hero!"
+
+And then there's nobody there at all. But {PAWN_nameDef} is standing.</RZ_StandUp>
+  <RZ_VoidFlare>someone I know...?</RZ_VoidFlare>
+  <RZ_RuiBewildered>{EATER_labelShort} takes {VICTIM_labelShort}'s memories, and doesn't understand what {EATER_pronoun} has. {VICTIM_labelShort} is far too calm about it, as if there were a copy kept somewhere {EATER_pronoun} can't reach. (The memories will come back on their own in a few days.)</RZ_RuiBewildered>
+  <RZ_MemoriesBackLabel>Memories return</RZ_MemoriesBackLabel>
+  <RZ_MemoriesBack>{PAWN_nameDef}'s memories come back, all of them, as if they'd never really been taken: Gluttony's Authority never quite holds on someone from another world.</RZ_MemoriesBack>
+
   <!-- Castle of Dreams -->
   <RZ_DreamDraw>Draw {PAWN_labelShort} into the Castle of Dreams</RZ_DreamDraw>
   <RZ_DreamReshape>Reshape the dream</RZ_DreamReshape>

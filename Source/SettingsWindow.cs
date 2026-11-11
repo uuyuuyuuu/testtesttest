@@ -149,6 +149,7 @@ namespace ReZeroAuthorities
             if (l.ButtonTextLabeled("RZ_Set_FxLevel".Translate(), ("RZ_Fx_" + s.fxLevel).Translate()))
                 Find.WindowStack.Add(new FloatMenu(new[] { 2, 1, 0 }.Select(v => new FloatMenuOption(("RZ_Fx_" + v).Translate(), () => s.fxLevel = v)).ToList()));
             l.CheckboxLabeled("RZ_Set_Sfx".Translate(), ref s.sfx, "RZ_Set_SfxDesc".Translate());
+            l.CheckboxLabeled("RZ_Set_SatchelOther".Translate(), ref s.satchelOtherMods, "RZ_Set_SatchelOtherDesc".Translate());
             Choice(l, "RZ_Set_HandVisibility", "RZ_Hands_", s.handVisibility, v => s.handVisibility = v);
             Section(l, "RZ_Set_HeaderEnemies");
             Check(l, "RZ_Set_EnemyMagic", ref s.enemyMagic);

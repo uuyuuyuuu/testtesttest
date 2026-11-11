@@ -71,8 +71,12 @@ namespace ReZeroAuthorities
     {
         public static Loadout Of(Pawn p, bool create = false) => LoadoutComponent.Instance?.Of(p, create);
 
+        /// <summary>Whether the satchel manages this ability at all: always this mod's own; other mods' only if the setting allows.</summary>
+        public static bool InSatchel(AbilityDef d) => d != null && (RZMod.Settings.satchelOtherMods || d.defName.StartsWith("RZ_"));
+
         public static bool Hidden(Pawn p, AbilityDef d)
         {
+            if (!InSatchel(d)) return false;
             Loadout l = Of(p);
             return l != null && l.hidden.Contains(d);
         }
@@ -150,7 +154,7 @@ namespace ReZeroAuthorities
             Loadout l = Loadouts.Of(__instance.pawn);
             foreach (Gizmo g in __result)
             {
-                if (l != null && l.hidden.Count > 0 && g is Command_Ability ca && ca.Ability != null && l.hidden.Contains(ca.Ability.def)) continue;
+                if (l != null && l.hidden.Count > 0 && g is Command_Ability ca && ca.Ability != null && l.hidden.Contains(ca.Ability.def) && Loadouts.InSatchel(ca.Ability.def)) continue;
                 yield return g;
             }
         }
@@ -211,7 +215,7 @@ namespace ReZeroAuthorities
             if (!foes.Any(f => f.Position.InHorDistOf(p.Position, 18f))) return false;
             foreach (Ability a in p.abilities.abilities)
             {
-                if (!Loadouts.IsBuff(a.def) || !Loadouts.AutoOn(p, a.def) || a.OnCooldown || !a.CanCast || a.GizmoDisabled(out _)) continue;
+                if (!Loadouts.InSatchel(a.def) || !Loadouts.IsBuff(a.def) || !Loadouts.AutoOn(p, a.def) || a.OnCooldown || !a.CanCast || a.GizmoDisabled(out _)) continue;
                 HediffDef h = Loadouts.BuffHediff(a.def);
                 long key = ((long)p.thingIDNumber << 20) | (uint)(a.def.shortHash & 0xFFFFF);
                 if (h != null ? p.health.hediffSet.HasHediff(h) : castThisFight.ContainsKey(key)) continue;
@@ -230,7 +234,7 @@ namespace ReZeroAuthorities
             foreach (Ability a in p.abilities.abilities.InRandomOrder())
             {
                 if (!AICasting.Profiles.TryGetValue(a.def, out AIUse use) || use != AIUse.Attack && use != AIUse.Heal) continue;
-                if (Loadouts.Hidden(p, a.def) || a.OnCooldown || !a.CanCast || a.GizmoDisabled(out _) || !Affordable(p, a)) continue;
+                if (!Loadouts.InSatchel(a.def) || Loadouts.Hidden(p, a.def) || a.OnCooldown || !a.CanCast || a.GizmoDisabled(out _) || !Affordable(p, a)) continue;
                 LocalTargetInfo target = LocalTargetInfo.Invalid;
                 float range = a.verb?.verbProps?.range ?? 1.9f;
                 bool los = a.verb?.verbProps?.requireLineOfSight ?? true;

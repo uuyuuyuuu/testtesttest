@@ -61,6 +61,9 @@ namespace ReZeroAuthorities
         public List<Passion> passions = new List<Passion>();
         public List<TraitDef> traits = new List<TraitDef>();
         public List<int> traitDegrees = new List<int>();
+        // Who the victim loved, and how much: their feelings came with the memories.
+        public List<Pawn> loved = new List<Pawn>();
+        public List<int> lovedOpinion = new List<int>();
         public BackstoryDef childhood, adulthood;
 
         // appearance (Solar Eclipse)
@@ -113,6 +116,8 @@ namespace ReZeroAuthorities
             Scribe_Collections.Look(ref passions, "passions", LookMode.Value);
             Scribe_Collections.Look(ref traits, "traits", LookMode.Def);
             Scribe_Collections.Look(ref traitDegrees, "traitDegrees", LookMode.Value);
+            Scribe_Collections.Look(ref loved, "loved", LookMode.Reference);
+            Scribe_Collections.Look(ref lovedOpinion, "lovedOpinion", LookMode.Value);
             Scribe_Defs.Look(ref childhood, "childhood");
             Scribe_Defs.Look(ref adulthood, "adulthood");
             Scribe_Defs.Look(ref hair, "hair");
@@ -132,6 +137,9 @@ namespace ReZeroAuthorities
                 if (gatePractice.Count != gateElements.Count) { gateElements.Clear(); gatePractice.Clear(); }
                 skills ??= new List<SkillDef>(); levels ??= new List<int>(); passions ??= new List<Passion>();
                 traits ??= new List<TraitDef>(); traitDegrees ??= new List<int>();
+                loved ??= new List<Pawn>(); lovedOpinion ??= new List<int>();
+                for (int i = Mathf.Min(loved.Count, lovedOpinion.Count) - 1; i >= 0; i--) if (loved[i] == null) { loved.RemoveAt(i); lovedOpinion.RemoveAt(i); }
+                while (lovedOpinion.Count > loved.Count) lovedOpinion.RemoveAt(lovedOpinion.Count - 1);
                 featAbilities ??= new List<AbilityDef>(); featHediffs ??= new List<HediffDef>();
                 // Drop entries whose defs vanished (mod removed).
                 for (int i = skills.Count - 1; i >= 0; i--)
@@ -440,6 +448,7 @@ namespace ReZeroAuthorities
                         m.traits.Add(t.def);
                         m.traitDegrees.Add(t.Degree);
                     }
+                GluttonyBonds.CaptureLoved(victim, m);
                 m.childhood = victim.story?.Childhood;
                 m.adulthood = victim.story?.Adulthood;
                 DeriveFeats(victim, m);
@@ -500,6 +509,7 @@ namespace ReZeroAuthorities
                 m.memoryDigestion = 1f;
                 foreach (EclipseLoadout l in comp.loadouts) l.lunar.Remove(m.id);
             }
+            if (memories && !restoredMemories && m.loved.Count > 0) GluttonyBonds.Manifest(m);
             if (!m.hasName && !m.hasMemories) comp.Forget(m);
             if (quiet) return;
             if (restoredName || restoredMemories)
@@ -641,7 +651,7 @@ namespace ReZeroAuthorities
             }
 
             // Someone from another world: the name won't come loose, and what the eater tastes instead is death, over and over.
-            if (RZMod.Settings.subaruExtras && RBDComponent.IsHolder(v))
+            if (RZMod.Settings.subaruExtras && RBDComponent.IsHolder(v) && Props.eatName)
             {
                 eater.health.AddHediff(RZ_GluttonyDefOf.RZ_FalseNameSickness);
                 Messages.Message("RZ_CantEatHim".Translate(eater.Named("EATER"), v.Named("VICTIM")), eater, MessageTypeDefOf.NegativeEvent);
@@ -660,6 +670,7 @@ namespace ReZeroAuthorities
                 var h = (Hediff_MemoryEaten)HediffMaker.MakeHediff(RZ_GluttonyDefOf.RZ_MemoryEaten, v);
                 h.Strip(v);
                 v.health.AddHediff(h);
+                if (RZMod.Settings.subaruExtras && RBDComponent.IsHolder(v)) GluttonyBonds.Bewildered(eater, v);
             }
             if (Props.eatName && !v.health.hediffSet.HasHediff(RZ_GluttonyDefOf.RZ_NameEaten))
             {
@@ -703,6 +714,7 @@ namespace ReZeroAuthorities
 
         public void Erase(Pawn victim)
         {
+            GluttonyBonds.OnNameEaten(victim);
             // Relations held by the victim, and relations others hold toward the victim.
             foreach (DirectPawnRelation r in victim.relations.DirectRelations.ToList())
             {
@@ -712,6 +724,7 @@ namespace ReZeroAuthorities
             foreach (Pawn other in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
             {
                 if (other == victim || other.relations == null) continue;
+                if (GluttonyBonds.Otherworlder(other)) continue;   // from another world: the name never comes loose for them
                 foreach (DirectPawnRelation r in other.relations.DirectRelations.Where(r => r.otherPawn == victim).ToList())
                 {
                     relFrom.Add(other); relTo.Add(victim); relDefs.Add(r.def);
@@ -730,13 +743,14 @@ namespace ReZeroAuthorities
             // Nobody can hold on to a memory of the nameless: whatever people felt about them since slips away again.
             if (!pawn.IsHashIntervalTick(2500, delta) || pawn.MapHeld == null) return;
             foreach (Pawn other in pawn.MapHeld.mapPawns.AllPawnsSpawned)
-                if (other != pawn) other.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(pawn);
+                if (other != pawn && !GluttonyBonds.Otherworlder(other)) other.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(pawn);
         }
 
         public override void PostRemoved()
         {
             base.PostRemoved();
             GluttonyUtility.UpdateHollow(pawn);
+            GluttonyBonds.OnNameReturned(pawn);
             for (int i = 0; i < relDefs.Count; i++)
             {
                 Pawn a = relFrom[i], b = relTo[i];

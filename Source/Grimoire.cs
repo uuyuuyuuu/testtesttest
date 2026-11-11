@@ -344,7 +344,7 @@ namespace ReZeroAuthorities
             Loadout l = Loadouts.Of(pawn, true);
             InkLabel(new Rect(r.x, r.y, r.width, 34f), "RZ_LoadoutTitle".Translate(pawn.LabelShortCap), GameFont.Medium, TextAnchor.UpperLeft, GrimoireTex.Ink);
             InkLabel(new Rect(r.x, r.y + 34f, r.width, 40f), "RZ_LoadoutSub".Translate(), GameFont.Small, TextAnchor.UpperLeft, new Color(0.3f, 0.22f, 0.15f));
-            List<Ability> all = pawn.abilities?.AllAbilitiesForReading?.ToList() ?? new List<Ability>();
+            List<Ability> all = (pawn.abilities?.AllAbilitiesForReading ?? new List<Ability>()).Where(a => Loadouts.InSatchel(a.def)).ToList();
             float y = r.y + 78f;
             // Whole-book choices, as inked links.
             float x = r.x;

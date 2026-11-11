@@ -629,6 +629,8 @@
   <RZ_BreathTrapSprung>{PAWN_labelShort} walked into a breath whose time had stopped.</RZ_BreathTrapSprung>
   <RZ_Set_FxLevel>Visual effects</RZ_Set_FxLevel>
   <RZ_Set_Sfx>Sound effects</RZ_Set_Sfx>
+  <RZ_Set_SatchelOther>Other mods' abilities in the satchel</RZ_Set_SatchelOther>
+  <RZ_Set_SatchelOtherDesc>List abilities from other mods (and the base game) in the Grimoire's satchel, where they can be set aside or auto-cast like this mod's own. Off: the satchel only holds this mod's abilities, and other mods' abilities always stay on the command bar as usual.</RZ_Set_SatchelOtherDesc>
   <RZ_Set_SfxDesc>The mod's own sounds: a spell's charge as the caster winds up, its release, and its impact on the frame the burst appears. Also roars, heartbeats, chimes and the like at moments in the story. They follow the game's sound volume.</RZ_Set_SfxDesc>
   <RZ_Fx_2>Full</RZ_Fx_2>
   <RZ_Fx_1>Lighter (no smoke or drifting motes)</RZ_Fx_1>

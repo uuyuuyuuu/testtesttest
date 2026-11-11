@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What a Name eaten leaves in the people who were close to them. -->
+  <HediffDef>
+    <defName>RZ_NameVoid</defName>
+    <label>a missing someone</label>
+    <description>Someone who mattered to this person has had their Name eaten, and they don't remember them at all. The mind keeps reaching for them anyway: there's a hole, the shape of a person, and the closer they were the deeper it goes. It closes very slowly as the mind rewires itself, or at once if the Name comes back. Near the forgotten person it flares into a splitting headache.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_NameVoid</hediffClass>
+    <defaultLabelColor>(180, 170, 220)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>a gap</label><minSeverity>0</minSeverity></li>
+      <li><label>an ache</label><minSeverity>0.45</minSeverity><capMods><li><capacity>Consciousness</capacity><offset>-0.04</offset></li></capMods></li>
+      <li><label>a hollow</label><minSeverity>0.75</minSeverity><painOffset>0.05</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.08</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_NameVoidMood</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RZ_NameVoid</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>something missing</label><description>There's something I'm forgetting. Someone. It's on the tip of my tongue all day.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>someone missing</label><description>Half my days had someone in them, I'm sure of it. Now there's nobody there, and I can't stop looking.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>a hole in my world</label><description>Part of who I am is gone, and I don't even know what it was. Everything left over feels too heavy.</description><baseMoodEffect>-12</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RZ_VoidHeadache</defName>
+    <label>splitting headache</label>
+    <description>Looking at a stranger the mind keeps insisting it knows: it can't fit them anywhere, and trying hurts.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2500</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>0</minSeverity><painOffset>0.12</painOffset></li>
+      <li><minSeverity>0.6</minSeverity><painOffset>0.3</painOffset><capMods><li><capacity>Consciousness</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_FilledTheGap</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>120</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>everything to me</label><baseOpinionOffset>20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ForgotThem</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>8</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li><label>forgot them</label><description>I forgot them completely, and went on living as if nothing was missing.</description><baseMoodEffect>-5</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li>
+      <li><label>forgot them and lived on</label><description>All that time, and I never once missed them. What kind of person does that make me?</description><baseMoodEffect>-11</baseMoodEffect><baseOpinionOffset>20</baseOpinionOffset></li>
+      <li><label>how heartless</label><description>I loved them more than anything, and I forgot them, and I kept on living. I'm so sorry. I'm so, so sorry.</description><baseMoodEffect>-18</baseMoodEffect><baseOpinionOffset>35</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_BorrowedFeelings</defName>
+    <thoughtClass>ReZeroAuthorities.Thought_BorrowedFeelings</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_BorrowedFeelings</workerClass>
+    <stages><li><label>someone else's feelings</label><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RZ_StandUp</defName>
+    <label>"Stand up!"</label>
+    <description>Someone this person had forgotten, or had lost, was there for a moment (nobody else saw them) and told them to stand up. They remember, for a little while, who they are to someone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 200, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painFactor>0.5</painFactor><capMods><li><capacity>Consciousness</capacity><offset>0.1</offset></li><li><capacity>Moving</capacity><offset>0.1</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_StandUpThought</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>someone's hero</label><description>She was there. Nobody else saw her, but she was there, and she told me to stand up. So I'm standing.</description><baseMoodEffect>14</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

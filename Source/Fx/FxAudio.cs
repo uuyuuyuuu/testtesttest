@@ -103,6 +103,7 @@ namespace ReZeroAuthorities
             // These already play a sound of their own from code.
             (new[] { "LionsHeart", "Snipe", "StarBeam", "EatName", "EatMemor" }, null, "None"),
             (new[] { "SpiritHuman" }, "Light", "Spirit"),
+            (new[] { "OlHuma" }, "Water", "CastWater"),
             (new[] { "Composition" }, "Light", "Magic"),
             (new[] { "Huma", "Ice", "Frost", "Freez", "Cocytus", "AbsoluteZero", "Icicle", "Snow", "Glacier" }, "Ice", "CastIce"),
             (new[] { "Lightning", "Thunder", "Railgun", "Electr", "Spark", "CloudFunnel" }, "Lightning", "CastLightning"),

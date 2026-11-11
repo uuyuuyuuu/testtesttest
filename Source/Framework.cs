@@ -524,6 +524,7 @@ namespace ReZeroAuthorities
         public HandVisibility handVisibility = HandVisibility.Always;
         public int fxLevel = 2;   // 2 full, 1 lighter, 0 off
         public bool sfx = true;   // the mod's own sound effects
+        public bool satchelOtherMods = true;   // other mods' abilities listed (and managed) in the Grimoire's satchel
         // Gluttony
         public EatPermanence eatPermanence = EatPermanence.CurableBySerum;
         public float eatFadeDays = 15f;
@@ -710,6 +711,7 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref handVisibility, "handVisibility", HandVisibility.Always);
             Scribe_Values.Look(ref fxLevel, "fxLevel", 2);
             Scribe_Values.Look(ref sfx, "sfx", true);
+            Scribe_Values.Look(ref satchelOtherMods, "satchelOtherMods", true);
             Scribe_Values.Look(ref eatPermanence, "eatPermanence", EatPermanence.CurableBySerum);
             Scribe_Values.Look(ref eatFadeDays, "eatFadeDays", 15f);
             Scribe_Values.Look(ref overwriteMode, "overwriteMode", OverwriteMode.Soft);

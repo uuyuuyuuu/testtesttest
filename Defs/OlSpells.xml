@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The rest of the forbidden Ol rank (Source/OlSpells.cs). Ol Shamak and Al Shario are in Magic.xml. -->
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlGoa</defName>
+    <label>Ol Goa</label>
+    <description>A forbidden fire art: a second sun. It forms over the target and swells for three seconds (long enough for anyone with sense to run) and then comes down, burning everything near where it lands and setting the ground alight. It burns the caster's Od too. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlGoa</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>205</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OlSpell"><kind>Goa</kind><radius>8.9</radius><odBurn>0.6</odBurn></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Fire</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlGoa</defName>
+    <label>forbidden grimoire: Ol Goa</label>
+    <description>A forbidden grimoire bound in scorched red leather, warm as a hearth. It teaches Ol Goa, the second sun. A gifted fire caster can learn it. Forbidden arts survive only in books like this.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlGoa</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>6500</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlGoa</spell></li>
+    </comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlHuma</defName>
+    <label>Ol Huma</label>
+    <description>A forbidden water art: the deep sea, called up as a sphere around the target. Everyone hostile caught in it is held there, unable to move or breathe, for ten seconds, drowning; then it bursts and puts out every fire around. It burns the caster's Od too. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlHuma</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>206</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OlSpell"><kind>Huma</kind><radius>6.9</radius><odBurn>0.5</odBurn></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Water</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlHuma</defName>
+    <label>forbidden grimoire: Ol Huma</label>
+    <description>A forbidden grimoire whose pages are always damp and smell of salt. It teaches Ol Huma, the deep sea. A gifted water caster can learn it. Forbidden arts survive only in books like this.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlHuma</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>6500</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlHuma</spell></li>
+    </comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlFura</defName>
+    <label>Ol Fura</label>
+    <description>A forbidden wind art: heaven's cut. A single stroke of wind forty-five cells long, from the caster through the point aimed at: it cuts through flesh, fells trees, splits walls and throws anyone it touches aside. Friend or foe. It burns the caster's Od too. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlFura</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>207</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.2</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OlSpell"><kind>Fura</kind><radius>1</radius><odBurn>0.5</odBurn></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Wind</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlFura</defName>
+    <label>forbidden grimoire: Ol Fura</label>
+    <description>A forbidden grimoire light as a feather, its pages riffling on their own. It teaches Ol Fura, heaven's cut. A gifted wind caster can learn it. Forbidden arts survive only in books like this.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlFura</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>6500</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlFura</spell></li>
+    </comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlDona</defName>
+    <label>Ol Dona</label>
+    <description>A forbidden earth art: a mountain grave. The ground heaves, whoever stands at its heart is crushed and stunned, and a ring of living rock rises around them and walls them in. It burns the caster's Od too. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlDona</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>208</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>22.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.3</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OlSpell"><kind>Dona</kind><radius>7.9</radius><odBurn>0.5</odBurn></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Earth</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlDona</defName>
+    <label>forbidden grimoire: Ol Dona</label>
+    <description>A forbidden grimoire heavy as a stone slab, its cover cracked like dry earth. It teaches Ol Dona, the mountain grave. A gifted earth caster can learn it. Forbidden arts survive only in books like this.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlDona</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>6500</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlDona</spell></li>
+    </comps>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_OlJiwald</defName>
+    <label>Ol Jiwald</label>
+    <description>A forbidden yang art: a dawn without end. A pillar of white light stands for six seconds: friends inside it are healed and the miasma is burned out of them; enemies burn, and the undead, witchbeasts and Witch Factor bearers three times over. It burns the caster's Od too. (Forbidden art: only from a forbidden grimoire)</description>
+    <iconPath>ReZero/Spells/OlJiwald</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>209</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_Spell"><mana>2.5</mana><xp>0</xp></li>
+      <li Class="ReZeroAuthorities.CompProperties_OlSpell"><kind>Jiwald</kind><radius>8.9</radius><odBurn>0.6</odBurn></li>
+    </comps>
+    <modExtensions>
+      <li Class="ReZeroAuthorities.SpellInfo"><element>Yang</element><tier>3</tier><spirit>false</spirit><anyElement>false</anyElement><minAptitude>3</minAptitude><forbidden>true</forbidden></li>
+    </modExtensions>
+  </AbilityDef>
+
+  <ThingDef>
+    <defName>RZ_Grimoire_OlJiwald</defName>
+    <label>forbidden grimoire: Ol Jiwald</label>
+    <description>A forbidden grimoire that glows faintly in the dark, its pages too bright to read for long. It teaches Ol Jiwald, the endless dawn. A gifted yang caster can learn it. Forbidden arts survive only in books like this.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData><texPath>Things/ReZero/Grimoire/Grimoire_OlJiwald</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <altitudeLayer>Item</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <tickerType>Never</tickerType>
+    <techLevel>Medieval</techLevel>
+    <tradeability>All</tradeability>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MaxHitPoints>80</MaxHitPoints><MarketValue>6500</MarketValue><Mass>1</Mass><Flammability>1</Flammability><DeteriorationRate>1</DeteriorationRate></statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable"><useJob>UseItem</useJob><useLabel>Study the grimoire</useLabel><useDuration>900</useDuration></li>
+      <li Class="ReZeroAuthorities.CompProperties_Grimoire"><spell>RZ_OlJiwald</spell></li>
+    </comps>
+  </ThingDef>
+
+</Defs>
