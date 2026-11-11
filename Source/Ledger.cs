@@ -41,9 +41,9 @@ namespace ReZeroAuthorities
     /// </summary>
     public class MainTabWindow_RZLedger : MainTabWindow
     {
-        private static readonly Color Ink = new Color(0.17f, 0.11f, 0.07f);
-        private static readonly Color Faded = new Color(0.36f, 0.27f, 0.19f, 0.85f);
-        private static readonly Color Crimson = new Color(0.55f, 0.1f, 0.08f);
+        internal static readonly Color Ink = new Color(0.17f, 0.11f, 0.07f);
+        internal static readonly Color Faded = new Color(0.36f, 0.27f, 0.19f, 0.85f);
+        internal static readonly Color Crimson = new Color(0.55f, 0.1f, 0.08f);
 
         private Vector2 scroll;
 
@@ -68,6 +68,9 @@ namespace ReZeroAuthorities
             {
                 LeftPage(left);
                 RightPage(right);
+                // A ribbon marks the other book on the desk: the Register of Thrones.
+                if (Dialog_Register.Ribbon(new Rect(left.x - 34f, inRect.y + 2f, 66f, 58f), "RZ_Reg_Ribbon".Translate(), Dialog_Register.RibbonColors[0], false))
+                    Find.WindowStack.Add(new Dialog_Register(0));
             }
             finally
             {
@@ -79,7 +82,7 @@ namespace ReZeroAuthorities
 
         // ── helpers ──
 
-        private static float Line(Rect r, float y, string s, GameFont f, Color c, TextAnchor anchor = TextAnchor.UpperLeft, string tip = null)
+        internal static float Line(Rect r, float y, string s, GameFont f, Color c, TextAnchor anchor = TextAnchor.UpperLeft, string tip = null)
         {
             Text.Font = f;
             Text.Anchor = anchor;
@@ -91,7 +94,7 @@ namespace ReZeroAuthorities
             return y + h;
         }
 
-        private static float Heading(Rect r, float y, string s)
+        internal static float Heading(Rect r, float y, string s)
         {
             y = Line(r, y, s.ToUpperInvariant(), GameFont.Small, Crimson, TextAnchor.UpperCenter);
             GUI.color = Color.white;
@@ -99,7 +102,7 @@ namespace ReZeroAuthorities
             return y + r.width * 0.8f * 60f / 900f + 6f;
         }
 
-        private static float Leader(Rect r, float y, string label, string value)
+        internal static float Leader(Rect r, float y, string label, string value)
         {
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
@@ -115,7 +118,7 @@ namespace ReZeroAuthorities
             return y + 24f;
         }
 
-        private static bool Stamp(Rect r, string label)
+        internal static bool Stamp(Rect r, string label)
         {
             bool over = Mouse.IsOver(r);
             GUI.color = Color.white;
@@ -288,6 +291,8 @@ namespace ReZeroAuthorities
                 yield return new Mark { text = t.LabelCap, tip = t.TipString(p) };
             if (HalfElf.Is(p)) yield return new Mark { text = "RZ_Ledger_HalfElf".Translate() };
             if (Insignia.Chosen(p)) yield return new Mark { text = "RZ_Ledger_Insignia".Translate(), crimson = true };
+            if (Bloodlines.Royal(p)) yield return new Mark { text = "RZ_Ledger_RoyalBlood".Translate(), crimson = true };
+            if (Bloodlines.Imperial(p)) yield return new Mark { text = (Bloodlines.Chosen(p) ? "RZ_Ledger_YangChosen" : "RZ_Ledger_ImperialBlood").Translate(), crimson = Bloodlines.Chosen(p) };
             foreach (string s in AnimeCompat.Marks(p)) yield return new Mark { text = s };
         }
     }

@@ -141,6 +141,18 @@ namespace ReZeroAuthorities
         public Dictionary<int, Pawn> titles = new Dictionary<int, Pawn>();
         private List<int> tk; private List<Pawn> tv;
 
+        // The realm's own selection: the camps the Council recognised, which go on with or without the colony.
+        public List<Contender> rivals = new List<Contender>();
+        public string backing, monarch;
+        public bool announced, over, favored;
+        public int nextNews = -1;
+        public Contender Backed => backing == null ? null : rivals.FirstOrDefault(r => r.key == backing);
+
+        private static readonly (string key, float standing)[] Camps =
+        {
+            ("Crusch", 0.52f), ("Anastasia", 0.46f), ("Priscilla", 0.42f), ("Felt", 0.3f), ("Emilia", 0.26f),
+        };
+
         public RoyalSelectionWorld(World world) : base(world) { }
         public static RoyalSelectionWorld I => Find.World?.GetComponent<RoyalSelectionWorld>();
 
@@ -156,7 +168,9 @@ namespace ReZeroAuthorities
                 float ren = r == null ? 0f : Mathf.Clamp01(r.renown / 60f);
                 float bish = r == null ? 0f : Mathf.Clamp01(r.bishopsSlain / 3f);
                 float great = r == null ? 0f : Mathf.Clamp01(r.greatSlain / 2f);
-                return Mathf.Clamp01(0.3f * gw + 0.25f * ren + 0.1f * bish + 0.1f * great + deeds);
+                // Royal blood: the legitimacy every other candidate has to earn.
+                float blood = Bloodlines.On && Bloodlines.Royal(candidate) ? 0.15f : 0f;
+                return Mathf.Clamp01(0.3f * gw + 0.25f * ren + 0.1f * bish + 0.1f * great + deeds + blood);
             }
         }
 
@@ -165,16 +179,17 @@ namespace ReZeroAuthorities
             base.WorldComponentTick();
             int now = Find.TickManager.TicksGame;
             if (now % 2500 != 777) return;
-            if (crowned && nextTribute > 0 && now >= nextTribute)
+            if ((crowned || favored) && nextTribute > 0 && now >= nextTribute)
             {
                 nextTribute = now + 15 * GenDate.TicksPerDay;
                 Map m = Find.AnyPlayerHomeMap;
                 if (m != null && Lugunica.Friendly)
                 {
-                    Lugunica.Drop(m, new List<Thing> { Lugunica.Silver(600) });
+                    Lugunica.Drop(m, new List<Thing> { Lugunica.Silver(crowned ? 600 : 250) });
                     Messages.Message("RZ_TributeArrives".Translate(), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+            if (!over && Lugunica.On && Lugunica.Kingdom != null) Realm(now);
             if (!Active) return;
             if (candidate.Dead || candidate.Destroyed || candidate.Faction != Faction.OfPlayer) { End("RZ_CandidacyEndedDeath"); return; }
             if (insignia != null && insignia.Destroyed) { End("RZ_CandidacyEndedInsignia"); return; }
@@ -196,7 +211,110 @@ namespace ReZeroAuthorities
                 nextAttempt = now + Rand.Range(18, 30) * GenDate.TicksPerDay;
                 if (map != null && map.IsPlayerHome && Rand.Chance(0.45f)) Attempt(map);
             }
-            if (now >= ceremony) Ceremony(map);
+        }
+
+        // ───── the realm's selection ─────
+
+        private void Realm(int now)
+        {
+            if (!announced)
+            {
+                if (now >= 8 * GenDate.TicksPerDay || Active) Announce();
+                return;
+            }
+            if (now >= nextNews) News(now);
+            if (ceremony > 0 && now >= ceremony) Decide();
+        }
+
+        public void Announce()
+        {
+            announced = true;
+            if (rivals.Count == 0) foreach (var (k, s) in Camps) rivals.Add(new Contender { key = k, standing = s });
+            int now = Find.TickManager.TicksGame;
+            if (ceremony < 0) ceremony = now + 3 * GenDate.TicksPerYear;
+            nextNews = now + 12 * GenDate.TicksPerDay;
+            Thrones.Letter("RZ_RS_AnnounceLabel".Translate(), "RZ_RS_Announce".Translate(string.Join("\n", rivals.Select(r => "  - " + r.Name + ": " + ("RZ_Cand_" + r.key + "_Desc").Translate()))), 0);
+        }
+
+        private void News(int now)
+        {
+            nextNews = now + Rand.Range(14, 22) * GenDate.TicksPerDay;
+            RequestsWorld r = RequestsWorld.I;
+            foreach (Contender c in rivals.Where(x => !x.fallen))
+            {
+                float drift = Rand.Range(-0.04f, 0.045f);
+                // Emilia's camp gains as the Witch Cult loses: someone has been beating it, and everyone knows whose knight it was.
+                if (c.key == "Emilia" && r != null) drift += 0.005f * Mathf.Min(4, r.bishopsSlain);
+                if (c.key == backing) drift += 0.01f;
+                c.standing = Mathf.Clamp(c.standing + drift, 0.05f, 0.95f);
+            }
+            Contender up = rivals.Where(x => !x.fallen).RandomElementWithFallback();
+            if (up != null) Messages.Message(("RZ_RS_News" + Rand.RangeInclusive(1, 4)).Translate(up.Name), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        public void Back(Contender c, int silver)
+        {
+            if (!Thrones.Pay(silver)) return;
+            backing = c.key;
+            c.funds += silver;
+            c.standing = Mathf.Min(0.95f, c.standing + 0.035f * silver / 500f * (1f - c.standing * 0.5f));
+            Lugunica.Kingdom?.TryAffectGoodwillWith(Faction.OfPlayer, Mathf.Max(1, silver / 300), false, false);
+            Messages.Message("RZ_RS_Backed".Translate(c.Name, silver), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        /// <summary>The Dragon History Stone's day: the Council names a ruler from every camp still standing, the colony's included.</summary>
+        private void Decide()
+        {
+            over = true;
+            Map map = Lugunica.HomeOf(candidate);
+            Contender best = rivals.Where(x => !x.fallen).OrderByDescending(x => x.standing + Rand.Range(0f, 0.08f)).FirstOrDefault();
+            float bestScore = best?.standing ?? 0f;
+            if (Active)
+            {
+                float s = Support;
+                if (s >= Mathf.Max(0.45f, bestScore) || s >= 0.8f) { monarch = candidate.LabelShort; Ceremony(map); return; }
+                Ceremony(map, false);
+            }
+            if (best == null) return;
+            monarch = best.Name;
+            if (best.key == backing)
+            {
+                Lugunica.Kingdom?.TryAffectGoodwillWith(Faction.OfPlayer, 60, false, false);
+                int silver = best.funds * 2 + 1500;
+                var gifts = new List<Thing> { Thrones.Make(ThingDefOf.Silver, silver) };
+                gifts.AddRange(CampGift(best.key));
+                Thrones.Gift(gifts.ToArray());
+                favored = true;
+                nextTribute = Find.TickManager.TicksGame + 15 * GenDate.TicksPerDay;
+                Thrones.Letter("RZ_RS_BackedWonLabel".Translate(), "RZ_RS_BackedWon".Translate(best.Name, silver, ("RZ_Cand_" + best.key + "_Gift").Translate()), 0);
+                if (best.key == "Felt" && map != null) FeltsPeople(map);
+            }
+            else Thrones.Letter("RZ_RS_RivalWonLabel".Translate(), "RZ_RS_RivalWon".Translate(best.Name), 0);
+        }
+
+        private static IEnumerable<Thing> CampGift(string key)
+        {
+            Thing D(string n, int c = 1) { ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(n); return d == null ? null : Thrones.Make(d, c); }
+            switch (key)
+            {
+                case "Crusch": yield return D("RZ_DragonsBlood"); yield return D("MedicineIndustrial", 12); break;
+                case "Anastasia": yield return D("Gold", 80); break;
+                case "Priscilla": yield return D("Gold", 70); yield return D("RZ_MagicStone", 15); break;
+                case "Emilia": yield return D("RZ_MagicCrystal", 6); yield return D("RZ_Grimoire_Water"); break;
+                case "Felt": yield return D("Silver", 500); break;
+            }
+        }
+
+        /// <summary>Felt crowned remembers the slums. A couple of them come to work for the people who backed her.</summary>
+        private static void FeltsPeople(Map map)
+        {
+            PawnKindDef k = NationDefs.KindsOf(Nation.Lugunica, "commoner").RandomElementWithFallback() ?? PawnKindDefOf.Villager;
+            for (int i = 0; i < 2; i++)
+            {
+                Pawn p = SideStories.Generate(k, Faction.OfPlayer, Rand.Bool ? Gender.Male : Gender.Female, Rand.Range(16f, 30f));
+                if (p == null) continue;
+                Thrones.Join(p, map);
+            }
         }
 
         private void Attempt(Map map)
@@ -214,12 +332,12 @@ namespace ReZeroAuthorities
             Find.LetterStack.ReceiveLetter("RZ_AssassinationLabel".Translate(), "RZ_Assassination".Translate(candidate.Named("PAWN")), LetterDefOf.ThreatBig, candidate);
         }
 
-        private void Ceremony(Map map)
+        private void Ceremony(Map map, bool won = true)
         {
             done = true;
             float s = Support;
             Remove(knight, RZ_LugDefOf.RZ_CandidateKnight);
-            if (s >= 0.6f)
+            if (won)
             {
                 crowned = true;
                 nextTribute = Find.TickManager.TicksGame + 15 * GenDate.TicksPerDay;
@@ -259,7 +377,9 @@ namespace ReZeroAuthorities
             candidate = c; insignia = ins; done = false; deeds = 0f;
             int now = Find.TickManager.TicksGame;
             start = now;
-            ceremony = now + 3 * GenDate.TicksPerYear;
+            if (ceremony < 0 || ceremony < now) ceremony = now + 3 * GenDate.TicksPerYear;
+            backing = null;
+            if (!announced) Announce();
             nextBacking = now + 15 * GenDate.TicksPerDay;
             nextAttempt = now + Rand.Range(10, 20) * GenDate.TicksPerDay;
             c.health.AddHediff(RZ_LugDefOf.RZ_DragonMaiden);
@@ -287,7 +407,19 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref done, "done");
             Scribe_Values.Look(ref crowned, "crowned");
             Scribe_Collections.Look(ref titles, "titles", LookMode.Value, LookMode.Reference, ref tk, ref tv);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) titles ??= new Dictionary<int, Pawn>();
+            Scribe_Collections.Look(ref rivals, "rivals", LookMode.Deep);
+            Scribe_Values.Look(ref backing, "backing");
+            Scribe_Values.Look(ref monarch, "monarch");
+            Scribe_Values.Look(ref announced, "announced");
+            Scribe_Values.Look(ref over, "over");
+            Scribe_Values.Look(ref favored, "favored");
+            Scribe_Values.Look(ref nextNews, "nextNews", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                titles ??= new Dictionary<int, Pawn>();
+                rivals ??= new List<Contender>();
+                if (crowned) over = true;   // saves from before the realm had its own selection
+            }
         }
     }
 
@@ -333,7 +465,7 @@ namespace ReZeroAuthorities
     public class IncidentWorker_DragonInsignia : IncidentWorker
     {
         protected override bool CanFireNowSub(IncidentParms parms) =>
-            Lugunica.On && Lugunica.Friendly && parms.target is Map m && m.mapPawns.FreeColonistsSpawned.Any() && RoyalSelectionWorld.I is RoyalSelectionWorld w && w.candidate == null;
+            Lugunica.On && Lugunica.Friendly && parms.target is Map m && m.mapPawns.FreeColonistsSpawned.Any() && RoyalSelectionWorld.I is RoyalSelectionWorld w && w.candidate == null && !w.over;
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
@@ -342,7 +474,8 @@ namespace ReZeroAuthorities
             var cols = map.mapPawns.FreeColonistsSpawned.Where(p => p.DevelopmentalStage.Adult()).ToList();
             if (cols.Count == 0 || w == null) return false;
             // Every candidate so far has been a woman: the stone calls them dragon maidens.
-            Pawn chosen = cols.Where(p => p.gender == Gender.Female).RandomElementWithFallback() ?? cols.RandomElement();
+            // Royal blood first: the stone knows its own.
+            Pawn chosen = cols.Where(Bloodlines.Royal).RandomElementWithFallback() ?? cols.Where(p => p.gender == Gender.Female).RandomElementWithFallback() ?? cols.RandomElement();
             var node = new DiaNode("RZ_InsigniaText".Translate(chosen.Named("PAWN"), Lugunica.Kingdom?.Name ?? "Lugunica"));
             node.options.Add(new DiaOption("RZ_InsigniaAccept".Translate(chosen.Named("PAWN")))
             {

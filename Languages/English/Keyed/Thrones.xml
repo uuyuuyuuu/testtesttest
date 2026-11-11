@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- settings -->
+  <RZ_Set_Bloodlines>Bloodlines: royal blood and imperial blood</RZ_Set_Bloodlines>
+  <RZ_Set_BloodlinesDesc>Two rare traits. Royal blood (Lugunica's royal family) gives a Royal Selection candidate extra legitimacy. Imperial blood (Vollachia's imperial family) can manifest the Yang Sword Vollachia, which burns brighter the fewer people alive share the blood.</RZ_Set_BloodlinesDesc>
+  <RZ_Set_ImperialSelection>The Imperial Selection Ceremony</RZ_Set_ImperialSelection>
+  <RZ_Set_ImperialSelectionDesc>Needs the Four Great Nations and Bloodlines. Vollachia's imperial children fight each other for the throne. Back one of them, or put forward your own heir and survive the others' assassins.</RZ_Set_ImperialSelectionDesc>
+  <RZ_Set_GustekoExp>Gusteko: the Holy King, the Church's services, the Featherrun Sisters</RZ_Set_GustekoExp>
+  <RZ_Set_GustekoExpDesc>Odglass may choose one of your spirit users as Holy King. The Church binds spirits, teaches curse arts and gives its seal, but not to heretics, and it sends the Featherrun Sisters after colonies that shelter them. Temple Knights refuse death once or twice.</RZ_Set_GustekoExpDesc>
+  <RZ_Set_KararagiExp>Kararagi: the League of Cities, Iron Fang mercenaries, daisukiyaki</RZ_Set_KararagiExp>
+  <RZ_Set_KararagiExpDesc>The League picks a chief every year, and votes are for sale. Hire Iron Fang mercenaries by the month. Kararagi cooking and sais.</RZ_Set_KararagiExpDesc>
+  <RZ_Set_VollachiaExp>Vollachia: Divine Generals and Ginunhive</RZ_Set_VollachiaExp>
+  <RZ_Set_VollachiaExpDesc>Some Vollachian elites are Divine Generals, and the Empire respects whoever beats one. Send fighters to Sparkas on the Gladiator Island.</RZ_Set_VollachiaExpDesc>
+
+  <!-- bloodlines and the Yang Sword -->
+  <RZ_Heir_Sole>sole heir</RZ_Heir_Sole>
+  <RZ_Heir_OneOf>one of {0} heirs</RZ_Heir_OneOf>
+  <RZ_Heir_Tip>{0} people alive have imperial blood. In the hand of any of them, the Yang Sword hits at {1} of its usual strength.</RZ_Heir_Tip>
+  <RZ_Yang_ChosenLabel>The Yang Sword answers</RZ_Yang_ChosenLabel>
+  <RZ_Yang_Chosen>{PAWN_nameDef} reached into the sky, and the Yang Sword Vollachia came down into {PAWN_possessive} hand without burning it. It has weighed {PAWN_objective} and found {PAWN_objective} worth answering.\n\nIt will come whenever {PAWN_pronoun} calls now. {1} people alive share the blood, and the fewer there are, the brighter it burns.</RZ_Yang_Chosen>
+  <RZ_Yang_TrialFailLabel>The Yang Sword refuses</RZ_Yang_TrialFailLabel>
+  <RZ_Yang_TrialFail>{PAWN_nameDef} called the Yang Sword, and it came down burning. It found {PAWN_objective} wanting, and let {PAWN_objective} know.\n\n{PAWN_pronoun} can try again in a few days. Skill with people and with a blade makes the sword likelier to answer; so does the pride, or the rank, that it always looks for.</RZ_Yang_TrialFail>
+  <RZ_Yang_HeldByKin>The Yang Sword won't come: {KIN_nameDef} holds it, and the sword chose {KIN_objective} first. If {PAWN_nameDef} wants it, {KIN_nameDef} has to die.</RZ_Yang_HeldByKin>
+  <RZ_Yang_Taken>The Yang Sword vanished from {PAWN_nameDef}'s hand: someone of its own blood called it.</RZ_Yang_Taken>
+  <RZ_Yang_Manifested>{PAWN_nameDef} draws the Yang Sword out of the sky ({1}: it burns at {2}).</RZ_Yang_Manifested>
+  <RZ_Yang_AlreadyHeld>Already holds the Yang Sword.</RZ_Yang_AlreadyHeld>
+
+  <RZ_Ledger_RoyalBlood>of the royal blood</RZ_Ledger_RoyalBlood>
+  <RZ_Ledger_ImperialBlood>of the imperial blood</RZ_Ledger_ImperialBlood>
+  <RZ_Ledger_YangChosen>chosen by the Yang Sword</RZ_Ledger_YangChosen>
+
+  <!-- the Register of Thrones -->
+  <RZ_Reg_Open>Open the Register of Thrones</RZ_Reg_Open>
+  <RZ_Reg_Ribbon>Thrones</RZ_Reg_Ribbon>
+  <RZ_Reg_Lugunica>Lugunica</RZ_Reg_Lugunica>
+  <RZ_Reg_Vollachia>Vollachia</RZ_Reg_Vollachia>
+  <RZ_Reg_Kararagi>Kararagi</RZ_Reg_Kararagi>
+  <RZ_Reg_Gusteko>Gusteko</RZ_Reg_Gusteko>
+  <RZ_Reg_RealmAbsent>This realm isn't in this world (or this part of the mod is turned off in its settings).</RZ_Reg_RealmAbsent>
+  <RZ_Reg_Coffers>Silver in the colony's stores</RZ_Reg_Coffers>
+  <RZ_Reg_NoSilver>not enough silver</RZ_Reg_NoSilver>
+  <RZ_Reg_NoOne>Nobody here can.</RZ_Reg_NoOne>
+  <RZ_Reg_None>none</RZ_Reg_None>
+  <RZ_Reg_NotHome>not at home</RZ_Reg_NotHome>
+  <RZ_Reg_NoViolence>won't fight</RZ_Reg_NoViolence>
+  <RZ_Reg_Downed>downed</RZ_Reg_Downed>
+  <RZ_Reg_Fund>Send {0} silver</RZ_Reg_Fund>
+  <RZ_Reg_Bribe>Buy votes: {0}</RZ_Reg_Bribe>
+  <RZ_Reg_YourBacking>backed by the colony ({0} silver)</RZ_Reg_YourBacking>
+  <RZ_Reg_Cost>{0} silver</RZ_Reg_Cost>
+  <RZ_Reg_Ask>Choose someone</RZ_Reg_Ask>
+
+  <RZ_Reg_RSTitle>The Royal Selection</RZ_Reg_RSTitle>
+  <RZ_Reg_RSNotYet>The Council has not yet announced the Selection.</RZ_Reg_RSNotYet>
+  <RZ_Reg_RSOver>Over. {0} sits on the throne of Lugunica.</RZ_Reg_RSOver>
+  <RZ_Reg_RSDays>The Council crowns a ruler in {0} days.</RZ_Reg_RSDays>
+  <RZ_Reg_Camps>The candidates</RZ_Reg_Camps>
+  <RZ_Reg_YourCandidate>the colony's own candidate</RZ_Reg_YourCandidate>
+  <RZ_Reg_RoyalBloodNote>royal blood</RZ_Reg_RoyalBloodNote>
+  <RZ_Reg_Withdrew>withdrew from the Selection</RZ_Reg_Withdrew>
+  <RZ_Reg_ColonyPart>The colony's part</RZ_Reg_ColonyPart>
+  <RZ_Reg_Candidate>Candidate</RZ_Reg_Candidate>
+  <RZ_Reg_Knight>Knight</RZ_Reg_Knight>
+  <RZ_Reg_Support>Support</RZ_Reg_Support>
+  <RZ_Reg_SupportHow>Support comes from the Kingdom's goodwill, the colony's renown, slain Sin Archbishops and Great Witchbeasts, deeds done for the realm, and royal blood. On the day, the Council crowns whoever has the most.</RZ_Reg_SupportHow>
+  <RZ_Reg_EnterHow>Put one of your own people forward. The Dragon Insignia will shine for them, the realm will judge them with the other camps, and the Witch Cult will try to kill them. Royal blood isn't required, but it starts them with the legitimacy everyone else has to earn. (Putting forward your own candidate ends any backing of another camp.)</RZ_Reg_EnterHow>
+  <RZ_Reg_PutForward>Put forward a candidate</RZ_Reg_PutForward>
+  <RZ_Reg_RoyalBlood>Of the royal blood</RZ_Reg_RoyalBlood>
+  <RZ_Reg_NoRoyals>No one in the colony has royal blood.</RZ_Reg_NoRoyals>
+  <RZ_Reg_RoyalBloodHow>Kin of the royal family the plague took. Lugunicans think better of them, and as candidates they start with the realm's trust.</RZ_Reg_RoyalBloodHow>
+
+  <RZ_Reg_ISTitle>The Imperial Selection Ceremony</RZ_Reg_ISTitle>
+  <RZ_Reg_ISNotYet>The emperor still lives. For now.</RZ_Reg_ISNotYet>
+  <RZ_Reg_ISOver>Over. {0} is Emperor of Vollachia.</RZ_Reg_ISOver>
+  <RZ_Reg_ISEmpty>Over. Nobody survived it; the throne is empty.</RZ_Reg_ISEmpty>
+  <RZ_Reg_ISRunning>Under way. {0} heirs still alive.</RZ_Reg_ISRunning>
+  <RZ_Reg_Heirs>The heirs</RZ_Reg_Heirs>
+  <RZ_Reg_NoHeirsYet>No heirs have been named yet.</RZ_Reg_NoHeirsYet>
+  <RZ_Reg_YourHeir>the colony's heir</RZ_Reg_YourHeir>
+  <RZ_Reg_Prince>imperial prince</RZ_Reg_Prince>
+  <RZ_Reg_Princess>imperial princess</RZ_Reg_Princess>
+  <RZ_Reg_FellTo>killed by {0}</RZ_Reg_FellTo>
+  <RZ_Reg_YangTitle>The Yang Sword Vollachia</RZ_Reg_YangTitle>
+  <RZ_Reg_Manifesters>People alive who could draw it</RZ_Reg_Manifesters>
+  <RZ_Reg_Might>Its strength in their hands</RZ_Reg_Might>
+  <RZ_Reg_SwordWith>Where it is now</RZ_Reg_SwordWith>
+  <RZ_Reg_SwordSky>in the sky</RZ_Reg_SwordSky>
+  <RZ_Reg_YangHow>Anyone of imperial blood can call it down. The first time, it weighs them. Once it has chosen someone, they can be put forward as an heir.</RZ_Reg_YangHow>
+  <RZ_Reg_Chosen>chosen by the sword</RZ_Reg_Chosen>
+  <RZ_Reg_NotYetChosen>not yet chosen</RZ_Reg_NotYetChosen>
+  <RZ_Reg_NoImperials>No one in the colony has imperial blood.</RZ_Reg_NoImperials>
+  <RZ_Reg_EnterHeir>Put forward an heir</RZ_Reg_EnterHeir>
+  <RZ_Reg_Ginunhive>Ginunhive, the Gladiator Island</RZ_Reg_Ginunhive>
+  <RZ_Reg_SparkaHow>Send a fighter to a Sparka on the island. The winner takes a purse and the Empire's respect; the loser comes home cut up. Melee skill, a good weapon, a Witch Factor or a Divine Protection all count.</RZ_Reg_SparkaHow>
+  <RZ_Reg_SendFighter>Send a fighter</RZ_Reg_SendFighter>
+
+  <RZ_Reg_LeagueTitle>The League of Cities</RZ_Reg_LeagueTitle>
+  <RZ_Reg_Chief>Chief of the League: {0}</RZ_Reg_Chief>
+  <RZ_Reg_LeagueNotYet>The League hasn't started this year's election.</RZ_Reg_LeagueNotYet>
+  <RZ_Reg_LeagueDays>The League votes in {0} days.</RZ_Reg_LeagueDays>
+  <RZ_Reg_Mayors>The mayors</RZ_Reg_Mayors>
+  <RZ_Reg_MayorOf>mayor of {0}</RZ_Reg_MayorOf>
+  <RZ_Reg_LeagueHow>Ten mayors, one chief a year, and every vote has a price. If the mayor you paid for wins, you get twice your money back, the League's goodwill, and the first of its caravans.</RZ_Reg_LeagueHow>
+  <RZ_Reg_IronFang>The Iron Fang</RZ_Reg_IronFang>
+  <RZ_Reg_IronFangHow>The Hoshin Company's private army, mostly wolf, cat and dog people. {0} silver hires three of them for {1} days. They fight for the colony, then go home.</RZ_Reg_IronFangHow>
+  <RZ_Reg_Hire>Hire three</RZ_Reg_Hire>
+  <RZ_Reg_KararagiNotes>Of Kararagi</RZ_Reg_KararagiNotes>
+  <RZ_Reg_KararagiLore>A free-trade confederation founded by Hoshin of the Wilderness: where morality goes to be bought. Its traders carry daisukiyaki (any good cook can make it at a stove), sais, mayonnaise and tartar sauce. Slavery is legal in most of it, except in Banan.</RZ_Reg_KararagiLore>
+
+  <RZ_Reg_HKTitle>The Holy Kingdom</RZ_Reg_HKTitle>
+  <RZ_Reg_HolyKing>Holy King</RZ_Reg_HolyKing>
+  <RZ_Reg_ChurchRegard>The Church's regard</RZ_Reg_ChurchRegard>
+  <RZ_Reg_HKHow>Odglass picks the Holy King herself, from anyone who can talk to spirits: race, blood and birth don't matter to her. Someone in the colony with two or more spirit contracts might catch her eye. The Church rules either way.</RZ_Reg_HKHow>
+  <RZ_Reg_Heretics>Heretics, in the Church's eyes</RZ_Reg_Heretics>
+  <RZ_Reg_NoHeretics>None. The Church has no quarrel with your people.</RZ_Reg_NoHeretics>
+  <RZ_Reg_HereticHow>Half-elves and the black-haired, whom the spirits are said to dislike. The Church won't serve them, and if its regard for the colony falls low enough, it sends the Featherrun Sisters.</RZ_Reg_HereticHow>
+  <RZ_Reg_Services>What the Church offers</RZ_Reg_Services>
+  <RZ_Reg_BindSpiritLabel>A spirit priest</RZ_Reg_BindSpiritLabel>
+  <RZ_Reg_BindSpiritDesc>Binds another spirit to a caster, for one of their elements that has none yet.</RZ_Reg_BindSpiritDesc>
+  <RZ_Reg_LearnCursesLabel>A curse-arts teacher</RZ_Reg_LearnCursesLabel>
+  <RZ_Reg_LearnCursesDesc>Most curse users in the world are Gustekan. One of them teaches the whole art: marks, orbs, oaths, curse dolls, Thorns.</RZ_Reg_LearnCursesDesc>
+  <RZ_Reg_ChurchSealLabel>The Church's seal</RZ_Reg_ChurchSealLabel>
+  <RZ_Reg_ChurchSealDesc>The seal an Itinerant Preacher carries: spells do half damage, and nothing gets into their head.</RZ_Reg_ChurchSealDesc>
+
+  <!-- Lugunica -->
+  <RZ_RS_AnnounceLabel>The Royal Selection</RZ_RS_AnnounceLabel>
+  <RZ_RS_Announce>The Council of Elders has announced the Royal Selection. The royal family is gone, and the Dragon History Stone has named the candidates to compete for the throne:\n\n{0}\n\nIn three years the Council crowns whichever of them has the realm behind them. The colony can back one of the camps with silver, or put forward a candidate of its own. Royal blood gives a candidate legitimacy the others have to earn, but it isn't required. See the Register of Thrones.</RZ_RS_Announce>
+  <RZ_RS_News1>{0}'s camp has won over another noble house.</RZ_RS_News1>
+  <RZ_RS_News2>People in the Royal Capital are still talking about a speech {0} gave.</RZ_RS_News2>
+  <RZ_RS_News3>Rumours about {0} are doing the rounds in the Royal Capital.</RZ_RS_News3>
+  <RZ_RS_News4>{0}'s camp has been seen courting the Council of Elders.</RZ_RS_News4>
+  <RZ_RS_Backed>Sent {1} silver to {0}'s camp.</RZ_RS_Backed>
+  <RZ_RS_BackedWonLabel>Your candidate is crowned</RZ_RS_BackedWonLabel>
+  <RZ_RS_BackedWon>The Council has crowned {0}. The camp remembers who backed it: {1} silver, {2}, and a share of the Kingdom's tribute every fifteen days.</RZ_RS_BackedWon>
+  <RZ_RS_RivalWonLabel>A new ruler for Lugunica</RZ_RS_RivalWonLabel>
+  <RZ_RS_RivalWon>The Council of Elders has crowned {0}. The Royal Selection is over.</RZ_RS_RivalWon>
+  <RZ_Cand_Crusch>Crusch Karsten</RZ_Cand_Crusch>
+  <RZ_Cand_Crusch_Desc>Duchess of House Karsten, a warrior with the Divine Protection of Wind Reading. Nobody can lie to her.</RZ_Cand_Crusch_Desc>
+  <RZ_Cand_Crusch_Gift>Dragon's Blood and a crate of the Karsten physicians' medicine</RZ_Cand_Crusch_Gift>
+  <RZ_Cand_Anastasia>Anastasia Hoshin</RZ_Cand_Anastasia>
+  <RZ_Cand_Anastasia_Desc>A merchant from Kararagi who owns the Hoshin Company and the Iron Fang, and wants everything.</RZ_Cand_Anastasia_Desc>
+  <RZ_Cand_Anastasia_Gift>eighty pieces of gold, with interest</RZ_Cand_Anastasia_Gift>
+  <RZ_Cand_Priscilla>Priscilla Barielle</RZ_Cand_Priscilla>
+  <RZ_Cand_Priscilla_Desc>The world turns for her convenience, she says, and it mostly seems to.</RZ_Cand_Priscilla_Desc>
+  <RZ_Cand_Priscilla_Gift>gold and magic stones from the Barielle domain</RZ_Cand_Priscilla_Gift>
+  <RZ_Cand_Felt>Felt</RZ_Cand_Felt>
+  <RZ_Cand_Felt_Desc>A thief from the Royal Capital's slums who'd sooner tear the whole system down. House Astrea backs her.</RZ_Cand_Felt_Desc>
+  <RZ_Cand_Felt_Gift>silver, and two people from the slums who want to work for you</RZ_Cand_Felt_Gift>
+  <RZ_Cand_Emilia>Emilia</RZ_Cand_Emilia>
+  <RZ_Cand_Emilia_Desc>A silver-haired half-elf backed by Margrave Mathers. The realm fears her face, but her camp keeps beating the Witch Cult.</RZ_Cand_Emilia_Desc>
+  <RZ_Cand_Emilia_Gift>magic crystals and a grimoire from Roswaal's library</RZ_Cand_Emilia_Gift>
+
+  <!-- Vollachia -->
+  <RZ_IS_Tribute>Tribute from the Empire has arrived.</RZ_IS_Tribute>
+  <RZ_IS_Unknown>someone unknown</RZ_IS_Unknown>
+  <RZ_IS_BeginLabel>The Imperial Selection Ceremony</RZ_IS_BeginLabel>
+  <RZ_IS_Begin>The Emperor of {0} is dead, and the Imperial Selection Ceremony has begun. Each imperial child who takes up the Yang Sword Vollachia is an heir, and the ceremony ends when only one of them is left alive:\n\n{1}\n\nThe colony can back one of them with silver; if they win, they'll remember who paid. Or, if one of the colony's own people has imperial blood and the Yang Sword has chosen them, the colony can put them forward as an heir. Then the others send assassins, and sometimes come themselves. Every heir who dies makes the sword stronger for those left.</RZ_IS_Begin>
+  <RZ_IS_Fell>{0} has been killed by {1} in the Imperial Selection. {2} heirs remain.</RZ_IS_Fell>
+  <RZ_IS_BackedFellLabel>Your heir has fallen</RZ_IS_BackedFellLabel>
+  <RZ_IS_BackedFell>{0}, the heir the colony backed, was killed by {1}. The silver is gone with them.</RZ_IS_BackedFell>
+  <RZ_IS_AssassinsLabel>Imperial assassins</RZ_IS_AssassinsLabel>
+  <RZ_IS_RivalComes>{0}, a rival heir in the Imperial Selection, has come for {PAWN_nameDef} in person, with hired swords. Kill {0} and there's one heir fewer.</RZ_IS_RivalComes>
+  <RZ_IS_Assassins>{0}, a rival heir in the Imperial Selection, has sent killers after {PAWN_nameDef}.</RZ_IS_Assassins>
+  <RZ_IS_RivalSlain>{0} has been killed by {1}. {2} rival heirs remain.</RZ_IS_RivalSlain>
+  <RZ_IS_CanEnterLabel>An heir in the colony</RZ_IS_CanEnterLabel>
+  <RZ_IS_CanEnter>The Yang Sword has chosen {PAWN_nameDef}, and the Imperial Selection Ceremony is under way. {PAWN_pronoun} can be put forward as an heir from the Register of Thrones. Be ready: the other heirs answer that with assassins.</RZ_IS_CanEnter>
+  <RZ_IS_NotRunning>no ceremony is under way</RZ_IS_NotRunning>
+  <RZ_IS_AlreadyEntered>the colony already has an heir in it</RZ_IS_AlreadyEntered>
+  <RZ_IS_NoBlood>no imperial blood</RZ_IS_NoBlood>
+  <RZ_IS_NotChosen>the Yang Sword hasn't chosen them yet</RZ_IS_NotChosen>
+  <RZ_IS_EnteredLabel>Entered the Imperial Selection</RZ_IS_EnteredLabel>
+  <RZ_IS_Entered>{PAWN_nameDef} is an heir in the Imperial Selection Ceremony now, against {1} others. They will come for {PAWN_objective}. If {PAWN_pronoun} is the last one standing, {PAWN_pronoun} is emperor.</RZ_IS_Entered>
+  <RZ_IS_Backed>Sent {1} silver to {0}'s cause.</RZ_IS_Backed>
+  <RZ_IS_EntrantLostLabel>The colony's heir is gone</RZ_IS_EntrantLostLabel>
+  <RZ_IS_EntrantLost>{0} is out of the Imperial Selection Ceremony. The others go on without them.</RZ_IS_EntrantLost>
+  <RZ_IS_EmptyLabel>An empty throne</RZ_IS_EmptyLabel>
+  <RZ_IS_Empty>The Imperial Selection Ceremony is over, and no heir survived it. The throne stands empty, and the Prime Minister runs the Empire until someone else has a claim.</RZ_IS_Empty>
+  <RZ_IS_CrownedLabel>Emperor of Vollachia</RZ_IS_CrownedLabel>
+  <RZ_IS_Crowned>Every other heir is dead. {PAWN_nameDef} is Emperor of the Sacred Vollachian Empire.\n\nThe Empire sends gold now and tribute every fifteen days, and two of its soldiers to guard the emperor. In {PAWN_possessive} hand, the Yang Sword is as bright as it gets ({1}: {2}).</RZ_IS_Crowned>
+  <RZ_IS_BackedWonLabel>Your heir is emperor</RZ_IS_BackedWonLabel>
+  <RZ_IS_BackedWon>{0} is the last heir standing, and Emperor of Vollachia. {0} remembers who paid: {1} silver, gold, and something from the imperial armoury are on their way.</RZ_IS_BackedWon>
+  <RZ_IS_HeirWonLabel>A new emperor</RZ_IS_HeirWonLabel>
+  <RZ_IS_HeirWon>{0} is the last heir standing, and Emperor of {1}.</RZ_IS_HeirWon>
+  <RZ_Sparka_Hostile>The Empire won't let the colony's fighters onto the island while they're at war.</RZ_Sparka_Hostile>
+  <RZ_Sparka_Soon>The next Sparka with a place for an outsider is in {0} days.</RZ_Sparka_Soon>
+  <RZ_Sparka_WonLabel>Sparka won</RZ_Sparka_WonLabel>
+  <RZ_Sparka_Won>{PAWN_nameDef} fought a Sparka on Ginunhive, the Gladiator Island, and walked off the sand the winner. The purse is {1} silver, and the Empire noticed.</RZ_Sparka_Won>
+  <RZ_Sparka_LostLabel>Sparka lost</RZ_Sparka_LostLabel>
+  <RZ_Sparka_Lost>{PAWN_nameDef} fought a Sparka on Ginunhive and lost. {PAWN_pronoun} came home cut up but alive. (Sparkas aren't to the death any more. Mostly.)</RZ_Sparka_Lost>
+  <RZ_GeneralFell>{KILLER_nameDef} has beaten {PAWN_nameDef}, one of Vollachia's Nine Divine Generals. The Empire respects that.</RZ_GeneralFell>
+  <RZ_General_Seat1>First Seat</RZ_General_Seat1>
+  <RZ_General_Seat2>Second Seat</RZ_General_Seat2>
+  <RZ_General_Seat3>Third Seat</RZ_General_Seat3>
+  <RZ_General_Seat4>Fourth Seat</RZ_General_Seat4>
+  <RZ_General_Seat5>Fifth Seat</RZ_General_Seat5>
+  <RZ_General_Seat6>Sixth Seat</RZ_General_Seat6>
+  <RZ_General_Seat7>Seventh Seat</RZ_General_Seat7>
+  <RZ_General_Seat8>Eighth Seat</RZ_General_Seat8>
+  <RZ_General_Seat9>Ninth Seat</RZ_General_Seat9>
+
+  <!-- Kararagi -->
+  <RZ_League_Riften>Riften Magoji</RZ_League_Riften>
+  <RZ_League_Anastasia>Anastasia Hoshin</RZ_League_Anastasia>
+  <RZ_League_BeginLabel>The League of Cities</RZ_League_BeginLabel>
+  <RZ_League_Begin>Kararagi's League of Cities picks its chief this season. The candidates:\n\n{0}\n\nVotes are for sale, as they always are. If the mayor the colony pays for wins, the colony gets twice its money back, the League's goodwill, and the first of its caravans. See the Register of Thrones.</RZ_League_Begin>
+  <RZ_League_News>{0} of {1} has bought another city's vote.</RZ_League_News>
+  <RZ_League_BackedWonLabel>Your mayor won</RZ_League_BackedWonLabel>
+  <RZ_League_BackedWon>{0} of {1} is chief of the League of Cities. {2} silver is on its way, and a League caravan will come to you first.</RZ_League_BackedWon>
+  <RZ_League_Won>{0} of {1} is the new chief of the League of Cities.</RZ_League_Won>
+  <RZ_League_Bribed>Paid {1} silver for votes for {0}.</RZ_League_Bribed>
+  <RZ_Hire_Hostile>The League won't hire out to its enemies.</RZ_Hire_Hostile>
+  <RZ_Hire_Busy>The current contract runs another {0} days.</RZ_Hire_Busy>
+  <RZ_Hire_ArrivedLabel>Mercenaries hired</RZ_Hire_ArrivedLabel>
+  <RZ_Hire_Arrived>The Iron Fang has sent three of its own: {1}. They're paid for {0} days and will fight for the colony until then.</RZ_Hire_Arrived>
+  <RZ_Hire_Ends>{PAWN_nameDef}'s contract has run out, and {PAWN_pronoun} is going home.</RZ_Hire_Ends>
+
+  <!-- Gusteko -->
+  <RZ_HK_ChosenLabel>Odglass has chosen</RZ_HK_ChosenLabel>
+  <RZ_HK_Chosen>Snow fell on the colony out of a clear sky, and in it was the shape of a great white bear: Odglass, the Sacred Beast. She looked at {PAWN_nameDef} for a long time, and the spirits around {PAWN_objective} answered her.\n\n{PAWN_nameDef} is Holy King of Gusteko now. The Church rules in {PAWN_possessive} name, and sends a tithe of magic stones and silver every fifteen days.</RZ_HK_Chosen>
+  <RZ_HK_ChosenHeretic>Snow fell on the colony out of a clear sky, and in it was the shape of a great white bear: Odglass, the Sacred Beast. She looked at {PAWN_nameDef} for a long time, and the spirits around {PAWN_objective} answered her.\n\n{PAWN_nameDef} is Holy King of Gusteko now. The Church is not pleased: Odglass has chosen someone it calls a heretic. It obeys her anyway, through gritted teeth, and sends a tithe every fifteen days.</RZ_HK_ChosenHeretic>
+  <RZ_HK_Tithe>The Church's tithe to its Holy King, {PAWN_nameDef}, has arrived.</RZ_HK_Tithe>
+  <RZ_Featherrun_Label>The Featherrun Sisters</RZ_Featherrun_Label>
+  <RZ_Featherrun>{1} young women with purple flowers pinned at their collars are coming for {PAWN_nameDef}, whom the Gustekan Church calls a heretic. These are the Featherrun Sisters, the Church's hidden hand for the work it won't admit to. They are curse dolls, and curse dolls don't stay down.</RZ_Featherrun>
+  <RZ_Church_Closed>The Church won't serve the colony unless it's on at least neutral terms with Gusteko.</RZ_Church_Closed>
+  <RZ_Church_Heretic>a heretic, in the Church's eyes</RZ_Church_Heretic>
+  <RZ_Church_NoGate>no Gate</RZ_Church_NoGate>
+  <RZ_Church_NoRoom>every element already has a spirit</RZ_Church_NoRoom>
+  <RZ_Church_Already>already has it</RZ_Church_Already>
+  <RZ_Church_Bound>A spirit priest has bound another spirit to {PAWN_nameDef}.</RZ_Church_Bound>
+  <RZ_Church_Cursed>{PAWN_nameDef} has learned the curse arts from a Gustekan teacher.</RZ_Church_Cursed>
+  <RZ_Church_Sealed>{PAWN_nameDef} has been given the Church's seal.</RZ_Church_Sealed>
+
+</LanguageData>

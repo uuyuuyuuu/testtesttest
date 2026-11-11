@@ -567,6 +567,7 @@ namespace ReZeroAuthorities
         public bool rbdFinishOff = true, nations = true, nationDrift = true, animeCompat = true;
         public float rbdFinishOffChance = 1f;
         public bool arc8 = true, arc8Colossus = true, arc8StarCircle = true, sideStories = true, royalSelection = true, kugelschreiber = true;
+        public bool bloodlines = true, imperialSelection = true, gusteko = true, kararagi = true, vollachia = true;
         public int obstaclesHours = 24, obstaclesDelayHours = 8;
         public bool displacement = true;
         public float possessCooldownDays = 10f;
@@ -761,6 +762,11 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref sideStories, "sideStories", true);
             Scribe_Values.Look(ref royalSelection, "royalSelection", true);
             Scribe_Values.Look(ref kugelschreiber, "kugelschreiber", true);
+            Scribe_Values.Look(ref bloodlines, "bloodlines", true);
+            Scribe_Values.Look(ref imperialSelection, "imperialSelection", true);
+            Scribe_Values.Look(ref gusteko, "gustekoExp", true);
+            Scribe_Values.Look(ref kararagi, "kararagiExp", true);
+            Scribe_Values.Look(ref vollachia, "vollachiaExp", true);
             Scribe_Values.Look(ref nations, "nations", true);
             Scribe_Values.Look(ref nationDrift, "nationDrift", true);
             Scribe_Values.Look(ref animeCompat, "animeCompat", true);

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Bloodlines ================= -->
+
+  <TraitDef>
+    <defName>RZ_T_RoyalBlood</defName>
+    <commonality>0.004</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>royal blood</label>
+        <description>{PAWN_nameDef} is kin of Lugunica's royal family, the line a plague all but ended. The Dragon Insignia looks for {PAWN_objective} first, the Council would sooner crown {PAWN_objective} than anyone (a Royal Selection candidate of royal blood starts with the legitimacy everyone else has to earn), and Lugunicans think better of {PAWN_objective} on sight. The same plague runs in the blood: {PAWN_pronoun} fights off sickness a little slower.</description>
+        <statOffsets><SocialImpact>0.12</SocialImpact><NegotiationAbility>0.08</NegotiationAbility><ImmunityGainSpeed>-0.08</ImmunityGainSpeed></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>RZ_T_ImperialBlood</defName>
+    <commonality>0.004</commonality>
+    <allowOnHostileSpawn>true</allowOnHostileSpawn>
+    <degreeDatas>
+      <li>
+        <label>imperial blood</label>
+        <description>{PAWN_nameDef} is kin of the Vollachian imperial family, and can manifest the Yang Sword Vollachia out of the sky. The first time, the sword weighs {PAWN_objective}: it answers, or it burns. It burns brighter the fewer people alive could draw it, which is the whole point of the Imperial Selection Ceremony, where the emperor's children kill each other until one is left.</description>
+        <statOffsets><SocialImpact>0.08</SocialImpact><PainShockThreshold>0.06</PainShockThreshold></statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <HediffDef>
+    <defName>RZ_YangHeir</defName>
+    <label>heir of the Yang Sword</label>
+    <description>Imperial blood: the Yang Sword Vollachia can be called out of the sky. The fewer people alive who share the blood, the brighter it burns in their hands, and the stronger each of them is.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_YangHeir</hediffClass>
+    <defaultLabelColor>(240, 110, 80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.2</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility"><abilityDefs><li>RZ_ManifestYang</li></abilityDefs></li>
+    </comps>
+    <stages>
+      <li><minSeverity>0</minSeverity></li>
+      <li><minSeverity>0.2</minSeverity><statOffsets><PainShockThreshold>0.04</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>0.33</minSeverity><statOffsets><PainShockThreshold>0.08</PainShockThreshold><MoveSpeed>0.1</MoveSpeed></statOffsets></li>
+      <li><minSeverity>0.5</minSeverity><statOffsets><PainShockThreshold>0.12</PainShockThreshold><MoveSpeed>0.2</MoveSpeed></statOffsets><statFactors><IncomingDamageFactor>0.93</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.99</minSeverity><statOffsets><PainShockThreshold>0.18</PainShockThreshold><MoveSpeed>0.3</MoveSpeed></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_YangChosen</defName>
+    <label>chosen by the Yang Sword</label>
+    <description>The Yang Sword Vollachia weighed them and answered. It comes when they call, and it no longer burns the hand that holds it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 150, 90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_ManifestYang</defName>
+    <label>manifest the Yang Sword</label>
+    <description>Reach into the sky and pull out the Yang Sword Vollachia, from wherever it is: the sky, the ground, or someone else's hand, unless that someone is another of the blood it has already chosen. The first time, the sword weighs you, and it burns those it refuses. In the hand of its blood it hits harder the fewer heirs are alive.</description>
+    <iconPath>ReZero/Abilities/ManifestYang</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.2</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_ManifestYang" />
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>RZ_Emperor</defName>
+    <label>Emperor of Vollachia</label>
+    <description>The last heir standing: the Emperor of the Sacred Vollachian Empire. The Empire's tribute comes to them, its soldiers obey them, and its people respect only strength, so they had better keep having it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 60, 50)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><SocialImpact>0.3</SocialImpact><NegotiationAbility>0.2</NegotiationAbility><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_RoyalBloodRespect</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_RoyalBloodRespect</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>of the royal blood</label><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_ImperialBloodAwe</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ReZeroAuthorities.ThoughtWorker_ImperialBloodAwe</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>chosen by the sword</label><baseOpinionOffset>20</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- ================= The Register of Thrones ================= -->
+
+  <LetterDef>
+    <defName>RZ_RegisterLetter</defName>
+    <letterClass>ReZeroAuthorities.Letter_Register</letterClass>
+    <color>(176, 52, 40)</color>
+    <flashColor>(176, 52, 40)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
+
+  <!-- ================= Vollachia ================= -->
+
+  <HediffDef>
+    <defName>RZ_DivineGeneral</defName>
+    <label>Divine General</label>
+    <description>One of Vollachia's Nine Divine Generals, the Empire's strongest warriors. The Empire respects whoever beats one.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_DivineGeneral</hediffClass>
+    <defaultLabelColor>(200, 60, 50)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><painFactor>0.7</painFactor><statOffsets><MeleeHitChance>4</MeleeHitChance><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets><statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor></statFactors></li></stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_SparkaWon</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>won a Sparka on Ginunhive</label><description>The Gladiator Island's sand, and I'm the one who walked off it. A Sword Wolf.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RZ_SparkaLost</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>lost a Sparka on Ginunhive</label><description>Beaten on the Gladiator Island, in front of the whole stand. Vollachia doesn't forget a loser.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ================= Gusteko ================= -->
+
+  <HediffDef>
+    <defName>RZ_TempleBlessing</defName>
+    <label>Temple Knight's blessing</label>
+    <description>The Gustekan Church's executioners carry a blessing that refuses death once, sometimes twice. Wounds that should kill close up, and they get back up.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HunterLives</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(205, 215, 235)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HolyKing</defName>
+    <label>Holy King of Gusteko</label>
+    <description>Chosen by Odglass, the Sacred Beast, as the Holy King of Gusteko. She doesn't care about race, blood or birth, only the spirits. The Church rules in the Holy King's name and sends a tithe of magic stones; spirits gather around them, and the cold doesn't touch them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(205, 225, 245)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><ComfyTemperatureMin>-25</ComfyTemperatureMin><SocialImpact>0.2</SocialImpact><PsychicSensitivity>0.2</PsychicSensitivity></statOffsets></li></stages>
+  </HediffDef>
+
+  <!-- ================= Kararagi ================= -->
+
+  <HediffDef>
+    <defName>RZ_HiredBlade</defName>
+    <label>under contract</label>
+    <description>A mercenary hired from Kararagi. They fight for the colony until the contract runs out, then collect their pay (already paid) and walk home.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_HiredBlade</hediffClass>
+    <defaultLabelColor>(200, 150, 60)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RZ_Daisukiyaki</defName>
+    <label>daisukiyaki</label>
+    <description>Kararagi's favourite dish: thin-sliced meat and vegetables simmered sweet in a shallow iron pan, eaten straight from it with a raw egg to dip in. Every inn in Banan claims the best one.</description>
+    <graphicData><texPath>Things/ReZero/Items/Daisukiyaki</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.8</drawSize></graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases><MarketValue>32</MarketValue><Mass>0.44</Mass><Nutrition>0.9</Nutrition><DeteriorationRate>10</DeteriorationRate><MaxHitPoints>50</MaxHitPoints><Flammability>0.6</Flammability></statBases>
+    <thingCategories><li>FoodMeals</li></thingCategories>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <tickerType>Rare</tickerType>
+    <ingestible>
+      <foodType>Meal</foodType>
+      <preferability>MealFine</preferability>
+      <tasteThought>AteFineMeal</tasteThought>
+      <joy>0.12</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <optimalityOffsetHumanlikes>16</optimalityOffsetHumanlikes>
+    </ingestible>
+    <comps><li Class="CompProperties_Rottable"><daysToRotStart>4</daysToRotStart><rotDestroys>true</rotDestroys></li></comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RZ_CookDaisukiyaki</defName>
+    <label>cook daisukiyaki</label>
+    <description>Simmer sliced meat and vegetables, Kararagi-style.</description>
+    <jobString>Cooking daisukiyaki.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li><filter><categories><li>MeatRaw</li></categories></filter><count>0.5</count></li>
+      <li><filter><categories><li>PlantFoodRaw</li></categories></filter><count>0.25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><categories><li>MeatRaw</li><li>PlantFoodRaw</li></categories></fixedIngredientFilter>
+    <products><RZ_Daisukiyaki>1</RZ_Daisukiyaki></products>
+    <recipeUsers><li>FueledStove</li><li>ElectricStove</li></recipeUsers>
+    <skillRequirements><Cooking>6</Cooking></skillRequirements>
+  </RecipeDef>
+
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>RZ_Sai</defName>
+    <label>sai</label>
+    <description>A pronged short truncheon, common in Kararagi. Light and quick; the prongs catch blades as well as they stab.</description>
+    <graphicData><texPath>Things/ReZero/Weapons/Sai</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.85</drawSize></graphicData>
+    <techLevel>Medieval</techLevel>
+    <statBases><Mass>0.7</Mass><WorkToMake>7000</WorkToMake></statBases>
+    <equippedStatOffsets><MeleeDodgeChance>4</MeleeDodgeChance></equippedStatOffsets>
+    <tools>
+      <li><label>prong</label><capacities><li>Stab</li></capacities><power>13</power><cooldownTime>1.2</cooldownTime><armorPenetration>0.2</armorPenetration></li>
+      <li><label>pommel</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.4</cooldownTime></li>
+    </tools>
+    <stuffCategories><li>Metallic</li></stuffCategories>
+    <costStuffCount>35</costStuffCount>
+    <recipeMaker><researchPrerequisite>Smithing</researchPrerequisite><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+  </ThingDef>
+
+</Defs>

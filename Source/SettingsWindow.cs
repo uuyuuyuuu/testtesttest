@@ -409,6 +409,13 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_SideStories", ref s.sideStories);
             Check(l, "RZ_Set_RoyalSelection", ref s.royalSelection);
             Check(l, "RZ_Set_Kugelschreiber", ref s.kugelschreiber);
+            bool blood = s.bloodlines;
+            Check(l, "RZ_Set_Bloodlines", ref s.bloodlines);
+            if (blood != s.bloodlines) Thrones.ApplyCommonality();
+            Check(l, "RZ_Set_ImperialSelection", ref s.imperialSelection);
+            Check(l, "RZ_Set_GustekoExp", ref s.gusteko);
+            Check(l, "RZ_Set_KararagiExp", ref s.kararagi);
+            Check(l, "RZ_Set_VollachiaExp", ref s.vollachia);
             Check(l, "RZ_Set_Nations", ref s.nations);
             if (s.nations) Check(l, "RZ_Set_NationDrift", ref s.nationDrift);
             Check(l, "RZ_Set_AnimeCompat", ref s.animeCompat);

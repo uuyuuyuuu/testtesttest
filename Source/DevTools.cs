@@ -1111,7 +1111,55 @@ namespace ReZeroAuthorities
         private static void DebugDeeds() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w) w.deeds = Mathf.Min(0.5f, w.deeds + 0.2f); }
 
         [DebugAction(Cat, "Royal Selection: hold the Dragon Ceremony now", allowedGameStates = AllowedGameStates.Playing)]
-        private static void DebugCeremony() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w && w.Active) w.ceremony = Find.TickManager.TicksGame; }
+        private static void DebugCeremony() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w && w.announced && !w.over) w.ceremony = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Thrones: open the Register of Thrones", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugRegister() => Find.WindowStack.Add(new Dialog_Register(0));
+
+        [DebugAction(Cat, "Thrones: announce the Royal Selection now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugAnnounce() { if (RoyalSelectionWorld.I is RoyalSelectionWorld w && !w.announced) w.Announce(); }
+
+        [DebugAction(Cat, "Thrones: begin the Imperial Selection now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugImperial() { if (ImperialSelectionWorld.I is ImperialSelectionWorld w && ImperialSelectionWorld.Empire != null) w.Begin(); }
+
+        [DebugAction(Cat, "Thrones: an heir falls (Imperial Selection)", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugCull() { if (ImperialSelectionWorld.I is ImperialSelectionWorld w && w.Active) w.nextCull = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Thrones: send the rival heirs' assassins now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugAssassins() { if (ImperialSelectionWorld.I is ImperialSelectionWorld w && w.entrant != null) w.nextAssassins = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Thrones: League of Cities votes now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugLeague() { if (LeagueWorld.I is LeagueWorld w && w.election > 0) w.election = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Thrones: Odglass looks for a Holy King now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugOdglass() { if (HolyKingdomWorld.I is HolyKingdomWorld w) w.nextLook = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Thrones: send the Featherrun Sisters now", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugFeatherrun() { if (HolyKingdomWorld.I is HolyKingdomWorld w) w.nextFeatherrun = Find.TickManager.TicksGame; }
+
+        [DebugAction(Cat, "Bloodlines: give royal blood", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugRoyal(Pawn p) => SideStories.Trait(p, RZ_BloodDefOf.RZ_T_RoyalBlood);
+
+        [DebugAction(Cat, "Bloodlines: give imperial blood", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugImperialBlood(Pawn p) { SideStories.Trait(p, RZ_BloodDefOf.RZ_T_ImperialBlood); Bloodlines.Sync(p); }
+
+        [DebugAction(Cat, "Bloodlines: the Yang Sword chooses this pawn", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugYangChoose(Pawn p)
+        {
+            SideStories.Trait(p, RZ_BloodDefOf.RZ_T_ImperialBlood);
+            Bloodlines.Sync(p);
+            if (!Bloodlines.Chosen(p)) p.health.AddHediff(RZ_BloodDefOf.RZ_YangChosen);
+            Bloodlines.Manifest(p);
+        }
+
+        [DebugAction(Cat, "Vollachia: make this pawn a Divine General", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugGeneral(Pawn p)
+        {
+            if (p.health.hediffSet.HasHediff(RZ_ThroneDefOf.RZ_DivineGeneral)) return;
+            var h = (Hediff_DivineGeneral)HediffMaker.MakeHediff(RZ_ThroneDefOf.RZ_DivineGeneral, p);
+            h.seat = Rand.RangeInclusive(1, 9);
+            p.health.AddHediff(h);
+        }
 
         [DebugAction(Cat, "Side stories: give this pawn an evil eye...", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugEye(Pawn p)

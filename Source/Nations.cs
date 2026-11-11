@@ -31,6 +31,8 @@ namespace ReZeroAuthorities
 
         public static Nation Of(Pawn p) => p?.kindDef != null && kindNation.TryGetValue(p.kindDef, out Nation n) ? n : Of(p?.Faction);
         public static string Role(Pawn p) => p?.kindDef != null && kindRole.TryGetValue(p.kindDef, out string r) ? r : null;
+        public static IEnumerable<PawnKindDef> KindsOf(Nation n, params string[] roles) =>
+            kindNation.Where(kv => kv.Value == n && (roles.Length == 0 || kindRole.TryGetValue(kv.Key, out string r) && roles.Contains(r))).Select(kv => kv.Key);
         public static Faction Get(Nation n) => Defs.TryGetValue(n, out FactionDef d) ? Find.FactionManager?.FirstFactionOfDef(d) : null;
 
         static NationDefs()
@@ -302,6 +304,8 @@ namespace ReZeroAuthorities
                     Stock("RZ_MagicStone", new IntRange(5, 15));
                     Stock("RZ_Grimoire_Fire", new IntRange(0, 1));
                     Stock("RZ_Grimoire_Wind", new IntRange(0, 1));
+                    Stock("RZ_Daisukiyaki", new IntRange(2, 8));
+                    Stock("RZ_Sai", new IntRange(0, 2));
                     break;
                 case Nation.Lugunica:
                     Stock("RZ_Grimoire_Water", new IntRange(0, 1));
@@ -373,6 +377,7 @@ namespace ReZeroAuthorities
             }
             // The occasional Divine Protection among the realm's knights and generals.
             if ((role == "elite" || role == "noble") && Rand.Chance(0.25f)) DivineProtections.Roll(p);
+            Bloodlines.Roll(p, n, role);
             SideStories.NationFlavor(p, n, role, fighter);
         }
     }

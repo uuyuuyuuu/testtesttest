@@ -248,6 +248,7 @@ namespace ReZeroAuthorities
                     Arc8Sync.Sync(p);
                     SideStories.Sync(p);
                     Lugunica.Sync(p);
+                    Bloodlines.Sync(p);
                     Personalities2.Sync(p);
                     Arsenal.Sync(p);
                     Spirits.LesserSpirits(p);

@@ -343,6 +343,8 @@ namespace ReZeroAuthorities
             Run("Requests", () => RequestsWorld.OnKill(p, dinfo));
             Run("Traits90", () => RZTraits.OnKill(p, dinfo));
             Run("Lugunica", () => Lugunica.OnKill(p, dinfo));
+            Run("Bloodlines", () => Bloodlines.OnKill(p));
+            Run("Thrones", () => Thrones.OnKill(p, dinfo));
             Run("Persona2", () => Personalities2.OnKill(p, dinfo));
             Run("Nations", () => NationsComponent.OnKill(p, dinfo));
             Run("AnimeCompat", () => AnimeCompat.OnKill(p, dinfo));

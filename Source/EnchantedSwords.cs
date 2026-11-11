@@ -185,6 +185,7 @@ namespace ReZeroAuthorities
         public static bool WorthyOfYang(Pawn p)
         {
             if (p?.skills == null) return false;
+            if (Bloodlines.Chosen(p)) return true;   // it chose them already
             if (p.royalty?.MostSeniorTitle != null && p.royalty.MostSeniorTitle.def.seniority >= 500) return true;   // a noble of rank
             if (DivineProtections.Has(p, RZ_DPDefOf.RZ_DP_Sun)) return true;
             if (WitchFactorUtility.FactorsOf(p).Any(f => f.Sin?.defName == "RZ_Pride")) return true;
@@ -266,7 +267,10 @@ namespace ReZeroAuthorities
                     dinfo.SetAmount(dinfo.Amount * 1.6f);
                     return true;
                 case SwordKind.Yang:
-                    Flame(victim, att, 0.15f);
+                    // In the hand of its own blood it burns brighter the fewer of them are left.
+                    float might = Bloodlines.YangMight(att);
+                    if (might > 1f) dinfo.SetAmount(dinfo.Amount * might);
+                    Flame(victim, att, 0.15f * might);
                     break;
                 case SwordKind.Fiend:
                     dinfo.SetIgnoreArmor(true);
@@ -606,8 +610,9 @@ namespace ReZeroAuthorities
                     // Thrown, it strikes, and it's back in the hand the moment it's called.
                     if (target.Pawn is Pawn tp)
                     {
-                        tp.TakeDamage(new DamageInfo(DamageDefOf.Burn, Props.damage, 0.8f, -1f, c, null, weapon));
-                        EnchantedSwords.Flame(tp, c, 0.35f);
+                        float might = Bloodlines.YangMight(c);
+                        tp.TakeDamage(new DamageInfo(DamageDefOf.Burn, Props.damage * might, 0.8f, -1f, c, null, weapon));
+                        EnchantedSwords.Flame(tp, c, 0.35f * might);
                     }
                     if (map != null)
                     {

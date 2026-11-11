@@ -8,6 +8,43 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.02: Royal and imperial blood, the selections, Gusteko, Kararagi and Vollachia
+
+- **Bloodlines** (two rare traits):
+  - **Royal blood**: kin of Lugunica's royal family.
+    - A Royal Selection candidate with it gets +15% support.
+    - The Dragon Insignia looks for them first.
+    - Lugunicans like them more (+15 opinion).
+    - Slightly better socially; slightly slower to fight off disease, because the plague runs in the line.
+  - **Imperial blood**: kin of the Vollachian imperial family.
+    - They can **manifest the Yang Sword Vollachia** out of the sky, from wherever it is: the ground, the sky, or someone else's hand. The only exception is another heir it has already chosen.
+    - The first time, the sword weighs them. Social and Melee skill make it likelier to answer (rank, a Divine Protection of the Sun or the Pride Witch Factor nearly guarantee it); if it refuses, it burns them.
+    - **It burns brighter the fewer people alive share the blood**: up to 220% damage for a sole heir, barely more than normal among many. Heirs also get tougher and faster as their number drops.
+- **The Register of Thrones**: a second leather-bound book beside the Royal Registry. Open it from a ribbon on the ledger, or from any selection letter. One silk bookmark per realm.
+  - Each candidate's standing is tallied in pen strokes; fallen candidates are struck through in red.
+- **The Royal Selection, reworked**:
+  - The Council announces it around day 8. Crusch, Anastasia, Priscilla, Felt and Emilia compete for three years.
+  - **Back a camp** with silver from your stores. If your camp wins: twice your money back, its own gift, and a share of the Kingdom's tribute. Felt also sends two people from the slums to join you.
+  - **Or put forward your own candidate** (royal blood helps, but isn't required). On the day, the Council crowns whoever has the most support.
+- **The Imperial Selection Ceremony** (Vollachia, from about day 30–70, and again a few years after each emperor):
+  - Four to six imperial heirs, real people out in the world, kill each other off one by one. Each death makes the Yang Sword stronger for the rest.
+  - **Back an heir** with silver. If they win, they pay back double, plus gold and something from the imperial armoury.
+  - **Or put forward your own heir**, once the Yang Sword has chosen them. Rival heirs then send killers, and sometimes come themselves leading hired swords; kill them and there's one fewer.
+  - If your heir is the last alive, they become **Emperor**: tribute every 15 days, two imperial guards, the Empire's alliance, and the sword at its brightest.
+- **Vollachia**:
+  - Some Vollachian elites are **Nine Divine Generals**: much stronger, often with a Divine Protection. Beating one earns the Empire's goodwill and renown.
+  - **Ginunhive**: send a fighter to a Sparka on the Gladiator Island. Win silver and the Empire's respect, or come home cut up.
+- **Gusteko**:
+  - **Odglass chooses a Holy King** from your people with two or more spirit contracts (heretics included, to the Church's annoyance). The Church then sends a tithe.
+  - **The Church's services**, unless the colonist is a heretic or the colony is on bad terms with Gusteko: bind a spirit (900), learn the curse arts (1400), or take the Church's seal (600).
+  - **The Featherrun Sisters**: if the Church thinks poorly of a colony that shelters heretics, curse-doll assassins with purple flowers at their collars come for one of them.
+  - **Temple Knights** refuse death once, sometimes twice.
+- **Kararagi**:
+  - **The League of Cities** picks a chief every year, and votes are for sale. If your mayor wins: double your money back, goodwill, and a League caravan.
+  - **Hire the Iron Fang**: three mercenaries (mostly beast-folk) for 30 days at 1200 silver. They go home when the contract ends.
+  - **Daisukiyaki** (a fine meal, cooked at a stove) and **sais**; Kararagi traders carry both.
+- Settings toggle each part separately. Dev tools can start each selection, force its events, and grant the bloodlines.
+
 ## v1.01: Valga, the Dragon Kingdom, Kugelschreiber, Pooka and Tiga
 
 - **Valga Cromwell**:

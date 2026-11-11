@@ -177,6 +177,7 @@ namespace ReZeroAuthorities
             else if (n == Nation.Lugunica) Lugunica.NationFlavor(p, role, fighter);
             else if (n == Nation.Vollachia && role == "elite" && p.equipment != null)
             {
+                DivineGenerals.Maybe(p, role);
                 if (Rand.Chance(0.08f)) Equip(p, RZ_SideDefOf.RZ_LionKnightMace);
                 else if (Rand.Chance(0.15f)) Equip(p, RZ_SideDefOf.RZ_PruningShears);
             }
@@ -186,6 +187,13 @@ namespace ReZeroAuthorities
         {
             if (!p.health.hediffSet.HasHediff(RZ_SideDefOf.RZ_SilverBlessing)) p.health.AddHediff(RZ_SideDefOf.RZ_SilverBlessing);
             Skill(p, SkillDefOf.Melee, 3);
+            // The Church's executioners are hard to keep dead: a blessing that refuses one death, sometimes two.
+            if (RZMod.Settings.gusteko && RZ_ThroneDefOf.RZ_TempleBlessing != null && !p.health.hediffSet.HasHediff(RZ_ThroneDefOf.RZ_TempleBlessing))
+            {
+                var h = (Hediff_HunterLives)HediffMaker.MakeHediff(RZ_ThroneDefOf.RZ_TempleBlessing, p);
+                h.lives = Rand.Chance(0.3f) ? 2 : 1;
+                p.health.AddHediff(h);
+            }
         }
 
         public static void MakePreacher(Pawn p)
