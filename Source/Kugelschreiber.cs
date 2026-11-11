@@ -208,7 +208,7 @@ namespace ReZeroAuthorities
 
         public bool Appear(bool forced)
         {
-            Map home = Find.AnyPlayerHomeMap;
+            Map home = OdysseyWorld.SurfaceHome();   // never somewhere in orbit
             if (home == null) return false;
             if (!TileFinder.TryFindPassableTileWithTraversalDistance(home.Tile, 6, 35, out PlanetTile t, x => !Find.WorldObjects.AnyWorldObjectAt(x), false, TileFinderMode.Random, false, false))
                 return false;

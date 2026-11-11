@@ -94,10 +94,16 @@ namespace ReZeroAuthorities
                 w.HitPoints -= Mathf.Max(1, Mathf.RoundToInt(wear));
                 if (w.HitPoints <= 0)
                 {
-                    if (c.Spawned) FleckMaker.ThrowDustPuff(c.DrawPos, c.Map, 1.2f);
-                    if (PawnUtility.ShouldSendNotificationAbout(c))
-                        Messages.Message("RZ_WeaponCrumbles".Translate(c.Named("PAWN"), w.LabelShort), c, MessageTypeDefOf.NegativeEvent, false);
-                    c.equipment.DestroyEquipment(w);
+                    w.HitPoints = 1;
+                    // After the swing, not during it: the attack still holds the weapon.
+                    WitchFactorComponent.Instance?.Defer(() =>
+                    {
+                        if (w.Destroyed || c.equipment?.Primary != w) return;
+                        if (c.Spawned) FleckMaker.ThrowDustPuff(c.DrawPos, c.Map, 1.2f);
+                        if (PawnUtility.ShouldSendNotificationAbout(c))
+                            Messages.Message("RZ_WeaponCrumbles".Translate(c.Named("PAWN"), w.LabelShort), c, MessageTypeDefOf.NegativeEvent, false);
+                        c.equipment.DestroyEquipment(w);
+                    });
                 }
             }
         }

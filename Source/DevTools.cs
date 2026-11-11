@@ -862,6 +862,24 @@ namespace ReZeroAuthorities
         [DebugAction(Cat, "Watchtower: pass Electra (Reid)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugElectra() => TowerInterior.Of(Find.CurrentMap)?.PassElectra(Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault());
 
+        [DebugAction(Cat, "Watchtower: pass Maia (conquer the tower)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugMaia()
+        {
+            TowerInterior t = TowerInterior.Of(Find.CurrentMap);
+            if (t == null) { Messages.Message("Not a watchtower map.", MessageTypeDefOf.RejectInput, false); return; }
+            Pawn p = Find.Selector.SelectedPawns.FirstOrDefault(x => x.IsColonist) ?? Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault();
+            t.Conquer(p);
+        }
+
+        [DebugAction(Cat, "Weaponkin: give this pawn metal arms, legs and tail", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugWeaponkin(Pawn p)
+        {
+            if (p.genes == null) return;
+            foreach (GeneDef g in new[] { RZ_WeaponkinDefOf.RZ_Weaponkin, RZ_WeaponkinDefOf.RZ_WeaponkinArms, RZ_WeaponkinDefOf.RZ_WeaponkinLegs, RZ_WeaponkinDefOf.RZ_WeaponkinTail })
+                if (g != null && !p.genes.HasActiveGene(g)) p.genes.AddGene(g, true);
+            Demihumans.Sync(p);
+        }
+
         [DebugAction(Cat, "Watchtower: make this pawn administrator", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugConquer(Pawn p) => TowerInterior.Of(p.Map)?.Conquer(p);
 

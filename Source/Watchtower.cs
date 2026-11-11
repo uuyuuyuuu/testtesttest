@@ -142,7 +142,7 @@ namespace ReZeroAuthorities
 
         public bool TryAppear()
         {
-            Map home = Find.AnyPlayerHomeMap;
+            Map home = OdysseyWorld.SurfaceHome();   // never somewhere in orbit
             if (home == null) return false;
             PlanetTile root = home.Tile;
             PlanetTile found = PlanetTile.Invalid;

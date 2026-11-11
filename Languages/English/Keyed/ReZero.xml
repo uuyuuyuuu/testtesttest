@@ -1673,7 +1673,7 @@ Capacity {2}, regenerating {3} a day</RZ_GrimoireGateLine>
 
 It is very, very old. It says the same words over and over, and doesn't seem to hear a thing anyone says back. It attacks no one, but it guards the great pillar in the middle with its whole body: anyone at the pillar gets its tail, and is thrown back.
 
-At the top of the pillar, on a black monolith, are six handprints. Climb it and lay a hand there to become the tower's administrator. The climb takes a while, and every lash of the tail knocks the climber off again: bring others to draw the tail (it strikes whoever it can reach), or find the one white scale on the dragon, the inverted one, and touch it.</RZ_MaiaWake>
+At the top of the pillar, on a black monolith, are six handprints. Climb it and lay a hand there to become the tower's administrator. The climb takes a while, and every lash of the tail knocks the climber off again. The dragon keeps its place a little way back from the pillar, and the tail only reaches whoever is at the pillar itself: walk round to the dragon, find the one white scale on it, the inverted one, and touch it, and it will be in no state to stop anyone for a while. (It will never strike someone of Farsale's blood.)</RZ_MaiaWake>
   <RZ_MaiaSilentLabel>Maia: the summit</RZ_MaiaSilentLabel>
   <RZ_MaiaSilent>The summit is empty and silent. Whatever examined climbers here isn't here now. The pillar at the centre waits: climb it and touch the monolith to become the tower's administrator.</RZ_MaiaSilent>
   <RZ_TowerConquerLabel>Administrator of the tower</RZ_TowerConquerLabel>

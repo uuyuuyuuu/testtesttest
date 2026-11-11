@@ -559,8 +559,8 @@
         <li>(19, 0.12)</li>
       </points>
     </biologicalAgeTickFactorFromAgeCurve>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
   </GeneDef>
 
   <ThoughtDef>

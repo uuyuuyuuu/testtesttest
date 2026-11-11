@@ -44,13 +44,19 @@ namespace ReZeroAuthorities
     /// <summary>Flowers in the colony's home area.</summary>
     public class ThoughtWorker_Flowers : ThoughtWorker
     {
+        private static readonly System.Collections.Generic.Dictionary<int, (int at, bool yes)> cache = new System.Collections.Generic.Dictionary<int, (int, bool)>();
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             if (!p.Spawned) return false;
-            int n = 0;
-            foreach (Thing t in p.Map.listerThings.ThingsInGroup(ThingRequestGroup.Plant))
-                if (t.def.plant?.purpose == PlantPurpose.Beauty && p.Map.areaManager.Home[t.Position] && ++n >= 4) return true;
-            return false;
+            Map m = p.Map; int now = Find.TickManager.TicksGame;
+            // Counting every plant on the map is slow: once an in-game hour per map is plenty.
+            if (cache.TryGetValue(m.uniqueID, out var c) && now - c.at < 2500 && now >= c.at) return c.yes;
+            int n = 0; bool yes = false;
+            foreach (Thing t in m.listerThings.ThingsInGroup(ThingRequestGroup.Plant))
+                if (t.def.plant?.purpose == PlantPurpose.Beauty && m.areaManager.Home[t.Position] && ++n >= 4) { yes = true; break; }
+            cache[m.uniqueID] = (now, yes);
+            return yes;
         }
     }
 

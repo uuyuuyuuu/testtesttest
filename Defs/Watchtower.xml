@@ -1404,8 +1404,8 @@
   <HediffDef>
     <defName>RZ_ReidSpecter</defName>
     <label>first Sword Saint</label>
-    <description>Reid Astrea, as the tower remembers him: drunk, laughing, and impossible to hit. His blows land as bruises. He isn't trying to kill you.</description>
-    <hediffClass>HediffWithComps</hediffClass>
+    <description>Reid Astrea, as the tower remembers him: drunk, laughing, impossible to wound and nearly impossible to hit. He fights at exactly the level of whoever he faces: whether a blow lands clean comes down to their own skill, and his bruises hurt as much as they can stand. He isn't trying to kill you.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_ReidSpecter</hediffClass>
     <isBad>false</isBad>
     <stages>
       <li>

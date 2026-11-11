@@ -13,8 +13,8 @@
     <biostatMet>-2</biostatMet>
     <statOffsets><PsychicSensitivity>0.25</PsychicSensitivity></statOffsets>
     <biologicalAgeTickFactorFromAgeCurve><points><li>(20, 1)</li><li>(22, 0)</li></points></biologicalAgeTickFactorFromAgeCurve>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><manaFactor>2</manaFactor></li></modExtensions>
   </GeneDef>
 
@@ -31,8 +31,8 @@
     <statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><CarryingCapacity>2</CarryingCapacity><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors>
     <statOffsets><MoveSpeed>-0.3</MoveSpeed></statOffsets>
     <biologicalAgeTickFactorFromAgeCurve><points><li>(25, 1)</li><li>(26, 0.55)</li></points></biologicalAgeTickFactorFromAgeCurve>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><toughBody>true</toughBody></li></modExtensions>
   </GeneDef>
 
@@ -47,8 +47,8 @@
     <biostatCpx>1</biostatCpx>
     <biostatMet>1</biostatMet>
     <statFactors><MeleeDamageFactor>0.75</MeleeDamageFactor><CarryingCapacity>0.7</CarryingCapacity></statFactors>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><manaFactor>0.6</manaFactor></li></modExtensions>
   </GeneDef>
 
@@ -62,8 +62,8 @@
     <displayOrderInCategory>44</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -80,8 +80,8 @@
     <capMods><li><capacity>Sight</capacity><offset>0.35</offset></li></capMods>
     <statOffsets><ShootingAccuracyPawn>3</ShootingAccuracyPawn><SocialImpact>0.15</SocialImpact><NegotiationAbility>0.15</NegotiationAbility></statOffsets>
     <statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor></statFactors>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><smellRadius>12.9</smellRadius></li></modExtensions>
   </GeneDef>
 
@@ -89,15 +89,17 @@
     <defName>RZ_Weaponkin</defName>
     <label>weaponkin metal</label>
     <labelShortAdj>weaponkin</labelShortAdj>
-    <description>Weaponkin are born with parts of their bodies metal, and as they grow they shape them into whatever weapon they like: an arm into a blade, sometimes a metal tail. Maybe an offshoot of the steelfolk.</description>
+    <description>Weaponkin are born with parts of their bodies metal (arms, legs, a tail: the weaponkin arms, legs and tail genes), and they reshape them into whatever weapon they like, and reshape them again. Maybe an offshoot of the steelfolk.\n\nThe metal shrugs off blades, but it hates the cold: below what they find comfortable it stiffens and then seizes, and frost and ice magic bite them half again as hard. Born with only this gene, a weaponkin grows its own metal parts.</description>
     <iconPath>ReZero/Genes/Weaponkin</iconPath>
     <displayCategory>RZ_Lineage</displayCategory>
     <displayOrderInCategory>46</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet>
-    <statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp></statOffsets>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp><ComfyTemperatureMin>8</ComfyTemperatureMin></statOffsets>
+    <abilities><li>RZ_WeaponkinReforge</li></abilities>
+    <descriptionHyperlinks><AbilityDef>RZ_WeaponkinReforge</AbilityDef></descriptionHyperlinks>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_WeaponkinBody</bearerHediff></li></modExtensions>
   </GeneDef>
 
@@ -112,8 +114,8 @@
     <biostatCpx>3</biostatCpx>
     <biostatMet>-3</biostatMet>
     <statOffsets><ArmorRating_Sharp>0.45</ArmorRating_Sharp><ArmorRating_Blunt>0.3</ArmorRating_Blunt><ArmorRating_Heat>0.25</ArmorRating_Heat><ToxicResistance>0.5</ToxicResistance><MoveSpeed>-0.4</MoveSpeed><SocialImpact>-0.3</SocialImpact></statOffsets>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_SteelfolkBody</bearerHediff><toughBody>true</toughBody></li></modExtensions>
   </GeneDef>
 
@@ -128,8 +130,8 @@
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet>
     <statOffsets><PsychicSensitivity>0.1</PsychicSensitivity></statOffsets>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -147,8 +149,8 @@
     <statOffsets><MoveSpeed>0.2</MoveSpeed></statOffsets>
     <abilities><li>RZ_RoaringWave</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_RoaringWave</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_BeastSenses</bearerHediff><toughBody>true</toughBody><smellRadius>8.9</smellRadius></li></modExtensions>
   </GeneDef>
 
@@ -164,8 +166,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
     <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -181,8 +183,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
     <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -198,8 +200,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite><exclusionTags><li>RZ_Beastification</li></exclusionTags>
     <abilities><li>RZ_Beastify</li><li>RZ_BeastArms</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_Beastify</AbilityDef><AbilityDef>RZ_BeastArms</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -213,8 +215,8 @@
     <displayOrderInCategory>53</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_SnakeBody</bearerHediff></li></modExtensions>
   </GeneDef>
 
@@ -230,8 +232,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
     <abilities><li>RZ_DPA_Conceal</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_DPA_Conceal</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -247,8 +249,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
     <ignoreDarkness>true</ignoreDarkness>
     <statFactors><MiningSpeed>1.6</MiningSpeed></statFactors>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -264,8 +266,8 @@
     <biostatMet>-1</biostatMet><prerequisite>RZ_Beastfolk</prerequisite>
     <ignoreDarkness>true</ignoreDarkness>
     <capMods><li><capacity>Hearing</capacity><offset>0.3</offset></li></capMods>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -283,8 +285,8 @@
     <statFactors><CarryingCapacity>1.8</CarryingCapacity></statFactors>
     <abilities><li>RZ_CentaurJavelin</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_CentaurJavelin</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"></li></modExtensions>
   </GeneDef>
 
@@ -301,8 +303,8 @@
     <statFactors><MeleeDamageFactor>1.35</MeleeDamageFactor><GeneralLaborSpeed>1.2</GeneralLaborSpeed><CarryingCapacity>1.4</CarryingCapacity></statFactors>
     <abilities><li>RZ_ArmFlurry</li></abilities>
     <descriptionHyperlinks><AbilityDef>RZ_ArmFlurry</AbilityDef></descriptionHyperlinks>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <modExtensions><li Class="ReZeroAuthorities.DemiGeneExt"><bearerHediff>RZ_ExtraArms</bearerHediff><manaFactor>0.3</manaFactor><toughBody>true</toughBody></li></modExtensions>
   </GeneDef>
 
@@ -319,13 +321,12 @@
 
   <HediffDef>
     <defName>RZ_WeaponkinBody</defName>
-    <label>weaponkin limbs</label>
-    <description>Metal parts of the body, shaped into weapons.</description>
-    <hediffClass>HediffWithComps</hediffClass>
+    <label>weaponkin metal</label>
+    <description>Metal parts of the body, which can be reforged into other weapons. Cold stiffens them.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_WeaponkinBody</hediffClass>
     <defaultLabelColor>(200, 200, 220)</defaultLabelColor>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
-    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>metal arm-blade</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.45</armorPenetration></li><li><label>metal tail</label><capacities><li>Blunt</li></capacities><power>14</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.25</armorPenetration></li></tools></li></comps>
   </HediffDef>
 
   <HediffDef>
@@ -759,12 +760,12 @@
   <XenotypeDef>
     <defName>RZ_X_Weaponkin</defName>
     <label>weaponkin</label>
-    <description>Weaponkin: born with metal limbs they shape into weapons.</description>
+    <description>Weaponkin: born with metal parts (arms, legs, a tail) they reforge into weapons at will. Each grows its own: some like Harlein of the Iron Arms, some like Breznon of the Iron Legs, some with a tail like Oulouzo's. They hate the cold.</description>
     <descriptionShort>People with metal limbs shaped into weapons.</descriptionShort>
     <iconPath>ReZero/Genes/Weaponkin</iconPath>
     <inheritable>true</inheritable>
     <genes><li>RZ_Weaponkin</li></genes>
-    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><lookGenes><li>Tail_Smooth</li></lookGenes><factionChance>0.003</factionChance></li></modExtensions>
+    <modExtensions><li Class="ReZeroAuthorities.DemiXenoExt"><factionChance>0.003</factionChance></li></modExtensions>
   </XenotypeDef>
 
   <XenotypeDef>

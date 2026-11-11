@@ -62,6 +62,7 @@ namespace ReZeroAuthorities
 
         public static Pawn RailgunDragon(Pawn reader, bool nearby)
         {
+            if (reader == null || !Readers().Contains(reader)) return null;   // cheap check first: this runs every frame for the gizmo
             IEnumerable<Pawn> pool = nearby ? reader.Map?.mapPawns.AllPawnsSpawned ?? Enumerable.Empty<Pawn>() : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive;
             return pool.FirstOrDefault(d => d.health?.hediffSet?.GetFirstHediff<Hediff_HuskOverwritten>()?.reader == reader && !d.Dead
                 && (!nearby || d.Position.InHorDistOf(reader.Position, 30f)));

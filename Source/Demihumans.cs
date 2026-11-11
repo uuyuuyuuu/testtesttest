@@ -100,6 +100,7 @@ namespace ReZeroAuthorities
                 if (want && h == null) p.health.AddHediff(hd);
                 else if (!want && h != null && !DemiGenes.Any(o => o != g && o.GetModExtension<DemiGeneExt>().bearerHediff == hd && p.genes.HasActiveGene(o))) p.health.RemoveHediff(h);
             }
+            Weaponkin.Sync(p);
             // Every werewolf is born with Ambushing.
             if (Has(p, RZ_DemiDefOf.RZ_Beast_Wolf) && RZ_DPDefOf.RZ_DP_Ambushing != null && !DivineProtections.HasTrait(p, RZ_DPDefOf.RZ_DP_Ambushing) && p.story?.traits != null)
                 DivineProtections.Give(p, RZ_DPDefOf.RZ_DP_Ambushing);

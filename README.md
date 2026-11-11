@@ -8,6 +8,47 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.07: Weaponkin, a fair Reid, a passable Maia, Biotech and Odyssey
+
+- **Weaponkin rebuilt**:
+  - **Parts**: which parts are metal is now three genes:
+    - iron arms (like Harlein of the Iron Arms);
+    - iron legs (like Breznon of the Iron Legs);
+    - a silver tail (like Oulouzo's).
+    Each can be spliced into a xenogerm on its own, but needs the weaponkin metal gene. A weaponkin born with only the core grows its own parts.
+  - **Reforge** (granted by the gene): draw a metal part into another shape. It aches for a few hours afterwards.
+    - Arms: blades, iron hammer-fists (they stagger), spears, claws (fast), or shields (armour).
+    - Legs: spiked, bladed, springing (much faster), or anchored (planted, heavy kicks).
+    - Tail: blade, mace, spear, or coiled to guard.
+  - **The cold**:
+    - Weaponkin feel the cold sooner. Below their comfort the metal stiffens, then seizes, then locks.
+    - Warm clothes keep it off, and frost and ice magic bite them half again as hard. They can't reforge while seized.
+    - In Odyssey's vacuum, without warmth, they lock up.
+  - Weaponkin raiders and visitors arrive already shaped.
+- **Reid fights at your level**:
+  - **Landing a clean blow** on him comes down to the examinee's own Melee skill: about 15% at 0, up to 65% at 20. Hit-chance and attack-speed stats from gear or other mods don't change it, and only one clean blow counts every 1.5 seconds.
+  - **He can't be wounded or downed by damage.**
+  - **His blows** are scaled to how tough the examinee is (health, damage reduction) and ignore armour.
+  - **He stays faster**: he's always a step quicker than whoever he faces, and sees through modded dodge.
+  - Bringing in an overpowered pawn from another mod no longer makes the exam trivial.
+- **Maia is passable**:
+  - **Everyone can go up**: once anyone has passed Reid, anyone may climb to Maia. Other pawns can also take Reid's exam afterwards, for his lesson.
+  - **The tail only targets climbers**: it strikes whoever is actually climbing the pillar (or standing at its foot). Walking past to reach the dragon is safe, and the dragon keeps a little way back from the pillar.
+  - **The reverse scale** can be touched from a bit further away. Touch it, then climb while the dragon is in agony: one pawn can do it alone.
+  - **Farsale's blood is never struck by the tail.**
+  - **Dev tools:** a new "Watchtower: pass Maia (conquer the tower)".
+- **Biotech**:
+  - The demi-human, oni, half-elf and weaponkin genes can now turn up in genepacks (rarely), so you can collect and splice them.
+  - Witch Factors stay unextractable archite genes, as before.
+- **Odyssey**:
+  - Ice soldiers, golems, spirits (and spirits in human form), the Great Spirits, the crystal colossus, shadows and the undead don't breathe, so vacuum doesn't harm them.
+  - The watchtower, the sanctuary and the Kugelschreiber are never placed in orbit, even when your home is a station.
+- **Fixes and performance**:
+  - The Spirit Princess and Magia Railgun buttons no longer search the whole world every frame.
+  - The flower-lover's thought counts plants once an hour instead of constantly.
+  - A liuyedao crumbles after the blow that breaks it, not in the middle of it.
+- **Dev tools:** a new "Weaponkin: give this pawn metal arms, legs and tail".
+
 ## v1.06: Legendary arms, and new race emblems
 
 - **New sprites** for the Flying Winged Blade and Rem's Morningstar. The Winged Blade is folded shut when carried and spreads its wings when thrown.

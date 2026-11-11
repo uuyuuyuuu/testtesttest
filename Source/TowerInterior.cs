@@ -418,7 +418,8 @@ namespace ReZeroAuthorities
         {
             if (to != TowerFloor.Maia || p == null || !p.RaceProps.Humanlike) return true;
             TowerInterior t = Tower;
-            return t == null || t.conquered || t.electraPassers.Contains(p);
+            // Once someone has passed Reid, the sky stair stays down for everyone who came with them.
+            return t == null || t.conquered || t.electraPassed || t.electraPassers.Contains(p);
         }
 
         public override void Use(Pawn p, int mode)
@@ -556,7 +557,7 @@ namespace ReZeroAuthorities
         {
             TowerInterior t = Tower;
             if (t == null) yield break;
-            if (t.electraPassed) { yield return new FloatMenuOption("RZ_ElectraDone".Translate(), null); yield break; }
+            if (t.electraPassed && t.electraPassers.Contains(p)) { yield return new FloatMenuOption("RZ_ElectraDone".Translate(), null); yield break; }
             if (t.ElectraActive) yield break;
             if (Find.TickManager.TicksGame < t.nextElectra) { yield return new FloatMenuOption("RZ_ElectraRest".Translate((t.nextElectra - Find.TickManager.TicksGame).ToStringTicksToPeriod()), null); yield break; }
             if (!p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) || p.WorkTagIsDisabled(WorkTags.Violent)) { yield return new FloatMenuOption("RZ_ElectraCannot".Translate(), null); yield break; }
@@ -1186,7 +1187,7 @@ namespace ReZeroAuthorities
 
         public void StartElectra(Pawn p, int chosenRule, Thing sword)
         {
-            if (electraPassed || ElectraActive || p == null) return;
+            if (ElectraActive || p == null || electraPassers.Contains(p)) return;
             // One examinee at a time: everyone else is put out on the stairs.
             foreach (Pawn o in map.mapPawns.AllPawnsSpawned.Where(x => x != p && x.Faction == Faction.OfPlayer && TowerLayout.On(x.Position, TowerFloor.Electra)).ToList())
                 Move(o, Arrival(map, TowerFloor.Alcyone, TowerFloor.Electra));
@@ -1233,7 +1234,8 @@ namespace ReZeroAuthorities
         private void ElectraTick(int now)
         {
             if (examinee == null || examinee.Dead || examinee.Downed || !examinee.Spawned || examinee.Map != map || !TowerLayout.On(examinee.Position, TowerFloor.Electra)) { FailElectra(false); return; }
-            if (reid.Dead || reid.Downed || !reid.Spawned) { PassElectra(examinee); return; }
+            // He can't be worn down: if something takes him off the field anyway, the exam simply ends.
+            if (reid.Dead || reid.Downed || !reid.Spawned) { FailElectra(false); return; }
             if (rule == 2 && now >= examEnds) { PassElectra(examinee); return; }
             if (rule == 1 && now >= examEnds) { FailElectra(false); return; }
             if (!reid.InMentalState) reid.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Berserk, null, forced: true, forceWake: true);
@@ -1256,12 +1258,19 @@ namespace ReZeroAuthorities
         {
             VanishReid();
             examinee = null;
+            bool again = electraPassed;
             electraPassed = true;
             WorldObject_Watchtower w = Watchtower.TowerOf(map);
             if (w != null) w.electra = true;
             if (p != null) electraPassers.AddDistinct(p);
             p?.skills?.Learn(SkillDefOf.Melee, 8000f, true);
             if (p != null && RZ_TowerInDefOf.RZ_ReidLesson != null) p.needs?.mood?.thoughts?.memories?.TryGainMemory(RZ_TowerInDefOf.RZ_ReidLesson);
+            if (again)
+            {
+                // The stair is already down; this one only wanted Reid's lesson.
+                if (p != null) Messages.Message("RZ_ElectraPassAgain".Translate(p.Named("PAWN")), p, MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             IntVec3 up = TowerLayout.Center(TowerFloor.Electra) + new IntVec3(0, 0, 9);
             // A great spiral stair comes down out of the sky and touches the grass.
             if (electra2 && RZ_TowerHallDefOf2.RZ_SkyStairs != null && TowerBuilder.Spawn(RZ_TowerHallDefOf2.RZ_SkyStairs, up, map) is Building_TowerStairs sky) sky.to = TowerFloor.Maia;
@@ -1283,17 +1292,42 @@ namespace ReZeroAuthorities
         /// <summary>Reid fights for the fun of it, not to kill: his cuts land as bruises. Counting the examinee's hits.</summary>
         public static bool ReidOut;
 
+        private int lastClean = -9999;
+
+        /// <summary>How tough someone is, relative to an ordinary person: Reid's bruises scale to it.</summary>
+        public static float Toughness(Pawn p) =>
+            Mathf.Clamp(p.HealthScale / Mathf.Max(0.08f, p.GetStatValue(StatDefOf.IncomingDamageFactor)), 1f, 30f);
+
+        /// <summary>The chance a blow lands clean on Reid: it depends on the examinee's own skill, and nothing else.</summary>
+        public static float LandChance(Pawn p) => 0.15f + 0.025f * (p?.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0);
+
+        public static bool IsReidExam(Pawn reid, Pawn examinee)
+        {
+            if (!ReidOut || reid == null || examinee == null) return false;
+            TowerInterior t = Of(reid.Map);
+            return t != null && t.reid == reid && t.examinee == examinee;
+        }
+
         public static void PreHit(Pawn victim, ref DamageInfo dinfo)
         {
             if (!ReidOut || RZ_TowerInDefOf.RZ_ReidSpecter == null || dinfo.Amount <= 0f) return;
             if (dinfo.Instigator is Pawn a && a.health?.hediffSet?.HasHediff(RZ_TowerInDefOf.RZ_ReidSpecter) == true)
             {
-                dinfo = new DamageInfo(DamageDefOf.Blunt, Mathf.Min(dinfo.Amount, 7f), 0f, dinfo.Angle, dinfo.Instigator, dinfo.HitPart, dinfo.Weapon);
+                // Bruises, sized to whoever takes them: however tough a pawn is, Reid hits as hard as they can stand.
+                var bruise = new DamageInfo(DamageDefOf.Blunt, Mathf.Min(dinfo.Amount, 5f) * Toughness(victim), 0f, dinfo.Angle, dinfo.Instigator, dinfo.HitPart, dinfo.Weapon);
+                bruise.SetIgnoreArmor(true);
+                dinfo = bruise;
                 return;
             }
             if (!victim.health.hediffSet.HasHediff(RZ_TowerInDefOf.RZ_ReidSpecter)) return;
             TowerInterior t = Of(victim.Map);
-            if (t == null || t.reid != victim || dinfo.Instigator != t.examinee) return;
+            if (t == null || t.reid != victim) return;
+            // Nothing wounds him. A blow that lands is a point, nothing more.
+            dinfo.SetAmount(0.01f);
+            if (dinfo.Instigator != t.examinee) return;
+            int now = Find.TickManager.TicksGame;
+            if (now - t.lastClean < 90 && now >= t.lastClean) return;
+            t.lastClean = now;
             t.hits++;
             MoteMaker.ThrowText(victim.DrawPos, victim.Map, "RZ_ReidHit".Translate(t.hits), new Color(1f, 0.85f, 0.5f), 2f);
             if (t.rule == 1 && t.hits >= 3) t.PassElectra(t.examinee);
@@ -1336,15 +1370,19 @@ namespace ReZeroAuthorities
             if (now < maiaAgonyUntil || d.Downed || d.stances?.stunner?.Stunned == true) return;
             // It keeps to the pillar.
             if (d.mindState.mentalStateHandler.InMentalState) d.mindState.mentalStateHandler.Reset();
-            if (!d.Position.InHorDistOf(c, 9f) && d.CurJobDef != JobDefOf.Goto)
-                d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, CellFinder.RandomClosewalkCellNear(c + IntVec3.North * 6, map, 2)), JobCondition.InterruptForced);
+            if ((!d.Position.InHorDistOf(c, 10f) || d.Position.InHorDistOf(c, 5f)) && d.CurJobDef != JobDefOf.Goto)
+                d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, CellFinder.RandomClosewalkCellNear(c + IntVec3.North * 7, map, 1)), JobCondition.InterruptForced);
             else if (d.CurJobDef != JobDefOf.Goto && d.CurJobDef != JobDefOf.Wait)
                 d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait, 600), JobCondition.InterruptForced);
             // Anyone at the pillar gets the tail.
             if (now < tailAt) return;
-            List<Pawn> near = map.mapPawns.AllPawnsSpawned.Where(p => p != d && !p.Downed && !p.Dead && p.Position.InHorDistOf(c, 5.9f)).ToList();
+            // Only whoever is climbing (or standing right at its foot): walking past to reach the dragon is fine.
+            // And never Farsale's blood.
+            List<Pawn> near = map.mapPawns.AllPawnsSpawned.Where(p => p != d && !p.Downed && !p.Dead
+                && (p.CurJob?.targetA.Thing is Building_MaiaPillar || p.Position.InHorDistOf(c, 1.9f))
+                && !(Bloodlines.On && Bloodlines.Royal(p))).ToList();
             if (near.Count == 0) return;
-            tailAt = now + 180;
+            tailAt = now + 240;
             Pawn hit = near.RandomElement();
             Vector3 away = (hit.Position - c).ToVector3();
             if (away.sqrMagnitude < 0.01f) away = Vector3.back;
@@ -1368,7 +1406,7 @@ namespace ReZeroAuthorities
                 icon = ContentFinder<Texture2D>.Get("ReZero/UI/ReverseScale", false) ?? BaseContent.BadTex,
                 action = () => t.TouchReverseScale(p),
             };
-            if (!p.Position.InHorDistOf(t.examiner.Position, 4.5f)) cmd.Disable("RZ_ReverseScaleFar".Translate());
+            if (!p.Position.InHorDistOf(t.examiner.Position, 7.9f)) cmd.Disable("RZ_ReverseScaleFar".Translate());
             else if (Find.TickManager.TicksGame < t.maiaAgonyUntil) cmd.Disable("RZ_ReverseScaleAgain".Translate());
             yield return cmd;
         }
@@ -1387,6 +1425,7 @@ namespace ReZeroAuthorities
 
         public void Conquer(Pawn p)
         {
+            if (p == null) p = map.mapPawns.FreeColonistsSpawned.FirstOrDefault();
             if (conquered || p == null) return;
             conquered = true;
             WorldObject_Watchtower w = Watchtower.TowerOf(map);

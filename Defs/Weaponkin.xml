@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Weaponkin: the core gene (Defs/Demihumans.xml) is the metal body, its weakness to cold, and the ability to reforge;
+       these genes say which parts are metal. Each can be spliced on its own, but needs the core to work. -->
+  <GeneDef>
+    <defName>RZ_WeaponkinArms</defName>
+    <label>weaponkin iron arms</label>
+    <labelShortAdj>arms</labelShortAdj>
+    <description>Arms of metal, which a weaponkin reshapes at will: blades, hammers, spears, claws or shields. Harlein of the Iron Arms was one such. Needs the weaponkin metal gene.</description>
+    <iconPath>ReZero/Genes/WeaponkinArms</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>47</displayOrderInCategory>
+    <prerequisite>RZ_Weaponkin</prerequisite>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_WeaponkinLegs</defName>
+    <label>weaponkin iron legs</label>
+    <labelShortAdj>legs</labelShortAdj>
+    <description>Legs of metal, reshaped at will: spiked, bladed, springing or anchored. Breznon of the Iron Legs was one such. Needs the weaponkin metal gene.</description>
+    <iconPath>ReZero/Genes/WeaponkinLegs</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>48</displayOrderInCategory>
+    <prerequisite>RZ_Weaponkin</prerequisite>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>RZ_WeaponkinTail</defName>
+    <label>weaponkin silver tail</label>
+    <labelShortAdj>tail</labelShortAdj>
+    <description>A long metal tail, reshaped at will: a blade, a mace, a spear, or coiled to guard. Oulouzo's was silver, and as fine as anything a master craftsman ever forged. Needs the weaponkin metal gene.</description>
+    <iconPath>ReZero/Genes/WeaponkinTail</iconPath>
+    <displayCategory>RZ_Lineage</displayCategory>
+    <displayOrderInCategory>49</displayOrderInCategory>
+    <prerequisite>RZ_Weaponkin</prerequisite>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
+  </GeneDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Arms_Blade</defName>
+    <label>arm-blades</label>
+    <description>Both forearms drawn out into long single-edged blades. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>arm-blade</label><capacities><li>Cut</li></capacities><power>20</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.45</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Arms</part><form>Blade</form><order>0</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Arms_Hammer</defName>
+    <label>iron fists</label>
+    <description>Hands fused into heavy iron hammers, Harlein's Iron Arms. Every blow staggers. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>iron fist</label><capacities><li>Blunt</li></capacities><power>22</power><cooldownTime>2.1</cooldownTime><armorPenetration>0.32</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>10</amount></li></extraMeleeDamages></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Arms</part><form>Hammer</form><order>1</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Arms_Spear</defName>
+    <label>arm-spears</label>
+    <description>Forearms run out into points: the longest reach and the deepest stab. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>arm-spear</label><capacities><li>Stab</li></capacities><power>18</power><cooldownTime>1.7</cooldownTime><armorPenetration>0.6</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Arms</part><form>Spear</form><order>2</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Arms_Claws</defName>
+    <label>metal claws</label>
+    <description>Fingers sharpened into hooked claws: weaker blows, but many of them. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>left claws</label><capacities><li>Cut</li></capacities><power>12</power><cooldownTime>1.1</cooldownTime><armorPenetration>0.3</armorPenetration></li><li><label>right claws</label><capacities><li>Cut</li></capacities><power>12</power><cooldownTime>1.1</cooldownTime><armorPenetration>0.3</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Arms</part><form>Claws</form><order>3</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Arms_Shield</defName>
+    <label>arm-shields</label>
+    <description>Forearms flattened into plates to catch blows on, Harlein's guard. Hardly a weapon at all. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>arm-shield</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2.0</cooldownTime><armorPenetration>0.1</armorPenetration></li></tools></li></comps>
+    <stages><li><statOffsets><ArmorRating_Sharp>0.22</ArmorRating_Sharp><ArmorRating_Blunt>0.14</ArmorRating_Blunt></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Arms</part><form>Shield</form><order>4</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Legs_Spikes</defName>
+    <label>spiked legs</label>
+    <description>Shins and heels studded with spikes. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>spiked kick</label><capacities><li>Stab</li></capacities><power>15</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.4</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Legs</part><form>Spikes</form><order>0</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Legs_Blades</defName>
+    <label>leg-blades</label>
+    <description>Shins drawn into blades: Breznon's Iron Legs. A kick cuts. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>bladed kick</label><capacities><li>Cut</li></capacities><power>18</power><cooldownTime>1.9</cooldownTime><armorPenetration>0.35</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Legs</part><form>Blades</form><order>1</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Legs_Springs</defName>
+    <label>spring legs</label>
+    <description>Legs reshaped light and springy: much faster, weaker kicks. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>kick</label><capacities><li>Blunt</li></capacities><power>9</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.1</armorPenetration></li></tools></li></comps>
+    <stages><li><statOffsets><MoveSpeed>0.6</MoveSpeed></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Legs</part><form>Springs</form><order>2</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Legs_Anchors</defName>
+    <label>anchored legs</label>
+    <description>Legs made heavy and planted: slower, hard to knock about, and a kick like a falling beam. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>heavy kick</label><capacities><li>Blunt</li></capacities><power>18</power><cooldownTime>2.3</cooldownTime><armorPenetration>0.25</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>14</amount></li></extraMeleeDamages></li></tools></li></comps>
+    <stages><li><statOffsets><MoveSpeed>-0.25</MoveSpeed><ArmorRating_Blunt>0.15</ArmorRating_Blunt></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Legs</part><form>Anchors</form><order>3</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Tail_Blade</defName>
+    <label>tail-blade</label>
+    <description>The tail drawn into a long silver blade, fine as a master smith's work, as Oulouzo's was. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>tail-blade</label><capacities><li>Cut</li></capacities><power>19</power><cooldownTime>1.5</cooldownTime><armorPenetration>0.42</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Tail</part><form>Blade</form><order>0</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Tail_Mace</defName>
+    <label>tail-mace</label>
+    <description>The tail's end balled into a heavy flanged mace. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>tail-mace</label><capacities><li>Blunt</li></capacities><power>19</power><cooldownTime>2.0</cooldownTime><armorPenetration>0.3</armorPenetration><extraMeleeDamages><li><def>Stun</def><amount>8</amount></li></extraMeleeDamages></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Tail</part><form>Mace</form><order>1</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Tail_Spear</defName>
+    <label>tail-spear</label>
+    <description>The tail sharpened to a long point that strikes over the shoulder. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>tail-spear</label><capacities><li>Stab</li></capacities><power>17</power><cooldownTime>1.6</cooldownTime><armorPenetration>0.55</armorPenetration></li></tools></li></comps>
+    
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Tail</part><form>Spear</form><order>2</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WKF_Tail_Coil</defName>
+    <label>coiled tail</label>
+    <description>The tail kept supple and coiled, to sweep blows aside rather than deal them. A weaponkin can reforge it into another shape.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 205, 225)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps><li Class="HediffCompProperties_VerbGiver"><tools><li><label>tail</label><capacities><li>Blunt</li></capacities><power>8</power><cooldownTime>1.8</cooldownTime><armorPenetration>0.1</armorPenetration></li></tools></li></comps>
+    <stages><li><statOffsets><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets></li></stages>
+    <modExtensions><li Class="ReZeroAuthorities.WeaponkinFormExt"><part>Tail</part><form>Coil</form><order>3</order></li></modExtensions>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WeaponkinChill</defName>
+    <label>stiffening metal</label>
+    <description>A weaponkin's metal parts take the cold far worse than flesh does: they stiffen, then seize. Warm clothes help, and so does getting somewhere warm.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(150, 190, 240)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li><label>stiff</label><minSeverity>0</minSeverity><capMods><li><capacity>Manipulation</capacity><offset>-0.06</offset></li><li><capacity>Moving</capacity><offset>-0.06</offset></li></capMods></li>
+      <li><label>seizing</label><minSeverity>0.35</minSeverity><capMods><li><capacity>Manipulation</capacity><offset>-0.18</offset></li><li><capacity>Moving</capacity><offset>-0.18</offset></li></capMods><statOffsets><MeleeHitChance>-4</MeleeHitChance></statOffsets></li>
+      <li><label>locked</label><minSeverity>0.7</minSeverity><painOffset>0.12</painOffset><capMods><li><capacity>Manipulation</capacity><offset>-0.35</offset></li><li><capacity>Moving</capacity><offset>-0.35</offset></li></capMods><statOffsets><MeleeHitChance>-8</MeleeHitChance></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_WeaponkinReforging</defName>
+    <label>freshly reforged</label>
+    <description>Metal pulled into a new shape, with flesh around it: it aches for a few hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>10000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><painOffset>0.12</painOffset></li></stages>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WeaponkinReforge</defName>
+    <label>Reforge</label>
+    <description>Draw a metal part of the body (arms, legs or tail, whichever are metal) out into another weapon. It takes a moment and it aches for a few hours. Only possible when the metal isn't stiff with cold.</description>
+    <iconPath>ReZero/Spells/WeaponkinReforge</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>300</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2.5</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Reforge" /></comps>
+  </AbilityDef>
+
+</Defs>

@@ -41,6 +41,19 @@
   <RZ_CloudFunnelGathers>{0} is gathering a thundercloud funnel. Break its concentration (hurt it badly, stun it, or bring it down) before the storm comes down.</RZ_CloudFunnelGathers>
   <RZ_CloudFunnelBroken>{0} loses its hold on the thundercloud, and the funnel scatters.</RZ_CloudFunnelBroken>
 
+  <!-- Watchtower -->
+  <RZ_ElectraPassAgain>{PAWN_nameDef} makes Reid yield too, and comes away with his lesson.</RZ_ElectraPassAgain>
+
+  <!-- Odyssey -->
+  <RZ_NoBreath>Doesn't breathe (mana, stone, ice or spirit): 100%</RZ_NoBreath>
+
+  <!-- Weaponkin -->
+  <RZ_ReforgeNoParts>No metal parts to reforge.</RZ_ReforgeNoParts>
+  <RZ_ReforgeCold>The metal is too stiff with cold to reshape.</RZ_ReforgeCold>
+  <RZ_ReforgePart_Arms>Arms</RZ_ReforgePart_Arms>
+  <RZ_ReforgePart_Legs>Legs</RZ_ReforgePart_Legs>
+  <RZ_ReforgePart_Tail>Tail</RZ_ReforgePart_Tail>
+
   <!-- Weapons -->
   <RZ_HeavyWeapon>Weight of {0}</RZ_HeavyWeapon>
   <RZ_HeavyWeaponStrong>Strong enough that {0} weighs nothing</RZ_HeavyWeaponStrong>

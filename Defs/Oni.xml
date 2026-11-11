@@ -15,8 +15,8 @@ A horn can be cut off. Then the power is locked away behind "shackles", the urge
     <biostatMet>-3</biostatMet>
     <statFactors><MeleeDamageFactor>1.2</MeleeDamageFactor><CarryingCapacity>1.4</CarryingCapacity></statFactors>
     <statOffsets><PainShockThreshold>0.1</PainShockThreshold></statOffsets>
-    <selectionWeight>0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0.25</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
   </GeneDef>
 
   <ThoughtDef>

@@ -89,9 +89,20 @@ namespace ReZeroAuthorities
             }
         }
 
-        public static IEnumerable<Hediff_SpiritPrincess> Of(Pawn contractor) =>
-            PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.Select(p => p.health?.hediffSet?.GetFirstHediff<Hediff_SpiritPrincess>())
-                .Where(h => h != null && h.contractor == contractor);
+        private static List<Hediff_SpiritPrincess> all = new List<Hediff_SpiritPrincess>();
+        private static int allAt = -9999;
+
+        /// <summary>The spirits in human form contracted to someone (the world is searched at most once every two seconds).</summary>
+        public static IEnumerable<Hediff_SpiritPrincess> Of(Pawn contractor)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - allAt >= 120 || now < allAt)
+            {
+                allAt = now;
+                all = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive.Select(p => p.health?.hediffSet?.GetFirstHediff<Hediff_SpiritPrincess>()).Where(h => h != null).ToList();
+            }
+            return all.Where(h => h.contractor == contractor && h.pawn != null && !h.pawn.Dead);
+        }
 
         /// <summary>The contractor's true spirits that have been with them long enough, and haven't taken human form yet.</summary>
         public static List<ManaElement> Ready(Pawn p)
@@ -147,6 +158,7 @@ namespace ReZeroAuthorities
             RZSfx.Play("Spirit", map, s.DrawPos);
             if (FxManager.On) FxManager.Add(map, new FxBurst { at = s.DrawPos, col = Hair(e), radius = 1.6f, sparks = 22, silent = true });
             Find.LetterStack.ReceiveLetter("RZ_PrincessLabel".Translate(), "RZ_Princess".Translate(contractor.Named("PAWN"), s.Name.ToStringFull, ManaUtility.Label(e)), LetterDefOf.PositiveEvent, s);
+            allAt = -9999;   // she counts at once
             return s;
         }
     }

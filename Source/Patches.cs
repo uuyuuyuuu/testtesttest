@@ -209,6 +209,7 @@ namespace ReZeroAuthorities
                 SideStories.PreHit(__instance, ref dinfo, ref absorbed);
                 if (absorbed) return;
                 TowerInterior.PreHit(__instance, ref dinfo);
+                Weaponkin.PreHit(__instance, ref dinfo);
                 IFRoutes.CounterHit(__instance, ref dinfo);
                 Dragons.Hide(__instance, ref dinfo, ReinhardArts.CutsTheIntangible(dinfo));
                 if (Dragonkin.OnDamage(__instance, ref dinfo)) { absorbed = true; return; }
