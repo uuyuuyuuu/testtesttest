@@ -32,7 +32,7 @@ namespace ReZeroAuthorities
         public static bool Is(Pawn p) => RZMod.Settings.undead && RZ_SphinxDefOf.RZ_SphinxArts != null && p?.story?.traits?.HasTrait(RZ_SphinxDefOf.RZ_SphinxArts) == true;
         public static bool HoldsStaff(Pawn p) => RZ_SphinxDefOf.RZ_SphinxStaff != null && p?.equipment?.Primary?.def == RZ_SphinxDefOf.RZ_SphinxStaff;
 
-        public static void Sync(Pawn p) => Undead.Set(p, new[] { "RZ_DrawCircle", "RZ_ActivateCircles", "RZ_SpatialDistortion" }, Is(p));
+        public static void Sync(Pawn p) => Undead.Set(p, new[] { "RZ_DrawCircle", "RZ_ActivateCircles", "RZ_SpatialDistortion", "RZ_DimensionalSeal", "RZ_SphinxPocket" }, Is(p));
 
         /// <summary>The bent space around her bursts outward in white light when she's killed inside it.</summary>
         public static void OnDeath(Pawn dead)

@@ -320,7 +320,7 @@ namespace ReZeroAuthorities
             return (h.perks.Contains(ManaPerk.Thrift1) ? 0.92f : 1f) * (h.perks.Contains(ManaPerk.Thrift2) ? 0.88f : 1f);
         }
 
-        public static float PracticeFactor(Pawn p) => Has(p, ManaPerk.QuickStudy) ? 1.3f : 1f;
+        public static float PracticeFactor(Pawn p) => (Has(p, ManaPerk.QuickStudy) ? 1.3f : 1f) * Echidna.PracticeFactor(p);
         public static float OverdrawFactor(Pawn p) => Has(p, ManaPerk.OdGuard) ? 0.6f : 1f;
 
         /// <summary>Past mana level 10, or with a widened Gate, a colonist can reach one rank beyond what they were born to.</summary>

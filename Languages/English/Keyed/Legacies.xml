@@ -44,6 +44,32 @@
   <!-- Watchtower -->
   <RZ_ElectraPassAgain>{PAWN_nameDef} makes Reid yield too, and comes away with his lesson.</RZ_ElectraPassAgain>
 
+  <!-- Castle of Dreams -->
+  <RZ_DreamDraw>Draw {PAWN_labelShort} into the Castle of Dreams</RZ_DreamDraw>
+  <RZ_DreamReshape>Reshape the dream</RZ_DreamReshape>
+  <RZ_DreamReshapeDesc>The Castle of Dreams is only a castle in name: it's whatever its dreamer makes it.</RZ_DreamReshapeDesc>
+  <RZ_DreamFormTea>A green hill under a blue sky, tea set out</RZ_DreamFormTea>
+  <RZ_DreamFormVoid>Let it crumble into darkness</RZ_DreamFormVoid>
+  <RZ_DreamWakeOthers>Let someone wake</RZ_DreamWakeOthers>
+  <RZ_DreamWakeOthersDesc>Send a soul back to its body, wherever it was taken from.</RZ_DreamWakeOthersDesc>
+  <RZ_DreamWakeEveryone>Everyone</RZ_DreamWakeEveryone>
+  <RZ_DreamAskWake>Ask to wake</RZ_DreamAskWake>
+  <RZ_DreamAskWakeDesc>Nobody wakes from the Castle of Dreams unless the Witch lets them. {PAWN_labelShort} will.</RZ_DreamAskWakeDesc>
+  <RZ_DreamTea>tea with the Witch</RZ_DreamTea>
+
+  <!-- Sphinx's pocket dimension -->
+  <RZ_SealNotHere>A piece of a fold can't be folded again.</RZ_SealNotHere>
+  <RZ_SealOverlap>Too close to a piece already sealed away.</RZ_SealOverlap>
+  <RZ_PocketNone>Nothing has been sealed away yet.</RZ_PocketNone>
+  <RZ_PocketEnter>Step into the piece sealed from {0}</RZ_PocketEnter>
+  <RZ_PocketLeave>Step back out</RZ_PocketLeave>
+  <RZ_PocketRelease>Put the piece from {0} back</RZ_PocketRelease>
+
+  <!-- Cor Leonis -->
+  <RZ_CorLeonisOn>Cor Leonis: on</RZ_CorLeonisOn>
+  <RZ_CorLeonisOff>Cor Leonis: off</RZ_CorLeonisOff>
+  <RZ_CorLeonisSharing>shared with {0}</RZ_CorLeonisSharing>
+
   <!-- Odyssey -->
   <RZ_NoBreath>Doesn't breathe (mana, stone, ice or spirit): 100%</RZ_NoBreath>
 

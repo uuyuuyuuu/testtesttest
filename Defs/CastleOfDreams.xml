@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The Castle of Dreams: Echidna's dream world, a pocket map only she controls. -->
+
+  <BiomeDef>
+    <defName>RZ_DreamBiome</defName>
+    <label>dream</label>
+    <description>A world made of someone's dream.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <canBuildBase>false</canBuildBase>
+    <canAutoChoose>false</canAutoChoose>
+    <allowRoads>false</allowRoads>
+    <allowRivers>false</allowRivers>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <baseWeatherCommonalities><Clear>1</Clear></baseWeatherCommonalities>
+    <texture>World/Biomes/Desert</texture>
+  </BiomeDef>
+
+  <GenStepDef>
+    <defName>RZ_DreamGen</defName>
+    <order>10</order>
+    <genStep Class="ReZeroAuthorities.GenStep_CastleOfDreams" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>RZ_DreamMap</defName>
+    <genSteps><li>RZ_DreamGen</li></genSteps>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>RZ_DreamBiome</biome>
+      <temperature>21</temperature>
+      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+      <preventPrisonerEscape>true</preventPrisonerEscape>
+      <canLaunchGravship>false</canLaunchGravship>
+    </pocketMapProperties>
+  </MapGeneratorDef>
+
+  <GameConditionDef>
+    <defName>RZ_DreamSky</defName>
+    <conditionClass>ReZeroAuthorities.GameCondition_DreamSky</conditionClass>
+    <label>dream sky</label>
+    <description>It's always the same hour here: whatever the dreamer wants it to be.</description>
+    <canBePermanent>true</canBePermanent>
+  </GameConditionDef>
+
+  <TerrainDef>
+    <defName>RZ_DreamDark</defName>
+    <label>darkness</label>
+    <description>Nothing at all, underfoot. It holds you up anyway.</description>
+    <texturePath>Terrain/ReZero/DreamDark</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>392</renderPrecedence>
+    <changeable>false</changeable>
+    <fertility>0</fertility>
+    <affordances><li>Light</li><li>Medium</li></affordances>
+  </TerrainDef>
+
+  <HediffDef>
+    <defName>RZ_Dreaming</defName>
+    <label>in the Castle of Dreams</label>
+    <description>Here only as a soul, in the Witch of Greed's dream. Time hardly touches them: they don't hunger or tire. They can't wake until the Witch lets them (or something outside wakes them).</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(190, 210, 255)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages><li><hungerRateFactor>0</hungerRateFactor><restFallFactor>0</restFallFactor></li></stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_DreamTeaTable</defName>
+    <label>tea table under a parasol</label>
+    <description>A white wrought-iron table under a lace parasol, a pot of tea and a vase of purple flowers on it. The tea never runs out and has no taste at all.</description>
+    <graphicData><texPath>Things/ReZero/Dream/TeaTable</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3.4,3.4)</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <statBases><Beauty>30</Beauty><WorkToBuild>1</WorkToBuild></statBases>
+    <building><isInert>true</isInert><claimable>false</claimable><deconstructible>false</deconstructible></building>
+    <surfaceType>Eat</surfaceType>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RZ_DreamChair</defName>
+    <label>white garden chair</label>
+    <description>A white wrought-iron chair with a scrolled back, set at the Witch's table.</description>
+    <graphicData><texPath>Things/ReZero/Dream/Chair</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.1,1.1)</drawSize></graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <destroyable>false</destroyable>
+    <useHitPoints>false</useHitPoints>
+    <statBases><Beauty>8</Beauty><Comfort>0.75</Comfort><WorkToBuild>1</WorkToBuild></statBases>
+    <building><isSittable>true</isSittable><isInert>true</isInert><claimable>false</claimable><deconstructible>false</deconstructible></building>
+  </ThingDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EnterDream</defName>
+    <label>Castle of Dreams</label>
+    <description>Go into the Castle of Dreams (making it, the first time), or wake from it. It's a world of Echidna's own: a green hill under a blue sky with a table set for tea, or darkness, as she likes. Whoever she draws in is there only as a soul: they don't hunger or tire, and they can't leave until she lets them. Draw others in with Castle of Dreams on them; reshape the dream and wake people from inside it.</description>
+    <iconPath>ReZero/Spells/EnterDream</iconPath>
+    <cooldownTicksRange>0</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_EnterDream" /></comps>
+  </AbilityDef>
+
+  <!-- Sphinx's pocket dimension -->
+
+  <GenStepDef>
+    <defName>RZ_SphinxPocketGen</defName>
+    <order>10</order>
+    <genStep Class="ReZeroAuthorities.GenStep_SphinxPocket" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>RZ_SphinxPocketMap</defName>
+    <genSteps><li>RZ_SphinxPocketGen</li></genSteps>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>RZ_DreamBiome</biome>
+      <temperature>18</temperature>
+      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+      <preventPrisonerEscape>true</preventPrisonerEscape>
+      <canLaunchGravship>false</canLaunchGravship>
+    </pocketMapProperties>
+  </MapGeneratorDef>
+
+  <TerrainDef>
+    <defName>RZ_SeveredSpace</defName>
+    <label>severed space</label>
+    <description>A hole in the world where a piece of it was folded away somewhere else. The edges shimmer; nothing can cross it.</description>
+    <texturePath>Terrain/ReZero/SeveredSpace</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>393</renderPrecedence>
+    <passability>Impassable</passability>
+    <changeable>false</changeable>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_DimensionalSeal</defName>
+    <label>Dimensional seal</label>
+    <description>Take a piece of the world (the ground, the walls and roof over it, everything and everyone standing in it) and put it away in a pocket dimension, where nothing outside can touch it. A hole of bent space is left behind. Anyone sealed inside stays there until you put it back: the way Sphinx cut the dungeon off from the Crystal Palace to hold Priscilla. Step in and out, or put it back, with Pocket Dimension.</description>
+    <iconPath>ReZero/Spells/DimensionalSeal</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>214</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>3</warmupTime>
+      <range>24.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_DimensionalSeal"><radius>5.9</radius></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SphinxPocket</defName>
+    <label>Pocket dimension</label>
+    <description>Step into a piece of the world you've sealed away, step back out of it, or put it back where it was (and everyone in it with it). If you die, every piece you've sealed falls back into place.</description>
+    <iconPath>ReZero/Spells/SphinxPocket</iconPath>
+    <cooldownTicksRange>0</cooldownTicksRange>
+    <displayOrder>215</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>0.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_SphinxPocket" /></comps>
+  </AbilityDef>
+
+</Defs>

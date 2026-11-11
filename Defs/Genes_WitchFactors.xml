@@ -107,7 +107,7 @@
     <defName>RZ_WF_Greed_Wisdom</defName>
     <label>Witch Factor of Greed: Book of Wisdom</label>
     <labelShortAdj>greedy</labelShortAdj>
-    <description>Greed for knowledge, not for things: the Witch of Greed's own Authority, the Memories of the World, a white Book of Wisdom that sends any knowledge (past, present or future) straight into the bearer's mind, skipping the learning they would rather enjoy. It records what the bearer learns, points to what they still don't know, and shows a little of what's about to happen, so they dodge blows and sidestep some shots. It comes with the Witch's own learning: every element at the height of the art, and every spell there ever was, Ol Shamak and Al Shario included. She teleports, pulls people into the Castle of Dreams for tea, lets out a miasma that kills, makes Ryuzu copies, forges meteors, creates artificial spirits and hands out copied pages. When she dies, her soul goes on in one of her Ryuzu copies. Her body, though, is hopeless at anything physical.</description>
+    <description>Greed for knowledge, not for things: the Witch of Greed's own Authority, the Memories of the World, a white Book of Wisdom that sends any knowledge (past, present or future) straight into the bearer's mind, skipping the learning they would rather enjoy. It records what the bearer learns, points to what they still don't know, and shows a little of what's about to happen, so they dodge blows and sidestep some shots. It doesn't hand over the Witch's learning, but it makes the bearer learn the way she did: the Gate opens a step wider, spells are mastered three times as fast, and everything else twice as fast. She teleports, pulls people into the Castle of Dreams for tea, lets out a miasma that kills, makes Ryuzu copies, forges meteors, creates artificial spirits and hands out copied pages. When she dies, her soul goes on in one of her Ryuzu copies. Her body, though, is hopeless at anything physical.</description>
     <iconPath>ReZero/Genes/Greed_Wisdom</iconPath>
     <displayOrderInCategory>12</displayOrderInCategory>
     <exclusionTags><li>RZ_WitchFactor_Greed</li></exclusionTags>
@@ -118,6 +118,7 @@
       <li>RZ_WorldMemory</li>
       <li>RZ_EchidnaTeleport</li>
       <li>RZ_CastleOfDreams</li>
+      <li>RZ_EnterDream</li>
       <li>RZ_EchidnaMiasma</li>
       <li>RZ_MakeRyuzu</li>
       <li>RZ_ForgeMeteor</li>

@@ -880,6 +880,28 @@ namespace ReZeroAuthorities
             Demihumans.Sync(p);
         }
 
+        [DebugAction(Cat, "Castle of Dreams: draw this pawn in (as its owner if none)", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugDream(Pawn p)
+        {
+            DreamWorld w = DreamWorld.I;
+            if (w == null) return;
+            w.owner ??= p;
+            w.Draw(p, w.owner);
+        }
+
+        [DebugAction(Cat, "Castle of Dreams: wake everyone", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugWakeDream() => DreamWorld.I?.WakeAll();
+
+        [DebugAction(Cat, "Sphinx: seal the area under the mouse into a pocket", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugSeal()
+        {
+            Pawn by = Find.Selector.SelectedPawns.FirstOrDefault() ?? Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault();
+            DreamWorld.I?.Seal(by, Find.CurrentMap, UI.MouseCell(), 5.9f);
+        }
+
+        [DebugAction(Cat, "Sphinx: put every sealed piece back", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugUnsealAll() { DreamWorld w = DreamWorld.I; if (w != null) foreach (SealedArea a in w.sealedAreas.ToList()) w.Unseal(a); }
+
         [DebugAction(Cat, "Watchtower: make this pawn administrator", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugConquer(Pawn p) => TowerInterior.Of(p.Map)?.Conquer(p);
 

@@ -67,6 +67,7 @@ namespace ReZeroAuthorities
                 foreach (Gizmo g in Patchwork.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in StartOver.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in TowerInterior.MaiaGizmos(__instance)) yield return g;
+                foreach (Gizmo g in DreamWorld.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in IFRoutes.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in GreatSpirits.Gizmos(__instance)) yield return g;
                 foreach (Gizmo g in Subaru.Gizmos(__instance)) yield return g;

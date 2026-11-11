@@ -48,6 +48,22 @@ namespace ReZeroAuthorities
             g.RefreshSpells(false);
         }
 
+        /// <summary>
+        /// What the Book of Wisdom does for its bearer: it doesn't hand them every spell, it makes them learn far faster.
+        /// A Gate opened a step wider (or opened at all), and knowledge that arrives three times as quickly.
+        /// </summary>
+        public static void Boost(Pawn p)
+        {
+            Hediff_Gate g = ManaUtility.GateOf(p);
+            if (g == null && ManaUtility.Eligible(p)) { ManaUtility.MakeCaster(p, 2); return; }
+            if (g == null) return;
+            g.aptitude = Mathf.Clamp(g.aptitude + 1, 1, 4);
+            g.RefreshSpells(false);
+        }
+
+        /// <summary>Spell practice for the Book's bearer comes three times as fast.</summary>
+        public static float PracticeFactor(Pawn p) => Is(p) ? 3f : 1f;
+
         /// <summary>Petra's handkerchief: something she made lets its holder cut what can't be cut (Satella's shadows, an Authority).</summary>
         public static bool Charmed(DamageInfo dinfo) =>
             RZ_EchidnaDefOf.RZ_EchidnaCharm != null && dinfo.Instigator is Pawn by && dinfo.Def != null && !dinfo.Def.isRanged
@@ -76,11 +92,25 @@ namespace ReZeroAuthorities
     /// <summary>The Witch of Greed: her Gate, her miasma (when she lets it out), and a body that can't do much of anything.</summary>
     public class Hediff_WitchOfGreed : HediffWithComps
     {
+        public bool boosted;
+
         public override void PostAdd(DamageInfo? dinfo)
         {
             base.PostAdd(dinfo);
             Pawn p = pawn;
-            WitchFactorComponent.Instance?.Defer(() => { if (!p.Dead) Echidna.MakeWitch(p); });
+            WitchFactorComponent.Instance?.Defer(() =>
+            {
+                if (p.Dead || boosted) return;
+                boosted = true;
+                Echidna.Boost(p);
+            });
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref boosted, "boosted");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) boosted = true;   // anyone who had it before already got the old gift
         }
 
         public override void TickInterval(int delta)
@@ -179,6 +209,7 @@ namespace ReZeroAuthorities
                     if (!player) { Rummage(c, t); break; }
                     Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
                     {
+                        new FloatMenuOption("RZ_DreamDraw".Translate(t.Named("PAWN")), () => { DreamWorld w = DreamWorld.I; if (w != null) { w.owner ??= c; w.Draw(t, c); } }),
                         new FloatMenuOption("RZ_TeaSeal".Translate(), () => Seal(c, t)),
                         new FloatMenuOption("RZ_TeaRummage".Translate(), () => Rummage(c, t)),
                     }));

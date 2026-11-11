@@ -78,11 +78,8 @@
   <HediffDef ParentName="RZ_AuthorityHediff">
     <defName>RZ_SecondShift</defName>
     <label>Second Shift</label>
-    <description>Harm meant for this person is split with the willing people around them.</description>
+    <description>Harm meant for this person is split with every willing person around them. It lasts until they let it go.</description>
     <hediffClass>ReZeroAuthorities.Hediff_SecondShift</hediffClass>
-    <comps>
-      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>2700</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
-    </comps>
   </HediffDef>
 
   <HediffDef ParentName="RZ_AuthorityHediff">

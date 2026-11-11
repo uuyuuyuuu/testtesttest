@@ -59,9 +59,9 @@
   <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_SecondShift</defName>
     <label>Cor Leonis: Second Shift</label>
-    <description>For 45 seconds, harm meant for you is split. You keep 40% and willing colonists nearby take the rest as bruises. Only colonists who think well enough of you count (see mod settings), up to three of them.</description>
+    <description>Turn Cor Leonis on or off. While it's on, harm meant for you is split: you keep 40%, and every willing colonist on the map takes an even share of the rest as bruises. Only colonists who think well enough of you count (see mod settings), but there's no limit to how many. It costs a little strain each time you turn it on, and lasts until you turn it off.</description>
     <iconPath>ReZero/Abilities/SecondShift</iconPath>
-    <cooldownTicksRange>30000</cooldownTicksRange>
+    <cooldownTicksRange>0</cooldownTicksRange>
     <displayOrder>1</displayOrder>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -75,16 +75,16 @@
       <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams>
     </verbProperties>
     <comps>
-      <li Class="ReZeroAuthorities.CompProperties_SecondShift"><strain>0.15</strain><holderShare>0.4</holderShare><maxVolunteers>3</maxVolunteers></li>
+      <li Class="ReZeroAuthorities.CompProperties_SecondShift"><strain>0.15</strain><holderShare>0.4</holderShare><maxVolunteers>9999</maxVolunteers></li>
     </comps>
   </AbilityDef>
 
   <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_ShoulderBurden</defName>
     <label>Cor Leonis: Shoulder the Burden</label>
-    <description>Take an ally's exhaustion and pain onto yourself. They feel lighter for eight hours and you feel heavier.</description>
+    <description>Take an ally's exhaustion and pain onto yourself. They feel lighter for eight hours and you feel heavier. As often as you can bear it.</description>
     <iconPath>ReZero/Abilities/ShoulderBurden</iconPath>
-    <cooldownTicksRange>15000</cooldownTicksRange>
+    <cooldownTicksRange>0</cooldownTicksRange>
     <displayOrder>2</displayOrder>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

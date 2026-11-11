@@ -270,15 +270,28 @@ namespace ReZeroAuthorities
     {
         public new CompProperties_SecondShift Props => (CompProperties_SecondShift)props;
 
+        private Hediff Active => parent.pawn?.health?.hediffSet?.GetFirstHediffOfDef(RZ_GreedDefOf.RZ_SecondShift);
+
+        /// <summary>A switch: on, it stays on until turned off.</summary>
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             Pawn p = parent.pawn;
+            Hediff on = Active;
+            if (on != null)
+            {
+                p.health.RemoveHediff(on);
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, p.Map, "RZ_CorLeonisOff".Translate(), new Color(1f, 0.85f, 0.5f), 2f);
+                return;
+            }
             var h = (Hediff_SecondShift)HediffMaker.MakeHediff(RZ_GreedDefOf.RZ_SecondShift, p);
             h.holderShare = Props.holderShare;
             h.maxVolunteers = Props.maxVolunteers;
             p.health.AddHediff(h);
             WitchFactorUtility.AddStrain(p, Props.strain, GreedUtility.FactorGene(p, "RZ_Greed"));
+            if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, p.Map, "RZ_CorLeonisOn".Translate(), new Color(1f, 0.85f, 0.5f), 2f);
         }
+
+        public override bool AICanTargetNow(LocalTargetInfo target) => Active == null;
 
         public override string ExtraTooltipPart()
         {
@@ -293,8 +306,10 @@ namespace ReZeroAuthorities
     public class Hediff_SecondShift : HediffWithComps
     {
         public float holderShare = 0.4f;
-        public int maxVolunteers = 3;
+        public int maxVolunteers = 9999;
         public static bool redistributing;
+
+        public override string LabelInBrackets => "RZ_CorLeonisSharing".Translate(GreedUtility.Volunteers(pawn, maxVolunteers).Count);
 
         public void Share(ref DamageInfo dinfo)
         {
@@ -322,7 +337,8 @@ namespace ReZeroAuthorities
         {
             base.ExposeData();
             Scribe_Values.Look(ref holderShare, "holderShare", 0.4f);
-            Scribe_Values.Look(ref maxVolunteers, "maxVolunteers", 3);
+            Scribe_Values.Look(ref maxVolunteers, "maxVolunteers", 9999);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) maxVolunteers = 9999;   // no limit any more, old saves too
         }
     }
 

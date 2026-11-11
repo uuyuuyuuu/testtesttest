@@ -8,6 +8,33 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.08: Cor Leonis, the Castle of Dreams, Sphinx's pocket dimension
+
+- **Cor Leonis is a switch**:
+  - Second Shift has no cooldown and no timer. Turn it on, and it stays on until you turn it off.
+  - While it's on, harm meant for you is split with every willing colonist on the map, with no limit on how many.
+  - Shoulder the Burden has no cooldown either. The strain cost on each use is what holds it back.
+- **Echidna's Greed is a boost, not a library**:
+  - The Book of Wisdom no longer hands its bearer every element and every spell.
+  - Instead it opens the Gate a step wider (or opens one), makes spell practice three times as fast, and makes everything else twice as fast to learn.
+  - The spells themselves are learned like anyone else's, or read from grimoires. Pawns who already had it keep what the old version gave them.
+- **The Castle of Dreams**, a real place:
+  - Echidna can make her dream world and go in and out at will (Castle of Dreams, a new ability). It's a pocket map: a green hill under a blue sky, with a white table set for tea under a lace parasol, and chairs around it.
+  - **Drawing people in**: she can draw anyone she can see in (the Castle of Dreams art on someone: "Draw into the Castle of Dreams").
+  - **Inside**: people are there only as souls. They don't hunger or tire, and nobody wakes until she lets them: "Let someone wake" from her, or "Ask to wake" from them if she's yours.
+  - **Reshaping**: she can reshape the dream into a void of darkness and back.
+  - **Tea**: sitting at her table while she's there gives the tea-party mood, a little joy, and knowledge (Intellectual).
+  - If she dies (or loses the Witch Factor), the dream comes apart and everyone wakes where they were taken from.
+  - It works without Anomaly: pocket maps are part of the base game.
+- **Sphinx's pocket dimension**:
+  - **Dimensional Seal**: take a piece of the world, radius 6 (ground, walls, roof, furniture, items and everyone standing in it), and put it away in a pocket dimension. Shimmering severed space is left behind.
+  - **Pocket Dimension**: step into a sealed piece, step back out, or put it back (everyone in it comes back with it).
+  - Anyone sealed inside is stuck there until she puts it back, the way she held Priscilla. If Sphinx dies, every piece she sealed falls back into place.
+  - Spatial Distortion (the white-light burst when she's killed while it holds) was already in.
+- **Dev tools**:
+  - Draw a pawn into the Castle of Dreams; wake everyone.
+  - Seal the area under the mouse; put every sealed piece back.
+
 ## v1.07: Weaponkin, a fair Reid, a passable Maia, Biotech and Odyssey
 
 - **Weaponkin rebuilt**:

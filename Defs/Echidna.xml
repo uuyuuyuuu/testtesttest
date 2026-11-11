@@ -7,12 +7,12 @@
   <HediffDef>
     <defName>RZ_WitchOfGreed</defName>
     <label>Witch of Greed</label>
-    <description>Every element at the height of the art, every spell there ever was, and a mind that has read the world's memory. The body, though, can't do much of anything.</description>
+    <description>A mind that reads the world's memory: knowledge arrives in it without the learning. Spells are practised three times as fast and everything else is learned twice as fast, and the Gate opened a step wider when it came. The spells themselves still have to be learned (or read from grimoires). The body, though, can't do much of anything.</description>
     <hediffClass>ReZeroAuthorities.Hediff_WitchOfGreed</hediffClass>
     <defaultLabelColor>(200, 200, 215)</defaultLabelColor>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
-    <stages><li><statOffsets><MeleeHitChance>-6</MeleeHitChance><MeleeDodgeChance>-6</MeleeDodgeChance></statOffsets><statFactors><MoveSpeed>0.85</MoveSpeed><MeleeDamageFactor>0.6</MeleeDamageFactor><WorkSpeedGlobal>0.9</WorkSpeedGlobal></statFactors></li></stages>
+    <stages><li><statOffsets><MeleeHitChance>-6</MeleeHitChance><MeleeDodgeChance>-6</MeleeDodgeChance></statOffsets><statFactors><MoveSpeed>0.85</MoveSpeed><MeleeDamageFactor>0.6</MeleeDamageFactor><WorkSpeedGlobal>0.9</WorkSpeedGlobal><GlobalLearningFactor>2</GlobalLearningFactor></statFactors></li></stages>
   </HediffDef>
 
   <HediffDef>
