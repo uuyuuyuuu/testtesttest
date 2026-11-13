@@ -141,6 +141,16 @@ namespace ReZeroAuthorities
         }
     }
 
+    /// <summary>Leave by the cloud stair as a caravan, like any other place: just not while the castle is in the air.</summary>
+    public class FormCaravanComp_Kugel : FormCaravanComp
+    {
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            if (parent is WorldObject_Kugelschreiber k && k.Flying) yield break;
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+        }
+    }
+
     public class CaravanArrivalAction_Kugel : CaravanArrivalAction
     {
         private WorldObject_Kugelschreiber castle;

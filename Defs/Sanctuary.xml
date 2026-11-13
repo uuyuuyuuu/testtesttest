@@ -15,6 +15,7 @@
     <useDynamicDrawer>true</useDynamicDrawer>
     <canHaveFaction>false</canHaveFaction>
     <IncidentTargetTags><li>Map_Misc</li></IncidentTargetTags>
+    <comps><li Class="WorldObjectCompProperties_FormCaravan" /></comps>
   </WorldObjectDef>
 
   <GenStepDef>

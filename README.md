@@ -8,6 +8,14 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.09.2: Leaving the Kugelschreiber (and the tower, and the Sanctuary)
+
+- **No way to leave**: the Kugelschreiber castle, the Pleiades Watchtower and the Sanctuary had no "Reform caravan" button, so a caravan that went in couldn't come back out.
+- **The fix**: all three now have it, like any other place you visit. Select the map on the world screen (or use the button on the map) and the caravan walks out.
+  - For the castle, the way out is down the cloud stair to the south edge. You can't step off while it's flying: land it first.
+  - For the tower, use the great door to get back out to the dunes first.
+- **Existing saves** get the button too.
+
 ## v1.09.1: Fixes
 
 - **Kugelschreiber, error on landing (with Odyssey)**: when the castle landed, it measured its distance to every settlement, including ones in orbit, and measuring between the surface and orbit throws an error ("Attempted to access a tile ... out of range"). It now only considers settlements on its own layer. The same guard covers its travel time, choosing where to steer it, and Loveless shadow placement.

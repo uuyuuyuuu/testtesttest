@@ -13,6 +13,8 @@
     <useDynamicDrawer>true</useDynamicDrawer>
     <canHaveFaction>true</canHaveFaction>
     <canBePlayerHome>true</canBePlayerHome>
+    <!-- Leaving: walk down the cloud stair (south edge) as a caravan. Not while it's flying. -->
+    <comps><li Class="WorldObjectCompProperties_FormCaravan"><compClass>ReZeroAuthorities.FormCaravanComp_Kugel</compClass></li></comps>
   </WorldObjectDef>
 
   <GenStepDef>
