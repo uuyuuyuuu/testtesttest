@@ -204,7 +204,7 @@ namespace ReZeroAuthorities
                 PlanetTile t = Rand.Range(0, count);
                 if (!t.Valid || Find.World.Impassable(t) || Find.WorldObjects.AnyWorldObjectAt(t)) continue;
                 if (Find.WorldGrid[t].PrimaryBiome?.canBuildBase != true) continue;
-                float d = Find.WorldGrid.ApproxDistanceInTiles(from, t);
+                float d = OdysseyWorld.Distance(from, t);
                 if (d >= min && d <= max) return t;
             }
             return PlanetTile.Invalid;

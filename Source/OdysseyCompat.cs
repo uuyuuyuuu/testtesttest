@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace ReZeroAuthorities
@@ -31,6 +32,17 @@ namespace ReZeroAuthorities
 
     public static class OdysseyWorld
     {
+        /// <summary>Both tiles on the same planet layer (surface with surface, orbit with orbit).</summary>
+        public static bool SameLayer(PlanetTile a, PlanetTile b)
+        {
+            if (!a.Valid || !b.Valid) return false;
+            try { return a.Layer == b.Layer; } catch { return false; }
+        }
+
+        /// <summary>Distance between two tiles, or infinity when they're on different layers (measuring across layers throws).</summary>
+        public static float Distance(PlanetTile a, PlanetTile b) =>
+            SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) : float.PositiveInfinity;
+
         /// <summary>A player home on the planet's surface (not a station or a ship in orbit), for finding places nearby.</summary>
         public static Map SurfaceHome()
         {

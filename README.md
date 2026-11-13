@@ -8,6 +8,11 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.09.1: Fixes
+
+- **Kugelschreiber, error on landing (with Odyssey)**: when the castle landed, it measured its distance to every settlement, including ones in orbit, and measuring between the surface and orbit throws an error ("Attempted to access a tile ... out of range"). It now only considers settlements on its own layer. The same guard covers its travel time, choosing where to steer it, and Loveless shadow placement.
+- **Mask of cognitive disruption**: "is smeltable but does not give anything for smelting". It's no longer smeltable.
+
 ## v1.09: The forbidden Ol rank, what Gluttony leaves behind, a tidier satchel
 
 - **Five new forbidden spells**, one for each element that didn't have an Ol art. Each comes only from its own forbidden grimoire (found the same ways as Ol Shamak's), needs a gifted Gate (aptitude 3+), and burns the caster's Od.

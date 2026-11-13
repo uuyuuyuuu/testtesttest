@@ -67,7 +67,8 @@ namespace ReZeroAuthorities
         {
             fromTile = Tile; toTile = to;
             departTick = Find.TickManager.TicksGame;
-            int dist = Mathf.Max(1, Mathf.RoundToInt(Find.WorldGrid.ApproxDistanceInTiles(Tile, to)));
+            float far = OdysseyWorld.Distance(Tile, to);
+            int dist = Mathf.Max(1, float.IsInfinity(far) ? 10 : Mathf.RoundToInt(far));
             arriveTick = departTick + Mathf.RoundToInt(dist * hoursPerTile * GenDate.TicksPerHour);
             Messages.Message("RZ_KugelDeparts".Translate((arriveTick - departTick).ToStringTicksToPeriod()), this, MessageTypeDefOf.NeutralEvent, false);
         }
@@ -77,8 +78,9 @@ namespace ReZeroAuthorities
             Tile = toTile;
             arriveTick = -1; departTick = -1;
             // Docking: a settlement close by notices a castle settling over it.
-            Settlement near = Find.WorldObjects.Settlements.Where(s => s.Faction != Faction.OfPlayer && Find.WorldGrid.ApproxDistanceInTiles(s.Tile, Tile) <= 2.5f)
-                .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(s.Tile, Tile)).FirstOrDefault();
+            // Only settlements on the same layer: one in orbit is never "close by" (and measuring across layers throws).
+            Settlement near = Find.WorldObjects.Settlements.Where(s => s.Faction != Faction.OfPlayer && OdysseyWorld.Distance(s.Tile, Tile) <= 2.5f)
+                .OrderBy(s => OdysseyWorld.Distance(s.Tile, Tile)).FirstOrDefault();
             string extra = "";
             if (near != null && HasMap)
             {
@@ -416,7 +418,7 @@ namespace ReZeroAuthorities
             if (!t.Valid || t == origin) return false;
             if (Find.WorldObjects.AnyWorldObjectAt(t)) return false;
             if (Find.WorldGrid[t].PrimaryBiome?.canBuildBase != true) return false;
-            return Find.WorldGrid.ApproxDistanceInTiles(origin, t) <= range;
+            return OdysseyWorld.Distance(origin, t) <= range;
         }
     }
 
