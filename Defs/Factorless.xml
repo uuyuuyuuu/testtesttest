@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Factorless Authorities: inherited through a half-open door, composed from the bearer's own life (Source/Factorless.cs). -->
+
+  <HediffDef>
+    <defName>RZ_FactorlessAuthority</defName>
+    <label>factorless Authority</label>
+    <description>An Authority with no Witch Factor behind it. It came through a door that had been opening for a long time, through someone close who held one, and it gave way at the edge of death or of feeling. What it does was written by the bearer's own life. Use the Read the Authority button to see its page.</description>
+    <hediffClass>ReZeroAuthorities.Hediff_FactorlessAuthority</hediffClass>
+    <defaultLabelColor>(225, 200, 150)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_HalfOpenDoor</defName>
+    <label>half-open door</label>
+    <description>Living close to someone who holds an Authority (sharing their blood, loving them, hanging on their word, or simply being near them) has started to open the same door for this person. Half open, it can give way at the edge of death or in an emotion too big to hold, and an Authority of their own comes through. It passes on, more faintly, to the people close to them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(200, 180, 140)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.25</initialSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li><minSeverity>0</minSeverity><label>ajar</label></li>
+      <li><minSeverity>0.5</minSeverity><label>half open</label></li>
+      <li><minSeverity>0.9</minSeverity><label>wide open</label></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_CostOfLove</defName>
+    <label>the price of Greed</label>
+    <description>The Witch Factor of Greed chose this person at the edge of death, the way it chose Echidna, and took its price: the ability to love. Whoever they loved is a stranger now, and nobody will ever be anything more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(160, 160, 175)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FL_Refusal</defName>
+    <label>refusal</label>
+    <description>The world isn't allowed to hurt this person right now.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statFactors><IncomingDamageFactor>0.33</IncomingDamageFactor></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>600</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FL_Warded</defName>
+    <label>warded</label>
+    <description>Kept safe by someone's Authority: much less damage gets through.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statFactors><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FL_Stride</defName>
+    <label>striding</label>
+    <description>Nothing slows this person down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statFactors><MoveSpeed>1.8</MoveSpeed></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>720</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FL_Foresight</defName>
+    <label>foresight</label>
+    <description>Seeing a few seconds ahead.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li><statOffsets><MeleeDodgeChance>0.35</MeleeDodgeChance><ShootingAccuracyPawn>0.08</ShootingAccuracyPawn></statOffsets></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RZ_FL_Marked</defName>
+    <label>marked</label>
+    <description>Someone has seen where this person is weak, and shown everyone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages><li><statFactors><IncomingDamageFactor>1.4</IncomingDamageFactor></statFactors></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Sever</defName>
+    <label>Sever</label>
+    <description>A cut that runs out from you nine cells (further with a good Range grade), through every enemy in its way. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ruin</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Sever</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Crush</defName>
+    <label>Crush</label>
+    <description>Something heavy falls on one target out of nowhere: a hard blow and a moment stunned. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ruin</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Crush</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Unmake</defName>
+    <label>Unmake</label>
+    <description>Undo a thing: a wall, a door, a turret, a piece of furniture takes a terrible blow. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ruin</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.8</warmupTime>
+      <range>7.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetBuildings>true</canTargetBuildings><canTargetItems>true</canTargetItems><canTargetPawns>false</canTargetPawns><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Unmake</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Refuse</defName>
+    <label>Refuse</label>
+    <description>For a few seconds, the world isn't allowed to hurt you: you take a third of the damage. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ward</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Refuse</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Bulwark</defName>
+    <label>Bulwark</label>
+    <description>Everyone on your side close by takes much less damage for a while. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ward</iconPath>
+    <cooldownTicksRange>4000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Bulwark</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Stillness</defName>
+    <label>Stillness</label>
+    <description>Everything hostile close by stops, as if it forgot to move. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Ward</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Stillness</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Tend</defName>
+    <label>Tend</label>
+    <description>Close one person's wounds. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Mercy</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Tend</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Return</defName>
+    <label>Return</label>
+    <description>A little of what was lost comes back to everyone close by: wounds close a little. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Mercy</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Return</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Share</defName>
+    <label>Share</label>
+    <description>Take someone's hurt on yourself: they're mended a great deal (a lost part or scar too), and you lose some blood for it. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Mercy</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>2.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Share</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Step</defName>
+    <label>Step</label>
+    <description>Be somewhere else: anywhere you can see, within fifteen cells. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Passage</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Step</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Stride</defName>
+    <label>Stride</label>
+    <description>For a while, nothing slows you down: you move far faster. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Passage</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Stride</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Pull</defName>
+    <label>Pull</label>
+    <description>Bring someone to your side, from wherever they stand. An enemy arrives stunned. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Passage</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Pull</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Command</defName>
+    <label>Command</label>
+    <description>Say one word to someone. An enemy runs; anyone else stops dead for a moment. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Voice</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Command</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Rally</defName>
+    <label>Rally</label>
+    <description>Speak, and everyone on your side close by stands up straighter: mood and rest come back a little, and small breakdowns end. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Voice</iconPath>
+    <cooldownTicksRange>4000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Rally</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Hush</defName>
+    <label>Hush</label>
+    <description>Everyone hostile close by falls silent and stops what they were doing. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Voice</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Hush</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Foresight</defName>
+    <label>Foresight</label>
+    <description>See a few seconds ahead: blows that would land, don't (much better melee dodge, and steadier aim). Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Sight</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Foresight</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Mark</defName>
+    <label>Mark</label>
+    <description>See where someone is weak, and show everyone else: they take much more damage for a while. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Sight</iconPath>
+    <cooldownTicksRange>2000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Mark</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Glimpse</defName>
+    <label>Glimpse</label>
+    <description>See a place far away as if you were standing there: the fog lifts around it. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Sight</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>44.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Glimpse</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Drain</defName>
+    <label>Drain</label>
+    <description>Take some of someone's life for yourself: what they lose, you heal. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Hunger</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>6.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Drain</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Take</defName>
+    <label>Take</label>
+    <description>Want what they're holding badly enough, and it's yours: their weapon lands at your feet. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Hunger</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Take</tech></li></comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FL_Famine</defName>
+    <label>Famine</label>
+    <description>Eat someone's hunger: they're starving, and you're full. Stronger or weaker with the Authority's grades.</description>
+    <iconPath>ReZero/Spells/FL_Hunger</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>60</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_Factorless"><tech>Famine</tech></li></comps>
+  </AbilityDef>
+
+</Defs>

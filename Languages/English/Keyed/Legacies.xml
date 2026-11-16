@@ -59,6 +59,20 @@ And then there's nobody there at all. But {PAWN_nameDef} is standing.</RZ_StandU
   <RZ_MemoriesBackLabel>Memories return</RZ_MemoriesBackLabel>
   <RZ_MemoriesBack>{PAWN_nameDef}'s memories come back, all of them, as if they'd never really been taken: Gluttony's Authority never quite holds on someone from another world.</RZ_MemoriesBack>
 
+  <RZ_WorldForgot>{0} has forgotten the person you wronged them over: goodwill +{1}.</RZ_WorldForgot>
+  <RZ_EatDeadNotCorpse>Needs the body of someone who died recently.</RZ_EatDeadNotCorpse>
+  <RZ_EatDeadTooOld>Dead too long: there's no Name left in it to eat.</RZ_EatDeadTooOld>
+  <RZ_AteDeadName>{EATER_labelShort} eats the Name of {1}, and the world forgets {1} ever lived.</RZ_AteDeadName>
+  <RZ_TellAbout>Tell them who it was</RZ_TellAbout>
+  <RZ_TellAboutDesc>{PAWN_labelShort} still remembers the people whose Names were eaten, the way Subaru remembered Rem when nobody else did. Choose one of them, then someone who has forgotten them: {PAWN_pronoun}'ll tell them who it was. They won't remember, but they'll know, and the hole stops tearing at them.</RZ_TellAboutDesc>
+  <RZ_TellLine>"Their name is {0}..."</RZ_TellLine>
+  <RZ_ToldAbout>{PAWN_labelShort} tells {LISTENER_labelShort} all about {2}. {LISTENER_labelShort} doesn't remember a thing, but believes every word.</RZ_ToldAbout>
+  <RZ_EclipseHeld>held</RZ_EclipseHeld>
+  <RZ_AnchoredLabel>An anchored self</RZ_AnchoredLabel>
+  <RZ_Anchored>{PAWN_nameDef} came to the very edge of death wearing someone else's face, and came back as {PAWN_objective}self.
+
+From now on, a Solar Eclipse costs {PAWN_objective} none of who {PAWN_pronoun} is: {PAWN_pronoun} can wear anyone and change between them freely, the way Lye did after Ram.</RZ_Anchored>
+
   <!-- Castle of Dreams -->
   <RZ_DreamDraw>Draw {PAWN_labelShort} into the Castle of Dreams</RZ_DreamDraw>
   <RZ_DreamReshape>Reshape the dream</RZ_DreamReshape>
@@ -110,4 +124,82 @@ And then there's nobody there at all. But {PAWN_nameDef} is standing.</RZ_StandU
   <RZ_Gospel_GiveGate>Hand over a Gate</RZ_Gospel_GiveGate>
   <RZ_Gospel_NoGate>There's no Gate organ in storage.</RZ_Gospel_NoGate>
 
+  <RZ_KnockedOutCold>Out cold (and mended)</RZ_KnockedOutCold>
+  <RZ_LandMended>The land is mended ({0})</RZ_LandMended>
+  <RZ_WorldsManaTaken>{PAWN_labelShort} pulled mana out of the world itself. Somewhere, someone is going to pay for it.</RZ_WorldsManaTaken>
+  <RZ_ChosenByGreedLabel>Chosen by Greed</RZ_ChosenByGreedLabel>
+  <RZ_ChosenByGreed>At the edge of death, the door {PAWN_labelShort} had been living beside gave way, and it wasn't an Authority that came through. It was the Witch Factor of Greed itself, choosing {PAWN_objective}, the way it once chose Echidna.
+
+It took its price, as it did from her. {PAWN_labelShort} can't love anymore: whoever {PAWN_pronoun} loved is a stranger now, and nobody will ever be anything more.</RZ_ChosenByGreed>
+  <RZ_AwakenedLabel>{0}</RZ_AwakenedLabel>
+  <RZ_Awakened>{PAWN_labelShort} had been living close to an Authority for a long time, and the door it opened in {PAWN_objective} had been ajar for a while. {3} it gave way.
+
+What came through has no Witch Factor behind it. It's {PAWN_possessive} own: the {1}, {2}. What it does was written by {PAWN_possessive} life. Use the Read the Authority button to see its page.</RZ_Awakened>
+  <RZ_AwakenNearDeath>At the edge of death,</RZ_AwakenNearDeath>
+  <RZ_AwakenEmotion>In a feeling too big to hold,</RZ_AwakenEmotion>
+  <RZ_FL_FromDomain>the Domain</RZ_FL_FromDomain>
+  <RZ_FL_FromNothing>nowhere anyone can name</RZ_FL_FromNothing>
+  <RZ_FL_Source>factorless, inherited from {0}</RZ_FL_Source>
+  <RZ_FL_SourceVia>factorless, inherited from {0} through {1}</RZ_FL_SourceVia>
+  <RZ_FL_Name>Authority of {0}</RZ_FL_Name>
+  <RZ_FL_Grade_Power>Power</RZ_FL_Grade_Power>
+  <RZ_FL_Grade_Speed>Speed</RZ_FL_Grade_Speed>
+  <RZ_FL_Grade_Range>Range</RZ_FL_Grade_Range>
+  <RZ_FL_Grade_Durability>Durability</RZ_FL_Grade_Durability>
+  <RZ_FL_Grade_Precision>Precision</RZ_FL_Grade_Precision>
+  <RZ_FL_Grade_Potential>Potential</RZ_FL_Grade_Potential>
+  <RZ_FL_Took>Took {0}</RZ_FL_Took>
+  <RZ_FL_Read>Read the Authority</RZ_FL_Read>
+  <RZ_FL_ReadDesc>The page {PAWN_labelShort}'s life wrote: the {1}, its grades and what it can do.</RZ_FL_ReadDesc>
+  <RZ_Set_Factorless>Factorless Authorities (the half-open door)</RZ_Set_Factorless>
+  <RZ_Set_FactorlessDesc>Living close to someone who holds an Authority (blood, love, influence, or just time together) slowly opens the same door for your colonists, and it passes on more faintly through them. Half open, it can give way near death or in an extreme mental break, and an Authority of their own comes through, composed from their skills, passions, traits and history. Rarely, Greed itself chooses them instead, at the price Echidna paid.</RZ_Set_FactorlessDesc>
+  <RZ_Set_DoorRate>How fast the door opens</RZ_Set_DoorRate>
+  <RZ_Set_DoorRateDesc>Multiplier on how quickly time near an Authority opens the door.</RZ_Set_DoorRateDesc>
+  <RZ_Req_Name_ShinobiPurge>Shinobi purge</RZ_Req_Name_ShinobiPurge>
+  <RZ_Req_Desc_ShinobiPurge>Kararagi's informants say a shinobi band has been paid to come for the colony, and the realm would rather they never went home. Once you accept, they'll come within a day or so, hidden until they strike. Kill {0} shinobi within {2} days.</RZ_Req_Desc_ShinobiPurge>
+  <RZ_Req_Name_Undead>Lay the dead to rest</RZ_Req_Name_Undead>
+  <RZ_Req_Desc_Undead>Someone has been raising corpse soldiers again, and they're marching. The realm wants them put back in the ground before they reach a village. Once you accept, they'll come within a day or so. Destroy {0} of the walking dead within {2} days.</RZ_Req_Desc_Undead>
+  <RZ_Req_Name_FieldHospital>Field hospital</RZ_Req_Name_FieldHospital>
+  <RZ_Req_Desc_FieldHospital>A party of travellers was ambushed on the road, and the colony is the nearest place with beds. Once you accept, {0} of them will be brought to the edge of your land, too hurt to walk. Rescue them, tend them, and keep every one of them alive for {2} days (or until they can walk home on their own). If even one dies, the request has failed.</RZ_Req_Desc_FieldHospital>
+  <RZ_Req_Name_Duel>A champion's challenge</RZ_Req_Name_Duel>
+  <RZ_Req_Desc_Duel>A champion has heard of the colony and wants to see if it's worth its name. The realm will pay to see them answered. Once you accept, they'll come within a day or so, alone, and they won't run. Defeat them (dead, downed or captured) within {2} days.</RZ_Req_Desc_Duel>
+  <RZ_Req_ProgressWaiting>Not here yet.</RZ_Req_ProgressWaiting>
+  <RZ_Req_ProgressHospital>On their feet: {0} of {1}. Lost: {2}.</RZ_Req_ProgressHospital>
+  <RZ_Req_ProgressDuel>{PAWN_labelShort} is still standing.</RZ_Req_ProgressDuel>
+  <RZ_Req_WoundedArrive>Wounded travellers</RZ_Req_WoundedArrive>
+  <RZ_Req_WoundedArriveDesc>{0} travellers of {1} have been brought to the edge of your land, too hurt to stand. Rescue them and tend them; keep every one of them alive for {2} days, or until they can walk home.</RZ_Req_WoundedArriveDesc>
+  <RZ_Req_ChampionArrives>A champion comes</RZ_Req_ChampionArrives>
+  <RZ_Req_ChampionArrivesDesc>{PAWN_labelShort} of {1} has come alone to test the colony, and won't run. Bring {PAWN_objective} down.</RZ_Req_ChampionArrivesDesc>
+
+  <RZ_Court_How>Court affairs: banquets, debates, tourneys, scandals, alliances. They help your own candidate if you have one, otherwise the camp you back.</RZ_Court_How>
+  <RZ_Court_Button>Court affairs</RZ_Court_Button>
+  <RZ_Court_Banquet>Hold a banquet for the capital's nobles ({0} silver)</RZ_Court_Banquet>
+  <RZ_Court_Debate>Send a speaker to a public debate</RZ_Court_Debate>
+  <RZ_Court_Tourney>Send a knight to a tourney</RZ_Court_Tourney>
+  <RZ_Court_Scandal>Dig up a scandal on a rival camp ({0} silver)</RZ_Court_Scandal>
+  <RZ_Court_Alliance>Persuade a weaker camp to withdraw and stand behind yours ({0} silver)</RZ_Court_Alliance>
+  <RZ_Court_TooStrong>too strong to persuade</RZ_Court_TooStrong>
+  <RZ_Court_BanquetLabel>A banquet</RZ_Court_BanquetLabel>
+  <RZ_Court_BanquetDone>The capital's nobles ate at the colony's table, drank its wine, and went home saying kinder things about {0} than they used to.</RZ_Court_BanquetDone>
+  <RZ_Court_DebateLabel>A public debate</RZ_Court_DebateLabel>
+  <RZ_Court_DebateWon>{PAWN_labelShort} argued {1}'s case in the capital's square, and the crowd went home convinced.</RZ_Court_DebateWon>
+  <RZ_Court_DebateLost>{PAWN_labelShort} argued {1}'s case in the capital's square, and was taken apart. People are still laughing about it.</RZ_Court_DebateLost>
+  <RZ_Court_TourneyLabel>A tourney</RZ_Court_TourneyLabel>
+  <RZ_Court_TourneyWhy>a tourney won</RZ_Court_TourneyWhy>
+  <RZ_Court_TourneyWon>{PAWN_labelShort} crossed swords with a rival camp's knight in front of half the capital, and won. {1}'s banner is flying a little higher.</RZ_Court_TourneyWon>
+  <RZ_Court_TourneyLost>{PAWN_labelShort} crossed swords with a rival camp's knight in front of half the capital, and lost. {PAWN_pronoun} came home cut up and quiet.</RZ_Court_TourneyLost>
+  <RZ_Court_ScandalLabel>A scandal</RZ_Court_ScandalLabel>
+  <RZ_Court_ScandalFound>{PAWN_labelShort} found something about {1}'s camp that should have stayed buried, and made sure it didn't. Their standing is falling.</RZ_Court_ScandalFound>
+  <RZ_Court_ScandalCaught>{PAWN_labelShort} was caught digging into {1}'s camp. The Kingdom is not pleased, and neither is anyone else.</RZ_Court_ScandalCaught>
+  <RZ_Court_AllianceLabel>An alliance</RZ_Court_AllianceLabel>
+  <RZ_Court_AllianceDone>{0} has withdrawn from the Royal Selection and declared for {PAWN_labelShort}. Their supporters come with them.</RZ_Court_AllianceDone>
+
+  <RZ_Oath_NoKill>never kill</RZ_Oath_NoKill>
+  <RZ_Oath_Protect>never let them die</RZ_Oath_Protect>
+  <RZ_Oath_NoMagic>never cast a spell</RZ_Oath_NoMagic>
+  <RZ_Oath_Loyalty>never turn on their own</RZ_Oath_Loyalty>
+  <RZ_Oath_NoKillLong>Oath: never take a person's life</RZ_Oath_NoKillLong>
+  <RZ_Oath_ProtectLong>Oath: never let the one who carved this die while you stand by</RZ_Oath_ProtectLong>
+  <RZ_Oath_NoMagicLong>Oath: never cast a spell</RZ_Oath_NoMagicLong>
+  <RZ_Oath_LoyaltyLong>Oath: never leave or turn on {0}</RZ_Oath_LoyaltyLong>
 </LanguageData>

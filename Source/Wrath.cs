@@ -189,6 +189,8 @@ namespace ReZeroAuthorities
                 WrathComponent.Instance?.AddDebt(caster, Props.thingDebt);
             }
             WrathUtility.Punch(target.Thing, "RZ_Mended".Translate());
+            if (FxManager.On && target.Thing.Spawned)
+                FxManager.Add(target.Thing.Map, new FxFistBarrage { at = FxAnchor.Of(target.Thing), from = caster.DrawPos, col = FistColor.Of(caster), count = 6, duration = 0.4f, spread = 40f, silent = true });
             WitchFactorUtility.AddStrain(caster, Props.strain, WrathUtility.WrathGene(caster));
         }
 

@@ -80,6 +80,96 @@
     <comps><li Class="ReZeroAuthorities.CompProperties_WrathArt"><art>Pitfall</art><strain>0</strain></li></comps>
   </AbilityDef>
 
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_FistBarrage</defName>
+    <label>Fist barrage</label>
+    <description>Dozens of punches in a second, in your own colour, from every side. Whoever they land on is mended completely (every wound, and a few lost parts or scars). An enemy is left reeling and knocked back a few steps, without a scratch on them. The stronger your Authority, the more fists.</description>
+    <iconPath>ReZero/Spells/FistBarrage</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <displayOrder>24</displayOrder>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>1.9</range>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathFury"><art>FistBarrage</art><strain>0.1</strain><debt>2</debt></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_KnockOutCold</defName>
+    <label>Knock out cold</label>
+    <description>One clean punch. It mends, like all of them; and then they're out cold for a while, sleeping it off. The way to take someone alive without hurting them at all.</description>
+    <iconPath>ReZero/Spells/KnockOutCold</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <displayOrder>25</displayOrder>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.6</warmupTime>
+      <range>1.9</range>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathFury"><art>KnockOut</art><strain>0.06</strain><debt>1</debt></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_SkyPunch</defName>
+    <label>Sky punch</label>
+    <description>Punch the air. The shockwave rolls out thirteen cells in a line three wide: friends in it are mended, enemies are bowled over and stunned without being hurt, fires are blown out, and your buildings in its way are made a little more whole.</description>
+    <iconPath>ReZero/Spells/SkyPunch</iconPath>
+    <cooldownTicksRange>2400</cooldownTicksRange>
+    <displayOrder>26</displayOrder>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>12.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetLocations>true</canTargetLocations><canTargetPawns>true</canTargetPawns><canTargetBuildings>true</canTargetBuildings><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathFury"><art>SkyPunch</art><strain>0.08</strain><debt>1.5</debt></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_MendTheLand</defName>
+    <label>Mend the land</label>
+    <description>Punch the ground, and the ground is healed. Within nine cells: pollution, blight and filth are gone, plants are whole again, and every building that isn't an enemy's is repaired completely.</description>
+    <iconPath>ReZero/Spells/MendTheLand</iconPath>
+    <cooldownTicksRange>20000</cooldownTicksRange>
+    <displayOrder>27</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathFury"><art>MendLand</art><strain>0.12</strain><debt>3</debt><radius>8.9</radius></li></comps>
+  </AbilityDef>
+  <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_WorldsMana</defName>
+    <label>The world's mana</label>
+    <description>Stop holding back. Pull mana out of the world on a scale that will cost someone, somewhere, dearly, and mend everyone on your side on this whole map at once (colonists, guests, prisoners and animals). A great deal of world debt.</description>
+    <iconPath>ReZero/Spells/WorldsMana</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>28</displayOrder>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>2</warmupTime>
+      <range>0</range>
+      <targetable>false</targetable>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps><li Class="ReZeroAuthorities.CompProperties_WrathFury"><art>WorldsMana</art><strain>0.35</strain><debt>10</debt></li></comps>
+  </AbilityDef>
+
   <ThingDef ParentName="BaseBullet">
     <defName>RZ_Bolt_MendingStone</defName>
     <thingClass>ReZeroAuthorities.Projectile_MendingStone</thingClass>

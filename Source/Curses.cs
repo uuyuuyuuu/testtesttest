@@ -266,7 +266,35 @@ namespace ReZeroAuthorities
 
     // ───────────────────────── Oath-bound curse mark ─────────────────────────
 
-    public enum OathCondition { NoHarm, NoEscape, NoAuthority }
+    public enum OathCondition { NoHarm, NoEscape, NoAuthority, NoKill, Protect, NoMagic, Loyalty }
+
+    /// <summary>
+    /// The newer oaths: never take a life; never let the one who carved the oath die while you stand by; never cast a
+    /// spell; never turn on your own people.
+    /// </summary>
+    public static class Oaths
+    {
+        public static Hediff_OathMark Of(Pawn p) => p?.health?.hediffSet?.GetFirstHediff<Hediff_OathMark>();
+
+        public static void OnKill(Pawn victim, DamageInfo? dinfo)
+        {
+            if (victim == null) return;
+            // Never kill.
+            if (dinfo?.Instigator is Pawn killer && killer != victim && victim.RaceProps.Humanlike && Of(killer) is Hediff_OathMark k && k.condition == OathCondition.NoKill)
+                WitchFactorComponent.Instance?.Defer(() => Curses.Purify(killer));
+            // Never let them die: whoever was sworn to protect the dead, and stood by on their feet, burns.
+            Map map = victim.MapHeld;
+            if (map == null) return;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned.ToList())
+                if (p != victim && Of(p) is Hediff_OathMark o && o.condition == OathCondition.Protect && o.caster == victim && !p.Downed && !p.Dead)
+                {
+                    Pawn pp = p;
+                    WitchFactorComponent.Instance?.Defer(() => Curses.Purify(pp));
+                }
+        }
+
+        public static bool IsSpell(AbilityDef d) => d?.comps != null && d.comps.Any(c => c is CompProperties_Spell);
+    }
 
     /// <summary>
     /// An oath bound into the soul. Break it and a purifying flame burns the body, and the soul never returns to Od
@@ -285,6 +313,13 @@ namespace ReZeroAuthorities
         public override void TickInterval(int delta)
         {
             base.TickInterval(delta);
+            if (condition == OathCondition.Loyalty && pawn.IsHashIntervalTick(120, delta) && faction != null && !pawn.Dead)
+            {
+                // Never turn on your own: leaving them, or turning your hand against them in a rage.
+                bool turned = pawn.Faction != faction && !pawn.IsPrisoner && !pawn.IsSlave;
+                bool raging = pawn.InMentalState && (pawn.InAggroMentalState || pawn.MentalStateDef?.defName == "GiveUpExit");
+                if (turned || raging) { Curses.Purify(pawn); return; }
+            }
             if (condition != OathCondition.NoEscape || !pawn.IsHashIntervalTick(120, delta) || !pawn.Spawned) return;
             if ((pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony) && (pawn.jobs?.curJob?.exitMapOnArrival == true || pawn.InAggroMentalState))
                 Curses.Purify(pawn);
@@ -294,7 +329,7 @@ namespace ReZeroAuthorities
         {
             IEnumerable<Gizmo> b = base.GetGizmos();
             if (b != null) foreach (Gizmo g in b) yield return g;
-            if (condition != OathCondition.NoAuthority || caster == null || caster.Dead || caster.Faction != Faction.OfPlayerSilentFail) yield break;
+            if ((condition != OathCondition.NoAuthority && condition != OathCondition.NoMagic) || caster == null || caster.Dead || caster.Faction != Faction.OfPlayerSilentFail) yield break;
             yield return new Command_Action
             {
                 defaultLabel = exceptEnemies ? "RZ_OathTighten".Translate() : "RZ_OathLoosen".Translate(),
@@ -327,7 +362,13 @@ namespace ReZeroAuthorities
         {
             Pawn p = __instance?.pawn;
             if (!__result || p?.health?.hediffSet == null) return;
-            if (!(p.health.hediffSet.GetFirstHediff<Hediff_OathMark>() is Hediff_OathMark oath) || oath.condition != OathCondition.NoAuthority) return;
+            if (!(p.health.hediffSet.GetFirstHediff<Hediff_OathMark>() is Hediff_OathMark oath)) return;
+            if (oath.condition == OathCondition.NoMagic)
+            {
+                if (Oaths.IsSpell(__instance.def) && !(oath.exceptEnemies && (target.Pawn == null || target.Pawn.HostileTo(p)))) WitchFactorComponent.Instance?.Defer(() => Curses.Purify(p));
+                return;
+            }
+            if (oath.condition != OathCondition.NoAuthority) return;
             if (Compatibility.SourceOf(p, __instance.def) == null) return;
             if (oath.exceptEnemies && (target.Pawn == null || target.Pawn.HostileTo(p))) return;
             WitchFactorComponent.Instance?.Defer(() => Curses.Purify(p));
@@ -547,6 +588,8 @@ namespace ReZeroAuthorities
                     foreach (OathCondition cond in System.Enum.GetValues(typeof(OathCondition)))
                     {
                         if (cond == OathCondition.NoAuthority && !WitchFactorUtility.FactorsOf(t).Any()) continue;
+                        if (cond == OathCondition.NoMagic && ManaUtility.GateOf(t) == null) continue;
+                        if (cond == OathCondition.Loyalty && t.Faction != Caster.Faction) continue;
                         OathCondition chosen = cond;
                         opts.Add(new FloatMenuOption(("RZ_Oath_" + cond + "Long").Translate(Caster.Faction?.Name ?? ""), () =>
                         {

@@ -268,62 +268,107 @@ namespace ReZeroAuthorities
                 bool island = dx * dx + dz * dz <= 1f + Mathf.PerlinNoise(cell.x * 0.15f, cell.z * 0.15f) * 0.12f;
                 tg.SetTerrain(cell, island ? TerrainDefOf.Gravel : RZ_KugelDefOf.RZ_SkyVoid);
             }
-            // A path of cloud down to the edge: the only way on or off.
-            for (int z = 0; z <= c.z - 25; z++)
+            // A path of cloud down to the edge, up to the castle gate: the only way on or off.
+            for (int z = 0; z <= c.z - 18; z++)
                 for (int x = c.x - 1; x <= c.x + 1; x++) tg.SetTerrain(new IntVec3(x, 0, z), RZ_KugelDefOf.RZ_SkyPath);
 
-            // The castle: a great hall with four wings.
-            var outer = CellRect.CenteredOn(c, 21, 15);
-            foreach (IntVec3 cell in outer.Cells) tg.SetTerrain(cell, RZ_KugelDefOf.RZ_CastleFloor);
-            void Wall(IntVec3 at)
+            // ── The castle ──
+            //  A curtain wall with four corner towers and a gate to the south; a courtyard garden; and the keep:
+            //  the great hall, the control room behind it (the black sphere and the ancient map), the library and a
+            //  dining room to the west, two bedrooms and the laboratory to the east. The towers are guest rooms.
+            IntVec3 R(int dx, int dz) => new IntVec3(c.x + dx, 0, c.z + dz);
+            CellRect Rect(int x0, int z0, int x1, int z1) => CellRect.FromLimits(c.x + x0, c.z + z0, c.x + x1, c.z + z1);
+            void Clear(IntVec3 at) { foreach (Thing t in at.GetThingList(map).ToList()) if (!(t is Pawn)) t.Destroy(); }
+            void Wall(IntVec3 at) { if (!at.InBounds(map)) return; Clear(at); GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, stone), at, map); }
+            void Door(IntVec3 at) { if (!at.InBounds(map)) return; Clear(at); GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, stone), at, map); }
+            void Walls(CellRect r) { foreach (IntVec3 cell in r.EdgeCells) Wall(cell); }
+            void Floor(CellRect r, TerrainDef t) { foreach (IntVec3 cell in r.Cells) if (cell.InBounds(map)) tg.SetTerrain(cell, t); }
+            void Roof(CellRect r) { foreach (IntVec3 cell in r.Cells) if (cell.InBounds(map)) map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed); }
+            // furniture only where all of it fits inside the room, clear of walls and doors
+            bool Furn(string defName, IntVec3 at, Rot4 rot, CellRect room, ThingDef stuffDef = null)
             {
-                if (!at.InBounds(map)) return;
-                foreach (Thing t in at.GetThingList(map).ToList()) t.Destroy();
-                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, stone), at, map);
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                if (d == null) return false;
+                CellRect occ = GenAdj.OccupiedRect(at, rot, d.size);
+                CellRect inner = room.ContractedBy(1);
+                if (!occ.Cells.All(x => inner.Contains(x) && x.GetEdifice(map) == null)) return false;
+                ThingDef st = d.MadeFromStuff ? (stuffDef ?? GenStuff.DefaultStuffFor(d)) : null;
+                GenSpawn.Spawn(ThingMaker.MakeThing(d, st), at, map, rot, WipeMode.Vanish);
+                return true;
             }
-            void Door(IntVec3 at)
-            {
-                foreach (Thing t in at.GetThingList(map).ToList()) t.Destroy();
-                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, stone), at, map);
-            }
-            foreach (IntVec3 cell in outer.EdgeCells) Wall(cell);
-            int midX = c.x, midZ = c.z;
-            // Inner walls: north wing (control room), west (library), east (laboratory), south (rooms).
-            for (int x = outer.minX; x <= outer.maxX; x++) { Wall(new IntVec3(x, 0, midZ + 7)); Wall(new IntVec3(x, 0, midZ - 7)); }
-            for (int z = midZ - 7; z <= midZ + 7; z++) { Wall(new IntVec3(midX - 10, 0, z)); Wall(new IntVec3(midX + 10, 0, z)); }
-            for (int z = midZ - 7; z <= midZ + 7; z++) { Wall(new IntVec3(midX - 13, 0, z)); Wall(new IntVec3(midX + 13, 0, z)); }
-            var hall = CellRect.FromLimits(midX - 9, midZ - 6, midX + 9, midZ + 6);
-            var north = CellRect.FromLimits(outer.minX + 1, midZ + 8, outer.maxX - 1, outer.maxZ - 1);
-            var south = CellRect.FromLimits(outer.minX + 1, outer.minZ + 1, outer.maxX - 1, midZ - 8);
-            var west = CellRect.FromLimits(outer.minX + 1, midZ - 6, midX - 14, midZ + 6);
-            var east = CellRect.FromLimits(midX + 14, midZ - 6, outer.maxX - 1, midZ + 6);
-            Door(new IntVec3(midX, 0, outer.minZ));            // front gate
-            Door(new IntVec3(midX, 0, midZ - 7));              // hall to south rooms
-            Door(new IntVec3(midX, 0, midZ + 7));              // hall to control room
-            Door(new IntVec3(midX - 10, 0, midZ)); Door(new IntVec3(midX - 13, 0, midZ));
-            Door(new IntVec3(midX + 10, 0, midZ)); Door(new IntVec3(midX + 13, 0, midZ));
-            // Clear the gap between the double walls into corridors.
-            for (int z = midZ - 6; z <= midZ + 6; z++)
-                foreach (int x in new[] { midX - 12, midX - 11, midX + 11, midX + 12 })
-                    foreach (Thing t in new IntVec3(x, 0, z).GetThingList(map).ToList()) t.Destroy();
-            foreach (IntVec3 cell in outer.Cells) map.roofGrid.SetRoof(cell, RoofDefOf.RoofConstructed);
+            ThingDef wood = ThingDefOf.WoodLog;
+            TerrainDef flag = DefDatabase<TerrainDef>.GetNamedSilentFail("FlagstoneMarble") ?? DefDatabase<TerrainDef>.GetNamedSilentFail("FlagstoneGranite") ?? RZ_KugelDefOf.RZ_CastleFloor;
+            TerrainDef soil = DefDatabase<TerrainDef>.GetNamedSilentFail("SoilRich") ?? TerrainDefOf.Soil;
 
-            // The control room: the black sphere and the ancient map.
-            IntVec3 sphere = new IntVec3(midX, 0, north.maxZ - 2);
-            GenSpawn.Spawn(ThingMaker.MakeThing(RZ_KugelDefOf.RZ_BlackSphere), sphere, map);
-            GenSpawn.Spawn(ThingMaker.MakeThing(RZ_KugelDefOf.RZ_AncientMap), new IntVec3(midX, 0, north.minZ + 2), map);
-            // Bedrooms.
-            ThingDef bed = ThingDefOf.Bed;
-            for (int i = 0; i < 4; i++)
+            CellRect curtain = Rect(-23, -18, 23, 18);
+            CellRect keep = Rect(-14, -2, 14, 16);
+            // the courtyard: flagstone paths through garden beds
+            Floor(curtain, soil);
+            Floor(Rect(-1, -18, 1, -2), flag);               // gate to keep
+            Floor(Rect(-22, -9, 22, -7), flag);               // cross path
+            Floor(Rect(-20, -9, -18, 13), flag); Floor(Rect(18, -9, 20, 13), flag);   // to the north towers
+            Walls(curtain);
+            Door(R(0, -18)); Door(R(-1, -18)); Door(R(1, -18));
+            // corner towers
+            var towers = new[] { Rect(-23, 12, -17, 18), Rect(17, 12, 23, 18), Rect(-23, -18, -17, -12), Rect(17, -18, 23, -12) };
+            foreach (CellRect t in towers) { Floor(t, RZ_KugelDefOf.RZ_CastleFloor); Walls(t); Roof(t); }
+            Door(R(-19, 12)); Door(R(19, 12)); Door(R(-19, -12)); Door(R(19, -12));
+            // the keep
+            Floor(keep, RZ_KugelDefOf.RZ_CastleFloor);
+            Walls(keep);
+            Roof(keep);
+            CellRect hall = Rect(-6, -2, 6, 9), control = Rect(-6, 9, 6, 16);
+            CellRect dining = Rect(-14, -2, -6, 4), library = Rect(-14, 4, -6, 16);
+            CellRect bedA = Rect(6, -2, 14, 3), bedB = Rect(6, 3, 14, 8), lab = Rect(6, 8, 14, 16);
+            foreach (CellRect r in new[] { hall, control, dining, library, bedA, bedB, lab }) Walls(r);
+            Door(R(0, -2));                   // the keep's front door (after the room walls, which would cover it)
+            Door(R(0, 9));                    // hall to control room
+            Door(R(-6, 1)); Door(R(-6, 7));   // hall to dining room, hall to library
+            Door(R(6, 0)); Door(R(6, 5));     // hall to the bedrooms
+            Door(R(6, 12));                   // control room to laboratory
+            // pillars down the great hall
+            foreach (int z in new[] { 1, 5 }) { Wall(R(-3, z)); Wall(R(3, z)); }
+            // the control room
+            GenSpawn.Spawn(ThingMaker.MakeThing(RZ_KugelDefOf.RZ_BlackSphere), R(0, 14), map);
+            GenSpawn.Spawn(ThingMaker.MakeThing(RZ_KugelDefOf.RZ_AncientMap), R(-3, 12), map);
+            // bedrooms, each with a bed against the far wall, an end table and a dresser
+            foreach (CellRect r in new[] { bedA, bedB })
             {
-                IntVec3 at = new IntVec3(south.minX + 2 + i * 5, 0, south.minZ + 1);
-                if (at.InBounds(map) && south.Contains(at)) GenSpawn.Spawn(ThingMaker.MakeThing(bed, ThingDefOf.WoodLog), at, map, Rot4.North);
+                Furn("Bed", new IntVec3(r.maxX - 2, 0, r.minZ + 1), Rot4.North, r, wood);
+                Furn("EndTable", new IntVec3(r.maxX - 1, 0, r.minZ + 1), Rot4.North, r, wood);
+                Furn("Dresser", new IntVec3(r.minX + 3, 0, r.maxZ - 1), Rot4.South, r, wood);
             }
+            // guest rooms in the north towers
+            foreach (CellRect t in towers.Take(2))
+                Furn("Bed", new IntVec3(t.CenterCell.x, 0, t.maxZ - 2), Rot4.South, t, wood);
+            // the dining room
+            Furn("Table2x4c", new IntVec3(dining.CenterCell.x, 0, dining.CenterCell.z), Rot4.East, dining, wood);
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                Furn("DiningChair", new IntVec3(dining.CenterCell.x + dx, 0, dining.CenterCell.z + 2), Rot4.South, dining, wood);
+                Furn("DiningChair", new IntVec3(dining.CenterCell.x + dx, 0, dining.CenterCell.z - 2), Rot4.North, dining, wood);
+            }
+            // the library: shelves along the walls
+            for (int z = library.minZ + 2; z <= library.maxZ - 2; z += 2)
+            {
+                Furn("Bookcase", new IntVec3(library.minX + 1, 0, z), Rot4.East, library, wood);
+                Furn("Bookcase", new IntVec3(library.maxX - 1, 0, z), Rot4.West, library, wood);
+            }
+            // the laboratory: work tables
+            Furn("TableSculpting", new IntVec3(lab.CenterCell.x, 0, lab.CenterCell.z + 1), Rot4.South, lab, wood);
+            // the courtyard garden
+            foreach (IntVec3 cell in curtain.ContractedBy(1).Cells)
+            {
+                if (keep.ExpandedBy(1).Contains(cell) || towers.Any(t => t.ExpandedBy(1).Contains(cell)) || tg.TerrainAt(cell) != soil) continue;
+                if (Rand.Chance(0.05f)) { ThingDef tree = DefDatabase<ThingDef>.GetNamedSilentFail("Plant_TreeOak"); if (tree != null) { Plant pl = (Plant)GenSpawn.Spawn(tree, cell, map); pl.Growth = 1f; } }
+                else if (Rand.Chance(0.12f)) { ThingDef fl = DefDatabase<ThingDef>.GetNamedSilentFail(Rand.Bool ? "Plant_Rose" : "Plant_Daylily"); if (fl != null) { Plant pl = (Plant)GenSpawn.Spawn(fl, cell, map); pl.Growth = 1f; } }
+            }
+            CellRect north = control, south = Rect(6, -2, 14, 8), west = library, east = lab;
             if (!loot) return;
             // The library: Witch-era tomes on the floor among the shelves' ruins.
-            for (int i = 0; i < 6; i++) Place(map, RZ_KugelDefOf.RZ_WitchEraTome, 1, west.RandomCell);
+            for (int i = 0; i < 6; i++) Place(map, RZ_KugelDefOf.RZ_WitchEraTome, 1, west.ContractedBy(1).RandomCell);
             // The laboratory: crystals that keep a dead creature's Od, and a few of Echidna's own imprints.
-            Place(map, RZ_KugelDefOf.RZ_OdCrystal, 3, east.RandomCell);
+            Place(map, RZ_KugelDefOf.RZ_OdCrystal, 3, east.ContractedBy(1).RandomCell);
             string[] kinds = { "RZ_Wolgarm", "RZ_Guiltylowe", "Megasloth", "Thrumbo" };
             for (int i = 0; i < 2; i++)
             {
@@ -333,7 +378,7 @@ namespace ReZeroAuthorities
                     PawnKindDef pk = DefDatabase<PawnKindDef>.GetNamedSilentFail(kinds.RandomElement());
                     ci.label = pk?.label ?? "witchbeast"; ci.size = pk?.RaceProps?.baseBodySize ?? 1f; ci.beast = pk?.defName?.StartsWith("RZ_") == true;
                 }
-                GenPlace.TryPlaceThing(imp, east.RandomCell, map, ThingPlaceMode.Near);
+                GenPlace.TryPlaceThing(imp, east.ContractedBy(1).RandomCell, map, ThingPlaceMode.Near);
             }
             // Followers who got here first.
             if (SideStories.On && Rand.Chance(0.5f))
@@ -346,7 +391,7 @@ namespace ReZeroAuthorities
                     {
                         Pawn p = IncidentWorker_BelovedChildren.MakeChild(n, f);
                         if (p == null) continue;
-                        GenSpawn.Spawn(p, hall.RandomCell, map);
+                        GenSpawn.Spawn(p, CellFinder.StandableCellNear(hall.CenterCell, map, 4f), map);
                         kids.Add(p);
                     }
                     if (kids.Count > 0) LordMaker.MakeNewLord(f, new LordJob_DefendPoint(hall.CenterCell), map, kids);

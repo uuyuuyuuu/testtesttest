@@ -110,15 +110,68 @@ namespace ReZeroAuthorities
         public int TicksLeft => Mathf.Max(0, AllowedTicks - ageTicks);
         public int Overtime => Mathf.Max(0, ageTicks - AllowedTicks);
 
+        // ── Everything about them stops with the heart: every stat, every capacity, every need, every condition stays
+        //    exactly as it was at the moment it stopped, until it starts again.
+        public static readonly Dictionary<Pawn, Hediff_LionsHeart> Frozen = new Dictionary<Pawn, Hediff_LionsHeart>();
+        public Dictionary<StatDef, float> stats;
+        public Dictionary<PawnCapacityDef, float> caps;
+        private List<(Need need, float level)> needs;
+        private List<(Hediff h, float sev)> conditions;
+        private static bool snapshotting;
+
+        public void Snapshot()
+        {
+            Frozen.Remove(pawn);
+            snapshotting = true;
+            try
+            {
+                stats = new Dictionary<StatDef, float>();
+                foreach (StatDef s in DefDatabase<StatDef>.AllDefsListForReading)
+                {
+                    if (!s.Worker.ShouldShowFor(StatRequest.For(pawn))) continue;
+                    try { stats[s] = pawn.GetStatValue(s, true, -1); } catch { }
+                }
+                caps = new Dictionary<PawnCapacityDef, float>();
+                foreach (PawnCapacityDef c in DefDatabase<PawnCapacityDef>.AllDefsListForReading)
+                    try { caps[c] = pawn.health.capacities.GetLevel(c); } catch { }
+                needs = pawn.needs?.AllNeeds?.Select(n => (n, n.CurLevel)).ToList() ?? new List<(Need, float)>();
+                conditions = pawn.health.hediffSet.hediffs.Where(h => h != this && !(h is Hediff_Injury) && !(h is Hediff_MissingPart) && h.def != RZ_GreedDefOf.RZ_HeartStall
+                    && !h.def.defName.Contains("Strain")).Select(h => (h, h.Severity)).ToList();
+            }
+            finally { snapshotting = false; }
+            Frozen[pawn] = this;
+        }
+
+        private void Hold()
+        {
+            if (needs != null) foreach (var (n, lv) in needs) if (n != null && pawn.needs.AllNeeds.Contains(n)) n.CurLevel = lv;
+            if (conditions != null) foreach (var (h, sev) in conditions) if (h != null && pawn.health.hediffSet.hediffs.Contains(h) && h.Severity != sev) h.Severity = sev;
+        }
+
+        public static bool TryStat(Pawn p, StatDef s, out float v)
+        {
+            v = 0f;
+            return !snapshotting && Frozen.TryGetValue(p, out var h) && h.stats != null && h.stats.TryGetValue(s, out v);
+        }
+
+        public static bool TryCapacity(Pawn p, PawnCapacityDef c, out float v)
+        {
+            v = 0f;
+            return !snapshotting && Frozen.TryGetValue(p, out var h) && h.caps != null && h.caps.TryGetValue(c, out v);
+        }
+
         public override void PostAdd(DamageInfo? dinfo)
         {
             base.PostAdd(dinfo);
             hostsAtStart = currentHosts = GreedUtility.HostsOf(pawn).Count;
+            Snapshot();
         }
 
         public override void PostTickInterval(int delta)
         {
             base.PostTickInterval(delta);
+            if (stats == null) Snapshot();   // loaded from a save: freeze from here
+            Hold();
             if (pawn.IsHashIntervalTick(30, delta))
             {
                 int now = GreedUtility.HostsOf(pawn).Count;
@@ -156,6 +209,7 @@ namespace ReZeroAuthorities
         public override void PostRemoved()
         {
             base.PostRemoved();
+            Frozen.Remove(pawn);
             if (pawn.Dead) return;
             int over = Overtime;
             if (currentHosts > 0 && over <= 0) return;
@@ -608,6 +662,38 @@ namespace ReZeroAuthorities
         {
             Widgets.Label(new Rect(r.x, y, r.width, h), text);
             return y + h;
+        }
+    }
+}
+
+namespace ReZeroAuthorities
+{
+    /// <summary>A stopped heart holds every stat where it was.</summary>
+    [HarmonyLib.HarmonyPatch(typeof(StatWorker), nameof(StatWorker.GetValue), new[] { typeof(StatRequest), typeof(bool) })]
+    public static class Patch_LionsHeartStats
+    {
+        private static readonly HarmonyLib.AccessTools.FieldRef<StatWorker, StatDef> statRef = HarmonyLib.AccessTools.FieldRefAccess<StatWorker, StatDef>("stat");
+
+        public static bool Prefix(StatWorker __instance, StatRequest req, ref float __result)
+        {
+            if (Hediff_LionsHeart.Frozen.Count == 0 || !(req.Thing is Pawn p)) return true;
+            if (!Hediff_LionsHeart.TryStat(p, statRef(__instance), out float v)) return true;
+            __result = v;
+            return false;
+        }
+    }
+
+    [HarmonyLib.HarmonyPatch(typeof(PawnCapacitiesHandler), nameof(PawnCapacitiesHandler.GetLevel))]
+    public static class Patch_LionsHeartCapacities
+    {
+        private static readonly HarmonyLib.AccessTools.FieldRef<PawnCapacitiesHandler, Pawn> pawnRef = HarmonyLib.AccessTools.FieldRefAccess<PawnCapacitiesHandler, Pawn>("pawn");
+
+        public static bool Prefix(PawnCapacitiesHandler __instance, PawnCapacityDef capacity, ref float __result)
+        {
+            if (Hediff_LionsHeart.Frozen.Count == 0) return true;
+            if (!Hediff_LionsHeart.TryCapacity(pawnRef(__instance), capacity, out float v)) return true;
+            __result = v;
+            return false;
         }
     }
 }

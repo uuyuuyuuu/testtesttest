@@ -117,7 +117,9 @@ namespace ReZeroAuthorities
                 case "RZ_MendingQuake":
                     Add(map, new FxQuakeCracks { at = me, radius = 6.9f }); Add(map, new FxMendStrike { at = me, size = 1.6f });
                     Waves(map, me, new Color(1f, 0.6f, 0.25f), 7f, 3, true); FxManager.Shake(2.5f); break;
-                case "RZ_MercyBarrage": case "RZ_WrathSprint": break;   // they draw their own
+                case "RZ_MercyBarrage": case "RZ_WrathSprint": case "RZ_FistBarrage": case "RZ_KnockOutCold": case "RZ_SkyPunch": break;   // they draw their own
+                case "RZ_MendTheLand": FxManager.Shake(1.5f); break;
+                case "RZ_WorldsMana": Waves(map, me, new Color(1f, 0.85f, 0.45f), 12f, 4, true); FxManager.Shake(2f); break;
                 case "RZ_MendingThrow": Burst(map, me, new Color(1f, 0.7f, 0.35f), 0.5f); break;
                 case "RZ_DigPitfall": Burst(map, ta, new Color(0.6f, 0.48f, 0.35f), 0.7f); break;
                 case "RZ_ResonanceJoy": Waves(map, me, Gold, 8f, 4); break;

@@ -81,6 +81,7 @@
     <modExtensions>
       <li Class="ReZeroAuthorities.WitchFactorExtension">
         <sin>RZ_Vainglory</sin>
+        <odLagnaIfIncompatible>true</odLagnaIfIncompatible>
         <authorityLabel>Rewrite</authorityLabel>
         <reviveDelayTicks>90</reviveDelayTicks>
         <reviveCooldownDays>0.5</reviveCooldownDays>

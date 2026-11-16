@@ -400,6 +400,8 @@ namespace ReZeroAuthorities
             Check(l, "RZ_Set_CharacterTraits", ref s.characterTraits);
             if (traits != s.characterTraits) Personalities.ApplyCommonality();
             Check(l, "RZ_Set_SubaruExtras", ref s.subaruExtras);
+            Check(l, "RZ_Set_Factorless", ref s.factorless);
+            if (s.factorless) s.doorRate = Pct(l, "RZ_Set_DoorRate", s.doorRate, 0.25f, 4f);
             Check(l, "RZ_Set_Requests", ref s.requests);
             if (s.requests) s.requestFrequency = Pct(l, "RZ_Set_RequestFrequency", s.requestFrequency, 0.25f, 4f);
             Check(l, "RZ_Set_Renown", ref s.renown);

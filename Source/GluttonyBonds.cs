@@ -26,7 +26,7 @@ namespace ReZeroAuthorities
     public static class RZ_BondsDefOf
     {
         public static HediffDef RZ_NameVoid, RZ_VoidHeadache, RZ_StandUp;
-        public static ThoughtDef RZ_FilledTheGap, RZ_ForgotThem, RZ_BorrowedFeelings, RZ_StandUpThought;
+        public static ThoughtDef RZ_FilledTheGap, RZ_ForgotThem, RZ_BorrowedFeelings, RZ_StandUpThought, RZ_ToldAbout;
         static RZ_BondsDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_BondsDefOf));
     }
 
@@ -113,6 +113,7 @@ namespace ReZeroAuthorities
         /// <summary>Everyone close to them gets a hole the shape of them, and fills it with whoever is left.</summary>
         public static void OnNameEaten(Pawn victim)
         {
+            ForgottenWorld.Forget(victim);
             var w = BondsWorld.I;
             if (w == null || RZ_BondsDefOf.RZ_NameVoid == null) return;
             foreach (Pawn other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive)
@@ -182,6 +183,7 @@ namespace ReZeroAuthorities
     {
         public Pawn forgotten;
         public float closeness;
+        public bool explained;   // someone who still remembers told them who it was
         private int lastFlare = -99999;
 
         public override string LabelInBrackets => null;
@@ -190,9 +192,9 @@ namespace ReZeroAuthorities
         {
             base.TickInterval(delta);
             if (!pawn.IsHashIntervalTick(250, delta)) return;
-            // The mind rewires itself, slowly.
-            Severity = Mathf.Max(0.01f, Severity - 0.0004f);
-            if (forgotten == null || forgotten.Dead || !pawn.Spawned || forgotten.MapHeld != pawn.Map || !forgotten.Spawned) return;
+            // The mind rewires itself, slowly (faster, once someone has told them who it was).
+            Severity = Mathf.Max(0.01f, Severity - (explained ? 0.002f : 0.0004f));
+            if (explained || forgotten == null || forgotten.Dead || !pawn.Spawned || forgotten.MapHeld != pawn.Map || !forgotten.Spawned) return;
             if (!forgotten.Position.InHorDistOf(pawn.Position, 10f) || !GenSight.LineOfSight(pawn.Position, forgotten.Position, pawn.Map)) return;
             int now = Find.TickManager.TicksGame;
             if (now - lastFlare < GenDate.TicksPerHour * 6 && now >= lastFlare) return;
@@ -213,6 +215,7 @@ namespace ReZeroAuthorities
             base.ExposeData();
             Scribe_References.Look(ref forgotten, "forgotten");
             Scribe_Values.Look(ref closeness, "closeness");
+            Scribe_Values.Look(ref explained, "explained");
             Scribe_Values.Look(ref lastFlare, "lastFlare", -99999);
         }
     }

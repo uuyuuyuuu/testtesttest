@@ -613,6 +613,25 @@ namespace ReZeroAuthorities
         [DebugAction(Cat, "Magic: fill mana", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugFillMana(Pawn p) { Need_Mana n = ManaUtility.GateOf(p)?.Need; if (n != null) n.CurLevel = n.MaxLevel; }
 
+        [DebugAction(Cat, "Factorless: awaken an Authority", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugFactorless(Pawn p)
+        {
+            if (p?.health == null || !p.RaceProps.Humanlike) return;
+            Hediff old = p.health.hediffSet.GetFirstHediffOfDef(RZ_FactorlessDefOf.RZ_FactorlessAuthority);
+            if (old != null) p.health.RemoveHediff(old);
+            Doors.Awaken(p, Doors.Of(p) ?? new DoorRecord { open = 0.7f }, true);
+        }
+
+        [DebugAction(Cat, "Factorless: open the door (90%)", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugDoor(Pawn p)
+        {
+            Doors d = Doors.I;
+            if (d == null || p == null) return;
+            if (!d.doors.TryGetValue(p, out DoorRecord r)) d.doors[p] = r = new DoorRecord();
+            r.open = 0.9f; r.lastRoll = -999999;
+            Doors.Sync(p, r);
+        }
+
         [DebugAction(Cat, "Reset ability cooldowns", actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugCooldowns(Pawn p) => ResetCooldowns(p);
 

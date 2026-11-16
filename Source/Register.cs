@@ -257,6 +257,13 @@ namespace ReZeroAuthorities
                 }
                 y += 44f;
             }
+            if (RoyalCourt.Open(w))
+            {
+                y = Line(r, y, "RZ_Court_How".Translate(), GameFont.Tiny, Faded) + 4f;
+                if (Stamp(new Rect(r.center.x - 90f, y, 180f, 36f), "RZ_Court_Button".Translate()))
+                    Find.WindowStack.Add(new FloatMenu(RoyalCourt.Options(w)));
+                y += 44f;
+            }
             y = Heading(r, y + 4f, "RZ_Reg_RoyalBlood".Translate());
             var royals = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(Bloodlines.Royal).ToList();
             if (royals.Count == 0) y = Line(r, y, "RZ_Reg_NoRoyals".Translate(), GameFont.Tiny, Faded, TextAnchor.UpperCenter);

@@ -583,7 +583,7 @@
   <RZ_OathExceptEnemies>except on enemies</RZ_OathExceptEnemies>
   <RZ_OathLoosen>Loosen oath</RZ_OathLoosen>
   <RZ_OathTighten>Tighten oath</RZ_OathTighten>
-  <RZ_OathAlterDesc>Change the oath's terms: allow (or forbid again) using their Authority on enemies. Every change wears at {CASTER_labelShort}'s soul and Od.</RZ_OathAlterDesc>
+  <RZ_OathAlterDesc>Change the oath's terms: allow (or forbid again) using their Authority or spells on enemies. Every change wears at {CASTER_labelShort}'s soul and Od.</RZ_OathAlterDesc>
   <RZ_OathBrokenLabel>{0} broke an oath</RZ_OathBrokenLabel>
   <RZ_OathBroken>{PAWN_labelShort} broke the oath carved into {PAWN_possessive} soul. A purifying flame took {PAWN_objective}, and {PAWN_possessive} soul will never return to Od Lagna. Nothing will bring {PAWN_objective} back.</RZ_OathBroken>
   <RZ_OathOnce>The oath-bound curse mark can be used once in a lifetime, and has been.</RZ_OathOnce>

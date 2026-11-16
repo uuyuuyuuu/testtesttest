@@ -259,7 +259,9 @@ namespace ReZeroAuthorities
 
         public static IEnumerable<Gizmo> Gizmos(Pawn p)
         {
-            if (!p.Drafted || !p.Spawned || p.Downed) yield break;
+            if (!p.Drafted || !p.Spawned || p.Downed || !p.RaceProps.Humanlike || p.WorkTypeIsDisabled(WorkTypeDefOf.PlantCutting)) yield break;
+            // Only where there's a grown tree close at hand to bring down.
+            if (!GenRadial.RadialDistinctThingsAround(p.Position, p.Map, 7.9f, true).Any(Fellable)) yield break;
             yield return new Command_Action
             {
                 defaultLabel = "RZ_ToppleTree".Translate(),

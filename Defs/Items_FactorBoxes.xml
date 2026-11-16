@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- A black box holding one Witch Factor. Rare: exotic traders sometimes stock one, and they very occasionally
+  <!-- A black box holding one Witch Factor. (Hector and Pandora took theirs in on purpose, like this.) Rare: exotic traders sometimes stock one, and they very occasionally
        turn up in ancient sites, item stashes and quest rewards (chances in Mod settings). Using it lets the factor
        into the user. It didn't choose them, so it only fits if their nature already leans toward the sin. -->
   <ThingDef Name="RZ_FactorBoxBase" Abstract="True">
@@ -121,7 +121,7 @@
   <ThingDef ParentName="RZ_FactorBoxBase">
     <defName>RZ_FactorBox_Vainglory</defName>
     <label>Witch Factor box (vainglory)</label>
-    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Vainglory. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward vainglory, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Vainglory. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward vainglory, it will fight them every time they use it. Nobody holds it now. Like Clind and Petra, whoever it doesn't fit can still use it cleanly by paying Od Lagna: giving up something that could have changed the world. Worth a fortune to the right buyer.</description>
     <graphicData><texPath>ReZero/Items/FactorBox_Vainglory</texPath></graphicData>
     <statBases><MarketValue>30000</MarketValue></statBases>
     <comps>
@@ -132,7 +132,7 @@
   <ThingDef ParentName="RZ_FactorBoxBase">
     <defName>RZ_FactorBox_Melancholy</defName>
     <label>Witch Factor box (melancholy)</label>
-    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Melancholy. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward melancholy, it will fight them every time they use it. Worth a fortune to the right buyer.</description>
+    <description>A small black box, sealed with the Witch Cult's mark. Inside, something waits that remembers being a sin: the Witch Factor of Melancholy. Whoever opens it lets the factor in. It did not choose them, so unless their nature already leans toward melancholy, it will fight them every time they use it. Nobody holds it now. Like Clind and Petra, whoever it doesn't fit can still use it cleanly by paying Od Lagna: giving up something that could have changed the world. Worth a fortune to the right buyer.</description>
     <graphicData><texPath>ReZero/Items/FactorBox_Melancholy</texPath></graphicData>
     <statBases><MarketValue>27000</MarketValue></statBases>
     <comps>

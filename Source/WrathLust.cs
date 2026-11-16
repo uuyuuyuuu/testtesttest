@@ -122,6 +122,7 @@ namespace ReZeroAuthorities
                         {
                             FxManager.Add(map, new FxBeam { from = from, to = p.DrawPos, col = new Color(1f, 0.72f, 0.35f), width = 0.3f, life = 0.35f, delay = delay, impact = false });
                             FxManager.Add(map, new FxMendStrike { at = FxAnchor.Of(p), size = 0.8f, delay = delay + 0.05f });
+                            FxManager.Add(map, new FxFistBarrage { at = FxAnchor.Of(p), from = from, col = FistColor.Of(c), count = 4, duration = 0.2f, spread = 35f, finisher = false, silent = true, delay = delay });
                         }
                         from = p.DrawPos;
                         delay += 0.12f;

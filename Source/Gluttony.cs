@@ -485,7 +485,7 @@ namespace ReZeroAuthorities
             bool restoredName = false, restoredMemories = false;
             if (name && m.hasName)
             {
-                if (m.NameUndigested && m.VictimRestorable)
+                if (m.VictimRestorable)
                 {
                     Hediff h = m.victim.health.hediffSet.GetFirstHediffOfDef(RZ_GluttonyDefOf.RZ_NameEaten);
                     if (h != null) { m.victim.health.RemoveHediff(h); restoredName = true; }
@@ -497,7 +497,7 @@ namespace ReZeroAuthorities
             }
             if (memories && m.hasMemories)
             {
-                if (m.MemoryUndigested && m.VictimRestorable)
+                if (m.VictimRestorable)
                 {
                     Hediff h = m.victim.health.hediffSet.GetFirstHediffOfDef(RZ_GluttonyDefOf.RZ_MemoryEaten);
                     if (h != null) { m.victim.health.RemoveHediff(h); restoredMemories = true; }
@@ -929,7 +929,9 @@ namespace ReZeroAuthorities
 
         public override bool GizmoDisabled(out string reason)
         {
-            if (parent.pawn.health.hediffSet.hediffs.Any(h => h is Hediff_Eclipse)) { reason = "RZ_AlreadyActive".Translate(); return true; }
+            Hediff_Eclipse on = parent.pawn.health.hediffSet.hediffs.OfType<Hediff_Eclipse>().FirstOrDefault();
+            // Wearing someone already, a Solar Eclipse just changes whose face it is. Otherwise one eclipse at a time.
+            if (on != null && !(Props.solar && on.solar)) { reason = "RZ_AlreadyActive".Translate(); return true; }
             if (Selected(out reason) == null) return true;
             return base.GizmoDisabled(out reason);
         }
@@ -942,6 +944,8 @@ namespace ReZeroAuthorities
             Gene_WitchFactor gene = GluttonyUtility.GluttonyGene(p);
             int slots = RZMod.Settings.lunarSlots + (gene?.Ext?.extraLunarSlots ?? 0);
 
+            Hediff_Eclipse worn = p.health.hediffSet.hediffs.OfType<Hediff_Eclipse>().FirstOrDefault(x => x.solar);
+            if (Props.solar && worn != null) p.health.RemoveHediff(worn);
             var h = (Hediff_Eclipse)HediffMaker.MakeHediff(Props.solar ? RZ_GluttonyDefOf.RZ_SolarEclipse : RZ_GluttonyDefOf.RZ_LunarEclipse, p);
             h.solar = Props.solar;
             h.memoryIds = mems.Take(Props.solar ? 1 : slots).Select(m => m.id).ToList();
@@ -949,7 +953,9 @@ namespace ReZeroAuthorities
 
             float strain = Props.strain * (Props.solar ? gene?.Ext?.solarStrainFactor ?? 1f : 1f);
             WitchFactorUtility.AddStrain(p, strain, gene?.def);
-            if (Props.solar && gene?.Ext?.freeSolar != true)
+            // Rui, who never had a body of her own, wears faces freely; so does anyone who has learned to keep hold of
+            // themselves inside one (Lye, after Ram nearly killed him). Everyone else loses a little of who they are.
+            if (Props.solar && gene?.Ext?.freeSolar != true && !Eclipses.Anchored(p))
             {
                 Hediff id = p.health.hediffSet.GetFirstHediffOfDef(RZ_GluttonyDefOf.RZ_IdentityStrain);
                 if (id == null) { id = HediffMaker.MakeHediff(RZ_GluttonyDefOf.RZ_IdentityStrain, p); id.Severity = Props.identityStrain; p.health.AddHediff(id); }
@@ -1019,13 +1025,33 @@ namespace ReZeroAuthorities
             get
             {
                 var comp = GluttonyComponent.Instance;
-                return comp == null ? null : string.Join(", ", memoryIds.Select(comp.Get).Where(m => m != null).Select(m => m.name));
+                string who = comp == null ? null : string.Join(", ", memoryIds.Select(comp.Get).Where(m => m != null).Select(m => m.name));
+                return held ? (who.NullOrEmpty() ? "" : who + ", ") + "RZ_EclipseHeld".Translate() : who;
             }
+        }
+
+        public bool held, nearDeath;
+
+        public override void TickInterval(int delta)
+        {
+            base.TickInterval(delta);
+            if (!solar || !pawn.IsHashIntervalTick(60, delta)) return;
+            // Brought to the edge of death wearing someone else's face, and coming back from it as yourself:
+            // after that, a Solar Eclipse no longer costs you who you are.
+            if (pawn.Downed) nearDeath = true;
+            else if (nearDeath) { nearDeath = false; Eclipses.Anchor(pawn); }
         }
 
         public override void PostAdd(DamageInfo? dinfo)
         {
             base.PostAdd(dinfo);
+            // At a high enough level of the Authority, an eclipse is held as long as the bearer likes.
+            if (Eclipses.Held(pawn))
+            {
+                held = true;
+                HediffComp_Disappears d = this.TryGetComp<HediffComp_Disappears>();
+                if (d != null) d.ticksToDisappear = int.MaxValue / 2;
+            }
             var comp = GluttonyComponent.Instance;
             List<StoredMemory> mems = memoryIds.Select(comp.Get).Where(m => m != null).ToList();
             if (pawn.skills != null)
@@ -1186,6 +1212,8 @@ namespace ReZeroAuthorities
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref held, "held");
+            Scribe_Values.Look(ref nearDeath, "nearDeath");
             Scribe_Values.Look(ref solar, "solar");
             Scribe_Collections.Look(ref memoryIds, "memoryIds", LookMode.Value);
             Scribe_Collections.Look(ref sk, "sk", LookMode.Def);
@@ -1611,6 +1639,34 @@ namespace ReZeroAuthorities
             if (!enabled && !on) return false;
             if (Mouse.IsOver(r)) Widgets.DrawHighlight(r);
             return Widgets.ButtonInvisible(r);
+        }
+    }
+}
+
+namespace ReZeroAuthorities
+{
+    public static class Eclipses
+    {
+        /// <summary>From this level of the Gluttony Authority on, an eclipse is held until the bearer lets it go.</summary>
+        public const int HeldLevel = 6;
+
+        public static bool Held(Pawn p)
+        {
+            Gene_WitchFactor g = GluttonyUtility.GluttonyGene(p);
+            return g != null && (Progression.Of(p, false)?.AuthLevel(g.def) ?? 1) >= HeldLevel;
+        }
+
+        public static HediffDef AnchoredDef => DefDatabase<HediffDef>.GetNamedSilentFail("RZ_AnchoredSelf");
+        public static bool Anchored(Pawn p) => AnchoredDef != null && p.health.hediffSet.HasHediff(AnchoredDef);
+
+        public static void Anchor(Pawn p)
+        {
+            if (AnchoredDef == null || Anchored(p) || GluttonyUtility.GluttonyGene(p)?.Ext?.freeSolar == true) return;
+            p.health.AddHediff(AnchoredDef);
+            Hediff id = p.health.hediffSet.GetFirstHediffOfDef(RZ_GluttonyDefOf.RZ_IdentityStrain);
+            if (id != null) id.Severity *= 0.3f;
+            if (PawnUtility.ShouldSendNotificationAbout(p))
+                Find.LetterStack.ReceiveLetter("RZ_AnchoredLabel".Translate(), "RZ_Anchored".Translate(p.Named("PAWN")), LetterDefOf.PositiveEvent, p);
         }
     }
 }

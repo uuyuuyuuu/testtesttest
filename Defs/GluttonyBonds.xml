@@ -90,4 +90,23 @@
     <stages><li><label>someone's hero</label><description>She was there. Nobody else saw her, but she was there, and she told me to stand up. So I'm standing.</description><baseMoodEffect>14</baseMoodEffect></li></stages>
   </ThoughtDef>
 
+  <HediffDef>
+    <defName>RZ_AnchoredSelf</defName>
+    <label>anchored self</label>
+    <description>Brought to the edge of death while wearing someone else's face, and come back from it as themselves, the way Lye Batenkaitos did against Ram. A Solar Eclipse no longer costs them any of who they are.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(220, 190, 120)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>RZ_ToldAbout</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>someone I've forgotten</label><description>Someone told me who this person was to me. I don't remember any of it. But I believe them.</description><baseMoodEffect>2</baseMoodEffect><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
 </Defs>

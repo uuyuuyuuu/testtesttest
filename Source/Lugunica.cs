@@ -155,6 +155,7 @@ namespace ReZeroAuthorities
         public bool announced, over, favored;
         public int nextNews = -1;
         public Contender Backed => backing == null ? null : rivals.FirstOrDefault(r => r.key == backing);
+        public CourtState court = new CourtState();
 
         private static readonly (string key, float standing)[] Camps =
         {
@@ -413,6 +414,8 @@ namespace ReZeroAuthorities
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Deep.Look(ref court, "court");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) court ??= new CourtState();
             Scribe_References.Look(ref candidate, "candidate");
             Scribe_References.Look(ref knight, "knight");
             Scribe_References.Look(ref insignia, "insignia");

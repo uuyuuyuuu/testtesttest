@@ -658,6 +658,28 @@
   </AbilityDef>
 
   <AbilityDef ParentName="RZ_AbilityBase">
+    <defName>RZ_EatDeadName</defName>
+    <label>Eat the Name of the dead</label>
+    <description>For a day or two after death a Name is still there to be eaten. Eat it and the dead are simply forgotten: nobody grieves them, every tie to them is gone, and whatever their people held against you on their account is forgotten with them (the goodwill comes back). Nothing is left to give back.</description>
+    <iconPath>ReZero/Abilities/EatName</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>3</displayOrder>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetItems>true</canTargetItems><canTargetCorpses>true</canTargetCorpses><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><canTargetSelf>false</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ReZeroAuthorities.CompProperties_EatDeadName"><maxDays>2</maxDays></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_EatMemories</defName>
     <label>Eat Memories</label>
     <description>Devour a helpless person's memories. Their skills, passions and thoughts become yours to borrow through the Eclipses, and they wake up an empty amnesiac. Eat their name too and they fall into an endless sleep. It must be their TRUE name. If they are much stronger than you, their self may overwrite yours.</description>
@@ -683,7 +705,7 @@
   <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_LunarEclipse</defName>
     <label>Lunar Eclipse</label>
-    <description>For eight hours, wear the knowledge of the memories you prepared in the Memory Library: their skills, passions, one of their traits and any feats they carried. Your face stays your own.</description>
+    <description>For eight hours, wear the knowledge of the memories you prepared in the Memory Library: their skills, passions, one of their traits and any feats they carried. Your face stays your own. From level 6 of the Gluttony Authority, it is held until you let it go. A Solar Eclipse already worn can be switched straight to another face.</description>
     <iconPath>ReZero/Abilities/LunarEclipse</iconPath>
     <cooldownTicksRange>120000</cooldownTicksRange>
     <displayOrder>3</displayOrder>
@@ -706,7 +728,7 @@
   <AbilityDef ParentName="RZ_AbilityBase">
     <defName>RZ_SolarEclipse</defName>
     <label>Solar Eclipse</label>
-    <description>For six hours, become someone you ate: their name, their face, their skills and feats. It badly erodes your own sense of self and can break your mind. Satiation bears it easily; the other aspects pay extra.</description>
+    <description>For six hours, become someone you ate: their name, their face, their skills and feats. It badly erodes your own sense of self and can break your mind. Satiation bears it easily; the other aspects pay extra. From level 6 of the Gluttony Authority, it is held until you let it go. A Solar Eclipse already worn can be switched straight to another face.</description>
     <iconPath>ReZero/Abilities/SolarEclipse</iconPath>
     <cooldownTicksRange>180000</cooldownTicksRange>
     <displayOrder>4</displayOrder>

@@ -17,7 +17,7 @@ namespace ReZeroAuthorities
         static RZ_RequestDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_RequestDefOf));
     }
 
-    public enum RequestKind { Bounty, CultCell, Capture, Delivery, Envoy, WhiteWhale, Lifeblood, Sparka }
+    public enum RequestKind { Bounty, CultCell, Capture, Delivery, Envoy, WhiteWhale, Lifeblood, Sparka, ShinobiPurge, Undead, FieldHospital, Duel }
 
     /// <summary>
     /// One posted request, living inside a real vanilla quest so it shows in the Quests tab with its accept button and expiry.
@@ -39,12 +39,14 @@ namespace ReZeroAuthorities
         public Pawn envoy;
         public Map map;
         public string baseDescription;
+        public List<Pawn> wounded = new List<Pawn>();
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
             get
             {
                 if (envoy != null && envoy.Spawned) yield return envoy;
+                foreach (Pawn p in wounded) if (p != null && p.Spawned) yield return p;
             }
         }
 
@@ -54,7 +56,7 @@ namespace ReZeroAuthorities
         }
 
         public override bool RequiresAccepter => honor > 0;
-        public override bool QuestPartReserves(Pawn p) => p != null && p == envoy;
+        public override bool QuestPartReserves(Pawn p) => p != null && (p == envoy || wounded.Contains(p));
 
         public override void Notify_PawnDiscarded(Pawn pawn)
         {
@@ -84,6 +86,8 @@ namespace ReZeroAuthorities
             Scribe_References.Look(ref envoy, "envoy");
             Scribe_References.Look(ref map, "map");
             Scribe_Values.Look(ref baseDescription, "baseDescription");
+            Scribe_Collections.Look(ref wounded, "wounded", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) wounded ??= new List<Pawn>();
         }
 
         public string Progress()
@@ -93,6 +97,11 @@ namespace ReZeroAuthorities
                 case RequestKind.Delivery: return "RZ_Req_ProgressDeliver".Translate(need, item?.label ?? "?", RequestsWorld.Stocked(this));
                 case RequestKind.Envoy: return envoy == null || envoy.Dead ? "RZ_Req_ProgressEnvoyLost".Translate().ToString() : "RZ_Req_ProgressEnvoy".Translate(envoy.Named("PAWN"));
                 case RequestKind.Capture: return "RZ_Req_ProgressCapture".Translate(have, need);
+                case RequestKind.FieldHospital:
+                    return !fired ? "RZ_Req_ProgressWaiting".Translate().ToString()
+                        : "RZ_Req_ProgressHospital".Translate(wounded.Count(p => p != null && !p.Dead && !p.Downed), wounded.Count, wounded.Count(p => p == null || p.Dead)).ToString();
+                case RequestKind.Duel:
+                    return !fired ? "RZ_Req_ProgressWaiting".Translate().ToString() : envoy == null ? "RZ_Req_ProgressEnvoyLost".Translate().ToString() : "RZ_Req_ProgressDuel".Translate(envoy.Named("PAWN")).ToString();
                 default: return "RZ_Req_ProgressKills".Translate(have, need);
             }
         }
@@ -217,6 +226,10 @@ namespace ReZeroAuthorities
             // The Shudraq test outsiders with the Lifeblood Ritual; Vollachia's Gladiator Island with Sparka.
             if (NationDefs.Of(r.giver) == Nation.Shudraq && DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_Elgina") != null) { kinds.Add(RequestKind.Lifeblood); kinds.Add(RequestKind.Lifeblood); }
             if (NationDefs.Of(r.giver) == Nation.Vollachia && day >= 8 && DefDatabase<PawnKindDef>.GetNamedSilentFail("RZ_Guiltylowe") != null) kinds.Add(RequestKind.Sparka);
+            if (RZMod.Settings.shinobi && RZMod.Settings.shinobiAssassins && day >= 20) kinds.Add(RequestKind.ShinobiPurge);
+            if (RZMod.Settings.undead && RZMod.Settings.undeadRaids && day >= 12) kinds.Add(RequestKind.Undead);
+            if (r.giver != null && day >= 5) { kinds.Add(RequestKind.FieldHospital); kinds.Add(RequestKind.FieldHospital); }
+            if (day >= 10) kinds.Add(RequestKind.Duel);
             r.kind = forced ?? kinds.RandomElement();
 
             float points = StorytellerUtility.DefaultThreatPointsNow(map);
@@ -239,6 +252,16 @@ namespace ReZeroAuthorities
                     r.need = 1; r.days = 5; value = 500f; r.renown = 2; break;
                 case RequestKind.Sparka:
                     r.need = 1; r.days = 5; value = 900f; r.renown = 2; break;
+                case RequestKind.ShinobiPurge:
+                    r.need = Mathf.Clamp(Mathf.RoundToInt(points / 300f), 2, 6);
+                    r.days = 6; value = 150f * r.need; r.renown = 3; break;
+                case RequestKind.Undead:
+                    r.need = Mathf.Clamp(Mathf.RoundToInt(points / 250f), 3, 10);
+                    r.days = 6; value = 70f * r.need; r.renown = 2; break;
+                case RequestKind.FieldHospital:
+                    r.need = Rand.RangeInclusive(2, 4); r.days = 6; value = 320f * r.need; r.renown = 3; break;
+                case RequestKind.Duel:
+                    r.need = 1; r.days = 4; value = 1200f; r.renown = 3; break;
                 default:
                     PickDelivery(r, map);
                     value = r.item.BaseMarketValue * r.need * 1.6f; r.days = 7; r.renown = 1; break;
@@ -250,6 +273,8 @@ namespace ReZeroAuthorities
             r.goodwill = r.giver != null ? Mathf.Clamp(r.renown * 5, 5, 25) : 0;
             // Pass the Lifeblood Ritual and the Shudraq are yours.
             if (r.kind == RequestKind.Lifeblood) r.goodwill = 40;
+            // Saving their own people means more to them than anything they could pay.
+            if (r.kind == RequestKind.FieldHospital && r.giver != null) r.goodwill = Mathf.Clamp(10 * r.need, 20, 40);
             if (r.giver != null && r.giver == Faction.OfEmpire) r.honor = Mathf.Clamp(r.renown * 2, 2, 12);
             if (r.kind != RequestKind.Delivery && Rand.Chance(0.35f + 0.1f * Tier)) PickBonus(r);
 
@@ -342,6 +367,17 @@ namespace ReZeroAuthorities
                     return;
                 case RequestKind.Delivery:
                     break;
+                case RequestKind.FieldHospital:
+                    if (!r.fired) break;
+                    if (r.wounded.Count == 0 || r.wounded.Any(p => p == null || p.Dead)) { Fail(q, r); return; }
+                    // Everyone back on their feet (or still alive when the time's up): they go home.
+                    if (r.wounded.All(p => !p.Downed && p.health.summaryHealth.SummaryHealthPercent >= 0.7f) || now >= r.deadline) { SendHome(r); Succeed(q, r); return; }
+                    return;
+                case RequestKind.Duel:
+                    if (!r.fired) break;
+                    if (r.envoy == null) { Fail(q, r); return; }
+                    if (r.envoy.Dead || r.envoy.Downed || r.envoy.IsPrisonerOfColony) { Succeed(q, r); return; }
+                    break;
                 default:
                     if (r.have >= r.need) { Succeed(q, r); return; }
                     break;
@@ -374,7 +410,70 @@ namespace ReZeroAuthorities
                     r.envoy = SpawnEnvoy(r);
                     if (r.envoy == null) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
                     break;
+                case RequestKind.ShinobiPurge:
+                    if (!Execute("RZ_ShinobiAssassins", map, 1f)) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
+                    break;
+                case RequestKind.Undead:
+                    if (!Execute("RZ_CorpseSoldierRaid", map, 1f)) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
+                    break;
+                case RequestKind.FieldHospital:
+                    SpawnWounded(r);
+                    if (r.wounded.Count == 0) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
+                    break;
+                case RequestKind.Duel:
+                    r.envoy = SpawnChampion(r);
+                    if (r.envoy == null) { r.fired = false; r.fireAt = Find.TickManager.TicksGame + 2500; }
+                    break;
             }
+        }
+
+        /// <summary>Travellers of the requesting faction, found hurt on the road and brought to the colony's edge.</summary>
+        private static void SpawnWounded(QuestPart_RZRequest r)
+        {
+            Map map = r.map;
+            Faction f = r.giver;
+            if (map == null || f == null || f.HostileTo(Faction.OfPlayer)) return;
+            if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, CellFinder.EdgeRoadChance_Friendly, false, null)) return;
+            r.wounded.Clear();
+            for (int i = 0; i < r.need; i++)
+            {
+                PawnKindDef kind = f.RandomPawnKind() ?? PawnKindDefOf.Villager;
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, f, PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true));
+                GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(entry, map, 5), map);
+                HealthUtility.DamageUntilDowned(p, false);
+                if (p.Dead) continue;
+                r.wounded.Add(p);
+            }
+            if (r.wounded.Count > 0)
+                Find.LetterStack.ReceiveLetter("RZ_Req_WoundedArrive".Translate(), "RZ_Req_WoundedArriveDesc".Translate(r.wounded.Count, f.Name, r.days), LetterDefOf.PositiveEvent, new LookTargets(r.wounded));
+        }
+
+        private static void SendHome(QuestPart_RZRequest r)
+        {
+            List<Pawn> up = r.wounded.Where(p => p != null && !p.Dead && p.Spawned && !p.Downed && !p.IsPrisonerOfColony).ToList();
+            if (up.Count == 0 || r.map == null) return;
+            foreach (Pawn p in up) p.GetLord()?.RemovePawn(p);
+            LordMaker.MakeNewLord(up[0].Faction, new LordJob_ExitMapBest(Verse.AI.LocomotionUrgency.Walk, true, true), r.map, up);
+        }
+
+        /// <summary>A champion who has heard of the colony, come to test it: one strong fighter, alone, who won't run.</summary>
+        private static Pawn SpawnChampion(QuestPart_RZRequest r)
+        {
+            Map map = r.map;
+            Faction f = Thrones.HostileFor(null);
+            if (map == null || f == null || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, CellFinder.EdgeRoadChance_Hostile, false, null)) return null;
+            PawnKindDef kind = null;
+            for (int i = 0; i < 8; i++) { PawnKindDef k = f.RandomPawnKind(); if (k != null && k.RaceProps.Humanlike && (kind == null || k.combatPower > kind.combatPower)) kind = k; }
+            if (kind == null) return null;
+            Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, f, PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+            SkillRecord melee = p.skills?.GetSkill(SkillDefOf.Melee);
+            if (melee != null && !melee.TotallyDisabled) melee.Level = Mathf.Max(melee.Level, 14);
+            SkillRecord shoot = p.skills?.GetSkill(SkillDefOf.Shooting);
+            if (shoot != null && !shoot.TotallyDisabled) shoot.Level = Mathf.Max(shoot.Level, 12);
+            GenSpawn.Spawn(p, entry, map);
+            LordMaker.MakeNewLord(f, new LordJob_AssaultColony(f, false, false, false, false, false), map, new[] { p });
+            Find.LetterStack.ReceiveLetter("RZ_Req_ChampionArrives".Translate(), "RZ_Req_ChampionArrivesDesc".Translate(p.Named("PAWN"), f.Name), LetterDefOf.ThreatSmall, p);
+            return p;
         }
 
         public static bool Execute(string incident, Map map, float pointsFactor)
@@ -590,7 +689,9 @@ namespace ReZeroAuthorities
             if (ours && victim.kindDef != null)
             {
                 foreach (var (q, r) in Open().Where(x => x.q.State == QuestState.Ongoing))
-                    if (r.kind == RequestKind.Lifeblood && victim.kindDef.defName == "RZ_Elgina" || r.kind == RequestKind.Sparka && victim.kindDef.defName == "RZ_Guiltylowe") r.have++;
+                    if (r.kind == RequestKind.Lifeblood && victim.kindDef.defName == "RZ_Elgina" || r.kind == RequestKind.Sparka && victim.kindDef.defName == "RZ_Guiltylowe"
+                        || r.kind == RequestKind.ShinobiPurge && Shinobi.Rank(victim) > 0 && victim.Faction != Faction.OfPlayer
+                        || r.kind == RequestKind.Undead && Undead.Is(victim) && victim.Faction != Faction.OfPlayer) r.have++;
             }
             if (cult != null && victim.Faction == cult && ours)
             {

@@ -343,6 +343,7 @@
     <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
     <abilities>
       <li>RZ_EatName</li>
+      <li>RZ_EatDeadName</li>
       <li>RZ_EatMemories</li>
       <li>RZ_LunarEclipse</li>
       <li>RZ_SolarEclipse</li>
@@ -393,6 +394,7 @@
     <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
     <abilities>
       <li>RZ_EatName</li>
+      <li>RZ_EatDeadName</li>
       <li>RZ_EatMemories</li>
       <li>RZ_LunarEclipse</li>
       <li>RZ_SolarEclipse</li>
@@ -443,6 +445,7 @@
     <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
     <abilities>
       <li>RZ_EatName</li>
+      <li>RZ_EatDeadName</li>
       <li>RZ_EatMemories</li>
       <li>RZ_LunarEclipse</li>
       <li>RZ_SolarEclipse</li>
@@ -500,6 +503,7 @@
     <exclusionTags><li>RZ_WitchFactor_Gluttony</li></exclusionTags>
     <abilities>
       <li>RZ_EatName</li>
+      <li>RZ_EatDeadName</li>
       <li>RZ_EatMemories</li>
       <li>RZ_Devour</li>
       <li>RZ_EyeFamine</li>
@@ -551,6 +555,7 @@
     </statOffsets>
     <abilities>
       <li>RZ_EatName</li>
+      <li>RZ_EatDeadName</li>
       <li>RZ_EatMemories</li>
       <li>RZ_Plead</li>
       <li>RZ_FaithfulShield</li>
@@ -608,6 +613,11 @@
       <li>RZ_MendingThrow</li>
       <li>RZ_WrathSprint</li>
       <li>RZ_DigPitfall</li>
+      <li>RZ_FistBarrage</li>
+      <li>RZ_KnockOutCold</li>
+      <li>RZ_SkyPunch</li>
+      <li>RZ_MendTheLand</li>
+      <li>RZ_WorldsMana</li>
     </abilities>
     <descriptionHyperlinks>
       <AbilityDef>RZ_MendingBlow</AbilityDef>
@@ -616,6 +626,11 @@
       <AbilityDef>RZ_MendingThrow</AbilityDef>
       <AbilityDef>RZ_WrathSprint</AbilityDef>
       <AbilityDef>RZ_DigPitfall</AbilityDef>
+      <AbilityDef>RZ_FistBarrage</AbilityDef>
+      <AbilityDef>RZ_KnockOutCold</AbilityDef>
+      <AbilityDef>RZ_SkyPunch</AbilityDef>
+      <AbilityDef>RZ_MendTheLand</AbilityDef>
+      <AbilityDef>RZ_WorldsMana</AbilityDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="ReZeroAuthorities.WitchFactorExtension">

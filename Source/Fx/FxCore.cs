@@ -17,6 +17,8 @@ namespace ReZeroAuthorities
         public static readonly Material Shade, ShadeHard, Ink, GlowStrip, InkGlow, Glow, Puff, PuffGlow, Ring, RingShade, Streak, StreakShade, Runes;
         // The particle set: a hot flash, a twinkle, smoke clumps, shards, a broken shockwave, a splash, ground cracks, an ember.
         public static readonly Material Flash, Spark, Shock, Splat, Crack, Ember;
+        // Minerva's fists: a pale fist that takes on whatever colour it's drawn in, and its glowing afterimage.
+        public static readonly Material Fist, FistGlow;
         public static readonly Material[] Smoke, Shard;
 
         static FxMats()
@@ -40,6 +42,8 @@ namespace ReZeroAuthorities
             Splat = Make("Splat", ShaderDatabase.Transparent);
             Crack = Make("Crack", ShaderDatabase.Transparent);
             Ember = Make("Ember", ShaderDatabase.MoteGlow);
+            Fist = Make("Fist", ShaderDatabase.Transparent);
+            FistGlow = Make("FistGlow", ShaderDatabase.MoteGlow);
             Smoke = new[] { Make("Smoke0", ShaderDatabase.Transparent), Make("Smoke1", ShaderDatabase.Transparent), Make("Smoke2", ShaderDatabase.Transparent) };
             Shard = new[] { Make("Shard0", ShaderDatabase.Transparent), Make("Shard1", ShaderDatabase.Transparent), Make("Shard2", ShaderDatabase.Transparent) };
         }

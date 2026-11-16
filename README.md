@@ -8,6 +8,81 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.10: Factorless Authorities, a real castle, Minerva's fists
+
+- **The Kugelschreiber is a castle now.** It has:
+  - a curtain wall with a three-door gate;
+  - four corner towers with guest beds;
+  - a courtyard with flagstone paths, oaks and flowers;
+  - a keep with a pillared hall and a control room (the black sphere and the map);
+  - a dining room, a library, two bedrooms and a laboratory.
+
+  Beds and furniture only go where they fit, so nothing clips into walls, and the cloud stair leads in from the south edge. This applies to newly generated castles; a castle you've already visited keeps its old map.
+- **Gluttony**
+  - **People from another world remember.** Return by Death holders (Subaru, Al) keep their memories of pawns whose Name was eaten. They have a new button, "Tell them who it was":
+    - the listener doesn't get the memories back, but knows;
+    - the hole the void leaves stops tearing at them and fades faster.
+  - **Lunar and Solar Eclipse are toggles.** At Authority level 6 or higher they don't wear off, and you can switch between them freely.
+    - Lunar gives part of the power; Solar gives all of it and wears at the eater's sense of self.
+    - A Solar Eclipse user who goes down and pulls through is anchored (like Lye): Solar stops wearing at who they are.
+  - **Spitting someone out restores everything**, however far digestion has gone. Digestion only decides how long you have to kill the eater and get everything back.
+  - **What the world has forgotten carries no penalty.** If a pawn's Name is eaten:
+    - their faction doesn't hold harm to them against you;
+    - nobody grieves them;
+    - goodwill you already lost on their account comes back.
+
+    The new **Eat a dead Name** ability (all Gluttony variants) works on corpses up to two days old.
+- **Small fixes**
+  - The fell-tree button only shows for a drafted pawn who can cut plants, with a fellable tree within 8 cells.
+  - Lion's Heart now freezes the user exactly as they were the moment it started: every stat, capacity, need and condition.
+- **Minerva (Wrath: Mending Fist): five new arts and a fist barrage.** Every punch she throws is now drawn in her own colour: a flurry of fists from every side, glowing afterimages and a last big one straight on. Mending Blow and Mercy Barrage use the fists too. The new arts:
+  - **Fist barrage**: completely mends the target. An enemy is left stunned and knocked back without a scratch.
+  - **Knock out cold**: mends, then they sleep it off. A way to take someone alive unhurt.
+  - **Sky punch**: a shockwave in a line that does four things:
+    - mends allies;
+    - bowls over and stuns enemies;
+    - blows out fires;
+    - repairs your buildings.
+  - **Mend the land**: within nine cells, removes pollution, blight and filth, makes plants whole and repairs buildings.
+  - **The world's mana**: mends everyone on your side on the whole map. A great deal of world debt.
+
+  Higher Authority levels mean more fists and stronger healing.
+- **Factorless Authorities (the inheritance theory).** An Authority is a door, and a Witch Factor isn't the only way through it.
+  - **The half-open door**: living close to someone who holds an Authority slowly opens the same door for your colonists. That someone can be a Witch Factor bearer, Al's Domain, or another factorless holder. What counts:
+    - shared blood;
+    - love or a bond;
+    - their influence (opinion 60+);
+    - plain time together.
+
+    A door that's opened far enough passes on, more faintly, to the people close to that person.
+  - **Awakening**: once the door is half open, it can give way when the pawn nearly dies or has an extreme mental break. What comes through is an Authority of their own, composed like a Stand from their life:
+    - skills and passions, traits, kills, wounds taken and mood decide its shape: Ruin, Ward, Mercy, Passage, Voice, Sight or Hunger;
+    - the sin it came from leans it one way;
+    - it has a name ("Authority of Severance", "Authority of Return"...), three techniques from 21, and six letter grades (Power, Speed, Range, Durability, Precision, Potential) that scale everything it does.
+
+    "Read the Authority" opens its page, drawn as a leaf of a Gospel.
+  - **Echidna's price**: rarely, a pawn whose door came from Greed and is nearly wide open is chosen at the edge of death by the Witch Factor of Greed itself. It costs them the ability to love: their lover is a stranger, and romance is closed to them.
+  - **Unassigned factors (Clind and Petra)**:
+    - anyone the Vainglory factor didn't choose can now pay Od Lagna for clean uses, as with Melancholy;
+    - the factor box descriptions explain it, and that Hector and Pandora took their factors in on purpose.
+  - Settings: "Factorless Authorities" (on by default) and how fast the door opens. Dev tools: "awaken an Authority" and "open the door (90%)".
+- **More requests**:
+  - **Shinobi purge**: kill the shinobi band sent for the colony.
+  - **Lay the dead to rest**: destroy marching corpse soldiers.
+  - **Field hospital**: wounded travellers of the requesting faction are brought to you. Keep every one alive until they can walk home.
+  - **A champion's challenge**: a lone, skilled fighter who won't run.
+- **Royal Selection: court affairs.** A new button in the Register, each option with its own cooldown:
+  - **Banquet**: goodwill and standing.
+  - **Public debate**: Social decides how it goes.
+  - **Tourney**: Melee decides; losers come home cut up.
+  - **Scandal**: dig into a rival camp. Get caught and the Kingdom remembers.
+  - **Alliance**: with your own candidate, persuade a weaker camp to withdraw and back you.
+- **Four new oaths** for the oath-bound curse mark. Breaking one brings the purifying flame, as before.
+  - **Never kill.**
+  - **Never let the oath's maker die while you stand by.**
+  - **Never cast a spell.** It can be loosened for enemies, like the Authority oath.
+  - **Never leave or turn on your own.**
+
 ## v1.09.2: Leaving the Kugelschreiber (and the tower, and the Sanctuary)
 
 - **No way to leave**: the Kugelschreiber castle, the Pleiades Watchtower and the Sanctuary had no "Reform caravan" button, so a caravan that went in couldn't come back out.

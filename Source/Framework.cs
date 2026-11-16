@@ -80,7 +80,10 @@ namespace ReZeroAuthorities
         public string reviveText;
         // Melancholy: never compatible with anyone; paid compensation (Od Lagna) buys clean uses.
         public bool alwaysIncompatible;
-        public bool odLagna;                // the Witch's favor: death returns the holder to a checkpoint                  // Judgment: a guilty hand that strikes the bearer crumbles                    // Transmutation: a captive bearer slips away as a swarm of rats
+        public bool odLagna;
+        // Vainglory: an unassigned factor. Anyone it didn't choose can still use it cleanly by paying Od Lagna, as
+        // Clind and Petra did with Melancholy; whoever it fits uses it freely.
+        public bool odLagnaIfIncompatible;                // the Witch's favor: death returns the holder to a checkpoint                  // Judgment: a guilty hand that strikes the bearer crumbles                    // Transmutation: a captive bearer slips away as a swarm of rats
 
         public float AffinityFor(Pawn pawn)
         {
@@ -235,9 +238,12 @@ namespace ReZeroAuthorities
                 yield return GluttonyUtility.LibraryCommand(pawn);
             if (Ext?.returnByDeath == true && pawn.Faction == Faction.OfPlayerSilentFail)
                 yield return RBDHooks.JournalCommand();
-            if (Ext?.odLagna == true && pawn.Faction == Faction.OfPlayerSilentFail)
+            if (PaysOdLagna && pawn.Faction == Faction.OfPlayerSilentFail)
                 yield return MelancholyUtility.OfferCommand(this);
         }
+
+        /// <summary>Whether this bearer pays Od Lagna for clean uses (Melancholy always; Vainglory if it didn't choose them).</summary>
+        public bool PaysOdLagna => Ext != null && (Ext.odLagna || (Ext.odLagnaIfIncompatible && !compatible));
 
         public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
         {
@@ -254,7 +260,7 @@ namespace ReZeroAuthorities
                     $"{Ext.catchRangedChance.ToStringPercent()} / {Ext.parryMeleeChance.ToStringPercent()}", "RZ_Stat_CatchDesc".Translate(), 997);
             if (Ext.reviveDelayTicks > 0)
                 yield return new StatDrawEntry(StatCategoryDefOf.Genetics, "RZ_Stat_Revive".Translate(), Revival.Status(this), "RZ_Stat_ReviveDesc".Translate(), 995);
-            if (Ext.odLagna)
+            if (PaysOdLagna)
                 yield return new StatDrawEntry(StatCategoryDefOf.Genetics, "RZ_Stat_OdLagna".Translate(), odCharges.ToString(), "RZ_OdLagnaDesc".Translate(), 994);
             if (RZMod.Settings.compatibility && !Ext.returnByDeath)
                 yield return new StatDrawEntry(StatCategoryDefOf.Genetics, "RZ_Stat_Compat".Translate(),
@@ -525,6 +531,8 @@ namespace ReZeroAuthorities
         public int fxLevel = 2;   // 2 full, 1 lighter, 0 off
         public bool sfx = true;   // the mod's own sound effects
         public bool satchelOtherMods = true;   // other mods' abilities listed (and managed) in the Grimoire's satchel
+        public bool factorless = true;         // Authorities inherited through a half-open door
+        public float doorRate = 1f;
         // Gluttony
         public EatPermanence eatPermanence = EatPermanence.CurableBySerum;
         public float eatFadeDays = 15f;
@@ -756,6 +764,8 @@ namespace ReZeroAuthorities
             Scribe_Values.Look(ref greatSpirits, "greatSpirits", true);
             Scribe_Values.Look(ref characterTraits, "characterTraits", true);
             Scribe_Values.Look(ref subaruExtras, "subaruExtras", true);
+            Scribe_Values.Look(ref factorless, "factorless", true);
+            Scribe_Values.Look(ref doorRate, "doorRate", 1f);
             Scribe_Values.Look(ref requests, "requests", true);
             Scribe_Values.Look(ref renown, "renown", true);
             Scribe_Values.Look(ref ledgerButton, "ledgerButton", true);

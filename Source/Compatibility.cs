@@ -42,7 +42,7 @@ namespace ReZeroAuthorities
             if (DivineProtections.ClashWithFactor(g)) g.compatible = false;
             if (!g.compatible && PawnUtility.ShouldSendNotificationAbout(g.pawn))
                 Find.LetterStack.ReceiveLetter("RZ_FactorIncompatibleLabel".Translate(),
-                    (g.Ext.odLagna ? "RZ_FactorIncompatibleOdLagna" : "RZ_FactorIncompatible").Translate(g.pawn.Named("PAWN"), g.Sin.label.Named("SIN"), g.Ext.authorityLabel.Named("AUTHORITY")),
+                    (g.PaysOdLagna ? "RZ_FactorIncompatibleOdLagna" : "RZ_FactorIncompatible").Translate(g.pawn.Named("PAWN"), g.Sin.label.Named("SIN"), g.Ext.authorityLabel.Named("AUTHORITY")),
                     LetterDefOf.NegativeEvent, g.pawn);
         }
 
@@ -207,7 +207,7 @@ namespace ReZeroAuthorities
             if (g == null) return;
             float spent = WitchFactorUtility.GetStrain(p) - __state;
             // Melancholy: compensation already paid to Od Lagna covers the use.
-            if (g.Ext.odLagna)
+            if (g.PaysOdLagna)
             {
                 int cost = MelancholyUtility.CostOf(__instance.def);
                 if (g.odCharges >= cost) { g.odCharges -= cost; return; }
