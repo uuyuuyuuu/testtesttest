@@ -78,4 +78,23 @@
     <stages><li><label>failed a trial</label><description>I couldn't look at it. I woke up on the tomb floor, crying.</description><baseMoodEffect>-10</baseMoodEffect></li></stages>
   </ThoughtDef>
 
+  <HediffDef>
+    <defName>RZ_TrialExhaustion</defName>
+    <label>wrung out by the trial</label>
+    <description>Woke up on the tomb floor after a trial, shaking and exhausted. Taking another before this wears off is even harder.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><offset>-0.2</offset></li><li><capacity>Moving</capacity><offset>-0.1</offset></li></capMods></li></stages>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+  </HediffDef>
+
+  <GameConditionDef>
+    <defName>RZ_SanctuarySnow</defName>
+    <conditionClass>ReZeroAuthorities.GameCondition_SanctuarySnow</conditionClass>
+    <label>snow over the Sanctuary</label>
+    <description>With the barrier gone, all the mana it held pours out over the forest, and snow falls on it. The cold won't lift for a while.</description>
+    <letterText>Snow is falling on the Sanctuary.</letterText>
+    <canBePermanent>false</canBePermanent>
+  </GameConditionDef>
+
 </Defs>

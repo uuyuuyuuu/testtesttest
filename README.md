@@ -8,6 +8,26 @@
 If it says .NET is missing, run `winget install Microsoft.DotNet.SDK.10` once, then double-click again.
 Prebuilt DLLs are already in `1.6/Assemblies` and `1.7/Assemblies`, so you can also just drop the folder into `Mods` without building.
 
+## v1.10.1: Fixes for the Sphinx's seal and the Sanctuary
+
+- **Dimensional seal no longer spams pocket maps.**
+  - The cause: the seal moved things out of an area while it was still reading that area's contents, which threw an error partway through. The cast then never finished, and the game retried it every tick, making a new pocket map each time.
+  - It now collects everything first, then moves it. Sealing runs once, inside a loading screen (the way the game makes any new map), and a second seal by the same pawn at the same moment is ignored. If anything does go wrong, the pocket is still registered, so "put it back" always works.
+  - The dev tool uses the same path.
+- **The Sanctuary's houses are proper cottages**: whole wooden walls, a plank floor, a full roof, a door with a path to it, a bed against the back wall, a table and a torch (plus an end table and chair in the bigger ones). This applies to Sanctuary maps generated from now on.
+- **Garfiel's rage is only for your people.** When he smells the Witch on someone, he's hostile to your colonists and nobody else, so the villagers no longer turn on him.
+- **The trials are harder.** Choosing the brave answer isn't enough any more. Whether your pawn can actually bear it is a roll (the chance is shown on the choice), and it depends on:
+  - mood;
+  - the Nerves and Natural mood traits;
+  - which trial it is (each is harder than the last), and, for the Past, a dead family member;
+  - a bonus for each time they've already failed.
+
+  Other changes to the trials:
+  - Only one trial per pawn per night.
+  - After every attempt the pawn wakes on the tomb floor wrung out: rest drops, and for half a day they're dazed and find the next trial even harder.
+  - Failing can break someone who's low.
+- **It snows at the end.** When the barrier falls, a condition forces snow and a cold snap over the Sanctuary for a day and a half. Before, the forest's own weather took over again straight away.
+
 ## v1.10: Factorless Authorities, a real castle, Minerva's fists
 
 - **The Kugelschreiber is a castle now.** It has:

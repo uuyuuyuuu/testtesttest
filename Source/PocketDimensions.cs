@@ -284,16 +284,41 @@ namespace ReZeroAuthorities
 
         // ───── Sphinx: a piece of the world, put away ─────
 
+        private static bool sealing;
+        private static readonly Dictionary<Pawn, int> lastSeal = new Dictionary<Pawn, int>();
+
+        /// <summary>
+        /// Seal an area away, once. The pocket map is made inside a loading event, the way the game makes any new map,
+        /// and a second request for the same sealer in the same moment is ignored. (If anything inside went wrong and
+        /// the cast was retried, it used to make a new pocket map every tick.)
+        /// </summary>
+        public void SealLater(Pawn sealer, Map map, IntVec3 center, float radius)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (sealing || (sealer != null && lastSeal.TryGetValue(sealer, out int t) && now - t < 120 && now >= t)) return;
+            if (sealer != null) lastSeal[sealer] = now;
+            sealing = true;
+            LongEventHandler.QueueLongEvent(() =>
+            {
+                try { Seal(sealer, map, center, radius); }
+                catch (System.Exception e) { Log.Error("[Re:Zero] Dimensional seal failed: " + e); }
+                finally { sealing = false; }
+            }, "RZ_Sealing", false, null);
+        }
+
         public SealedArea Seal(Pawn sealer, Map map, IntVec3 center, float radius)
         {
-            if (map == null || RZ_PocketDefOf.RZ_SphinxPocketMap == null || map.Parent is PocketMapParent) return null;
+            if (map == null || RZ_PocketDefOf.RZ_SphinxPocketMap == null || map.Parent is PocketMapParent || !Find.Maps.Contains(map)) return null;
+            if (sealedAreas.Any(x => x.source == map && x.center.DistanceTo(center) < x.radius + radius + 1f)) return null;
             var a = new SealedArea { source = map, center = center, radius = radius, sealer = sealer };
             a.cells = GenRadial.RadialCellsAround(center, radius, true).Where(c => c.InBounds(map)).ToList();
             var set = new HashSet<IntVec3>(a.cells);
             int size = Mathf.Max(30, Mathf.CeilToInt(radius * 2f) + 14);
             a.pocket = PocketMapUtility.GeneratePocketMap(new IntVec3(size, 1, size), RZ_PocketDefOf.RZ_SphinxPocketMap, null, map);
             if (a.pocket == null) return null;
-            GameCondition_DreamSky.Set(a.pocket, 2);
+            // Registered straight away, so whatever happens next the pocket is never left orphaned: Unseal can always put it back.
+            sealedAreas.Add(a);
+            try { GameCondition_DreamSky.Set(a.pocket, 2); } catch (System.Exception e) { Log.Warning("[Re:Zero] Pocket sky: " + e.Message); }
             // the ground and the roof go first, then everything standing on it
             foreach (IntVec3 c in a.cells)
             {
@@ -303,13 +328,16 @@ namespace ReZeroAuthorities
                 RoofDef roof = map.roofGrid.RoofAt(c);
                 if (roof != null) a.pocket.roofGrid.SetRoof(d, roof);
             }
-            foreach (Thing t in Movable(map, set, sealer)) Shift(t, map, a.pocket, a.ToPocket(t.Position));
+            foreach (Thing t in Movable(map, set, sealer).ToList())
+            {
+                try { Shift(t, map, a.pocket, a.ToPocket(t.Position)); }
+                catch (System.Exception e) { Log.Warning("[Re:Zero] Couldn't move " + t + " into the pocket: " + e.Message); }
+            }
             foreach (IntVec3 c in a.cells)
             {
                 map.roofGrid.SetRoof(c, null);
-                if (RZ_PocketDefOf.RZ_SeveredSpace != null) map.terrainGrid.SetTerrain(c, RZ_PocketDefOf.RZ_SeveredSpace);
+                if (RZ_PocketDefOf.RZ_SeveredSpace != null && c.GetFirstPawn(map) == null) map.terrainGrid.SetTerrain(c, RZ_PocketDefOf.RZ_SeveredSpace);
             }
-            sealedAreas.Add(a);
             if (FxManager.On) FxManager.Add(map, new FxWaves { at = center.ToVector3Shifted(), col = new Color(0.95f, 0.95f, 1f), radius = radius + 1f, count = 3 });
             RZSfx.Play("TimeStop", map, center.ToVector3Shifted());
             return a;
@@ -493,7 +521,7 @@ namespace ReZeroAuthorities
                 IntVec3 out_ = CellFinder.StandableCellNear(target.Cell + (c.Position - target.Cell) * 2, c.Map, 4f);
                 if (out_.IsValid && !out_.InHorDistOf(target.Cell, Props.radius + 0.5f)) { c.Position = out_; c.Notify_Teleported(true, false); }
             }
-            DreamWorld.I?.Seal(c, c.Map, target.Cell, Props.radius);
+            DreamWorld.I?.SealLater(c, c.Map, target.Cell, Props.radius);
         }
 
         public override bool AICanTargetNow(LocalTargetInfo target) => false;

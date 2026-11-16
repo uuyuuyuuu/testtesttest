@@ -202,4 +202,7 @@ What came through has no Witch Factor behind it. It's {PAWN_possessive} own: the
   <RZ_Oath_ProtectLong>Oath: never let the one who carved this die while you stand by</RZ_Oath_ProtectLong>
   <RZ_Oath_NoMagicLong>Oath: never cast a spell</RZ_Oath_NoMagicLong>
   <RZ_Oath_LoyaltyLong>Oath: never leave or turn on {0}</RZ_Oath_LoyaltyLong>
+  <RZ_Sealing>Folding space</RZ_Sealing>
+  <RZ_TrialResolve>(resolve: {0})</RZ_TrialResolve>
+  <RZ_TrialFaltered>{PAWN_labelShort} meant to bear it, and wanted to. It was too much. {PAWN_pronoun} woke on the tomb floor, sobbing, with nothing to show for it but knowing what's waiting in there next time.</RZ_TrialFaltered>
 </LanguageData>

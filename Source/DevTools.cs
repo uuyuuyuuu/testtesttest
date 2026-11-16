@@ -915,7 +915,7 @@ namespace ReZeroAuthorities
         private static void DebugSeal()
         {
             Pawn by = Find.Selector.SelectedPawns.FirstOrDefault() ?? Find.CurrentMap.mapPawns.FreeColonistsSpawned.FirstOrDefault();
-            DreamWorld.I?.Seal(by, Find.CurrentMap, UI.MouseCell(), 5.9f);
+            DreamWorld.I?.SealLater(by, Find.CurrentMap, UI.MouseCell(), 5.9f);
         }
 
         [DebugAction(Cat, "Sphinx: put every sealed piece back", allowedGameStates = AllowedGameStates.Playing)]

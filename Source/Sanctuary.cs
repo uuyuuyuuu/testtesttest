@@ -26,6 +26,8 @@ namespace ReZeroAuthorities
         public static ThingDef RZ_RyuzuCrystal;
         public static ThoughtDef RZ_TrialPassed;
         public static ThoughtDef RZ_TrialFailed;
+        public static HediffDef RZ_TrialExhaustion;
+        public static GameConditionDef RZ_SanctuarySnow;
         static RZ_SanctuaryDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RZ_SanctuaryDefOf));
     }
 
@@ -104,6 +106,7 @@ namespace ReZeroAuthorities
     {
         public bool appeared;
         public Dictionary<int, int> stage = new Dictionary<int, int>(), lastTrial = new Dictionary<int, int>(), presentLeft = new Dictionary<int, int>();
+        public Dictionary<int, int> failures = new Dictionary<int, int>();
         public List<int> revoked = new List<int>();
 
         public SanctuaryWorld(World world) : base(world) { }
@@ -145,9 +148,11 @@ namespace ReZeroAuthorities
             Scribe_Collections.Look(ref lastTrial, "lastTrial", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref presentLeft, "presentLeft", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref revoked, "revoked", LookMode.Value);
+            Scribe_Collections.Look(ref failures, "failures", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 stage ??= new Dictionary<int, int>(); lastTrial ??= new Dictionary<int, int>(); presentLeft ??= new Dictionary<int, int>();
+                failures ??= new Dictionary<int, int>();
                 revoked ??= new List<int>();
             }
         }
@@ -174,6 +179,12 @@ namespace ReZeroAuthorities
         private readonly Dictionary<int, bool> sideIn = new Dictionary<int, bool>();
 
         public SanctuaryMap(Map map) : base(map) { }
+
+        public override void FinalizeInit()
+        {
+            base.FinalizeInit();
+            if (garfielAngry && !garfielFought && garfiel != null && !garfiel.Dead) GarfielRage.angry = garfiel;
+        }
         public static SanctuaryMap Of(Map map) => map?.GetComponent<SanctuaryMap>();
 
         public CellRect Tomb => CellRect.FromLimits(tombX0, tombZ0, tombX1, tombZ1);
@@ -259,14 +270,17 @@ namespace ReZeroAuthorities
             if (garfielAngry && g.Downed)
             {
                 garfielFought = true;
+                GarfielRage.angry = null;
                 g.mindState?.mentalStateHandler?.Reset();
                 Find.LetterStack.ReceiveLetter("RZ_GarfielBeatenLabel".Translate(), "RZ_GarfielBeaten".Translate(g.Named("GARF")), LetterDefOf.PositiveEvent, g);
                 return;
             }
+            if (garfielAngry && !g.InMentalState) { GarfielRage.angry = null; garfielFought = true; return; }
             if (garfielAngry || g.Downed) return;
             Pawn smell = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => RBDComponent.IsHolder(p) && p.Position.InHorDistOf(g.Position, 12f));
             if (smell == null) return;
             garfielAngry = true;
+            GarfielRage.angry = g;   // his rage is for the outsiders: the village doesn't turn on him, and he doesn't turn on it
             g.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Berserk, "RZ_GarfielSmell".Translate(), true, true);
             Find.LetterStack.ReceiveLetter("RZ_GarfielLabel".Translate(), "RZ_Garfiel".Translate(g.Named("GARF"), smell.Named("PAWN")), LetterDefOf.ThreatSmall, g);
         }
@@ -288,9 +302,12 @@ namespace ReZeroAuthorities
 
         public void TrialFailed(Pawn p, int which)
         {
+            var f = SanctuaryWorld.Of.failures;
+            f.TryGetValue(p.thingIDNumber, out int n);
+            f[p.thingIDNumber] = n + 1;
             if (RZ_SanctuaryDefOf.RZ_TrialFailed != null) p.needs?.mood?.thoughts?.memories?.TryGainMemory(RZ_SanctuaryDefOf.RZ_TrialFailed);
             // The past, refused: it can break someone already close to breaking.
-            if (which == 0 && (p.needs?.mood?.CurLevel ?? 1f) < 0.35f && !p.InMentalState)
+            if ((p.needs?.mood?.CurLevel ?? 1f) < (which == 0 ? 0.45f : 0.3f) && !p.InMentalState && Rand.Chance(0.6f))
                 p.mindState?.mentalStateHandler?.TryStartMentalState(MentalStateDefOf.Wander_Sad, "RZ_TrialBroke".Translate(), true);
             Messages.Message("RZ_TrialFailedMsg".Translate(p.Named("PAWN")), p, MessageTypeDefOf.NegativeEvent, false);
         }
@@ -337,6 +354,10 @@ namespace ReZeroAuthorities
         {
             if (rabbitsCame) return;
             rabbitsCame = true;
+            // The weather decider would put the forest's own weather straight back, so the snow is held by a condition:
+            // a cold snap with the snow forced, for a day and a half.
+            if (RZ_SanctuaryDefOf.RZ_SanctuarySnow != null && !map.gameConditionManager.ConditionIsActive(RZ_SanctuaryDefOf.RZ_SanctuarySnow))
+                map.gameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(RZ_SanctuaryDefOf.RZ_SanctuarySnow, GenDate.TicksPerDay * 3 / 2));
             WeatherDef snow = DefDatabase<WeatherDef>.GetNamedSilentFail("SnowHard") ?? DefDatabase<WeatherDef>.GetNamedSilentFail("SnowGentle");
             if (snow != null) map.weatherManager.TransitionTo(snow);
             PawnKindDef rabbit = RZ_BeastDefOf.RZ_GreatRabbit;
@@ -394,7 +415,7 @@ namespace ReZeroAuthorities
             if (s.revoked.Contains(p.thingIDNumber)) { yield return new FloatMenuOption("RZ_TrialRevoked".Translate(), null); yield break; }
             if (!s.Qualified(p)) { yield return new FloatMenuOption("RZ_TrialUnqualified".Translate(), null); yield break; }
             if (!SanctuaryMap.Night(Map)) { yield return new FloatMenuOption("RZ_TrialNight".Translate(), null); yield break; }
-            if (s.lastTrial.TryGetValue(p.thingIDNumber, out int last) && Find.TickManager.TicksGame - last < GenDate.TicksPerHour * 2)
+            if (s.lastTrial.TryGetValue(p.thingIDNumber, out int last) && Find.TickManager.TicksGame - last < GenDate.TicksPerHour * 14)
             { yield return new FloatMenuOption("RZ_TrialRest".Translate(), null); yield break; }
             yield return Opt(p, ("RZ_TrialTake" + s.Stage(p)).Translate());
         }
@@ -407,6 +428,7 @@ namespace ReZeroAuthorities
             if (FxManager.On) FxManager.Add(Map, new FxLightPillar { at = DrawPos, radius = 2.4f, height = 6f, life = 3f });
             if (p.Faction != Faction.OfPlayer) return;
             SanctuaryTrials.Open(p, s);
+            SanctuaryTrials.Collapse(p);
         }
     }
 
@@ -426,6 +448,38 @@ namespace ReZeroAuthorities
             }
         }
 
+        /// <summary>
+        /// Whether they can actually bear it, tonight. Clicking the brave answer isn't enough: it depends on how they're
+        /// holding up (mood), what kind of person they are (nerves, outlook), how hard this trial is, and how many times
+        /// they've already broken down in there, because every failure teaches them something about it, as it did Subaru.
+        /// </summary>
+        public static float Resolve(Pawn p, int stage)
+        {
+            float c = 0.42f - 0.1f * stage;
+            c += 0.35f * (p.needs?.mood?.CurLevel ?? 0.5f);
+            TraitDef nerves = DefDatabase<TraitDef>.GetNamedSilentFail("Nerves"), outlook = DefDatabase<TraitDef>.GetNamedSilentFail("NaturalMood");
+            if (nerves != null && p.story?.traits?.HasTrait(nerves) == true) c += 0.1f * p.story.traits.DegreeOfTrait(nerves);
+            if (outlook != null && p.story?.traits?.HasTrait(outlook) == true) c += 0.05f * p.story.traits.DegreeOfTrait(outlook);
+            if (stage == 0 && p.relations?.FamilyByBlood.Any(r => r.Dead) == true) c -= 0.1f;
+            if (p.health?.hediffSet?.HasHediff(RZ_SanctuaryDefOf.RZ_TrialExhaustion) == true) c -= 0.15f;
+            SanctuaryWorld.Of.failures.TryGetValue(p.thingIDNumber, out int fails);
+            c += Mathf.Min(0.3f, 0.08f * fails);
+            return Mathf.Clamp(c, 0.05f, 0.85f);
+        }
+
+        private static string WithChance(string label, float chance) => label + " " + "RZ_TrialResolve".Translate(chance.ToStringPercent());
+
+        /// <summary>Whatever happened in there, they come out of it on the tomb floor, wrung out.</summary>
+        public static void Collapse(Pawn p)
+        {
+            if (p.needs?.rest != null) p.needs.rest.CurLevel = Mathf.Min(p.needs.rest.CurLevel, 0.15f);
+            if (RZ_SanctuaryDefOf.RZ_TrialExhaustion != null)
+            {
+                Hediff h = p.health.hediffSet.GetFirstHediffOfDef(RZ_SanctuaryDefOf.RZ_TrialExhaustion) ?? p.health.AddHediff(RZ_SanctuaryDefOf.RZ_TrialExhaustion);
+                h.TryGetComp<HediffComp_Disappears>()?.ResetElapsedTicks();
+            }
+        }
+
         private static Window_WhiteWorld.Node End(string speaker, string text, System.Action act, string label)
         {
             var n = new Window_WhiteWorld.Node { speaker = speaker, text = text };
@@ -442,7 +496,11 @@ namespace ReZeroAuthorities
             if (lost != null) text += "\n\n" + "RZ_TrialPastLost".Translate(p.Named("PAWN"), lost.LabelShort.Named("LOST"));
             if (RBDComponent.IsHolder(p)) text += "\n\n" + "RZ_TrialPastHolder".Translate(p.Named("PAWN"));
             var n = new Window_WhiteWorld.Node { speaker = "RZ_TrialVoice".Translate(), text = text };
-            n.choices.Add(new Window_WhiteWorld.Choice { label = "RZ_TrialPastAccept".Translate(), next = End(null, "RZ_TrialPastPassed".Translate(p.Named("PAWN")), () => s.TrialPassed(p), "RZ_TrialWake".Translate()) });
+            float ch = Resolve(p, 0);
+            bool bore = Rand.Chance(ch);
+            n.choices.Add(new Window_WhiteWorld.Choice { label = WithChance("RZ_TrialPastAccept".Translate(), ch), next = bore
+                ? End(null, "RZ_TrialPastPassed".Translate(p.Named("PAWN")), () => s.TrialPassed(p), "RZ_TrialWake".Translate())
+                : End(null, "RZ_TrialFaltered".Translate(p.Named("PAWN")), () => s.TrialFailed(p, 0), "RZ_TrialWake".Translate()) });
             n.choices.Add(new Window_WhiteWorld.Choice { label = "RZ_TrialPastRefuse".Translate(), next = End(null, "RZ_TrialPastFailed".Translate(p.Named("PAWN")), () => s.TrialFailed(p, 0), "RZ_TrialWake".Translate()) });
             return n;
         }
@@ -477,7 +535,9 @@ namespace ReZeroAuthorities
             else if (holder && s.presentLeft.TryGetValue(id, out int more) && more > 1)
                 after = End(null, "RZ_TrialPresentOneWorld".Translate(p.Named("PAWN")), pass, "RZ_TrialWake".Translate());
             else after = End(null, "RZ_TrialPresentPassed".Translate(p.Named("PAWN")), pass, "RZ_TrialWake".Translate());
-            n.choices.Add(new Window_WhiteWorld.Choice { label = "RZ_TrialPresentLeave".Translate(), next = after });
+            float ch = Resolve(p, 1);
+            if (!Rand.Chance(ch)) after = End(null, "RZ_TrialFaltered".Translate(p.Named("PAWN")), () => s.TrialFailed(p, 1), "RZ_TrialWake".Translate());
+            n.choices.Add(new Window_WhiteWorld.Choice { label = WithChance("RZ_TrialPresentLeave".Translate(), ch), next = after });
             return n;
         }
 
@@ -504,7 +564,11 @@ namespace ReZeroAuthorities
             string text = "RZ_TrialFuture".Translate(p.Named("PAWN"));
             if (Rand.Chance(0.5f)) text += "\n\n" + "RZ_TrialMinerva".Translate(p.Named("PAWN"));
             var n = new Window_WhiteWorld.Node { speaker = "RZ_TrialVoice".Translate(), text = text };
-            n.choices.Add(new Window_WhiteWorld.Choice { label = "RZ_TrialFutureOn".Translate(), next = End(null, "RZ_TrialFuturePassed".Translate(p.Named("PAWN")), () => s.TrialPassed(p), "RZ_TrialWake".Translate()) });
+            float ch = Resolve(p, 2);
+            bool bore = Rand.Chance(ch);
+            n.choices.Add(new Window_WhiteWorld.Choice { label = WithChance("RZ_TrialFutureOn".Translate(), ch), next = bore
+                ? End(null, "RZ_TrialFuturePassed".Translate(p.Named("PAWN")), () => s.TrialPassed(p), "RZ_TrialWake".Translate())
+                : End(null, "RZ_TrialFaltered".Translate(p.Named("PAWN")), () => s.TrialFailed(p, 2), "RZ_TrialWake".Translate()) });
             n.choices.Add(new Window_WhiteWorld.Choice { label = "RZ_TrialFutureBack".Translate(), next = End(null, "RZ_TrialFutureFailed".Translate(p.Named("PAWN")), () => s.TrialFailed(p, 2), "RZ_TrialWake".Translate()) });
             return n;
         }
@@ -649,24 +713,33 @@ namespace ReZeroAuthorities
             foreach (int sx in new[] { -3, 3 }) Put(map, column, c + new IntVec3(sx, 0, -(int)r), stone);
         }
 
-        /// <summary>A run-down hut: wooden walls with gaps in them, a roof that doesn't cover everything, a bed.</summary>
+        /// <summary>A villager's cottage: plain wooden walls, a plank floor, a full roof, a bed against the back wall,
+        /// a table and a torch. Poor, but whole.</summary>
         private static void Hut(Map map, IntVec3 at, bool wide)
         {
-            int hw = wide ? 3 : 2, hh = 2;
+            int hw = wide ? 3 : 2, hh = 3;
             var rect = CellRect.FromLimits(at.x - hw, at.z - hh, at.x + hw, at.z + hh);
-            Clear(map, rect);
+            if (!rect.ExpandedBy(1).FullyContainedWithin(new CellRect(0, 0, map.Size.x, map.Size.z))) return;
+            Clear(map, rect.ExpandedBy(1));
             ThingDef wood = ThingDefOf.WoodLog;
+            TerrainDef floor = T("WoodPlankFloor") ?? T("PackedDirt");
             foreach (IntVec3 x in rect.Cells)
             {
+                map.roofGrid.SetRoof(x, RoofDefOf.RoofConstructed);
+                if (floor != null) map.terrainGrid.SetTerrain(x, floor);
                 bool edge = x.x == rect.minX || x.x == rect.maxX || x.z == rect.minZ || x.z == rect.maxZ;
-                if (Rand.Chance(0.8f)) map.roofGrid.SetRoof(x, RoofDefOf.RoofConstructed);
                 if (!edge) continue;
                 if (x.z == rect.minZ && x.x == at.x) { Door(map, x, wood); continue; }
-                if (Rand.Chance(0.12f)) continue;   // fallen in
                 Wall(map, x, wood);
             }
-            Put(map, ThingDefOf.Bed, at + new IntVec3(-hw + 1, 0, 0), wood, Rot4.North);
-            Put(map, D("Table1x2c"), at + new IntVec3(hw - 1, 0, 0), wood);
+            // The step outside the door, so nothing grows across the way in.
+            IntVec3 step = new IntVec3(at.x, 0, rect.minZ - 1);
+            if (step.InBounds(map)) map.terrainGrid.SetTerrain(step, T("PackedDirt") ?? TerrainDefOf.Soil);
+            Put(map, ThingDefOf.Bed, new IntVec3(rect.minX + 1, 0, rect.maxZ - 1), wood, Rot4.South);
+            if (wide) Put(map, D("EndTable"), new IntVec3(rect.minX + 2, 0, rect.maxZ - 1), wood);
+            Put(map, D("Table1x2c"), new IntVec3(rect.maxX - 1, 0, at.z), wood, Rot4.North);
+            if (wide) Put(map, D("DiningChair"), new IntVec3(rect.maxX - 2, 0, at.z), wood, Rot4.East);
+            Put(map, D("TorchLamp"), new IntVec3(rect.minX + 1, 0, rect.minZ + 1));
         }
 
         /// <summary>The big building where the Arlam villagers were kept: stone, benches in rows, an altar at the end.</summary>
@@ -809,5 +882,41 @@ namespace ReZeroAuthorities
             if (Locals != null && locals.Count > 0)
                 LordMaker.MakeNewLord(Locals, new LordJob_DefendPoint(c, 28f, 30f, false, false), map, locals);
         }
+    }
+
+    /// <summary>
+    /// Garfiel, berserk on smelling the Witch: hostile to the colony's people and nobody else. Without this, a berserk
+    /// pawn is hostile to everyone, so the whole village turned on him the moment he lost his temper.
+    /// </summary>
+    public static class GarfielRage
+    {
+        public static Pawn angry;
+        public static bool Ours(Thing t) => t is Pawn p ? p.Faction == Faction.OfPlayer || p.HostFaction == Faction.OfPlayer : t?.Faction == Faction.OfPlayer;
+    }
+
+    [HarmonyLib.HarmonyPatch(typeof(Verse.AI.MentalState_Berserk), nameof(Verse.AI.MentalState_Berserk.ForceHostileTo), new[] { typeof(Thing) })]
+    public static class Patch_GarfielRageThing
+    {
+        public static void Postfix(Verse.AI.MentalState_Berserk __instance, Thing t, ref bool __result)
+        {
+            if (GarfielRage.angry != null && __instance.pawn == GarfielRage.angry) __result = GarfielRage.Ours(t);
+        }
+    }
+
+    [HarmonyLib.HarmonyPatch(typeof(Verse.AI.MentalState_Berserk), nameof(Verse.AI.MentalState_Berserk.ForceHostileTo), new[] { typeof(Faction) })]
+    public static class Patch_GarfielRageFaction
+    {
+        public static void Postfix(Verse.AI.MentalState_Berserk __instance, Faction f, ref bool __result)
+        {
+            if (GarfielRage.angry != null && __instance.pawn == GarfielRage.angry) __result = f == Faction.OfPlayer;
+        }
+    }
+
+    /// <summary>The snow that falls on the Sanctuary once the barrier is gone: forced, and cold enough to stay.</summary>
+    public class GameCondition_SanctuarySnow : GameCondition
+    {
+        private static WeatherDef snow;
+        public override WeatherDef ForcedWeather() => snow ??= DefDatabase<WeatherDef>.GetNamedSilentFail("SnowHard") ?? DefDatabase<WeatherDef>.GetNamedSilentFail("SnowGentle");
+        public override float TemperatureOffset() => -Mathf.Lerp(0f, 22f, Mathf.Clamp01(TicksPassed / 2500f));
     }
 }
